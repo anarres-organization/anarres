@@ -259,12 +259,20 @@ target-specific within-panel ordering labels from public artifacts. It remains
 a short, single-replicate development study; it does not establish a general
 context-length optimum or long-run learning stability.
 
+The [transparent selector audit](SNOWBALL_TURN_BUDGET_SELECTOR_AUDIT.json)
+shows why the additional measurements matter. Informative-group density per
+generated token selects 16K and incurs regret of seven positive outcomes, six
+exact passes, and four additional length stops. Informative-group coverage,
+starting success, and termination-aware rules select 48K. This is a
+retrospective one-panel diagnostic, not validation of any selector.
+
 Rebuild and check it with:
 
 ```bash
 python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_turn_budget_replay.py
 python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_turn_budget_replay.py --check
 python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/test_snowball_turn_budget_replay.py
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/audit_snowball_turn_budget_selectors.py --check
 ```
 
 ## Candidate environment
