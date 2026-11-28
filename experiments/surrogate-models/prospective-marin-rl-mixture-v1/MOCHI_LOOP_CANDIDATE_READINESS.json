@@ -26,6 +26,14 @@
     "current_filter_fires": 30,
     "interpretation": "The generated bank gives every ambiguous trace a stable identity and compact behavior features. It contains no manual labels, so it supports review but does not define candidate membership."
   },
+  "blinded_review": {
+    "protocol": "MOCHI_LOOP_REVIEW_PROTOCOL.json",
+    "records": 133,
+    "review_artifact_sha256": "2d1954545ae991f0ec4f5e0dc140f4ab901fa70f2ab4060505524ebc67213d45",
+    "required_reviewers": 2,
+    "status": "awaiting_independent_labels",
+    "interpretation": "The fixed review contract separates label collection from detector scoring. Until both reviews and adjudication are complete, the labels cannot define filter membership."
+  },
   "published_mochi_starting_policy": {
     "source": "https://github.com/marin-community/marin/issues/12264#issuecomment-7190461858",
     "comment_id": 7190461858,

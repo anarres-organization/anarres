@@ -212,6 +212,7 @@ CHECKS = (
             "prospective-marin-rl-mixture-v1/test_mochi_ftpo_chronological_replay.py",
             "prospective-marin-rl-mixture-v1/test_next_mochi_sft_panel.py",
             "prospective-marin-rl-mixture-v1/test_public_loop_source_measurements.py",
+            "prospective-marin-rl-mixture-v1/test_public_loop_review.py",
             "prospective-marin-rl-mixture-v1/test_public_cross_source_loops.py",
         ),
     ),

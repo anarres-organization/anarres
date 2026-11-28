@@ -712,6 +712,39 @@ evaluation policy. The panel remains a coordination proposal. It does not
 authorize training until its sources, runtime, budget, seeds, probes, and
 target weights are frozen.
 
+The pinned AgentTrove measurement also produces a blinded 133-record review
+set for the ambiguous loop and wait cases. Source, model, outcome, and current
+filter behavior are withheld from reviewers. The
+[review protocol](MOCHI_LOOP_REVIEW_PROTOCOL.json) requires two complete
+independent reviews and adjudication of disagreements. The
+[review scorer](score_public_loop_review.py) verifies the review-set digest,
+rejects missing or duplicate labels, and reports exact agreement and Cohen's
+kappa. These labels can diagnose the current screen; they do not estimate
+full-mixture accuracy or authorize training. The full-mixture source
+memberships remain the blocking input.
+
+Each reviewer supplies one JSON file with this shape:
+
+```json
+{
+  "review_sha256": "<digest printed when the review set is generated>",
+  "reviewer_id": "<opaque identifier>",
+  "records": [
+    {"record_id": "<record digest>", "label": "genuine_stall"}
+  ]
+}
+```
+
+The allowed labels are `genuine_stall`, `legitimate_poll`,
+`conversion_artifact`, and `unclear`. Score two sealed reviews with:
+
+```bash
+python score_public_loop_review.py \
+  --review /path/to/blinded-review.json \
+  --labels /path/to/reviewer-a.json \
+  --labels /path/to/reviewer-b.json
+```
+
 The prospective [release scorer](score_snowball_panel.py) is implemented before
 candidate outcomes exist. Once a scoring contract binds the final prediction
 receipt and this script, it will reject incomplete candidate or seed matrices
