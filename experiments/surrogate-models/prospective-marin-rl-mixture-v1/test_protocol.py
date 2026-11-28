@@ -102,6 +102,14 @@ class MarinProtocolTest(unittest.TestCase):
             records["qwen_snowball_adaptive_sampling_12313"]["surrogate_use"],
             "cross_model_sampler_policy_development",
         )
+        self.assertEqual(
+            records["snowball_cruxeval_transfer_9920"]["surrogate_use"],
+            "matched_method_and_data_selection_panel",
+        )
+        self.assertEqual(
+            records["snowball_opd_sft_drift_11207"]["surrogate_use"],
+            "drift_and_comparison_design_development",
+        )
 
     def test_attempt_contract_separates_infrastructure(self) -> None:
         fields = set(self.protocol["measurement_contract"]["required_attempt_fields"])

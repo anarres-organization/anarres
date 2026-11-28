@@ -45,6 +45,16 @@ termination behavior sometimes point in different directions. They are
 development evidence for selecting an environment policy, not a score of the
 fixed-mixture proposal below.
 
+A second [intervention evidence audit](MARIN_PUBLIC_INTERVENTION_EVIDENCE.json)
+normalizes six additional public records. Two shared-initializer panels contain
+six trained candidates and four native targets each, yielding 24 target-specific
+within-panel ordering labels without rerunning training. Other records preserve
+an aggregate-gain/structural-regression contrast, matched-progress behavioral
+drift, trace-format effects, and a confounded Snowball-to-Mochi comparison that
+requires abstention. These records broaden the development corpus, but they do
+not become mixture labels when the learning operator or several recipe fields
+also changed.
+
 ## What can be reconstructed publicly
 
 The study does not require experiment owners to restate information that Marin
@@ -207,6 +217,30 @@ Rebuild and check it with:
 python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_closure_replay.py
 python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_closure_replay.py --check
 python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/test_snowball_closure_replay.py
+```
+
+## Second executable replay
+
+The [CruxEval transfer replay](SNOWBALL_CRUX_TRANSFER_REPLAY.json) adds three
+trained interventions from a shared Snowball initializer: plain SFT,
+rejection-sampled SFT, and on-policy distillation. Prediction-time records
+contain the starting-policy measurements, planned contract, learning operator,
+and data-selection rule. Selected checkpoints, realized cost, and four native
+outcomes remain in a separate protected-label file.
+
+This replay makes the efficiency tradeoff explicit. Rejection-sampled SFT and
+on-policy distillation reached similar CruxEval performance, while the selected
+on-policy checkpoint used more than four times the H100-hours. It also preserves
+retention outcomes rather than collapsing target learning and regression risk
+into one score. The CruxEval prompts were used to construct training examples,
+so this is a transfer-on-seen-prompts study rather than a generalization result.
+
+Rebuild and check it with:
+
+```bash
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_crux_transfer_replay.py
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_crux_transfer_replay.py --check
+python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/test_snowball_crux_transfer_replay.py
 ```
 
 ## Candidate environment

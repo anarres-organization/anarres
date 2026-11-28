@@ -36,6 +36,14 @@
       "reason": "matched within-sweep comparisons are usable; cross-run rankings are excluded because starts, graders, contexts, resources, and holdouts changed"
     },
     {
+      "record_id": "snowball_cruxeval_transfer_9920",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/9920",
+      "intervention": "plain SFT, rejection-sampled SFT, and on-policy distillation from one initializer and expert",
+      "surrogate_use": "matched_method_and_data_selection_panel",
+      "reason": "three trained candidates share an initializer and four target outcomes with costs; the target prompts were seen during training and the interventions change the learning operator, so this is development evidence rather than a generalization test"
+    },
+    {
       "record_id": "snowball_closure_rl_10079",
       "model": "Snowball 67B-A2B",
       "source": "https://github.com/marin-community/marin/issues/10079",
@@ -50,6 +58,22 @@
       "intervention": "multi-domain NVIDIA and structural RLVR mixture",
       "surrogate_use": "regression_development",
       "reason": "fixed validation improved overall while structural reward declined; unshuffled source order and unreconstructed optimizer exposure prevent a clean mixture-effect estimate"
+    },
+    {
+      "record_id": "snowball_identity_sft_10695",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/10695",
+      "intervention": "identity SFT trace-format, replay-composition, training-length, and merge comparisons",
+      "surrogate_use": "trace_composition_and_regression_development",
+      "reason": "public candidate outcomes show that trace rendering and replay composition change identity, tool calling, and mathematical retention; the issue contains multiple screens and not every arm is directly comparable"
+    },
+    {
+      "record_id": "snowball_opd_sft_drift_11207",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/11207",
+      "intervention": "three-seed SFT versus on-policy distillation comparisons at matched target progress",
+      "surrogate_use": "drift_and_comparison_design_development",
+      "reason": "public probes and 151 scored checkpoints establish that learning progress and behavioral drift are separate outcomes; the study compares learning methods rather than environment mixtures"
     },
     {
       "record_id": "snowball_curriculum_10314",
