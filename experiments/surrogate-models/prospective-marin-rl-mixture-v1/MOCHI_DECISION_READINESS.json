@@ -34,6 +34,18 @@
       "url": "https://github.com/marin-community/marin/issues/12201",
       "role": "retrospective Snowball-to-Mochi transfer failure",
       "observation": "Snowball round one improved Micro210 while Mochi .123 regressed under a different recipe and evaluation policy"
+    },
+    {
+      "id": "marin_12240",
+      "url": "https://github.com/marin-community/marin/issues/12240",
+      "role": "completed Mochi exact-loop intervention",
+      "observation": "the paired pilot lost 7.03 correctness points and increased exact loops after two applied updates; this outcome is retrospective evidence only"
+    },
+    {
+      "id": "marin_12264",
+      "url": "https://github.com/marin-community/marin/issues/12264",
+      "role": "possible next Mochi interventions",
+      "observation": "data filtering, rollout stopping, reward penalties, and decoding controls are distinct candidates and cannot be bundled into one environment comparison"
     }
   ],
   "retrospective_stress_test": {
@@ -52,7 +64,8 @@
     "Snowball candidate and transition replays",
     "Grug mixture representation and cross-scale stress tests",
     "Mochi starting-policy benchmark and trace audits",
-    "the observed first-run transfer failure as a protected retrospective stress test"
+    "the observed first-run transfer failure as a protected retrospective stress test",
+    "the completed exact-loop FTPO intervention as a retrospective abstention replay"
   ],
   "missing_before_prediction_freeze": [
     "one target Mochi starting checkpoint and content digest",

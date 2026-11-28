@@ -236,6 +236,30 @@
       "use": "records source composition and mixture changes; SFT mixtures remain outside the first fixed-recipe RL-mixture intervention"
     },
     {
+      "id": "marin_12240",
+      "role": "mochi_retrospective_abstention_replay",
+      "status": "completed_negative_intervention",
+      "title": "Reduce Mochi SFT doom loops with online FTPO",
+      "url": "https://github.com/marin-community/marin/issues/12240",
+      "use": "supplies a frozen starting-policy baseline, declared acceptance gates, and a completed paired pilot in which the intervention increased exact loops and reduced correctness"
+    },
+    {
+      "id": "marin_12264",
+      "role": "future_mochi_candidate_source",
+      "status": "open_candidate_interventions",
+      "title": "Add loop guards for agent traces",
+      "url": "https://github.com/marin-community/marin/issues/12264",
+      "use": "identifies distinct data, rollout, reward, evaluation, and decoding interventions that must be separated into matched candidates before a new forecast"
+    },
+    {
+      "id": "marin_12371",
+      "role": "sft_mixture_registry",
+      "status": "active_public_registry",
+      "title": "Track SFT mixes",
+      "url": "https://github.com/marin-community/marin/issues/12371",
+      "use": "provides canonical identities for the evolving SFT mixtures; registry entries are not matched candidate outcomes by themselves"
+    },
+    {
       "id": "marin_12201",
       "role": "problem_statement",
       "status": "retrospective_confounded",

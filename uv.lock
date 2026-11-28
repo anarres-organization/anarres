@@ -19,6 +19,7 @@ members = [
     "anarres-materials",
     "anarres-molecular",
     "anarres-robotics",
+    "anarres-surrogate",
     "anarres-vulnerability",
     "anarres-workspace",
 ]
@@ -156,6 +157,17 @@ requires-dist = [
     { name = "anarres-environments", editable = "packages/environments" },
     { name = "h5py", specifier = ">=3.8" },
 ]
+
+[[package]]
+name = "anarres-surrogate"
+version = "0.2.0"
+source = { editable = "packages/surrogate" }
+dependencies = [
+    { name = "anarres-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "anarres-core", editable = "packages/core" }]
 
 [[package]]
 name = "anarres-vulnerability"

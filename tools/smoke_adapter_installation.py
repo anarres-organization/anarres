@@ -20,6 +20,7 @@ PACKAGES = (
     "packages/environments",
     "packages/finance",
     "packages/legal",
+    "packages/surrogate",
     "packages/vulnerability",
     "data/formal-verification/vero",
     "experiments/agentic/coding-environment-selection",
@@ -35,6 +36,7 @@ ADAPTERS = (
     "materials",
     "molecular",
     "robotics",
+    "surrogate",
     "vulnerability",
 )
 PROFILE_ADAPTERS = (
@@ -57,6 +59,7 @@ ADAPTER_PACKAGES = {
     ),
     "molecular": "experiments/ai-for-science/molecular-design/reaction-environment-selection",
     "robotics": "experiments/robotics/environment-selection/prospective-cupid-can-v141",
+    "surrogate": "packages/surrogate",
 }
 
 

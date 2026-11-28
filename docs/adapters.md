@@ -1,10 +1,9 @@
 # Install and use domain adapters
 
 The native `anarres` binary validates and compares versioned environment
-records. Domain adapters are separate tools that translate released robotics,
-legal, materials, molecular, finance, formal-verification, or vulnerability
-sources and measurements into those records without changing their scientific
-meaning.
+records. Adapters are separate tools that translate released domain evidence
+or cross-domain surrogate results into those records without changing their
+scientific meaning.
 
 Homebrew and the standalone installer provide the native binary. They do not
 install every domain runtime. Install only the adapters needed for the studies
@@ -39,6 +38,7 @@ The install source for each maintained adapter is:
 | `molecular` | `experiments/ai-for-science/molecular-design/reaction-environment-selection` |
 | `finance` | `packages/finance` |
 | `coding` | `experiments/agentic/coding-environment-selection` |
+| `surrogate` | `packages/surrogate` |
 | `vulnerability` | `packages/vulnerability` |
 
 Replace `packages/legal` in the example with the required subdirectory. Keep
@@ -82,6 +82,7 @@ the domain's measurements have predicted a new training outcome.
 | Molecular design | `anarres molecular status --repository .` | `anarres molecular acquisition-results --repository .` | Qualified Q07820 reaction-bank measurements and separate released acquisition-panel results |
 | Agentic finance | `anarres finance status --repository .` | `anarres finance decide <panel.json>` | Starting-policy qualification and released retrospective checks |
 | Agentic coding | `anarres coding status --repository .` | `anarres coding regressions --repository .`<br>`anarres coding profile --repository . --output <directory>` | Released selection evidence, task-level regression risk, outcome-free profile export, and a Marin fixed-validation evidence audit |
+| Cross-domain surrogate | `anarres surrogate status --repository .` | `anarres surrogate mochi-replay --repository .` | Released development accuracy, support boundaries, and the retrospective Mochi abstention replay |
 | Vulnerability exploitation | `anarres vulnerability status` | [`anarres qualify <source>`](https://github.com/anarres-organization/anarres/tree/main/packages/vulnerability) | Sanitized CyberGym source qualification. Task execution and policy probing remain gated. |
 
 Adapters that accept raw environments declare a native source format. After

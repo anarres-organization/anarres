@@ -229,6 +229,36 @@ already-observed `.123` outcome cannot select any of those choices. This keeps
 Snowball in its proper role: development evidence for representation and model
 selection, not a substitute for measuring Mochi before training.
 
+## Mochi abstention replay
+
+Marin subsequently completed a bounded exact-loop FTPO experiment on Mochi.
+The public record freezes the starting-policy panel before training and later
+reports a paired 128-prompt pilot. After two applied optimizer updates, full
+credit fell from 75 to 66 and exact loops increased from 6 to 11. The declared
+correctness guard stopped the run, and the starting checkpoint remained the
+best candidate.
+
+The [FTPO replay](MOCHI_FTPO_RETROSPECTIVE_REPLAY.json) applies the released
+surrogate support policy to this record. It abstains because no qualified
+Mochi route or matched intervention history existed at the information cutoff,
+then falls back to retaining the starting policy. Inputs and outcomes are stored
+in separate artifacts. The replay does not claim a numeric prediction: the
+surrogate policy was frozen after the outcome existed, so this is a
+retrospective test of abstention behavior rather than prospective evidence.
+
+The installed surrogate adapter exposes that boundary directly:
+
+```bash
+anarres surrogate status --repository .
+anarres surrogate mochi-replay --repository .
+anarres surrogate verify --repository .
+```
+
+The next Mochi prediction must compare fixed candidate environments under one
+learning and evaluation contract. Data filtering, rollout stopping, reward
+penalties, and decoding changes are different interventions; combining them in
+one candidate would prevent Anarres from identifying why an outcome changed.
+
 ## Trace modality decision
 
 The public closure archive contains content-addressed step-zero traces with the

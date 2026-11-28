@@ -208,6 +208,7 @@ CHECKS = (
             "prospective-marin-rl-mixture-v1/test_grug_swarm_baselines.py",
             "prospective-marin-rl-mixture-v1/test_grug_relative_harm.py",
             "prospective-marin-rl-mixture-v1/test_grug_scale_transfer.py",
+            "prospective-marin-rl-mixture-v1/test_mochi_ftpo_replay.py",
         ),
     ),
     StudyCheck(
@@ -270,6 +271,11 @@ CHECKS = (
         "agentic-coding adapter",
         ROOT,
         ("anarres-coding", "verify", "--repository", str(ROOT), "--json"),
+    ),
+    StudyCheck(
+        "surrogate adapter",
+        ROOT,
+        ("anarres-surrogate", "verify", "--repository", str(ROOT), "--json"),
     ),
     StudyCheck(
         "finance exhaustive isolated reproduction",
