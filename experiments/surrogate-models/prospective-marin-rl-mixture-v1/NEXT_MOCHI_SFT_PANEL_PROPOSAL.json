@@ -1,5 +1,5 @@
 {
-  "artifact": "anarres_next_mochi_sft_panel_proposal_v1",
+  "artifact": "anarres_next_mochi_sft_panel_proposal_v2",
   "created_on": "2026-11-28",
   "status": "public_design_proposal_not_frozen",
   "question": "Which data environment best reduces repeated agent behavior while preserving broad capability under one fixed Mochi SFT contract?",
@@ -8,6 +8,36 @@
     "checkpoint": null,
     "requirement": "one content-addressed Mochi checkpoint before any candidate-specific measurement"
   },
+  "validation_path": {
+    "development": {
+      "model": "Snowball",
+      "candidates": "all four candidates",
+      "budgets": [
+        "one-hour matched training budget",
+        "eight-hour matched training budget"
+      ],
+      "purpose": "select the prediction rule, measure short-to-long budget transfer, and identify unsupported candidates without spending Mochi compute"
+    },
+    "prospective": {
+      "model": "Mochi",
+      "minimum_comparison": [
+        "current_mix",
+        "Anarres-selected candidate"
+      ],
+      "preferred_comparison": "all four candidates when the compute budget permits",
+      "purpose": "score the frozen cross-scale decision on a model whose outcomes were not used to choose the rule"
+    }
+  },
+  "prediction_freezes": [
+    {
+      "stage": "before Snowball training",
+      "outputs": "candidate and target predictions at both budgets using only historical evidence and starting-policy measurements"
+    },
+    {
+      "stage": "after Snowball scoring and before Mochi training",
+      "outputs": "Mochi candidate ordering, target ranges, regression risks, support, and retain-starting-policy decision"
+    }
+  ],
   "candidate_axis": {
     "loop_filter": [false, true],
     "wait_demonstrations": [false, true]
@@ -82,15 +112,29 @@
     "retain-starting-policy comparison",
     "content-addressed prediction receipt"
   ],
+  "scoring": [
+    "pairwise candidate ordering",
+    "allocation regret against the best observed candidate and retaining the starting policy",
+    "target-level absolute error and interval coverage",
+    "regression discrimination and calibration",
+    "Snowball-to-Mochi transfer error",
+    "measurement, training, failed-run, and evaluation cost"
+  ],
   "excluded_from_this_panel": [
     "rollout-engine stall stopping",
     "RL antithrash penalties",
     "decoding repetition penalties",
     "changes to the evaluator or loop detector"
   ],
-  "source": {
-    "url": "https://github.com/marin-community/marin/issues/12264",
-    "role": "public source of the proposed data interventions and evaluation targets"
-  },
+  "sources": [
+    {
+      "url": "https://github.com/marin-community/marin/issues/12264",
+      "role": "public source of the proposed data interventions and evaluation targets"
+    },
+    {
+      "url": "https://github.com/marin-community/marin/issues/11535",
+      "role": "public Snowball-to-Mochi ablation structure with one-hour and eight-hour development budgets"
+    }
+  ],
   "execution_authorized": false
 }

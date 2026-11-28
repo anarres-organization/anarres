@@ -1,9 +1,10 @@
 {
-  "artifact": "anarres_mochi_decision_readiness_v1",
+  "artifact": "anarres_mochi_decision_readiness_v2",
   "audited_on": "2026-11-28",
   "status": "not_ready_to_freeze_prediction",
+  "current_phase": "ready_for_candidate_measurement",
   "decision": "select among fixed-budget candidate post-training environments for the next Mochi comparison",
-  "claim_boundary": "The already-observed Mochi .123 run is retrospective stress-test evidence. It cannot select the predictor, candidate panel, target weights, or abstention rule for the next comparison.",
+  "claim_boundary": "The already-observed Mochi outcomes are retrospective development evidence. The S1-to-S2 replay is accurate but its rule was written after both outcomes were public, so it cannot establish prospective validity or select the final rule alone.",
   "public_records": [
     {
       "id": "marin_11191",
@@ -39,7 +40,7 @@
       "id": "marin_12240",
       "url": "https://github.com/marin-community/marin/issues/12240",
       "role": "completed Mochi exact-loop intervention",
-      "observation": "the paired pilot lost 7.03 correctness points and increased exact loops after two applied updates; this outcome is retrospective evidence only"
+      "observation": "S1 predicts S2's aggregate loop change exactly and its correctness change within one of 128 examples in a chronological reconstruction; it misses the localized math regression"
     },
     {
       "id": "marin_12264",
@@ -65,8 +66,17 @@
     "Grug mixture representation and cross-scale stress tests",
     "Mochi starting-policy benchmark and trace audits",
     "the observed first-run transfer failure as a protected retrospective stress test",
-    "the completed exact-loop FTPO intervention as a retrospective abstention replay"
+    "the completed exact-loop FTPO intervention as a retrospective abstention replay",
+    "the time-ordered S1-to-S2 aggregate prediction and its localized-regression miss"
   ],
+  "recommended_validation": {
+    "development_model": "Snowball",
+    "prospective_model": "Mochi",
+    "candidate_panel": "the four data environments in NEXT_MOCHI_SFT_PANEL_PROPOSAL.json",
+    "reason": "Marin already uses matched Snowball ablations to choose Mochi recipes, while the loop-guard work supplies a clean environment axis and explicit regression targets",
+    "minimum_prospective_test": "compare the Anarres-selected environment with the unchanged environment under one fixed Mochi contract",
+    "preferred_prospective_test": "train all four environments to score ordering and allocation regret without partial observability"
+  },
   "missing_before_prediction_freeze": [
     "one target Mochi starting checkpoint and content digest",
     "two or more candidate environments that differ on a declared environment axis",

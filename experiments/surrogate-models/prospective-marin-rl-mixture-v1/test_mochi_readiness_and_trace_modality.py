@@ -18,6 +18,7 @@ class MochiReadinessAndTraceModalityTest(unittest.TestCase):
 
     def test_observed_mochi_result_cannot_select_next_predictor(self) -> None:
         self.assertEqual(self.readiness["status"], "not_ready_to_freeze_prediction")
+        self.assertEqual(self.readiness["current_phase"], "ready_for_candidate_measurement")
         self.assertIn("retrospective", self.readiness["claim_boundary"])
         self.assertFalse(self.readiness["advancement_gate"]["execution_authorized"])
 

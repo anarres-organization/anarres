@@ -32,6 +32,20 @@ class NextMochiSftPanelTest(unittest.TestCase):
         self.assertFalse(self.panel["execution_authorized"])
         self.assertIsNone(self.panel["starting_policy"]["checkpoint"])
 
+    def test_panel_has_two_prediction_freezes(self) -> None:
+        freezes = self.panel["prediction_freezes"]
+        self.assertEqual(
+            [freeze["stage"] for freeze in freezes],
+            ["before Snowball training", "after Snowball scoring and before Mochi training"],
+        )
+        self.assertEqual(self.panel["validation_path"]["development"]["model"], "Snowball")
+        self.assertEqual(self.panel["validation_path"]["prospective"]["model"], "Mochi")
+        self.assertIn(
+            "allocation regret against the best observed candidate and retaining the "
+            "starting policy",
+            self.panel["scoring"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

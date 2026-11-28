@@ -313,9 +313,17 @@ turns the two data changes in Marin's public loop-guard proposal into a four-way
 factorial comparison: current mixture, loop filtering, wait demonstrations,
 and both changes. The starting checkpoint, training contract, compute, seeds,
 and evaluation must match. Rollout stopping, RL penalties, and decoding remain
-outside this panel. The proposal is not frozen or authorized; it becomes a
-prospective Anarres test only after Mochi measurements, target margins, and the
-prediction receipt are complete.
+outside this panel.
+
+The revised validation path first predicts and runs all four environments on
+Snowball at Marin's one-hour and eight-hour development budgets. After scoring
+those results, Anarres incorporates candidate-independent Mochi measurements
+and freezes a cross-scale forecast before Mochi training begins. The minimum
+prospective comparison runs the selected environment and the unchanged
+control; running all four would additionally score complete ordering and
+allocation regret. The proposal is not frozen or authorized. It advances only
+after the checkpoints, candidate measurements, target margins, execution
+contract, seeds, and prediction receipts are fixed.
 
 ## Trace modality decision
 
