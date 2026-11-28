@@ -27,6 +27,7 @@ class SurrogateCliTest(unittest.TestCase):
         status = command_status(self.args())
         self.assertEqual(status["mochi_prediction_status"], "not_ready_to_freeze_prediction")
         self.assertIsNone(status["mochi_numeric_prediction"])
+        self.assertEqual(status["mochi_next_panel_candidates"], 4)
 
     def test_mochi_replay(self) -> None:
         replay = command_mochi_replay(self.args())
@@ -36,7 +37,7 @@ class SurrogateCliTest(unittest.TestCase):
     def test_verify(self) -> None:
         report = command_verify(self.args())
         self.assertTrue(report["valid"])
-        self.assertEqual(len(report["artifacts"]), 4)
+        self.assertEqual(len(report["artifacts"]), 5)
 
 
 if __name__ == "__main__":

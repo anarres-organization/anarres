@@ -259,6 +259,15 @@ learning and evaluation contract. Data filtering, rollout stopping, reward
 penalties, and decoding changes are different interventions; combining them in
 one candidate would prevent Anarres from identifying why an outcome changed.
 
+[`NEXT_MOCHI_SFT_PANEL_PROPOSAL.json`](NEXT_MOCHI_SFT_PANEL_PROPOSAL.json)
+turns the two data changes in Marin's public loop-guard proposal into a four-way
+factorial comparison: current mixture, loop filtering, wait demonstrations,
+and both changes. The starting checkpoint, training contract, compute, seeds,
+and evaluation must match. Rollout stopping, RL penalties, and decoding remain
+outside this panel. The proposal is not frozen or authorized; it becomes a
+prospective Anarres test only after Mochi measurements, target margins, and the
+prediction receipt are complete.
+
 ## Trace modality decision
 
 The public closure archive contains content-addressed step-zero traces with the

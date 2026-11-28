@@ -1,0 +1,96 @@
+{
+  "artifact": "anarres_next_mochi_sft_panel_proposal_v1",
+  "created_on": "2026-11-28",
+  "status": "public_design_proposal_not_frozen",
+  "question": "Which data environment best reduces repeated agent behavior while preserving broad capability under one fixed Mochi SFT contract?",
+  "claim_boundary": "This is an outcome-blind design proposal based on public Marin records. It does not imply Marin endorsement, a fixed experiment, or authorization to run training.",
+  "starting_policy": {
+    "checkpoint": null,
+    "requirement": "one content-addressed Mochi checkpoint before any candidate-specific measurement"
+  },
+  "candidate_axis": {
+    "loop_filter": [false, true],
+    "wait_demonstrations": [false, true]
+  },
+  "candidates": [
+    {
+      "candidate_id": "current_mix",
+      "loop_filter": false,
+      "wait_demonstrations": false
+    },
+    {
+      "candidate_id": "loop_filtered_mix",
+      "loop_filter": true,
+      "wait_demonstrations": false
+    },
+    {
+      "candidate_id": "wait_demonstration_mix",
+      "loop_filter": false,
+      "wait_demonstrations": true
+    },
+    {
+      "candidate_id": "loop_filtered_wait_mix",
+      "loop_filter": true,
+      "wait_demonstrations": true
+    }
+  ],
+  "must_match_across_candidates": [
+    "starting checkpoint",
+    "base mixture revision",
+    "training tokens",
+    "optimizer and learning-rate schedule",
+    "loss mask",
+    "packing and serialization",
+    "checkpoint selection rule",
+    "replicate seeds",
+    "evaluation policy and decoding settings"
+  ],
+  "starting_policy_measurements": [
+    "assistant-token loss by source and behavior type",
+    "teacher-to-policy loss difference",
+    "exact repeated-action and repeated-observation incidence",
+    "wait-opportunity coverage and policy response",
+    "task and source coverage",
+    "duplicate and source concentration",
+    "generated-token and training-token cost",
+    "infrastructure and grader availability"
+  ],
+  "prediction_targets": {
+    "primary": [
+      "paired rollout task success",
+      "repeated-action incidence"
+    ],
+    "regressions": [
+      "source-level task success loss",
+      "tool-schema adherence loss",
+      "instruction-following loss",
+      "long-context task loss",
+      "broad evaluation loss"
+    ],
+    "cost": [
+      "training tokens",
+      "accelerator hours",
+      "failed execution cost",
+      "evaluation cost"
+    ]
+  },
+  "required_outputs_before_training": [
+    "candidate ordering",
+    "target-specific outcome ranges",
+    "target-specific regression probabilities or explicit abstentions",
+    "support distances and reasons",
+    "retain-starting-policy comparison",
+    "content-addressed prediction receipt"
+  ],
+  "excluded_from_this_panel": [
+    "rollout-engine stall stopping",
+    "RL antithrash penalties",
+    "decoding repetition penalties",
+    "changes to the evaluator or loop detector"
+  ],
+  "source": {
+    "url": "https://github.com/marin-community/marin/issues/12264",
+    "role": "public source of the proposed data interventions and evaluation targets"
+  },
+  "execution_authorized": false
+}

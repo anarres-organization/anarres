@@ -209,6 +209,7 @@ CHECKS = (
             "prospective-marin-rl-mixture-v1/test_grug_relative_harm.py",
             "prospective-marin-rl-mixture-v1/test_grug_scale_transfer.py",
             "prospective-marin-rl-mixture-v1/test_mochi_ftpo_replay.py",
+            "prospective-marin-rl-mixture-v1/test_next_mochi_sft_panel.py",
         ),
     ),
     StudyCheck(

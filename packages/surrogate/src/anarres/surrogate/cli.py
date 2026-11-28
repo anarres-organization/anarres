@@ -82,6 +82,7 @@ def command_status(args: argparse.Namespace) -> dict[str, Any]:
     marin = marin_root(repository)
     readiness = read_object(marin / "MOCHI_DECISION_READINESS.json")
     replay = read_object(marin / "MOCHI_FTPO_RETROSPECTIVE_REPLAY.json")
+    next_panel = read_object(marin / "NEXT_MOCHI_SFT_PANEL_PROPOSAL.json")
     return {
         "schema_version": "anarres.surrogate-status.v1",
         "stage": "retrospective_development_with_prospective_gate",
@@ -98,6 +99,8 @@ def command_status(args: argparse.Namespace) -> dict[str, Any]:
         "mochi_prediction_status": readiness["status"],
         "mochi_retrospective_decision": replay["policy_output"]["decision"],
         "mochi_numeric_prediction": replay["policy_output"]["numeric_prediction"],
+        "mochi_next_panel_status": next_panel["status"],
+        "mochi_next_panel_candidates": len(next_panel["candidates"]),
         "mochi_next_required_inputs": readiness["missing_before_prediction_freeze"],
     }
 
@@ -120,6 +123,7 @@ def command_verify(args: argparse.Namespace) -> dict[str, Any]:
         "MOCHI_FTPO_INPUTS.json",
         "MOCHI_FTPO_PROTECTED_LABELS.json",
         "MOCHI_FTPO_RETROSPECTIVE_REPLAY.json",
+        "NEXT_MOCHI_SFT_PANEL_PROPOSAL.json",
     ]
     return {
         "schema_version": "anarres.surrogate-verification.v1",
@@ -138,6 +142,9 @@ def print_human(result: dict[str, Any]) -> None:
         print(f"  Normalized regret      {result['development_normalized_regret']:.3f}")
         print(f"  Mochi status           {result['mochi_prediction_status']}")
         print("  Mochi forecast         unavailable; support gate requires abstention")
+        print(
+            f"  Next panel             {result['mochi_next_panel_candidates']} proposed candidates"
+        )
         print("\nNext: anarres surrogate mochi-replay --repository .")
         return
     if schema == "anarres.surrogate-verification.v1":
