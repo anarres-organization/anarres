@@ -408,9 +408,33 @@ traces from each of the OpenHands and SWE-agent Qwen3.6 sources. Neither rule
 fired on Nemotron or OpenHands; Marin's port fired once on SWE-agent, and manual
 review found that case was a harness-specific false positive. The pinned
 [`MOCHI_PUBLISHED_CROSS_SOURCE_LOOP_AUDIT.json`](MOCHI_PUBLISHED_CROSS_SOURCE_LOOP_AUDIT.json)
-keeps those results separate from the AgentTrove measurement independently
-reproduced here. These samples establish source dependence, not full-mixture
-coverage.
+records the published results. The independent
+[`MOCHI_PUBLIC_CROSS_SOURCE_LOOP_MEASUREMENTS.json`](MOCHI_PUBLIC_CROSS_SOURCE_LOOP_MEASUREMENTS.json)
+reproduces the two complete 2,500-row Open-SWE shards: zero fires on OpenHands
+and one `terminus8` fire on SWE-agent. That fired record contains 131 assistant
+turns and 119 distinct action identities, confirming that identical empty
+assistant content can trigger the text rule even when the actions differ.
+
+Marin did not publish its Nemotron sample memberships. The independent audit
+therefore uses a declared replacement sample: the first 1,998 records in file
+order that pass Marin's strict conversion in the pinned
+`dataset_adapters/code.parquet` file. It also produces zero fires, but it is not
+reported as a reproduction of Marin's 1,998 records. These samples establish
+source dependence, not full-mixture coverage.
+
+After downloading the three files and verifying the SHA-256 values recorded in
+the measurement artifact, reproduce the audit with:
+
+```bash
+uv run --no-project --with duckdb \
+  python experiments/surrogate-models/prospective-marin-rl-mixture-v1/measure_public_cross_source_loops.py \
+  --nemotron /path/to/dataset_adapters-code.parquet \
+  --openhands /path/to/openhands-swe-rebench-v2-00000.parquet \
+  --sweagent /path/to/sweagent-swe-rebench-v2-00000.parquet \
+  --output /tmp/MOCHI_PUBLIC_CROSS_SOURCE_LOOP_MEASUREMENTS.json
+cmp /tmp/MOCHI_PUBLIC_CROSS_SOURCE_LOOP_MEASUREMENTS.json \
+  experiments/surrogate-models/prospective-marin-rl-mixture-v1/MOCHI_PUBLIC_CROSS_SOURCE_LOOP_MEASUREMENTS.json
+```
 
 Reproduce the manifest summary with:
 

@@ -37,6 +37,9 @@ class PublicLoopSourceMeasurementsTest(unittest.TestCase):
         cls.cross_source = json.loads(
             (HERE / "MOCHI_PUBLISHED_CROSS_SOURCE_LOOP_AUDIT.json").read_text(encoding="utf-8")
         )
+        cls.independent_cross_source = json.loads(
+            (HERE / "MOCHI_PUBLIC_CROSS_SOURCE_LOOP_MEASUREMENTS.json").read_text(encoding="utf-8")
+        )
         cls.reproducer = load_reproducer()
 
     def test_reproduced_totals_match_the_pinned_public_audit(self) -> None:
@@ -90,6 +93,9 @@ class PublicLoopSourceMeasurementsTest(unittest.TestCase):
         self.assertFalse(self.readiness["execution_authorized"])
         self.assertIn("do not freeze", self.readiness["decision"])
         self.assertIn("false positives", " ".join(self.readiness["next_measurements"]))
+        cross_source = self.readiness["published_cross_source_audit"]
+        self.assertEqual(cross_source["independently_reproduced_sources"], 3)
+        self.assertFalse(cross_source["independent_nemotron_memberships_match_published_sample"])
 
     def test_derived_rates_do_not_claim_unmeasured_recall(self) -> None:
         measurement = self.readiness["independent_measurement"]
@@ -178,14 +184,37 @@ class PublicLoopSourceMeasurementsTest(unittest.TestCase):
         results = self.cross_source["results"]
         self.assertEqual(sum(result["sample_records"] for result in results), 17396)
         self.assertEqual(
-            sum(result["independently_reproduced_scope"] is not None for result in results), 1
+            sum(result["independently_reproduced_scope"] is not None for result in results), 3
         )
         sweagent = next(
             result for result in results if result.get("partition", "").startswith("sweagent")
         )
         self.assertEqual(sweagent["current_port_fires"], 1)
         self.assertEqual(sweagent["false_positive_fires"], 1)
-        self.assertIn("not yet been independently rerun", self.cross_source["claim_boundary"])
+        self.assertIn("did not publish the memberships", self.cross_source["claim_boundary"])
+
+    def test_independent_cross_source_audit_matches_published_open_swe_counts(self) -> None:
+        results = self.independent_cross_source["results"]
+        self.assertEqual(
+            results["openhands"]["fires"],
+            {"frequent": 0, "run8": 0, "terminus8": 0},
+        )
+        self.assertEqual(
+            results["sweagent"]["fires"],
+            {"frequent": 0, "run8": 0, "terminus8": 1},
+        )
+        fired = results["sweagent"]["fired_records"]
+        self.assertEqual(len(fired), 1)
+        self.assertGreater(fired[0]["distinct_actions"], 100)
+
+    def test_nemotron_audit_does_not_overstate_membership_reproduction(self) -> None:
+        measurement = self.independent_cross_source
+        self.assertEqual(measurement["results"]["nemotron"]["sample_records"], 1998)
+        self.assertEqual(
+            measurement["results"]["nemotron"]["fires"],
+            {"frequent": 0, "run8": 0, "terminus8": 0},
+        )
+        self.assertIn("not claimed to reproduce", measurement["claim_boundary"])
 
 
 if __name__ == "__main__":

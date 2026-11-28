@@ -84,8 +84,11 @@
     "artifact": "MOCHI_PUBLISHED_CROSS_SOURCE_LOOP_AUDIT.json",
     "samples": 17396,
     "sources": 4,
-    "independently_reproduced_sources": 1,
-    "interpretation": "Published bounded samples from Nemotron and two Open-SWE harnesses add useful source-level evidence, including one SWE-agent false positive. They do not replace full-mixture measurement or candidate memberships."
+    "independently_reproduced_sources": 3,
+    "independent_measurement_artifact": "MOCHI_PUBLIC_CROSS_SOURCE_LOOP_MEASUREMENTS.json",
+    "independent_measurement_sha256": "f87eb6a1891dd9224279c5f833d031a40d9793f7e15e30b3903adaf83b541bdc",
+    "independent_nemotron_memberships_match_published_sample": false,
+    "interpretation": "The AgentTrove and two Open-SWE measurements are independently reproduced. A separate deterministic Nemotron sample matches the published zero-fire direction without reproducing its unpublished memberships. These bounded samples do not replace full-mixture measurement or candidate memberships."
   },
   "candidate_requirements": {
     "current_mix": [
