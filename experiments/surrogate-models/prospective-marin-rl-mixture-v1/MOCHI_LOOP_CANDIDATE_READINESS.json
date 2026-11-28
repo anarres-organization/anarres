@@ -80,6 +80,13 @@
     "candidate_memberships_available": false,
     "interpretation": "The released manifest fixes the original mixture composition, but it provides no record memberships, declared store digests, or credential-free store URLs. The reproduced AgentTrove audit covers only one base store and cannot define the filtered or wait-demonstration candidates by itself."
   },
+  "published_cross_source_audit": {
+    "artifact": "MOCHI_PUBLISHED_CROSS_SOURCE_LOOP_AUDIT.json",
+    "samples": 17396,
+    "sources": 4,
+    "independently_reproduced_sources": 1,
+    "interpretation": "Published bounded samples from Nemotron and two Open-SWE harnesses add useful source-level evidence, including one SWE-agent false positive. They do not replace full-mixture measurement or candidate memberships."
+  },
   "candidate_requirements": {
     "current_mix": [
       "content-address the exact source mixture and weights",

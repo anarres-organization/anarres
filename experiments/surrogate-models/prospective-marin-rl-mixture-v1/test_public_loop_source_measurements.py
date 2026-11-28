@@ -34,6 +34,9 @@ class PublicLoopSourceMeasurementsTest(unittest.TestCase):
         cls.audit_receipt = json.loads(
             (HERE / "MOCHI_PUBLIC_LOOP_AUDIT_BANK_RECEIPT.json").read_text(encoding="utf-8")
         )
+        cls.cross_source = json.loads(
+            (HERE / "MOCHI_PUBLISHED_CROSS_SOURCE_LOOP_AUDIT.json").read_text(encoding="utf-8")
+        )
         cls.reproducer = load_reproducer()
 
     def test_reproduced_totals_match_the_pinned_public_audit(self) -> None:
@@ -170,6 +173,19 @@ class PublicLoopSourceMeasurementsTest(unittest.TestCase):
         self.assertTrue(
             all("[bounded excerpt]" in turn["assistant_payload"] for turn in review["window"])
         )
+
+    def test_published_cross_source_results_preserve_reproduction_boundary(self) -> None:
+        results = self.cross_source["results"]
+        self.assertEqual(sum(result["sample_records"] for result in results), 17396)
+        self.assertEqual(
+            sum(result["independently_reproduced_scope"] is not None for result in results), 1
+        )
+        sweagent = next(
+            result for result in results if result.get("partition", "").startswith("sweagent")
+        )
+        self.assertEqual(sweagent["current_port_fires"], 1)
+        self.assertEqual(sweagent["false_positive_fires"], 1)
+        self.assertIn("not yet been independently rerun", self.cross_source["claim_boundary"])
 
 
 if __name__ == "__main__":

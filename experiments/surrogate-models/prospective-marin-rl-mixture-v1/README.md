@@ -403,6 +403,15 @@ SHA-256, credential-free retrieval URL, or per-record membership. The manifest
 therefore cannot independently reconstruct the filtered and wait-demonstration
 candidates.
 
+Marin also published bounded audits of 1,998 Nemotron-Terminal traces and 2,500
+traces from each of the OpenHands and SWE-agent Qwen3.6 sources. Neither rule
+fired on Nemotron or OpenHands; Marin's port fired once on SWE-agent, and manual
+review found that case was a harness-specific false positive. The pinned
+[`MOCHI_PUBLISHED_CROSS_SOURCE_LOOP_AUDIT.json`](MOCHI_PUBLISHED_CROSS_SOURCE_LOOP_AUDIT.json)
+keeps those results separate from the AgentTrove measurement independently
+reproduced here. These samples establish source dependence, not full-mixture
+coverage.
+
 Reproduce the manifest summary with:
 
 ```bash

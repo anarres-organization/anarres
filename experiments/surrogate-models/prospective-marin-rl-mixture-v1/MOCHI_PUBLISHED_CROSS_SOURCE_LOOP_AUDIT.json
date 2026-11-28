@@ -1,0 +1,55 @@
+{
+  "artifact": "anarres_mochi_published_cross_source_loop_audit_v1",
+  "claim_boundary": "AgentTrove totals were independently reproduced by Anarres. The Nemotron and Open-SWE entries are pinned published measurements that have not yet been independently rerun.",
+  "results": [
+    {
+      "dataset": "open-thoughts/AgentTrove",
+      "revision": "b395a4307a2bc9950a90dc899438f149e115fc60",
+      "sample_records": 10398,
+      "current_port_fires": 38,
+      "ifm_fires": null,
+      "ifm_max_content_duplicate_run_fires": 34,
+      "false_positive_fires": null,
+      "independently_reproduced_scope": "accepted records, empty-command runs, explicit-wait runs, and empty/wait behavior after unchanged output"
+    },
+    {
+      "dataset": "nvidia/Nemotron-Terminal-Corpus",
+      "revision": "a1667c4",
+      "sample_records": 1998,
+      "current_port_fires": 0,
+      "ifm_fires": 0,
+      "ifm_max_content_duplicate_run_fires": null,
+      "false_positive_fires": 0,
+      "independently_reproduced_scope": null
+    },
+    {
+      "dataset": "nvidia/Open-SWE-Traces",
+      "partition": "openhands/qwen36_27b",
+      "revision": "f967cba3312573981a47fd7a7b80029b53909b5f",
+      "sample_records": 2500,
+      "current_port_fires": 0,
+      "ifm_fires": 0,
+      "ifm_max_content_duplicate_run_fires": null,
+      "false_positive_fires": 0,
+      "independently_reproduced_scope": null
+    },
+    {
+      "dataset": "nvidia/Open-SWE-Traces",
+      "partition": "sweagent/qwen36_27b",
+      "revision": "f967cba3312573981a47fd7a7b80029b53909b5f",
+      "sample_records": 2500,
+      "current_port_fires": 1,
+      "ifm_fires": 0,
+      "ifm_max_content_duplicate_run_fires": null,
+      "false_positive_fires": 1,
+      "independently_reproduced_scope": null
+    }
+  ],
+  "source": {
+    "body_bytes": 7645,
+    "body_sha256": "9ce21fae4e58016d988321c4b47843416e3b3180fef18c76354ba92a7a704609",
+    "published_at": "2026-11-27T18:54:44Z",
+    "uri": "https://github.com/marin-community/marin/issues/12264#issuecomment-7225997338"
+  },
+  "interpretation": "The released samples show that detector behavior is source- and harness-dependent. Zero fires in one source is not evidence that the source is clean, while the SWE-agent false positive shows that one rule cannot be applied across harnesses without source-aware validation."
+}
