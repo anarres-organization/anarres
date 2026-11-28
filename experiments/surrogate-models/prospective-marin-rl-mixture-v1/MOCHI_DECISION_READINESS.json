@@ -1,5 +1,5 @@
 {
-  "artifact": "anarres_mochi_decision_readiness_v2",
+  "artifact": "anarres_mochi_decision_readiness_v3",
   "audited_on": "2026-11-28",
   "status": "not_ready_to_freeze_prediction",
   "current_phase": "ready_for_candidate_measurement",
@@ -73,9 +73,12 @@
     "development_model": "Snowball",
     "prospective_model": "Mochi",
     "candidate_panel": "the four data environments in NEXT_MOCHI_SFT_PANEL_PROPOSAL.json",
-    "reason": "Marin already uses matched Snowball ablations to choose Mochi recipes, while the loop-guard work supplies a clean environment axis and explicit regression targets",
+    "primary_forecast": "Mochi starting-policy measurements, candidate affinity to Mochi failures, and time-ordered same-Mochi intervention history",
+    "snowball_role": "develop measurements, reject unsupported candidates, and provide a gated auxiliary forecast whose incremental value is scored separately",
+    "reason": "the successful domain studies condition on the target policy and use transfer only under held-out validation; Marin also records both a Snowball-to-Mochi direction reversal and a more accurate short same-model extrapolation",
     "minimum_prospective_test": "compare the Anarres-selected environment with the unchanged environment under one fixed Mochi contract",
-    "preferred_prospective_test": "train all four environments to score ordering and allocation regret without partial observability"
+    "preferred_prospective_test": "train all four environments to score ordering and allocation regret without partial observability",
+    "required_ablation": "score the Mochi-target-conditioned and Snowball-augmented forecasts separately; Snowball cannot affect the primary choice unless its use gate was passed before Mochi outcomes"
   },
   "missing_before_prediction_freeze": [
     "one target Mochi starting checkpoint and content digest",

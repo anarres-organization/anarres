@@ -1,5 +1,5 @@
 {
-  "artifact": "anarres_next_mochi_sft_panel_proposal_v2",
+  "artifact": "anarres_next_mochi_sft_panel_proposal_v3",
   "created_on": "2026-11-28",
   "status": "public_design_proposal_not_frozen",
   "question": "Which data environment best reduces repeated agent behavior while preserving broad capability under one fixed Mochi SFT contract?",
@@ -16,7 +16,7 @@
         "one-hour matched training budget",
         "eight-hour matched training budget"
       ],
-      "purpose": "select the prediction rule, measure short-to-long budget transfer, and identify unsupported candidates without spending Mochi compute"
+      "purpose": "develop measurements, test short-to-long budget behavior, and reject candidates that fail on the development model without treating Snowball as a direct Mochi forecast"
     },
     "prospective": {
       "model": "Mochi",
@@ -25,8 +25,40 @@
         "Anarres-selected candidate"
       ],
       "preferred_comparison": "all four candidates when the compute budget permits",
-      "purpose": "score the frozen cross-scale decision on a model whose outcomes were not used to choose the rule"
+      "purpose": "score a target-conditioned decision on a model whose candidate outcomes were not used to choose the rule"
     }
+  },
+  "forecast_conditions": [
+    {
+      "condition": "mochi_target_conditioned",
+      "role": "primary",
+      "inputs": [
+        "candidate-independent measurements from the fixed Mochi starting checkpoint",
+        "candidate composition and affinity to Mochi starting-policy failures",
+        "time-ordered results from earlier Mochi interventions available before this panel"
+      ]
+    },
+    {
+      "condition": "mochi_plus_snowball",
+      "role": "gated ablation",
+      "inputs": [
+        "all mochi_target_conditioned inputs",
+        "Snowball candidate outcomes and short-to-long budget behavior"
+      ]
+    }
+  ],
+  "snowball_use_gate": {
+    "default": "exclude Snowball outcomes from the primary Mochi decision",
+    "allow_only_if": [
+      "the Snowball-augmented rule improves complete-intervention validation over the Mochi-target-conditioned rule",
+      "the candidate, learning contract, and target vector lie inside a prespecified transfer-support envelope",
+      "the improvement remains after accounting for abstention and total measurement cost"
+    ],
+    "disallowed": [
+      "selecting a Mochi candidate from Snowball rank alone",
+      "assuming a Snowball effect direction transfers to Mochi",
+      "choosing the history-use rule after Mochi candidate outcomes are opened"
+    ]
   },
   "prediction_freezes": [
     {
@@ -35,7 +67,7 @@
     },
     {
       "stage": "after Snowball scoring and before Mochi training",
-      "outputs": "Mochi candidate ordering, target ranges, regression risks, support, and retain-starting-policy decision"
+      "outputs": "separate Mochi-target-conditioned and Snowball-augmented candidate orderings, target ranges, regression risks, support, retain-starting-policy decisions, and the already-fixed Snowball-use gate"
     }
   ],
   "candidate_axis": {
@@ -117,6 +149,7 @@
     "allocation regret against the best observed candidate and retaining the starting policy",
     "target-level absolute error and interval coverage",
     "regression discrimination and calibration",
+    "incremental decision value of Snowball beyond the Mochi-target-conditioned forecast",
     "Snowball-to-Mochi transfer error",
     "measurement, training, failed-run, and evaluation cost"
   ],
@@ -133,7 +166,15 @@
     },
     {
       "url": "https://github.com/marin-community/marin/issues/11535",
-      "role": "public Snowball-to-Mochi ablation structure with one-hour and eight-hour development budgets"
+      "role": "public Snowball development structure with one-hour and eight-hour budgets; not evidence that effects transfer to Mochi"
+    },
+    {
+      "url": "https://github.com/marin-community/marin/issues/12201",
+      "role": "public counterexample to treating Snowball effect direction as a Mochi forecast"
+    },
+    {
+      "url": "https://github.com/marin-community/marin/issues/11381",
+      "role": "public evidence that short same-model extrapolation was more accurate than the much longer cross-scale extrapolation"
     }
   ],
   "execution_authorized": false

@@ -35,6 +35,12 @@ class MochiReadinessAndTraceModalityTest(unittest.TestCase):
         self.assertIn("stronger", ladder[3]["model"])
         self.assertTrue(self.readiness["advancement_gate"]["larger_model_alone_is_not_advancement"])
 
+    def test_primary_forecast_is_mochi_conditioned(self) -> None:
+        validation = self.readiness["recommended_validation"]
+        self.assertIn("Mochi starting-policy", validation["primary_forecast"])
+        self.assertIn("gated auxiliary", validation["snowball_role"])
+        self.assertIn("separately", validation["required_ablation"])
+
     def test_trace_sources_are_content_addressed(self) -> None:
         source = self.traces["source"]
         self.assertEqual(len(source["revision"]), 40)

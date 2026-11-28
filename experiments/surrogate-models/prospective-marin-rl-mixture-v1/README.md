@@ -316,14 +316,26 @@ and evaluation must match. Rollout stopping, RL penalties, and decoding remain
 outside this panel.
 
 The revised validation path first predicts and runs all four environments on
-Snowball at Marin's one-hour and eight-hour development budgets. After scoring
-those results, Anarres incorporates candidate-independent Mochi measurements
-and freezes a cross-scale forecast before Mochi training begins. The minimum
-prospective comparison runs the selected environment and the unchanged
-control; running all four would additionally score complete ordering and
-allocation regret. The proposal is not frozen or authorized. It advances only
-after the checkpoints, candidate measurements, target margins, execution
-contract, seeds, and prediction receipts are fixed.
+Snowball at Marin's one-hour and eight-hour development budgets. Snowball is a
+development model, not the authority for the Mochi choice. The primary Mochi
+forecast uses measurements from the fixed Mochi starting checkpoint,
+candidate affinity to Mochi's observed failures, and only time-ordered results
+from earlier Mochi interventions. A second forecast adds Snowball outcomes as
+a gated ablation. Snowball may affect the decision only if that rule improves
+complete-intervention validation, remains inside a prespecified transfer
+envelope, and earns its measurement cost before any Mochi candidate outcome is
+opened.
+
+This ordering follows the strongest evidence in this program. Target-policy
+measurements and whole-study holdouts carry the successful robotics,
+materials, legal, and finance comparisons. Marin also records a direction
+reversal between Snowball and Mochi post-training changes, while its accurate
+Terminal-Bench extrapolation used multiple checkpoints from the same Snowball
+training trajectory. The minimum prospective comparison runs the selected
+environment and the unchanged control; running all four would additionally
+score complete ordering and allocation regret. The proposal is not frozen or
+authorized. It advances only after the checkpoints, candidate measurements,
+target margins, execution contract, seeds, and prediction receipts are fixed.
 
 ## Trace modality decision
 

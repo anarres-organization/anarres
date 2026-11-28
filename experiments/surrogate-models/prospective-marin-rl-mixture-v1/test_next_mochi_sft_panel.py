@@ -46,6 +46,17 @@ class NextMochiSftPanelTest(unittest.TestCase):
             self.panel["scoring"],
         )
 
+    def test_snowball_cannot_select_mochi_without_incremental_value(self) -> None:
+        conditions = {row["condition"]: row for row in self.panel["forecast_conditions"]}
+        self.assertEqual(conditions["mochi_target_conditioned"]["role"], "primary")
+        self.assertEqual(conditions["mochi_plus_snowball"]["role"], "gated ablation")
+        gate = self.panel["snowball_use_gate"]
+        self.assertIn("exclude Snowball", gate["default"])
+        self.assertIn(
+            "selecting a Mochi candidate from Snowball rank alone",
+            gate["disallowed"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
