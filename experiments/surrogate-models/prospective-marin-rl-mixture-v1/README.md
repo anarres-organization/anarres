@@ -297,12 +297,24 @@ Nemotron-Terminal agentic scores are also excluded from causal transition
 labels because the harnesses differ and their common parent was not evaluated
 under both protocols.
 
+The same public score table contains the corresponding trajectory from
+Snowball's earlier 2T cooldown. The
+[scale-transfer audit](SNOWBALL_STAGED_SFT_SCALE_TRANSFER.json) uses each 2T
+stage direction as a retrospective prediction of the matched 5.7T direction.
+It agrees on 37 of 51 target changes (72.5%). Agreement is 76.5% for Chat,
+82.4% for Thinking, and 58.8% for terminal specialization. Smaller-scale
+outcomes therefore carry useful signal, but the weakest stage shows why a
+surrogate must also use the current policy and environment rather than copy a
+prior-scale ordering. The 2T base weights are not publicly released, so this
+remains a score-table audit rather than an executable checkpoint comparison.
+
 Rebuild and check it with:
 
 ```bash
 python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_staged_sft_replay.py
 python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_staged_sft_replay.py --check
 python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/test_snowball_staged_sft_replay.py
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/audit_snowball_staged_sft_scale_transfer.py --check
 ```
 
 ## Candidate environment

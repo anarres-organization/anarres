@@ -130,6 +130,96 @@
       }
     }
   },
+  "cross_scale_checkpoints": {
+    "base": {
+      "checkpoint": "unreleased Snowball 2T cooldown step 42150; public score table only",
+      "metrics": {
+        "aime24": 6.00,
+        "arc_challenge": 64.33,
+        "arc_easy": 79.71,
+        "boolq": 82.94,
+        "drop": 10.32,
+        "gsm8k_0shot": 60.05,
+        "hellaswag": 83.13,
+        "lambada": 45.76,
+        "math500": 37.40,
+        "mmlu": 68.93,
+        "nq_open": 29.56,
+        "olympiadbench": 12.67,
+        "openbookqa": 46.60,
+        "piqa": 83.19,
+        "triviaqa": 72.02,
+        "truthfulqa": 45.88,
+        "winogrande": 71.51
+      }
+    },
+    "chat": {
+      "checkpoint": "penfever/grug-67b-a2b-sft-s1-wildchat-step257@16989a23624f7a839b937aa21204873bd54bff65",
+      "metrics": {
+        "aime24": 12.33,
+        "arc_challenge": 66.47,
+        "arc_easy": 80.93,
+        "boolq": 85.08,
+        "drop": 62.49,
+        "gsm8k_0shot": 80.52,
+        "hellaswag": 83.34,
+        "lambada": 44.52,
+        "math500": 69.40,
+        "mmlu": 69.55,
+        "nq_open": 20.47,
+        "olympiadbench": 10.00,
+        "openbookqa": 44.80,
+        "piqa": 82.92,
+        "triviaqa": 66.47,
+        "truthfulqa": 53.05,
+        "winogrande": 71.74
+      }
+    },
+    "thinking": {
+      "checkpoint": "penfever/grug-67b-a2b-sft-s2-thinking-step630@b1941773d0a1469ba3c316853aa5f3f8c2b9d715",
+      "metrics": {
+        "aime24": 17.67,
+        "arc_challenge": 65.02,
+        "arc_easy": 80.13,
+        "boolq": 84.01,
+        "drop": 22.72,
+        "gsm8k_0shot": 67.10,
+        "hellaswag": 83.38,
+        "lambada": 43.08,
+        "math500": 64.00,
+        "mmlu": 68.20,
+        "nq_open": 0.00,
+        "olympiadbench": 12.67,
+        "openbookqa": 45.80,
+        "piqa": 82.64,
+        "triviaqa": 0.01,
+        "truthfulqa": 52.48,
+        "winogrande": 69.85
+      }
+    },
+    "nemotron_terminal": {
+      "checkpoint": "laion/sft-repro-thinking-step630-nemotron-terminal-step1888@0ef753164bb3004f23b5dca904f27e40710ce48e",
+      "metrics": {
+        "aime24": 19.00,
+        "arc_challenge": 64.42,
+        "arc_easy": 79.76,
+        "boolq": 84.22,
+        "drop": 12.88,
+        "gsm8k_0shot": 86.81,
+        "hellaswag": 83.21,
+        "lambada": 43.04,
+        "math500": 71.80,
+        "mmlu": 70.06,
+        "nq_open": 1.05,
+        "olympiadbench": 7.33,
+        "openbookqa": 46.40,
+        "piqa": 82.26,
+        "triviaqa": 15.92,
+        "truthfulqa": 54.16,
+        "winogrande": 67.72
+      }
+    }
+  },
   "transitions": [
     {
       "transition_id": "chat_from_base",
@@ -188,6 +278,7 @@
     "replication": "There is one training run per transition; benchmark items and repeated generations are nested observations.",
     "evaluation": "The pinned score table contains the final matched reruns. Some endpoints remain sensitive to answer extraction, generation limits, and small benchmark samples.",
     "agentic_branch": "The OpenCode and Nemotron-Terminal branches use different environments and harnesses, and the common Thinking parent was not evaluated under both agentic harnesses. Agentic endpoint scores are not causal stage-transition labels.",
+    "cross_scale": "The 2T and 5.7T score tables support a retrospective direction-transfer audit. The 2T base weights are not publicly released, and this comparison is not a prospective scale test.",
     "scope": "This is SFT trajectory evidence for capability change and regression, not an RL environment-selection panel."
   }
 }
