@@ -337,6 +337,45 @@ score complete ordering and allocation regret. The proposal is not frozen or
 authorized. It advances only after the checkpoints, candidate measurements,
 target margins, execution contract, seeds, and prediction receipts are fixed.
 
+### Public loop-source measurement
+
+The candidate definitions require one earlier correction. Marin's public
+AgentTrove audit distinguishes an empty command list from an explicit wait, but
+the current runtime treats both as waiting. An empty list sends nothing and
+waits zero seconds. A training filter built on that definition can miss a stuck
+agent, while a wait-demonstration environment can accidentally learn no-op
+behavior.
+
+[`measure_public_loop_sources.py`](measure_public_loop_sources.py) independently
+reproduces the strict Marin conversion over the 15 pinned public AgentTrove row
+groups. The resulting
+[`MOCHI_PUBLIC_LOOP_SOURCE_MEASUREMENTS.json`](MOCHI_PUBLIC_LOOP_SOURCE_MEASUREMENTS.json)
+matches the released audit exactly: 10,398 accepted traces, 122 with at least
+eight consecutive empty-command turns, 30 of those detected by the current
+filter, and 11 with at least eight explicit waits. After unchanged output, the
+sample contains 1,690 empty no-ops and 108 explicit waits.
+
+Reproduce the artifact with:
+
+```bash
+uv run --no-project --with pyarrow --with fsspec --with aiohttp \
+  python experiments/surrogate-models/prospective-marin-rl-mixture-v1/measure_public_loop_sources.py \
+  --output /tmp/MOCHI_PUBLIC_LOOP_SOURCE_MEASUREMENTS.json
+cmp /tmp/MOCHI_PUBLIC_LOOP_SOURCE_MEASUREMENTS.json \
+  experiments/surrogate-models/prospective-marin-rl-mixture-v1/MOCHI_PUBLIC_LOOP_SOURCE_MEASUREMENTS.json
+```
+
+Marin also released a sealed 823-trial Mochi starting-policy baseline. It keeps
+27 infrastructure-invalid trials separate from 796 assessed trials and reports
+loop and correctness outcomes across four benchmarks. Together, the baseline
+and source audit provide useful target-policy evidence, but they do not define
+four training environments. The
+[`MOCHI_LOOP_CANDIDATE_READINESS.json`](MOCHI_LOOP_CANDIDATE_READINESS.json)
+gate therefore blocks prediction freezing and Snowball training until the
+loop-filtered and wait-demonstration mixtures have content-addressed
+memberships, correct behavior definitions, matched token counts, and
+source-level error audits.
+
 The measurement representation also follows the domain results rather than
 reducing every candidate to one generic score. It keeps model-relative signal,
 coverage and target affinity, behavioral-contract alignment, trace and

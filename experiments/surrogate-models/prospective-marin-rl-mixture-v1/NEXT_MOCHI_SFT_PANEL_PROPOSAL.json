@@ -1,5 +1,5 @@
 {
-  "artifact": "anarres_next_mochi_sft_panel_proposal_v4",
+  "artifact": "anarres_next_mochi_sft_panel_proposal_v5",
   "created_on": "2026-11-28",
   "status": "public_design_proposal_not_frozen",
   "question": "Which data environment best reduces repeated agent behavior while preserving broad capability under one fixed Mochi SFT contract?",
@@ -63,6 +63,7 @@
   "prediction_freezes": [
     {
       "stage": "before Snowball training",
+      "precondition": "all four candidate environments pass the construction gates and have frozen memberships",
       "outputs": "candidate and target predictions at both budgets using only historical evidence and starting-policy measurements"
     },
     {
@@ -96,6 +97,26 @@
       "wait_demonstrations": true
     }
   ],
+  "candidate_construction_gates": {
+    "all_candidates": [
+      "content-addressed source memberships and weights",
+      "equal training-token counts after filtering or replacement",
+      "one unchanged packing and serialization path",
+      "source-level exposure and concentration report"
+    ],
+    "loop_filter": [
+      "empty command lists are measured as no-op turns rather than elapsed waits",
+      "genuine polling is kept separate from repeated no-op behavior",
+      "detector recall and false positives are reported by source",
+      "retained memberships are frozen before starting-policy candidate scoring"
+    ],
+    "wait_demonstrations": [
+      "each example records a real elapsed wait or polling action",
+      "empty command lists that wait zero seconds are excluded",
+      "wait duration, changing observation, task outcome, and provenance are recorded"
+    ],
+    "current_status": "blocked_until_candidates_are_materialized_and_qualified"
+  },
   "must_match_across_candidates": [
     "starting checkpoint",
     "base mixture revision",
@@ -224,7 +245,7 @@
   "sources": [
     {
       "url": "https://github.com/marin-community/marin/issues/12264",
-      "role": "public source of the proposed data interventions and evaluation targets"
+      "role": "public source of the proposed data interventions, sealed Mochi starting-policy measurements, and AgentTrove loop audit"
     },
     {
       "url": "https://github.com/marin-community/marin/issues/11535",

@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Measure loop and wait behavior in Marin's pinned public AgentTrove sample.
+
+The source sample and conversion boundary follow Marin issue 12264 at public
+revision 7191758004. The parser below implements only the strict Terminus JSON
+path used by this sample. OpenCode rows and unsupported records are excluded in
+the same order as the pinned source audit.
+
+The Terminus conversion and repetition definitions follow Marin at revision
+7191758004. This standalone reproducer removes Marin's runtime dependencies but
+does not change those scientific definitions.
+
+Requires ``pyarrow`` and ``fsspec``. Network access is used only to read the 15
+pinned Parquet row groups listed in ``GROUPS``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+from typing import Any
+
+DATASET_REVISION = "b395a4307a2bc9950a90dc899438f149e115fc60"
+MARIN_REVISION = "7191758004"
+URL = (
+    "https://huggingface.co/datasets/open-thoughts/AgentTrove/resolve/"
+    f"{DATASET_REVISION}/data/train-{{:05d}}-of-00038.parquet"
+)
+GROUPS = (
+    (10, 32),
+    (18, 68),
+    (30, 21),
+    (10, 21),
+    (6, 12),
+    (28, 4),
+    (33, 80),
+    (27, 36),
+    (29, 35),
+    (34, 10),
+    (34, 2),
+    (21, 17),
+    (5, 30),
+    (31, 14),
+    (33, 85),
+)
+COLUMNS = ("conversations", "original_source", "original_teacher", "model", "model_provider")
+EXCLUDED_SOURCES = frozenset(
+    {"freelancer", "Inferred Bugs", "MagiCoder Evol Instruct", "exp_rpt", "exp_rle", "unknown"}
+)
+EXCLUDED_TEACHER_MARKERS = ("gpt", "openai", "claude", "anthropic", "gemini")
+ALLOWED_TEACHER_MARKER = "gpt-oss"
+INLINE_TOOL_CALL = re.compile(r"<tool_call>\s*(.*?)\s*</tool_call>", re.DOTALL)
+TOOL_WRAPPER = re.compile(r"</?tool_(?:call|response)(?:[: >])", re.IGNORECASE)
+PART = "\x1e"
+
+
+def _excluded_teacher(row: dict[str, Any]) -> bool:
+    values = [
+        (row.get(key) or "").lower() for key in ("model", "model_provider", "original_teacher")
+    ]
+    if any(ALLOWED_TEACHER_MARKER in value for value in values):
+        return False
+    return any(marker in value for value in values for marker in EXCLUDED_TEACHER_MARKERS)
+
+
+def _command_payload_and_prefix(content: str) -> tuple[dict[str, Any], str] | None:
+    decoder = json.JSONDecoder()
+    if content.lstrip().startswith("<think>"):
+        stripped = content.strip()
+        if stripped.endswith("</think>"):
+            wrapped = stripped[len("<think>") : -len("</think>")].strip()
+            try:
+                payload = decoder.decode(wrapped)
+            except json.JSONDecodeError:
+                pass
+            else:
+                if isinstance(payload, dict) and isinstance(payload.get("commands"), list):
+                    return payload, ""
+    depth = 0
+    index = 0
+    while index < len(content):
+        if content.startswith("<think>", index):
+            depth += 1
+            index += len("<think>")
+            continue
+        if depth and content.startswith("</think>", index):
+            depth -= 1
+            index += len("</think>")
+            continue
+        if depth or content[index] != "{":
+            index += 1
+            continue
+        try:
+            payload, _ = decoder.raw_decode(content[index:].rstrip())
+        except json.JSONDecodeError:
+            index += 1
+            continue
+        if isinstance(payload, dict) and isinstance(payload.get("commands"), list):
+            return payload, content[:index].strip()
+        index += 1
+    return None
+
+
+def _convert(conversations: list[dict[str, Any]]) -> list[dict[str, Any]] | None:
+    messages: list[dict[str, Any]] = []
+    pending_observation = False
+    for message in conversations:
+        role = message.get("role")
+        content = message.get("content")
+        if not isinstance(content, str):
+            return None
+        if role == "user":
+            if not content.strip() or (pending_observation and TOOL_WRAPPER.search(content)):
+                return None
+            messages.append({"role": "user", "content": content})
+            pending_observation = False
+        elif role == "assistant":
+            parsed = _command_payload_and_prefix(content)
+            if parsed is None:
+                return None
+            payload, prefix = parsed
+            response: dict[str, Any] = {
+                "role": "assistant",
+                "content": json.dumps(payload, ensure_ascii=False),
+            }
+            if prefix.startswith("<think>"):
+                reasoning, separator, _ = prefix.removeprefix("<think>").partition("</think>")
+                if (
+                    not separator
+                    or not reasoning.strip()
+                    or prefix.count("<think>") != 1
+                    or prefix.count("</think>") != 1
+                ):
+                    return None
+                response["reasoning_content"] = reasoning.strip()
+            messages.append(response)
+            pending_observation = bool(payload["commands"]) or not payload.get("task_complete")
+        else:
+            messages.append(dict(message))
+    if not messages or messages[-1].get("role") != "assistant":
+        return None
+    merged: list[dict[str, Any]] = []
+    for message in messages:
+        if merged and message.get("role") == "user" and merged[-1].get("role") == "user":
+            merged[-1]["content"] = (
+                f"{merged[-1].get('content') or ''}\n\n{message.get('content') or ''}".strip()
+            )
+        else:
+            merged.append(dict(message))
+    return merged
+
+
+def _commands(message: dict[str, Any]) -> tuple[str, ...] | None:
+    try:
+        payload = json.loads(message.get("content") or "")
+    except (TypeError, json.JSONDecodeError):
+        return None
+    commands = payload.get("commands") if isinstance(payload, dict) else None
+    if not isinstance(commands, list):
+        return None
+    values = []
+    for command in commands:
+        if not isinstance(command, dict) or not isinstance(command.get("keystrokes", ""), str):
+            return None
+        values.append(command.get("keystrokes", ""))
+    return tuple(values)
+
+
+def _normalize(text: str) -> str:
+    return " ".join(text.split())
+
+
+def _action(message: dict[str, Any]) -> str:
+    commands = _commands(message)
+    if commands is not None:
+        return f"terminus{PART}{PART.join(_normalize(value) for value in commands)}"
+    return f"text{PART}{_normalize(message.get('content') or '')}"
+
+
+def _observation(messages: list[dict[str, Any]]) -> str:
+    return PART.join(
+        f"{message.get('role', '')}{PART}{message.get('content') or ''}" for message in messages
+    )
+
+
+def _turns(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    result = []
+    for index, message in enumerate(messages):
+        if message.get("role") != "assistant":
+            continue
+        stop = next(
+            (
+                cursor
+                for cursor in range(index + 1, len(messages))
+                if messages[cursor].get("role") == "assistant"
+            ),
+            len(messages),
+        )
+        commands = _commands(message)
+        result.append(
+            {
+                "action": _action(message),
+                "observation": _observation(messages[index + 1 : stop]),
+                "empty": commands == (),
+                "explicit_wait": bool(commands) and all(command == "" for command in commands),
+                "text": message.get("content") or "",
+            }
+        )
+    return result
+
+
+def _longest(flags: list[bool]) -> int:
+    best = current = 0
+    for flag in flags:
+        current = current + 1 if flag else 0
+        best = max(best, current)
+    return best
+
+
+def _observation_covers(turns: list[dict[str, Any]], start: int, length: int) -> bool:
+    counts: dict[str, int] = defaultdict(int)
+    for position in range(start + 1, start + length):
+        counts[turns[position]["observation"]] += 1
+    return bool(counts) and max(counts.values()) >= 0.8 * length
+
+
+def _fires(messages: list[dict[str, Any]]) -> bool:
+    turns = _turns(messages)
+    previous = None
+    run = 0
+    for turn in turns:
+        run = run + 1 if turn["action"] == previous else 1
+        previous = turn["action"]
+        if not (turn["empty"] or turn["explicit_wait"]) and run >= 8:
+            return True
+    counts: dict[str, int] = defaultdict(int)
+    for turn in turns:
+        if not (turn["empty"] or turn["explicit_wait"]):
+            counts[turn["action"]] += 1
+    frequent = {
+        action for action, count in counts.items() if count >= 10 and count >= 0.3 * len(turns)
+    }
+    previous = None
+    run = 0
+    for turn in turns:
+        run = run + 1 if turn["action"] == previous else 1
+        previous = turn["action"]
+        if run >= 3 and turn["action"] in frequent:
+            return True
+    previous = None
+    run = 0
+    for index, turn in enumerate(turns):
+        run = run + 1 if turn["text"] == previous else 1
+        previous = turn["text"]
+        if run >= 8 and _observation_covers(turns, index - run + 1, run):
+            return True
+    return False
+
+
+def _measure(messages: list[dict[str, Any]]) -> dict[str, int | bool]:
+    turns = _turns(messages)
+    empty_run = _longest([turn["empty"] for turn in turns])
+    wait_run = _longest([turn["explicit_wait"] for turn in turns])
+    empty_after_unchanged = 0
+    wait_after_unchanged = 0
+    for index in range(2, len(turns)):
+        if turns[index - 2]["observation"] != turns[index - 1]["observation"]:
+            continue
+        empty_after_unchanged += int(turns[index]["empty"])
+        wait_after_unchanged += int(turns[index]["explicit_wait"])
+    return {
+        "noop_run_8": empty_run >= 8,
+        "wait_run_8": wait_run >= 8,
+        "filter_fired": _fires(messages),
+        "noop_after_unchanged": empty_after_unchanged,
+        "explicit_wait_after_unchanged": wait_after_unchanged,
+    }
+
+
+def measure() -> dict[str, Any]:
+    try:
+        import fsspec
+        import pyarrow.parquet as pq
+    except ImportError as error:
+        raise SystemExit("measurement requires fsspec, pyarrow, and aiohttp") from error
+
+    totals: dict[str, int] = defaultdict(int)
+    by_source: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    fs = fsspec.filesystem("http")
+    for shard, group in GROUPS:
+        with fs.open(URL.format(shard), "rb", block_size=4 << 20) as stream:
+            rows = pq.ParquetFile(stream).read_row_group(group, columns=list(COLUMNS)).to_pylist()
+        for row in rows:
+            if row.get("original_source") in EXCLUDED_SOURCES or _excluded_teacher(row):
+                continue
+            conversations = row.get("conversations") or []
+            if any(
+                INLINE_TOOL_CALL.search(message.get("content") or "") for message in conversations
+            ):
+                continue
+            messages = _convert(conversations)
+            if messages is None:
+                continue
+            source = row.get("original_source") or "unknown"
+            result = _measure(messages)
+            totals["kept"] += 1
+            by_source[source]["kept"] += 1
+            for key in ("noop_run_8", "wait_run_8"):
+                totals[key] += int(result[key])
+                by_source[source][key] += int(result[key])
+            if result["noop_run_8"] and result["filter_fired"]:
+                totals["noop_run_8_flagged"] += 1
+                by_source[source]["noop_run_8_flagged"] += 1
+            for key in ("noop_after_unchanged", "explicit_wait_after_unchanged"):
+                totals[key] += int(result[key])
+                by_source[source][key] += int(result[key])
+    return {
+        "artifact": "anarres_public_agenttrove_loop_measurements_v1",
+        "source": {
+            "dataset": "open-thoughts/AgentTrove",
+            "uri": (
+                f"https://huggingface.co/datasets/open-thoughts/AgentTrove/tree/{DATASET_REVISION}"
+            ),
+            "revision": DATASET_REVISION,
+            "media_type": "application/vnd.apache.parquet",
+            "license": "Apache-2.0",
+            "reported_total_size": "19.6 GB",
+            "marin_measurement_revision": MARIN_REVISION,
+            "producing_run": (
+                "https://github.com/marin-community/marin/issues/12264#issuecomment-7225997338"
+            ),
+            "row_groups": [list(pair) for pair in GROUPS],
+        },
+        "measurement_contract": {
+            "empty_list": "a parsed Terminus turn whose commands array is empty",
+            "explicit_wait": (
+                "a parsed Terminus turn with at least one command and only empty keystrokes"
+            ),
+            "run_threshold": 8,
+            "scope": "the fixed public row-group sample, not the complete Mochi SFT mixture",
+        },
+        "totals": dict(sorted(totals.items())),
+        "by_source": {
+            source: dict(sorted(values.items())) for source, values in sorted(by_source.items())
+        },
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    result = measure()
+    encoded = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    args.output.write_text(encoded, encoding="utf-8")
+    print(
+        json.dumps(
+            {"output": str(args.output), "sha256": hashlib.sha256(encoded.encode()).hexdigest()}
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

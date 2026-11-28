@@ -31,6 +31,10 @@ class NextMochiSftPanelTest(unittest.TestCase):
         self.assertEqual(self.panel["status"], "public_design_proposal_not_frozen")
         self.assertFalse(self.panel["execution_authorized"])
         self.assertIsNone(self.panel["starting_policy"]["checkpoint"])
+        self.assertEqual(
+            self.panel["candidate_construction_gates"]["current_status"],
+            "blocked_until_candidates_are_materialized_and_qualified",
+        )
 
     def test_panel_has_two_prediction_freezes(self) -> None:
         freezes = self.panel["prediction_freezes"]
@@ -67,6 +71,16 @@ class NextMochiSftPanelTest(unittest.TestCase):
         regression = self.panel["regression_design"]
         self.assertIn("static task and workflow structure", regression["inputs"])
         self.assertIn("not sufficient", regression["disallowed_shortcut"])
+
+    def test_loop_and_wait_candidates_have_distinct_gates(self) -> None:
+        gates = self.panel["candidate_construction_gates"]
+        self.assertTrue(any("no-op" in requirement for requirement in gates["loop_filter"]))
+        self.assertTrue(
+            any("real elapsed wait" in requirement for requirement in gates["wait_demonstrations"])
+        )
+        self.assertTrue(
+            any("equal training-token" in requirement for requirement in gates["all_candidates"])
+        )
 
 
 if __name__ == "__main__":
