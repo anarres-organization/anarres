@@ -57,6 +57,17 @@ class NextMochiSftPanelTest(unittest.TestCase):
             gate["disallowed"],
         )
 
+    def test_domain_lessons_define_baselines_and_regression_inputs(self) -> None:
+        blocks = {row["block"] for row in self.panel["domain_derived_measurement_blocks"]}
+        self.assertIn("behavioral-contract alignment", blocks)
+        self.assertIn("trace and feedback integrity", blocks)
+        baselines = self.panel["model_comparison"]["required_baselines"]
+        self.assertIn("Snowball-rank-only transfer", baselines)
+        self.assertIn("fixed-direction measurement score", baselines)
+        regression = self.panel["regression_design"]
+        self.assertIn("static task and workflow structure", regression["inputs"])
+        self.assertIn("not sufficient", regression["disallowed_shortcut"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -41,6 +41,12 @@ class MochiReadinessAndTraceModalityTest(unittest.TestCase):
         self.assertIn("gated auxiliary", validation["snowball_role"])
         self.assertIn("separately", validation["required_ablation"])
 
+    def test_released_domain_lessons_are_preserved(self) -> None:
+        lessons = " ".join(self.readiness["lessons_from_released_domains"])
+        for term in ("robotics", "materials", "legal", "finance", "agentic coding"):
+            self.assertIn(term, lessons)
+        self.assertIn("failure-times-distance shortcut", lessons)
+
     def test_trace_sources_are_content_addressed(self) -> None:
         source = self.traces["source"]
         self.assertEqual(len(source["revision"]), 40)

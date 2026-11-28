@@ -337,6 +337,26 @@ score complete ordering and allocation regret. The proposal is not frozen or
 authorized. It advances only after the checkpoints, candidate measurements,
 target margins, execution contract, seeds, and prediction receipts are fixed.
 
+The measurement representation also follows the domain results rather than
+reducing every candidate to one generic score. It keeps model-relative signal,
+coverage and target affinity, behavioral-contract alignment, trace and
+feedback integrity, retention coverage, and cost and reliability separate.
+The first selector is a fixed-direction rule over those blocks. A compact
+target-conditioned fit must beat that rule, the unchanged mixture, a
+starting-performance-only ranking, and a Snowball-rank-only transfer before a
+more flexible trace representation is considered.
+
+Regression prediction is stratified before outcomes by task family, tool and
+structured-output behavior, waiting and abstention opportunities, long-context
+and instruction-following requirements, and starting-policy failure and
+retention bands. Static task structure, candidate exposure, target shift, and
+trace integrity enter alongside starting behavior. Starting-policy failure
+multiplied by representation distance is not used as a complete risk score:
+that construction failed prospectively in the robotics Square comparison.
+Predictions also cover prespecified intermediate checkpoints because the legal
+record shows that the best aggregate checkpoint can occur before training
+ends.
+
 ## Trace modality decision
 
 The public closure archive contains content-addressed step-zero traces with the

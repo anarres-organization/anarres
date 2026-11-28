@@ -1,5 +1,5 @@
 {
-  "artifact": "anarres_next_mochi_sft_panel_proposal_v3",
+  "artifact": "anarres_next_mochi_sft_panel_proposal_v4",
   "created_on": "2026-11-28",
   "status": "public_design_proposal_not_frozen",
   "question": "Which data environment best reduces repeated agent behavior while preserving broad capability under one fixed Mochi SFT contract?",
@@ -113,10 +113,68 @@
     "exact repeated-action and repeated-observation incidence",
     "wait-opportunity coverage and policy response",
     "task and source coverage",
+    "coverage of Mochi failure and retention strata",
+    "behavioral-contract alignment for waiting, abstention, tool use, structured output, and long-context work",
+    "trace outcome, verifier, and reconstruction integrity where those records exist",
     "duplicate and source concentration",
     "generated-token and training-token cost",
-    "infrastructure and grader availability"
+    "measurement reliability, missingness, infrastructure, and grader availability"
   ],
+  "domain_derived_measurement_blocks": [
+    {
+      "block": "model-relative learning signal",
+      "reason": "coding and materials comparisons favor policy-relative signal over source size or method identity"
+    },
+    {
+      "block": "coverage and target affinity",
+      "reason": "robotics and materials results improve when candidate experience covers target-relevant states or structures"
+    },
+    {
+      "block": "behavioral-contract alignment",
+      "reason": "finance results separate content match from whether training demonstrates the action, abstention, and evidence behavior evaluated downstream"
+    },
+    {
+      "block": "trace and feedback integrity",
+      "reason": "coding regression results improve when target shift and execution-audited feedback are measured separately from starting behavior"
+    },
+    {
+      "block": "retention coverage",
+      "reason": "legal learning curves and Mochi's own history show that aggregate improvement can hide later or localized regressions"
+    },
+    {
+      "block": "cost and reliability",
+      "reason": "measurement cost, missingness, and infrastructure failures must remain separate from scientific utility"
+    }
+  ],
+  "model_comparison": {
+    "first": "a fixed-direction score over the six measurement blocks",
+    "second": "a compact Mochi-target-conditioned model fit only on time-ordered development evidence",
+    "third": "a trace-derived or stronger representation only if it improves complete-intervention validation after cost",
+    "required_baselines": [
+      "retain the starting policy",
+      "unchanged current_mix",
+      "starting-performance-only ranking",
+      "Snowball-rank-only transfer",
+      "fixed-direction measurement score"
+    ]
+  },
+  "regression_design": {
+    "predeclared_strata": [
+      "source and task family",
+      "tool-use and structured-output behavior",
+      "waiting and abstention opportunities",
+      "long-context and instruction-following requirements",
+      "starting-policy failure and retention bands"
+    ],
+    "inputs": [
+      "static task and workflow structure",
+      "candidate exposure for each stratum",
+      "target shift",
+      "trace and feedback integrity",
+      "starting-policy behavior"
+    ],
+    "disallowed_shortcut": "starting-policy failure multiplied by representation distance is not sufficient by itself"
+  },
   "prediction_targets": {
     "primary": [
       "paired rollout task success",
@@ -134,6 +192,10 @@
       "accelerator hours",
       "failed execution cost",
       "evaluation cost"
+    ],
+    "learning_dynamics": [
+      "outcomes at prespecified intermediate and final checkpoints",
+      "whether the best prespecified checkpoint occurs before the final checkpoint"
     ]
   },
   "required_outputs_before_training": [

@@ -1,5 +1,5 @@
 {
-  "artifact": "anarres_mochi_decision_readiness_v3",
+  "artifact": "anarres_mochi_decision_readiness_v4",
   "audited_on": "2026-11-28",
   "status": "not_ready_to_freeze_prediction",
   "current_phase": "ready_for_candidate_measurement",
@@ -80,6 +80,13 @@
     "preferred_prospective_test": "train all four environments to score ordering and allocation regret without partial observability",
     "required_ablation": "score the Mochi-target-conditioned and Snowball-augmented forecasts separately; Snowball cannot affect the primary choice unless its use gate was passed before Mochi outcomes"
   },
+  "lessons_from_released_domains": [
+    "robotics supports target-policy weakness and coverage measurements for aggregate selection but rejects a failure-times-distance shortcut for localized regression",
+    "materials supports fixed directions for signal, coverage, and target relevance before flexible cross-source fitting",
+    "legal supports static task and workflow structure plus checkpoint-level prediction for non-monotonic learning",
+    "finance requires content alignment and behavioral-contract alignment to remain separate",
+    "agentic coding supports policy-relative reward information, target shift, and feedback integrity while keeping reward information alone as a strong baseline"
+  ],
   "missing_before_prediction_freeze": [
     "one target Mochi starting checkpoint and content digest",
     "two or more candidate environments that differ on a declared environment axis",
