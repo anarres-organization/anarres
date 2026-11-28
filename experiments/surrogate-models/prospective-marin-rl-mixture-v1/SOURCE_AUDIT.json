@@ -1,7 +1,7 @@
 {
-  "artifact": "anarres_marin_public_source_audit_v0",
-  "audited_on": "2026-11-27",
-  "information_cutoff": "2026-11-27T23:59:59Z",
+  "artifact": "anarres_marin_public_source_audit_v1",
+  "audited_on": "2026-11-28",
+  "information_cutoff": "2026-11-28T13:20:38Z",
   "code_sources": [
     {
       "path": "experiments/post_training/long_loop/specs/rl.yaml",
@@ -40,6 +40,14 @@
       "title": "Hero Run: 535B-A23B on 18T tokens",
       "url": "https://github.com/marin-community/marin/issues/8435",
       "use": "pins the five-rung same-recipe Grug pretraining ladder and the completed Hero lineage"
+    },
+    {
+      "id": "marin_8765",
+      "role": "historical_sampler_candidate_panel",
+      "status": "development_only",
+      "title": "Fixed-budget value of dynamic environment sampling curricula in SkyRL",
+      "url": "https://github.com/marin-community/marin/issues/8765",
+      "use": "provides twelve completed Qwen curriculum and task-selection candidates across two studies, including generated-token cost and held-out outcomes"
     },
     {
       "id": "marin_8901",
@@ -219,6 +227,15 @@
       "use": "requires a passed unchanged log-probability gate before the affected runtime is eligible"
     },
     {
+      "id": "marin_12313",
+      "role": "historical_cross_model_sampler_panel",
+      "status": "development_only_open_record",
+      "title": "Compare adaptive task sampling on Qwen and Snowball",
+      "url": "https://github.com/marin-community/marin/pull/12313",
+      "revision": "fa5d07349c336a46a6650fbf376d8c5d2199b915",
+      "use": "provides completed matched-spend Qwen and Snowball comparisons with repeated seeds, useful-group measurements, trace diagnostics, and promotion gates; later updates require a new audit"
+    },
+    {
       "id": "marin_12360",
       "role": "trace_and_reward_prerequisite",
       "status": "open",
@@ -233,6 +250,15 @@
       "title": "Polaris grader rejects correct Mochi and plain-text answers",
       "url": "https://github.com/marin-community/marin/issues/12386",
       "use": "affected source versions are ineligible until the advertised answer contract and verifier agree"
+    },
+    {
+      "id": "hf_snowball_round5_initializer_upload",
+      "role": "starting_policy_artifact_check",
+      "status": "public_incomplete_upload",
+      "title": "Snowball LongLoop Round5 initializer archive attempt",
+      "url": "https://huggingface.co/open-athena/Snowball-LongLoop-Round5-2026.11.23.140",
+      "revision": "1da9b345cb05cc8f9e6972b002b31c2d1b5709a3",
+      "use": "confirms that the public initializer repository is metadata-only and not a loadable substitute for the certified SFT527 checkpoint"
     }
   ],
   "conclusion": {

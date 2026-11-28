@@ -21,7 +21,13 @@
     "certified_model_manifest_sha256": "4614aac5c1c42bafada15df52a44e01ac778b5e68966ce1a9bcda526f2cffe6e",
     "evidence_seal_sha256": "e7fc413271f668848e86d2d3ed63822c152b317fb298ffda8993416695697341",
     "portable_checkpoint_revision": null,
-    "qualification": "identity is pinned by the public seal; the cited record does not publish a portable checkpoint revision"
+    "public_incomplete_upload": {
+      "repository": "open-athena/Snowball-LongLoop-Round5-2026.11.23.140",
+      "revision": "1da9b345cb05cc8f9e6972b002b31c2d1b5709a3",
+      "loadable": false,
+      "reason": "the public model card states that the upload is incomplete and contains no model weights"
+    },
+    "qualification": "identity is pinned by the public seal; the public repository for the initializer is not a loadable checkpoint"
   },
   "environment": {
     "identity": "long-loop/exp5-rl@2026.11.20:995e3844",

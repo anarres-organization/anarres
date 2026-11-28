@@ -47,6 +47,11 @@ class SnowballExp5InterventionTest(unittest.TestCase):
             "4614aac5c1c42bafada15df52a44e01ac778b5e68966ce1a9bcda526f2cffe6e",
         )
         self.assertIsNone(starting_policy["portable_checkpoint_revision"])
+        self.assertFalse(starting_policy["public_incomplete_upload"]["loadable"])
+        self.assertEqual(
+            starting_policy["public_incomplete_upload"]["revision"],
+            "1da9b345cb05cc8f9e6972b002b31c2d1b5709a3",
+        )
         self.assertTrue(readiness["starting_policy_identity_pinned"])
         self.assertFalse(readiness["starting_policy_executable_artifact_pinned"])
         self.assertFalse(readiness["starting_policy_environment_measurements"])

@@ -35,6 +35,16 @@ comparisons can train a surrogate, which are descriptive only, and which are
 invalid for ordering candidates. The [public source audit](SOURCE_AUDIT.json)
 records the remaining readiness blockers.
 
+The public record also contains completed task-selection comparisons that are
+closer to the proposed decision than another training run would be. The
+[sampler evidence audit](MARIN_PUBLIC_SAMPLER_EVIDENCE.json) normalizes two
+Qwen curriculum studies and matched-spend Qwen and Snowball comparisons from
+Marin's adaptive-sampling work. These records show why a general surrogate
+needs more than reward variation alone: useful-group yield, response cost, and
+termination behavior sometimes point in different directions. They are
+development evidence for selecting an environment policy, not a score of the
+fixed-mixture proposal below.
+
 ## What can be reconstructed publicly
 
 The study does not require experiment owners to restate information that Marin
@@ -302,10 +312,12 @@ surrogate fitting while defining the exact input and output fields the
 prospective study must produce.
 
 The public SFT seal pins the Exp5 starting-policy recipe revision, completed
-update, certified model-manifest digest, and evidence-seal digest. It does not
-publish a portable checkpoint revision in the cited record. The initializer's
-identity is therefore reconstructable, but a future execution contract must
-still bind and qualify the exact checkpoint artifact it will load.
+update, certified model-manifest digest, and evidence-seal digest. A Hugging
+Face repository named for the Round-5 initializer exists at revision
+`1da9b345`, but its model card identifies it as an incomplete archive without
+weights and points to the post-RL step-22 release. The initializer's identity
+is therefore reconstructable, but a future execution contract must still bind
+and qualify a loadable SFT527 checkpoint.
 
 The [candidate-panel proposal](CANDIDATE_PANEL_PROPOSAL.json) now uses that
 released Exp5 contract as its anchor. It fixes nine source shares and exchanges

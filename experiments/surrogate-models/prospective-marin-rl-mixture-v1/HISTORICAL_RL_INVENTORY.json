@@ -76,6 +76,22 @@
       "reason": "GPU counts, inference engines, and prompt draws differ, so the arms cannot identify a group-size effect"
     },
     {
+      "record_id": "qwen_curriculum_sampling_8765",
+      "model": "Qwen3-0.6B",
+      "source": "https://github.com/marin-community/marin/issues/8765",
+      "intervention": "twelve completed curriculum, filtering, and task-selection candidates across two fixed-update studies",
+      "surrogate_use": "sampler_policy_development",
+      "reason": "public candidate-level costs and held-out outcomes test whether difficulty, pass-rate, and informative-group signals forecast training utility; each round has one training replicate"
+    },
+    {
+      "record_id": "qwen_snowball_adaptive_sampling_12313",
+      "model": "Qwen3-0.6B and Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/pull/12313",
+      "intervention": "matched-spend adaptive task-selection comparisons with repeated training seeds, trace diagnostics, and promotion gates",
+      "surrogate_use": "cross_model_sampler_policy_development",
+      "reason": "completed public comparisons connect useful-group yield, token cost, termination behavior, and held-out learning; candidate sampling changes during training, so the records do not score the fixed-mixture proposal"
+    },
+    {
       "record_id": "snowball_round1_11337",
       "model": "Snowball 67B-A2B",
       "source": "https://github.com/marin-community/marin/issues/11337",

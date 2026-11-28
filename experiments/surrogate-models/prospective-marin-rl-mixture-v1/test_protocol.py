@@ -45,6 +45,12 @@ class MarinProtocolTest(unittest.TestCase):
         records = {row["id"]: row for row in self.sources["records"]}
         self.assertEqual(records["marin_12201"]["status"], "retrospective_confounded")
         self.assertEqual(records["marin_11337"]["status"], "development_only")
+        self.assertEqual(records["marin_8765"]["role"], "historical_sampler_candidate_panel")
+        self.assertEqual(records["marin_12313"]["role"], "historical_cross_model_sampler_panel")
+        self.assertEqual(
+            records["hf_snowball_round5_initializer_upload"]["status"],
+            "public_incomplete_upload",
+        )
         self.assertFalse(self.sources["conclusion"]["prospective_claim_allowed"])
 
     def test_model_ladder_does_not_overclaim_rl_scaling(self) -> None:
@@ -91,6 +97,10 @@ class MarinProtocolTest(unittest.TestCase):
         self.assertEqual(
             records["snowball_closure_rl_10079"]["surrogate_use"],
             "multi_target_development_replay",
+        )
+        self.assertEqual(
+            records["qwen_snowball_adaptive_sampling_12313"]["surrogate_use"],
+            "cross_model_sampler_policy_development",
         )
 
     def test_attempt_contract_separates_infrastructure(self) -> None:
