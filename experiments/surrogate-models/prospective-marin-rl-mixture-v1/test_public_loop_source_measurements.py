@@ -31,6 +31,9 @@ class PublicLoopSourceMeasurementsTest(unittest.TestCase):
         cls.readiness = json.loads(
             (HERE / "MOCHI_LOOP_CANDIDATE_READINESS.json").read_text(encoding="utf-8")
         )
+        cls.audit_receipt = json.loads(
+            (HERE / "MOCHI_PUBLIC_LOOP_AUDIT_BANK_RECEIPT.json").read_text(encoding="utf-8")
+        )
         cls.reproducer = load_reproducer()
 
     def test_reproduced_totals_match_the_pinned_public_audit(self) -> None:
@@ -93,6 +96,49 @@ class PublicLoopSourceMeasurementsTest(unittest.TestCase):
             derived["detector_fire_fraction_within_noop_run_8_set"], 30 / 122, places=10
         )
         self.assertIn("not detector recall", measurement["interpretation"])
+
+    def test_audit_bank_separates_noops_from_explicit_waits(self) -> None:
+        self.assertEqual(
+            self.audit_receipt["counts"],
+            {"both": 0, "noop_run_8": 122, "records": 133, "wait_run_8": 11},
+        )
+        self.assertEqual(self.audit_receipt["current_filter_fired"], {"false": 103, "true": 30})
+        self.assertFalse(self.audit_receipt["contains_raw_conversations"])
+        self.assertFalse(self.audit_receipt["contains_manual_labels"])
+
+    def test_audit_record_identity_and_span_features_are_deterministic(self) -> None:
+        row = {
+            "conversations": [{"role": "assistant", "content": "raw trace text"}],
+            "original_source": "source",
+            "original_teacher": "teacher",
+            "model": "model",
+            "model_provider": "provider",
+            "task": "task-1",
+            "episode": "episode-1",
+            "run_id": "run-1",
+            "trial_name": "trial-1",
+            "path": "",
+            "result": "pass",
+            "__index_level_0__": 7,
+        }
+        messages = [
+            {
+                "role": "assistant",
+                "content": json.dumps({"commands": [], "task_complete": False}),
+            }
+            for _ in range(8)
+        ]
+        result = self.reproducer._measure(messages)
+        first = self.reproducer._audit_record(
+            row, messages, result, shard=1, row_group=2, row_offset=3
+        )
+        second = self.reproducer._audit_record(
+            row, messages, result, shard=1, row_group=2, row_offset=3
+        )
+        self.assertEqual(first, second)
+        self.assertEqual(first["noop_run"]["length"], 8)
+        self.assertNotIn("conversations", first)
+        self.assertNotIn("raw trace text", json.dumps(first))
 
 
 if __name__ == "__main__":

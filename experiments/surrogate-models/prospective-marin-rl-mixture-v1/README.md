@@ -360,10 +360,19 @@ Reproduce the artifact with:
 ```bash
 uv run --no-project --with pyarrow --with fsspec --with aiohttp \
   python experiments/surrogate-models/prospective-marin-rl-mixture-v1/measure_public_loop_sources.py \
-  --output /tmp/MOCHI_PUBLIC_LOOP_SOURCE_MEASUREMENTS.json
+  --output /tmp/MOCHI_PUBLIC_LOOP_SOURCE_MEASUREMENTS.json \
+  --audit-bank-output /tmp/MOCHI_PUBLIC_LOOP_AUDIT_BANK.json
 cmp /tmp/MOCHI_PUBLIC_LOOP_SOURCE_MEASUREMENTS.json \
   experiments/surrogate-models/prospective-marin-rl-mixture-v1/MOCHI_PUBLIC_LOOP_SOURCE_MEASUREMENTS.json
 ```
+
+The optional audit bank assigns stable identities to all 133 records with at
+least eight consecutive empty-command or explicit-wait turns. It retains only
+source metadata and compact span features, not raw conversations. The checked-in
+[`MOCHI_PUBLIC_LOOP_AUDIT_BANK_RECEIPT.json`](MOCHI_PUBLIC_LOOP_AUDIT_BANK_RECEIPT.json)
+fixes its digest and aggregate counts. The bank has no manual labels: it makes
+the remaining review reproducible but does not determine which records should
+be filtered.
 
 Marin also released a sealed 823-trial Mochi starting-policy baseline. It keeps
 27 infrastructure-invalid trials separate from 796 assessed trials and reports

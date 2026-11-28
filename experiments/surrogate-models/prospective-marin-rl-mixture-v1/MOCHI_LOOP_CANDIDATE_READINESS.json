@@ -16,6 +16,16 @@
     },
     "interpretation": "The behavior is source-concentrated, and the current detector fires on only a subset of the empty-command runs. These fractions are audit statistics, not detector recall, because every trace was not manually labeled."
   },
+  "ambiguous_trace_audit": {
+    "receipt": "MOCHI_PUBLIC_LOOP_AUDIT_BANK_RECEIPT.json",
+    "audit_bank_sha256": "a9bb1a47b1c0cf7917778b26621e911e2a021139c0e63025f55459228d006141",
+    "records": 133,
+    "empty_noop_runs": 122,
+    "explicit_wait_runs": 11,
+    "overlap": 0,
+    "current_filter_fires": 30,
+    "interpretation": "The generated bank gives every ambiguous trace a stable identity and compact behavior features. It contains no manual labels, so it supports review but does not define candidate membership."
+  },
   "published_mochi_starting_policy": {
     "source": "https://github.com/marin-community/marin/issues/12264#issuecomment-7190461858",
     "comment_id": 7190461858,
