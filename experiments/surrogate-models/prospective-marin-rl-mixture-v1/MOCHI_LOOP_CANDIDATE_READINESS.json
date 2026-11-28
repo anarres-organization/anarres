@@ -75,8 +75,10 @@
     "stores": 216,
     "packed_sequences": 968596,
     "agenttrove_base_fraction": 0.0206360547,
+    "credential_free_store_urls": 0,
+    "declared_store_sha256_fields": 0,
     "candidate_memberships_available": false,
-    "interpretation": "The released manifest fixes the original mixture composition, but the reproduced AgentTrove audit covers only one base store and cannot define the filtered or wait-demonstration candidates by itself."
+    "interpretation": "The released manifest fixes the original mixture composition, but it provides no record memberships, declared store digests, or credential-free store URLs. The reproduced AgentTrove audit covers only one base store and cannot define the filtered or wait-demonstration candidates by itself."
   },
   "candidate_requirements": {
     "current_mix": [

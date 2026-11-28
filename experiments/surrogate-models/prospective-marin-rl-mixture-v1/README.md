@@ -398,8 +398,10 @@ The original mixture composition is public. The pinned
 contains 216 stores and 968,596 packed sequences. AgentTrove contributes 19,988
 packed sequences, or 2.06% of the released manifest. The AgentTrove result is
 therefore a source qualification, not a measurement of the complete mixture.
-The manifest also omits the per-record memberships and digests needed to freeze
-the filtered and wait-demonstration candidates.
+All 216 entries point to object-storage caches, and none provides a declared
+SHA-256, credential-free retrieval URL, or per-record membership. The manifest
+therefore cannot independently reconstruct the filtered and wait-demonstration
+candidates.
 
 Reproduce the manifest summary with:
 

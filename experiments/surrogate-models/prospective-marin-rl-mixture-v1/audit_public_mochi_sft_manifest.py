@@ -33,11 +33,32 @@ def audit(path: Path) -> dict[str, Any]:
     family_stores: dict[str, int] = defaultdict(int)
     family_sequences: dict[str, int] = defaultdict(int)
     total_sequences = 0
+    cache_paths: set[str] = set()
+    tokenizer_paths: set[str] = set()
+    storage_buckets: dict[str, int] = defaultdict(int)
+    declared_content_digests = 0
+    credential_free_urls = 0
     for name, record in stores.items():
         if not isinstance(record, dict) or not isinstance(record.get("packed_sequences"), int):
             raise ValueError(f"{name}: packed_sequences must be an integer")
         if record.get("max_length") != 262144:
             raise ValueError(f"{name}: unexpected max_length")
+        cache_path = record.get("cache_path")
+        tokenizer = record.get("tokenizer")
+        if not isinstance(cache_path, str) or not cache_path.startswith("s3://"):
+            raise ValueError(f"{name}: cache_path must be an S3 URI")
+        if not isinstance(tokenizer, str) or not tokenizer.startswith("s3://"):
+            raise ValueError(f"{name}: tokenizer must be an S3 URI")
+        if cache_path in cache_paths:
+            raise ValueError(f"{name}: duplicate cache_path")
+        cache_paths.add(cache_path)
+        tokenizer_paths.add(tokenizer)
+        storage_buckets[cache_path.removeprefix("s3://").split("/", 1)[0]] += 1
+        declared_content_digests += int(isinstance(record.get("sha256"), str))
+        credential_free_urls += int(
+            isinstance(record.get("public_uri"), str)
+            and record["public_uri"].startswith(("https://", "hf://"))
+        )
         family = name.split("/", 1)[0]
         family_stores[family] += 1
         family_sequences[family] += record["packed_sequences"]
@@ -76,14 +97,28 @@ def audit(path: Path) -> dict[str, Any]:
             "base_and_compaction_packed_sequences": related_sequences,
             "base_and_compaction_fraction": related_sequences / total_sequences,
         },
+        "storage_access": {
+            "cache_paths": len(cache_paths),
+            "unique_cache_paths": len(cache_paths),
+            "tokenizer_paths": len(tokenizer_paths),
+            "buckets": dict(sorted(storage_buckets.items())),
+            "declared_sha256_fields": declared_content_digests,
+            "credential_free_retrieval_urls": credential_free_urls,
+            "interpretation": (
+                "The public manifest identifies every packed store and its size, but it does not "
+                "provide record memberships, declared content digests, or credential-free store "
+                "URLs. The cache-path suffixes are implementation identifiers, not declared "
+                "cryptographic digests."
+            ),
+        },
         "boundary": {
             "manifest_is_public": True,
             "store_contents_are_content_addressed_here": False,
             "candidate_memberships_can_be_frozen_from_manifest_alone": False,
             "reason": (
                 "the manifest fixes store identities and packed-sequence counts but does not "
-                "release per-record memberships or content digests for the filtered and "
-                "wait-demonstration candidates"
+                "release per-record memberships, declared content digests, or credential-free "
+                "store URLs for constructing the filtered and wait-demonstration candidates"
             ),
         },
     }

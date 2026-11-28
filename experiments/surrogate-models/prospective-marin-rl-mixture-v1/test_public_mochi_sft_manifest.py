@@ -44,6 +44,15 @@ class PublicMochiSftManifestTest(unittest.TestCase):
         self.assertFalse(boundary["store_contents_are_content_addressed_here"])
         self.assertFalse(boundary["candidate_memberships_can_be_frozen_from_manifest_alone"])
 
+    def test_manifest_does_not_claim_public_store_access(self) -> None:
+        access = self.audit["storage_access"]
+        self.assertEqual(access["cache_paths"], 216)
+        self.assertEqual(access["unique_cache_paths"], 216)
+        self.assertEqual(access["tokenizer_paths"], 1)
+        self.assertEqual(access["buckets"], {"marin-us-east-02a": 216})
+        self.assertEqual(access["declared_sha256_fields"], 0)
+        self.assertEqual(access["credential_free_retrieval_urls"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

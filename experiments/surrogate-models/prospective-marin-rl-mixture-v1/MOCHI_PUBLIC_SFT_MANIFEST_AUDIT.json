@@ -9,7 +9,7 @@
   "boundary": {
     "candidate_memberships_can_be_frozen_from_manifest_alone": false,
     "manifest_is_public": true,
-    "reason": "the manifest fixes store identities and packed-sequence counts but does not release per-record memberships or content digests for the filtered and wait-demonstration candidates",
+    "reason": "the manifest fixes store identities and packed-sequence counts but does not release per-record memberships, declared content digests, or credential-free store URLs for constructing the filtered and wait-demonstration candidates",
     "store_contents_are_content_addressed_here": false
   },
   "families": {
@@ -70,6 +70,17 @@
     "revision": "719175800443d6ef07057f8ad0ae746103694142",
     "sha256": "718db335da9f4c4abaeb2b0b6cc6cc47be63c518a30600bd9288ce76df5f3316",
     "uri": "https://raw.githubusercontent.com/marin-community/marin/719175800443d6ef07057f8ad0ae746103694142/experiments/grug/moe_hero_ep/hero_sft_stores_2026_09_29.json"
+  },
+  "storage_access": {
+    "buckets": {
+      "marin-us-east-02a": 216
+    },
+    "cache_paths": 216,
+    "credential_free_retrieval_urls": 0,
+    "declared_sha256_fields": 0,
+    "interpretation": "The public manifest identifies every packed store and its size, but it does not provide record memberships, declared content digests, or credential-free store URLs. The cache-path suffixes are implementation identifiers, not declared cryptographic digests.",
+    "tokenizer_paths": 1,
+    "unique_cache_paths": 216
   },
   "totals": {
     "max_length": 262144,
