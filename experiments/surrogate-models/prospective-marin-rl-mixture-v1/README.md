@@ -376,6 +376,27 @@ loop-filtered and wait-demonstration mixtures have content-addressed
 memberships, correct behavior definitions, matched token counts, and
 source-level error audits.
 
+The original mixture composition is public. The pinned
+[`MOCHI_PUBLIC_SFT_MANIFEST_AUDIT.json`](MOCHI_PUBLIC_SFT_MANIFEST_AUDIT.json)
+contains 216 stores and 968,596 packed sequences. AgentTrove contributes 19,988
+packed sequences, or 2.06% of the released manifest. The AgentTrove result is
+therefore a source qualification, not a measurement of the complete mixture.
+The manifest also omits the per-record memberships and digests needed to freeze
+the filtered and wait-demonstration candidates.
+
+Reproduce the manifest summary with:
+
+```bash
+curl -L \
+  https://raw.githubusercontent.com/marin-community/marin/719175800443d6ef07057f8ad0ae746103694142/experiments/grug/moe_hero_ep/hero_sft_stores_2026_09_29.json \
+  -o /tmp/hero_sft_stores_2026_09_29.json
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/audit_public_mochi_sft_manifest.py \
+  --manifest /tmp/hero_sft_stores_2026_09_29.json \
+  --output /tmp/MOCHI_PUBLIC_SFT_MANIFEST_AUDIT.json
+cmp /tmp/MOCHI_PUBLIC_SFT_MANIFEST_AUDIT.json \
+  experiments/surrogate-models/prospective-marin-rl-mixture-v1/MOCHI_PUBLIC_SFT_MANIFEST_AUDIT.json
+```
+
 The measurement representation also follows the domain results rather than
 reducing every candidate to one generic score. It keeps model-relative signal,
 coverage and target affinity, behavioral-contract alignment, trace and

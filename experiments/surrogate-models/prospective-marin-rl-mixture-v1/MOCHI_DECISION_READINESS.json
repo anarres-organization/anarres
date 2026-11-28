@@ -69,7 +69,8 @@
     "the completed exact-loop FTPO intervention as a retrospective abstention replay",
     "the time-ordered S1-to-S2 aggregate prediction and its localized-regression miss",
     "the sealed 823-trial Mochi loop baseline with infrastructure outcomes kept separate",
-    "an independently reproduced 10,398-trace AgentTrove loop and wait audit"
+    "an independently reproduced 10,398-trace AgentTrove loop and wait audit",
+    "the pinned public 216-store Mochi SFT manifest and packed-sequence counts"
   ],
   "recommended_validation": {
     "development_model": "Snowball",
@@ -93,6 +94,7 @@
     "one target Mochi starting checkpoint and content digest",
     "four materialized, content-addressed candidate environments that differ only on the declared data axis",
     "a corrected loop detector that distinguishes empty no-op turns from real waits and reports source-level false positives and false negatives",
+    "loop and wait measurements beyond the AgentTrove base store, which accounts for 2.06% of the released packed-sequence manifest",
     "real-clock wait demonstrations with duration and outcome provenance",
     "matched training-token counts after filtering or replacement",
     "one fixed learning operator, optimizer, sampler, rollout, verifier, and checkpoint rule",

@@ -60,6 +60,14 @@
       }
     }
   },
+  "public_sft_manifest": {
+    "artifact": "MOCHI_PUBLIC_SFT_MANIFEST_AUDIT.json",
+    "stores": 216,
+    "packed_sequences": 968596,
+    "agenttrove_base_fraction": 0.0206360547,
+    "candidate_memberships_available": false,
+    "interpretation": "The released manifest fixes the original mixture composition, but the reproduced AgentTrove audit covers only one base store and cannot define the filtered or wait-demonstration candidates by itself."
+  },
   "candidate_requirements": {
     "current_mix": [
       "content-address the exact source mixture and weights",
