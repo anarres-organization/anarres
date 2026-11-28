@@ -243,6 +243,30 @@ python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowba
 python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/test_snowball_crux_transfer_replay.py
 ```
 
+## Third executable replay
+
+The [turn-budget replay](SNOWBALL_TURN_BUDGET_REPLAY.json) is the closest public
+Marin record to the intended Anarres workflow. One Snowball starting checkpoint
+was measured under 16K, 32K, and 48K per-turn rollout contracts before any
+optimizer update. Each candidate then received two updates under a shared data,
+optimizer, resource, and verifier contract.
+
+The prediction-time inputs include an 8,192-response pre-update probe, reward
+variation, response length, termination shares, and starting performance across
+16 task families. Protected labels retain the common 99-prompt final comparison
+and four outcome or coverage metrics for every task family. This produces 192
+target-specific within-panel ordering labels from public artifacts. It remains
+a short, single-replicate development study; it does not establish a general
+context-length optimum or long-run learning stability.
+
+Rebuild and check it with:
+
+```bash
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_turn_budget_replay.py
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_turn_budget_replay.py --check
+python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/test_snowball_turn_budget_replay.py
+```
+
 ## Candidate environment
 
 One candidate environment is one probability distribution over the same
