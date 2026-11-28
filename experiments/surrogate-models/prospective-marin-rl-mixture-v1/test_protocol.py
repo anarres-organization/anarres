@@ -110,6 +110,10 @@ class MarinProtocolTest(unittest.TestCase):
             records["snowball_opd_sft_drift_11207"]["surrogate_use"],
             "drift_and_comparison_design_development",
         )
+        self.assertEqual(
+            records["snowball_staged_sft_8225"]["surrogate_use"],
+            "multi_target_trajectory_replay",
+        )
 
     def test_attempt_contract_separates_infrastructure(self) -> None:
         fields = set(self.protocol["measurement_contract"]["required_attempt_fields"])

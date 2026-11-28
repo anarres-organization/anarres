@@ -275,6 +275,36 @@ python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/
 python experiments/surrogate-models/prospective-marin-rl-mixture-v1/audit_snowball_turn_budget_selectors.py --check
 ```
 
+## Fourth executable replay
+
+The [staged-SFT replay](SNOWBALL_STAGED_SFT_REPLAY.json) broadens the development
+evidence beyond RLVR. It follows the public 5.7T Snowball checkpoint through
+Chat, Thinking, and Nemotron-Terminal SFT. Each row is one transition from the
+current checkpoint into the next training environment. The stages are a
+dependency chain, not three alternatives from one initializer.
+
+Prediction-time records contain the current model's 17-benchmark score vector,
+the next environment, planned data volume, steps, tokens, and training FLOPs.
+The resulting checkpoint, realized training-loop H100-hours, and next score
+vector remain protected. Across the three transitions, 30 target scores rise
+and 21 fall. This makes the replay useful for capability-change and regression
+prediction without treating SFT and RLVR as the same learning operator.
+
+Some endpoints remain sensitive to answer extraction, generation limits, and
+small evaluation samples. Those limitations stay attached to the study rather
+than being converted into clean capability labels. The separate OpenCode and
+Nemotron-Terminal agentic scores are also excluded from causal transition
+labels because the harnesses differ and their common parent was not evaluated
+under both protocols.
+
+Rebuild and check it with:
+
+```bash
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_staged_sft_replay.py
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_staged_sft_replay.py --check
+python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/test_snowball_staged_sft_replay.py
+```
+
 ## Candidate environment
 
 One candidate environment is one probability distribution over the same

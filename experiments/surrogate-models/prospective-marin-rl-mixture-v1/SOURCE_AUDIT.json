@@ -58,6 +58,14 @@
       "use": "supplies task-level repeated-attempt and trace evidence without a matched downstream intervention in the issue"
     },
     {
+      "id": "marin_8225",
+      "role": "historical_sft_trajectory",
+      "status": "development_only",
+      "title": "Run three-stage SFT on the second Snowball cooldown",
+      "url": "https://github.com/marin-community/marin/issues/8225",
+      "use": "provides three sequential SFT transitions with pinned environments, current-policy measurements, compute, and 17 target outcomes; stages are not sibling candidate environments"
+    },
+    {
       "id": "marin_9126",
       "role": "pretraining_environment_transfer_check",
       "status": "development_only",

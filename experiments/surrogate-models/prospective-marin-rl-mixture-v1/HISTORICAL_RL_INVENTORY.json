@@ -52,6 +52,14 @@
       "reason": "three recipe records and four nested capability outcomes are extracted from immutable public audits; the replay tests representation and target-specific regressions but not cross-study transfer"
     },
     {
+      "record_id": "snowball_staged_sft_8225",
+      "model": "Snowball 67B-A2B",
+      "source": "https://github.com/marin-community/marin/issues/8225",
+      "intervention": "sequential Chat, Thinking, and terminal tool-use SFT environments from the 5.7T cooldown",
+      "surrogate_use": "multi_target_trajectory_replay",
+      "reason": "three trained transitions expose their current-policy score vector, planned environment and compute, 17 target outcomes, and realized cost; the stages form one dependency chain rather than alternative candidates"
+    },
+    {
       "record_id": "snowball_smartie_rl_10305",
       "model": "Snowball 67B-A2B",
       "source": "https://github.com/marin-community/marin/issues/10305",
