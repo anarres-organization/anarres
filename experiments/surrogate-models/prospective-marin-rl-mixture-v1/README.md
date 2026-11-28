@@ -246,6 +246,55 @@ in separate artifacts. The replay does not claim a numeric prediction: the
 surrogate policy was frozen after the outcome existed, so this is a
 retrospective test of abstention behavior rather than prospective evidence.
 
+## Mochi chronological prediction replay
+
+The same public campaign contains a stronger retrospective test. Marin
+reported S1 before it launched S2. Both runs start from Mochi SFT step 400407,
+use exact-loop FTPO, and evaluate the same 128-task pilot. A simple rule can
+therefore be applied at the boundary between them: transfer the count changes
+from the latest completed matching intervention.
+
+S1 changed the aggregate pilot by `+5` exact loops and `-8` full-credit
+answers. Those changes are the prediction; S2's step-zero counts remain hidden
+until scoring. Once opened, the prediction corresponds to 11 loops and 67
+correct answers. S2 ended with 11 loops and 66 correct answers. The loop change
+is predicted exactly, the correctness change is within one of 128 examples,
+and retaining the starting policy has zero observed allocation regret.
+
+This is a chronological reconstruction, not a forecast issued in November.
+The rule was written after both outcomes were public, and S1 and S2 differ in
+training data, update count, and evaluation token budget. The aggregate result
+is nevertheless materially stronger than a no-change baseline, which misses
+the five added loops and nine lost correct answers.
+
+The replay also records the limitation. S1's published math summary was flat,
+so it predicts no math-specific change. S2 instead lost four of 64 math answers
+and added one loop. The public aggregate history was enough to predict that the
+run should not replace its initializer, but not enough to localize the
+regression. Family-level starting traces are the next required input.
+
+An earlier support check reaches the same risk direction without using S1.
+Relative to three successful two-update regimes from Marin's Dr. Doom
+campaign, Mochi used a 15-times higher learning rate while its starting loop
+rate was 3.7 to 12.3 times lower. These are separate measured inputs rather
+than a combined dose metric. Together they place Mochi outside the successful
+reference range and explain why a negative prediction was warranted before
+training.
+
+Reproduce the result with:
+
+```bash
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_mochi_ftpo_chronological_replay.py --check
+python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/test_mochi_ftpo_chronological_replay.py
+```
+
+The inputs, later labels, historical reference, and scored result are stored
+separately in
+[`MOCHI_FTPO_CHRONOLOGICAL_INPUTS.json`](MOCHI_FTPO_CHRONOLOGICAL_INPUTS.json),
+[`MOCHI_FTPO_S2_LABELS.json`](MOCHI_FTPO_S2_LABELS.json),
+[`DR_DOOM_FTPO_REFERENCE.json`](DR_DOOM_FTPO_REFERENCE.json), and
+[`MOCHI_FTPO_CHRONOLOGICAL_REPLAY.json`](MOCHI_FTPO_CHRONOLOGICAL_REPLAY.json).
+
 The installed surrogate adapter exposes that boundary directly:
 
 ```bash

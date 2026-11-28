@@ -90,6 +90,14 @@
       "use": "supplies matched within-sweep comparisons and documents why cross-run rankings are invalid"
     },
     {
+      "id": "marin_9691",
+      "role": "historical_ftpo_reference",
+      "status": "completed_public_campaign",
+      "title": "Reduce long exact loops in Grug with FTPO",
+      "url": "https://github.com/marin-community/marin/issues/9691",
+      "use": "supplies sealed successful and unstable FTPO regimes used to check whether the Mochi update lies inside prior support"
+    },
+    {
       "id": "marin_10079",
       "role": "historical_rl_candidate_panel",
       "status": "development_only",
@@ -237,11 +245,11 @@
     },
     {
       "id": "marin_12240",
-      "role": "mochi_retrospective_abstention_replay",
+      "role": "mochi_retrospective_prediction_replay",
       "status": "completed_negative_intervention",
       "title": "Reduce Mochi SFT doom loops with online FTPO",
       "url": "https://github.com/marin-community/marin/issues/12240",
-      "use": "supplies a frozen starting-policy baseline, declared acceptance gates, and a completed paired pilot in which the intervention increased exact loops and reduced correctness"
+      "use": "supplies two ordered runs on one starting checkpoint: S1 provides a prior intervention result and S2 provides a later paired target for retrospective prediction"
     },
     {
       "id": "marin_12264",
