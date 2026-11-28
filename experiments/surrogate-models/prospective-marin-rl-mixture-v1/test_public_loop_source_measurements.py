@@ -140,6 +140,37 @@ class PublicLoopSourceMeasurementsTest(unittest.TestCase):
         self.assertNotIn("conversations", first)
         self.assertNotIn("raw trace text", json.dumps(first))
 
+    def test_review_record_is_blinded_and_bounded(self) -> None:
+        messages = []
+        for index in range(8):
+            messages.extend(
+                [
+                    {
+                        "role": "assistant",
+                        "content": json.dumps(
+                            {
+                                "analysis": "x" * 3000,
+                                "commands": [],
+                                "task_complete": False,
+                            }
+                        ),
+                    },
+                    {"role": "user", "content": f"observation {index}"},
+                ]
+            )
+        messages.pop()
+        review = self.reproducer._review_record("a" * 64, messages)
+        self.assertEqual(review["selection"], "empty_command_run")
+        self.assertEqual(review["selected_run_length"], 8)
+        self.assertNotIn("source", review)
+        self.assertNotIn("teacher", review)
+        self.assertNotIn("model", review)
+        self.assertNotIn("outcome", review)
+        self.assertNotIn("filter", review)
+        self.assertTrue(
+            all("[bounded excerpt]" in turn["assistant_payload"] for turn in review["window"])
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

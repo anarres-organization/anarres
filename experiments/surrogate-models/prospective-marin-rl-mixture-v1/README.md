@@ -361,7 +361,8 @@ Reproduce the artifact with:
 uv run --no-project --with pyarrow --with fsspec --with aiohttp \
   python experiments/surrogate-models/prospective-marin-rl-mixture-v1/measure_public_loop_sources.py \
   --output /tmp/MOCHI_PUBLIC_LOOP_SOURCE_MEASUREMENTS.json \
-  --audit-bank-output /tmp/MOCHI_PUBLIC_LOOP_AUDIT_BANK.json
+  --audit-bank-output /tmp/MOCHI_PUBLIC_LOOP_AUDIT_BANK.json \
+  --review-output /tmp/MOCHI_PUBLIC_LOOP_BLINDED_REVIEW.json
 cmp /tmp/MOCHI_PUBLIC_LOOP_SOURCE_MEASUREMENTS.json \
   experiments/surrogate-models/prospective-marin-rl-mixture-v1/MOCHI_PUBLIC_LOOP_SOURCE_MEASUREMENTS.json
 ```
@@ -373,6 +374,13 @@ source metadata and compact span features, not raw conversations. The checked-in
 fixes its digest and aggregate counts. The bank has no manual labels: it makes
 the remaining review reproducible but does not determine which records should
 be filtered.
+
+The local review export follows Marin's released review discipline: it orders
+records deterministically, bounds long trace fields, and hides source, teacher,
+model, outcome, and current-filter behavior. Reviewers assign one of four
+defined labels: genuine stall, legitimate polling, conversion artifact, or
+unclear. The review file contains trace excerpts and is intentionally not a
+checked-in release artifact.
 
 Marin also released a sealed 823-trial Mochi starting-policy baseline. It keeps
 27 infrastructure-invalid trials separate from 796 assessed trials and reports

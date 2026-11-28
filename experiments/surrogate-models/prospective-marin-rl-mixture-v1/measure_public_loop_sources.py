@@ -70,6 +70,8 @@ ALLOWED_TEACHER_MARKER = "gpt-oss"
 INLINE_TOOL_CALL = re.compile(r"<tool_call>\s*(.*?)\s*</tool_call>", re.DOTALL)
 TOOL_WRAPPER = re.compile(r"</?tool_(?:call|response)(?:[: >])", re.IGNORECASE)
 PART = "\x1e"
+REVIEW_SEED = "anarres-mochi-loop-review-v1"
+REVIEW_EXCERPT_LIMIT = 2400
 
 
 def _excluded_teacher(row: dict[str, Any]) -> bool:
@@ -337,6 +339,51 @@ def _span_summary(turns: list[dict[str, Any]], key: str) -> dict[str, int]:
     }
 
 
+def _bounded(text: str, limit: int = REVIEW_EXCERPT_LIMIT) -> str:
+    if len(text) <= limit:
+        return text
+    marker = "\n[bounded excerpt]\n"
+    remaining = limit - len(marker)
+    left = remaining // 2
+    right = remaining - left
+    return f"{text[:left]}{marker}{text[-right:]}"
+
+
+def _review_record(record_id: str, messages: list[dict[str, Any]]) -> dict[str, Any]:
+    turns = _turns(messages)
+    noop_start, noop_length = _longest_span([turn["empty"] for turn in turns])
+    wait_start, wait_length = _longest_span([turn["explicit_wait"] for turn in turns])
+    if noop_length >= 8:
+        selection, start, length = "empty_command_run", noop_start, noop_length
+    elif wait_length >= 8:
+        selection, start, length = "explicit_wait_run", wait_start, wait_length
+    else:
+        raise ValueError("review records require an eight-turn empty-command or wait run")
+    window = []
+    for index in range(max(0, start - 2), min(len(turns), start + length + 2)):
+        turn = turns[index]
+        payload = turn["text"]
+        observation = turn["observation"]
+        window.append(
+            {
+                "index": index,
+                "inside_selected_run": start <= index < start + length,
+                "assistant_payload": _bounded(payload),
+                "assistant_payload_sha256": hashlib.sha256(payload.encode()).hexdigest(),
+                "observation": _bounded(observation),
+                "observation_sha256": hashlib.sha256(observation.encode()).hexdigest(),
+            }
+        )
+    rank = hashlib.sha256(f"{REVIEW_SEED}:{record_id}".encode()).hexdigest()
+    return {
+        "record_id": record_id,
+        "review_rank": rank,
+        "selection": selection,
+        "selected_run_length": length,
+        "window": window,
+    }
+
+
 def _audit_record(
     row: dict[str, Any],
     messages: list[dict[str, Any]],
@@ -370,7 +417,7 @@ def _audit_record(
     }
 
 
-def measure() -> tuple[dict[str, Any], dict[str, Any]]:
+def measure() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     try:
         import fsspec
         import pyarrow.parquet as pq
@@ -380,6 +427,7 @@ def measure() -> tuple[dict[str, Any], dict[str, Any]]:
     totals: dict[str, int] = defaultdict(int)
     by_source: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     audit_records: list[dict[str, Any]] = []
+    review_records: list[dict[str, Any]] = []
     fs = fsspec.filesystem("http")
     for shard, group in GROUPS:
         with fs.open(URL.format(shard), "rb", block_size=4 << 20) as stream:
@@ -398,16 +446,16 @@ def measure() -> tuple[dict[str, Any], dict[str, Any]]:
             source = row.get("original_source") or "unknown"
             result = _measure(messages)
             if result["noop_run_8"] or result["wait_run_8"]:
-                audit_records.append(
-                    _audit_record(
-                        row,
-                        messages,
-                        result,
-                        shard=shard,
-                        row_group=group,
-                        row_offset=row_offset,
-                    )
+                audit_record = _audit_record(
+                    row,
+                    messages,
+                    result,
+                    shard=shard,
+                    row_group=group,
+                    row_offset=row_offset,
                 )
+                audit_records.append(audit_record)
+                review_records.append(_review_record(audit_record["record_id"], messages))
             totals["kept"] += 1
             by_source[source]["kept"] += 1
             for key in ("noop_run_8", "wait_run_8"):
@@ -454,15 +502,38 @@ def measure() -> tuple[dict[str, Any], dict[str, Any]]:
             for record in bank["records"]
         ),
     }
-    return summary, bank
+    review = {
+        "artifact": "anarres_public_agenttrove_blinded_loop_review_v1",
+        "seed": REVIEW_SEED,
+        "selection": (
+            "all records with at least eight consecutive empty-command or explicit-wait turns, "
+            "ordered by SHA-256(seed, record_id)"
+        ),
+        "blinding": (
+            "Source, teacher, model, outcome, and current-filter behavior are withheld. Reviewers "
+            "see only bounded trace windows and content hashes."
+        ),
+        "labels": {
+            "genuine_stall": "the agent makes no task progress across the selected run",
+            "legitimate_poll": "the agent waits while an external process or state can advance",
+            "conversion_artifact": (
+                "the stored commands array is empty but executable commands appear elsewhere in "
+                "the assistant payload"
+            ),
+            "unclear": "the bounded trace window is insufficient for a defensible decision",
+        },
+        "records": sorted(review_records, key=lambda record: record["review_rank"]),
+    }
+    return summary, bank, review
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--audit-bank-output", type=Path)
+    parser.add_argument("--review-output", type=Path)
     args = parser.parse_args()
-    result, bank = measure()
+    result, bank, review = measure()
     encoded = json.dumps(result, indent=2, sort_keys=True) + "\n"
     args.output.write_text(encoded, encoding="utf-8")
     receipt: dict[str, Any] = {
@@ -474,6 +545,11 @@ def main() -> None:
         args.audit_bank_output.write_text(bank_encoded, encoding="utf-8")
         receipt["audit_bank_output"] = str(args.audit_bank_output)
         receipt["audit_bank_sha256"] = hashlib.sha256(bank_encoded.encode()).hexdigest()
+    if args.review_output is not None:
+        review_encoded = json.dumps(review, indent=2, sort_keys=True) + "\n"
+        args.review_output.write_text(review_encoded, encoding="utf-8")
+        receipt["review_output"] = str(args.review_output)
+        receipt["review_sha256"] = hashlib.sha256(review_encoded.encode()).hexdigest()
     print(json.dumps(receipt))
 
 
