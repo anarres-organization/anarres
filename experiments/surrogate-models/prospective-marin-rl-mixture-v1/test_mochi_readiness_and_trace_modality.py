@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Checks the Mochi decision gate and Marin trace-modality boundary."""
+
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+class MochiReadinessAndTraceModalityTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.readiness = json.loads((HERE / "MOCHI_DECISION_READINESS.json").read_text())
+        cls.traces = json.loads((HERE / "MARIN_TRACE_MODALITY_AUDIT.json").read_text())
+
+    def test_observed_mochi_result_cannot_select_next_predictor(self) -> None:
+        self.assertEqual(self.readiness["status"], "not_ready_to_freeze_prediction")
+        self.assertIn("retrospective", self.readiness["claim_boundary"])
+        self.assertFalse(self.readiness["advancement_gate"]["execution_authorized"])
+
+    def test_snowball_and_mochi_directions_disagree(self) -> None:
+        stress = self.readiness["retrospective_stress_test"]
+        self.assertGreater(stress["snowball_sft_to_rl_change_pp"]["pooled"], 0)
+        self.assertLess(stress["mochi_sft_to_rl_change_pp"]["pooled"], 0)
+        self.assertIn("abstain", stress["required_surrogate_behavior"])
+
+    def test_larger_model_is_not_the_next_gate(self) -> None:
+        ladder = self.readiness["model_ladder"]
+        self.assertEqual([row["stage"] for row in ladder], [1, 2, 3, 4])
+        self.assertIn("trace-derived", ladder[2]["model"])
+        self.assertIn("stronger", ladder[3]["model"])
+        self.assertTrue(self.readiness["advancement_gate"]["larger_model_alone_is_not_advancement"])
+
+    def test_trace_sources_are_content_addressed(self) -> None:
+        source = self.traces["source"]
+        self.assertEqual(len(source["revision"]), 40)
+        for key in ("example_starting_policy_trace", "example_independent_starting_policy_trace"):
+            record = source[key]
+            self.assertGreater(record["bytes"], 0)
+            self.assertEqual(len(record["sha256"]), 64)
+            self.assertIn("step0", record["path"])
+
+    def test_prediction_cutoff_blocks_same_run_leakage(self) -> None:
+        rows = {row["evidence"]: row for row in self.traces["eligibility"]}
+        self.assertTrue(
+            rows["step-zero or initializer traces generated before an optimizer update"][
+                "same_intervention_input"
+            ]
+        )
+        self.assertFalse(rows["post-update evaluation traces"]["same_intervention_input"])
+        self.assertFalse(
+            rows["online training trajectories from the candidate run"]["same_intervention_input"]
+        )
+        self.assertFalse(
+            rows["evaluation prompts or traces reused as training data"][
+                "later_intervention_history"
+            ]
+        )
+
+    def test_trace_modality_must_earn_its_cost(self) -> None:
+        ablation = self.traces["matched_ablation"]
+        self.assertEqual(ablation["split"], "complete intervention or study holdout")
+        self.assertTrue(ablation["advance_only_if_incremental_value_is_positive"])
+        self.assertFalse(self.traces["first_representation"]["visual_model_required"])
+
+
+if __name__ == "__main__":
+    unittest.main()

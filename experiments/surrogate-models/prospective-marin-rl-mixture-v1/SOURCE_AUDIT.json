@@ -18,6 +18,14 @@
   ],
   "records": [
     {
+      "id": "marin_11191",
+      "role": "mochi_post_training_plan",
+      "status": "target_contract_incomplete",
+      "title": "Mochi end-to-end post-training run 1",
+      "url": "https://github.com/marin-community/marin/issues/11191",
+      "use": "identifies the Mochi decision while leaving the initial checkpoint, RL task mixture, compute ceiling, and acceptance evaluations to be fixed"
+    },
+    {
       "id": "marin_6279",
       "role": "separate_scaling_method_check",
       "status": "development_only_different_family",
@@ -88,6 +96,15 @@
       "title": "Resolving complex closure failures with multi-domain RLVR",
       "url": "https://github.com/marin-community/marin/issues/10079",
       "use": "provides same-initializer candidate interventions with capability gains and regressions"
+    },
+    {
+      "id": "marin_closure_artifact_archive",
+      "role": "trace_modality_source",
+      "status": "public_content_addressed_archive",
+      "title": "Complex Closure RLVR Snowball experiment artifacts",
+      "url": "https://huggingface.co/datasets/open-athena/Complex-Closure-RLVR-Snowball-67B-A2B-Artifacts",
+      "revision": "d62ce3939fa900b2dad9344428bb7ac16917127a",
+      "use": "supplies raw step-zero traces for prediction-time representation development and post-update traces that remain protected for the same intervention"
     },
     {
       "id": "marin_10197",

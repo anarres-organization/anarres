@@ -209,7 +209,42 @@ HumanEval+, IFBench, and MATH500 into a new utility score.
 
 This replay tests the multi-target record contract. It does not establish
 cross-study transfer, and it is not added to the existing scalar utility corpus.
-Mochi outcomes remain absent.
+Mochi outcomes remain absent from this replay.
+
+## Mochi decision boundary
+
+The first Mochi RL result is now useful retrospective evidence, but it is not a
+prospective Anarres test. Snowball round one improved its Micro210 summaries,
+while Mochi `.123` regressed under a different starting model, recipe, optimizer,
+batch geometry, checkpoint rule, evaluator, and serving stack. Copying the
+Snowball direction would therefore have failed. The comparison instead
+establishes a required behavior for the surrogate: transfer historical evidence
+only inside its measured support and abstain otherwise.
+
+[`MOCHI_DECISION_READINESS.json`](MOCHI_DECISION_READINESS.json) turns that
+lesson into a gate for the next Mochi comparison. A forecast cannot be frozen
+until the starting checkpoint, candidate environments, common learning
+contract, budget, probes, targets, regression margins, and seeds are fixed. The
+already-observed `.123` outcome cannot select any of those choices. This keeps
+Snowball in its proper role: development evidence for representation and model
+selection, not a substitute for measuring Mochi before training.
+
+## Trace modality decision
+
+The public closure archive contains content-addressed step-zero traces with the
+prompt, response, token sequences, verifier result, environment metrics,
+termination state, and infrastructure errors. Those records provide a real
+trajectory modality for development. Post-update evaluations and online
+training trajectories cannot be inputs when predicting the same run because
+they reveal behavior created by the intervention.
+
+[`MARIN_TRACE_MODALITY_AUDIT.json`](MARIN_TRACE_MODALITY_AUDIT.json) fixes this
+cutoff. The first comparison will derive deterministic trace features and test
+them against the structured baseline on complete-study holdouts. It will not
+begin with a larger multimodal model. A stronger text, code, or multimodal
+backbone becomes justified only if the corresponding prediction-time evidence
+exists and improves ordering, regret, regression warnings, or abstention after
+its cost is counted.
 
 Rebuild and check it with:
 

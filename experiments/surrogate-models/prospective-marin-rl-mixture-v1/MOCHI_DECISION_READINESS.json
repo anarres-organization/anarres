@@ -1,0 +1,100 @@
+{
+  "artifact": "anarres_mochi_decision_readiness_v1",
+  "audited_on": "2026-11-28",
+  "status": "not_ready_to_freeze_prediction",
+  "decision": "select among fixed-budget candidate post-training environments for the next Mochi comparison",
+  "claim_boundary": "The already-observed Mochi .123 run is retrospective stress-test evidence. It cannot select the predictor, candidate panel, target weights, or abstention rule for the next comparison.",
+  "public_records": [
+    {
+      "id": "marin_11191",
+      "url": "https://github.com/marin-community/marin/issues/11191",
+      "role": "first end-to-end Mochi post-training plan",
+      "observation": "the issue did not initially fix the parent checkpoint, RL task mixture, compute ceiling, or acceptance evaluations"
+    },
+    {
+      "id": "marin_11535",
+      "url": "https://github.com/marin-community/marin/issues/11535",
+      "role": "Snowball recipe ablations for Mochi",
+      "observation": "Snowball provides useful development comparisons, but several arms are single runs, differ in runtime or optimizer state, or remain incomplete"
+    },
+    {
+      "id": "marin_11723",
+      "url": "https://github.com/marin-community/marin/issues/11723",
+      "role": "Mochi starting-policy weakness and trace audit",
+      "observation": "Mochi-specific traces identify long-context, instruction-following, tool-use, and mode-dependent failures that Snowball alone cannot represent"
+    },
+    {
+      "id": "marin_12119",
+      "url": "https://github.com/marin-community/marin/issues/12119",
+      "role": "Mochi .123 train and held-out reward curves",
+      "observation": "the curriculum holdout improved during training but is not a substitute for broad held-out capability evaluation"
+    },
+    {
+      "id": "marin_12201",
+      "url": "https://github.com/marin-community/marin/issues/12201",
+      "role": "retrospective Snowball-to-Mochi transfer failure",
+      "observation": "Snowball round one improved Micro210 while Mochi .123 regressed under a different recipe and evaluation policy"
+    }
+  ],
+  "retrospective_stress_test": {
+    "snowball_sft_to_rl_change_pp": {
+      "pooled": 5.03,
+      "benchmark_macro": 4.18
+    },
+    "mochi_sft_to_rl_change_pp": {
+      "pooled": -6.82,
+      "benchmark_macro": -9.49
+    },
+    "interpretation": "smaller-model direction is informative history, not a transferable forecast",
+    "required_surrogate_behavior": "abstain when the target model, environment, learning contract, evaluation policy, or support differs beyond the frozen transfer envelope"
+  },
+  "qualified_inputs_now": [
+    "Snowball candidate and transition replays",
+    "Grug mixture representation and cross-scale stress tests",
+    "Mochi starting-policy benchmark and trace audits",
+    "the observed first-run transfer failure as a protected retrospective stress test"
+  ],
+  "missing_before_prediction_freeze": [
+    "one target Mochi starting checkpoint and content digest",
+    "two or more candidate environments that differ on a declared environment axis",
+    "one fixed learning operator, optimizer, sampler, rollout, verifier, and checkpoint rule",
+    "one fixed generated-token and accelerator-hour budget",
+    "candidate-independent starting-policy probes over every candidate source",
+    "one target vector with fixed regression margins and weights",
+    "replicate seeds and an infrastructure-failure policy",
+    "a content-addressed prediction receipt written before candidate outcomes"
+  ],
+  "model_ladder": [
+    {
+      "stage": 1,
+      "model": "transparent structured baselines",
+      "purpose": "measure the value of reward, coverage, cost, termination, affinity, and support without representation-learning confounds"
+    },
+    {
+      "stage": 2,
+      "model": "content-aware kernel and frozen record-conditioned comparator",
+      "purpose": "use historical environment composition and model-conditioned records while preserving complete-study holdouts"
+    },
+    {
+      "stage": 3,
+      "model": "trace-derived sequence representation",
+      "purpose": "add only reconstruction-checked starting-policy trace features and test their incremental decision value"
+    },
+    {
+      "stage": 4,
+      "model": "stronger text, code, or multimodal backbone",
+      "purpose": "run only as a matched ablation after the corresponding prediction-time modality exists"
+    }
+  ],
+  "advancement_gate": {
+    "required_improvements": [
+      "complete-study pairwise ordering",
+      "allocation regret including the option not to train",
+      "target-level regression discrimination and calibration",
+      "selective regret under abstention",
+      "total research cost"
+    ],
+    "larger_model_alone_is_not_advancement": true,
+    "execution_authorized": false
+  }
+}
