@@ -110,6 +110,27 @@
     "prediction_receipt": null,
     "protected_outcomes_opened": false
   },
+  "predictor_input_contract": {
+    "current_marin_evidence_blocks": [
+      "model_relative_signal",
+      "effective_coverage",
+      "target_and_protected_capability_affinity",
+      "feedback_and_runtime_reliability",
+      "measurement_and_training_cost"
+    ],
+    "adaptation_rule": "This list describes the current Marin study, not a universal fixed representation. Add or substitute domain-native measurements and model classes when their prediction-time availability is fixed and their incremental value passes complete-intervention holdouts.",
+    "native_outcome_rule": "predict and score every capability and regression endpoint separately before applying frozen target weights",
+    "metadata_only_role": "qualification and transparent negative-control baseline",
+    "metadata_only_can_rank_candidates": false,
+    "missing_measurement_policy": "abstain only when an input required by the frozen prediction rule is unavailable or outside support; another prospectively specified rule may proceed after its own gates pass",
+    "cross_model_transfer_gate": "complete-intervention holdouts passed before protected target-model outcomes",
+    "prohibited_inputs": [
+      "candidate source identity treated as a quality label",
+      "post-update candidate traces",
+      "protected target-model outcomes",
+      "inferred admission state when required fields are unavailable"
+    ]
+  },
   "scoring_contract": {
     "metrics": [
       "pairwise_ordering",

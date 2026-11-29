@@ -1,8 +1,8 @@
 {
-  "artifact": "anarres_mochi_decision_readiness_v5",
-  "audited_on": "2026-11-28",
+  "artifact": "anarres_mochi_decision_readiness_v6",
+  "audited_on": "2026-11-29",
   "status": "not_ready_to_freeze_prediction",
-  "current_phase": "source_measurement_complete_candidate_construction_blocked",
+  "current_phase": "target_and_candidate_archive_identified_starting_policy_measurement_blocked",
   "decision": "select among fixed-budget candidate post-training environments for the next Mochi comparison",
   "claim_boundary": "The already-observed Mochi outcomes are retrospective development evidence. The S1-to-S2 replay is accurate but its rule was written after both outcomes were public, so it cannot establish prospective validity or select the final rule alone.",
   "public_records": [
@@ -46,7 +46,19 @@
       "id": "marin_12264",
       "url": "https://github.com/marin-community/marin/issues/12264",
       "role": "possible next Mochi interventions and released starting-policy measurements",
-      "observation": "the sealed 823-trial Mochi baseline and a pinned AgentTrove audit are public, but the audit also shows that empty no-op turns and real waits are currently conflated; candidate environments have not been materialized"
+      "observation": "the sealed 823-trial Mochi baseline and a pinned AgentTrove audit are public, but the audit also shows that empty no-op turns and real waits are currently conflated"
+    },
+    {
+      "id": "marin_logbooks_91",
+      "url": "https://github.com/marin-community/marin-logbooks/issues/91",
+      "role": "Mochi RL data-mixture campaign",
+      "observation": "the campaign identifies the V5 SFT step-2100 initializer, seven completed development mixtures, and 93 unopened candidate definitions; static source overlap fails candidate ordering, and source-stratified starting-policy measurements remain unavailable"
+    },
+    {
+      "id": "marin_12463",
+      "url": "https://github.com/marin-community/marin/pull/12463",
+      "role": "retained starting-policy admission evidence",
+      "observation": "the proposed trajectory schema retains loss and baseline eligibility needed to reproduce admission without inferring it from success"
     }
   ],
   "retrospective_stress_test": {
@@ -92,16 +104,34 @@
     "finance requires content alignment and behavioral-contract alignment to remain separate",
     "agentic coding supports policy-relative reward information, target shift, and feedback integrity while keeping reward information alone as a strong baseline"
   ],
+  "predictor_input_contract": {
+    "current_marin_evidence_blocks": [
+      "starting-policy reward variation and admitted usable signal",
+      "effective prompt-group coverage",
+      "target and protected-capability affinity",
+      "verifier, admission, trace, and infrastructure reliability",
+      "generated-token and accelerator cost"
+    ],
+    "domain_native_structure": "Keep every capability and regression endpoint separate through scoring. Aggregate only with target weights frozen before candidate outcomes.",
+    "metadata_role": "Source labels, mixture overlap, and static task structure are qualification inputs and transparent baselines. They cannot replace target-policy measurements or open the candidate-ranking gate.",
+    "adaptation_rule": "These are the evidence blocks justified for the current Marin decision, not a universal feature vector. Domain-native measurements, interactions, representations, and models may be added or substituted when their availability is fixed before outcomes and their incremental value is established under complete-intervention holdouts.",
+    "transfer_rule": "Snowball and historical interventions may affect Mochi only through a transfer rule that passes complete-intervention holdouts before Mochi outcomes.",
+    "abstention_rule": "Abstain when evidence required by the frozen prediction rule is missing or outside support. A different prospectively specified rule may proceed when its own inputs and validation gates are satisfied.",
+    "forbidden_shortcuts": [
+      "source identity as a candidate-quality label",
+      "static source overlap as a substitute for model-environment interaction",
+      "success alone as inferred admission state",
+      "post-update traces from the candidate run",
+      "one aggregate score in place of native regression endpoints"
+    ]
+  },
   "missing_before_prediction_freeze": [
-    "one target Mochi starting checkpoint and content digest",
-    "four materialized, content-addressed candidate environments that differ only on the declared data axis",
-    "a corrected loop detector that distinguishes empty no-op turns from real waits and reports source-level false positives and false negatives",
-    "full-mixture loop and wait measurements beyond the bounded AgentTrove, Open-SWE, and Nemotron samples",
-    "real-clock wait demonstrations with duration and outcome provenance",
-    "matched training-token counts after filtering or replacement",
+    "portable access to the identified V5 SFT step-2100 checkpoint and a digest of the model weights",
+    "qualification of every source used by the unopened campaign mixtures and a frozen rule selecting four prospective candidates",
+    "source-stratified and direct-mixture starting-policy measurements that pass the fixed coverage and composition-transfer gates",
+    "retained loss and baseline eligibility needed to reproduce admission without inference",
     "one fixed learning operator, optimizer, sampler, rollout, verifier, and checkpoint rule",
     "one fixed generated-token and accelerator-hour budget",
-    "candidate-independent starting-policy probes over every candidate source",
     "one target vector with fixed regression margins and weights",
     "replicate seeds and an infrastructure-failure policy",
     "a content-addressed prediction receipt written before candidate outcomes"

@@ -140,6 +140,24 @@ class MarinProtocolTest(unittest.TestCase):
             "exclude from scientific reward and report separately",
         )
 
+    def test_predictor_requires_model_environment_interaction(self) -> None:
+        contract = self.protocol["predictor_input_contract"]
+        self.assertEqual(
+            contract["current_marin_evidence_blocks"],
+            [
+                "model_relative_signal",
+                "effective_coverage",
+                "target_and_protected_capability_affinity",
+                "feedback_and_runtime_reliability",
+                "measurement_and_training_cost",
+            ],
+        )
+        self.assertFalse(contract["metadata_only_can_rank_candidates"])
+        self.assertIn("abstain", contract["missing_measurement_policy"])
+        self.assertIn("separately", contract["native_outcome_rule"])
+        self.assertIn("not a universal fixed representation", contract["adaptation_rule"])
+        self.assertIn("Add or substitute", contract["adaptation_rule"])
+
     def test_candidate_proposal_changes_one_quota_axis(self) -> None:
         fixed = self.panel["fixed_source_shares"]
         self.assertAlmostEqual(sum(fixed.values()), 0.65)

@@ -243,11 +243,18 @@ only inside its measured support and abstain otherwise.
 
 [`MOCHI_DECISION_READINESS.json`](MOCHI_DECISION_READINESS.json) turns that
 lesson into a gate for the next Mochi comparison. A forecast cannot be frozen
-until the starting checkpoint, candidate environments, common learning
-contract, budget, probes, targets, regression margins, and seeds are fixed. The
-already-observed `.123` outcome cannot select any of those choices. This keeps
-Snowball in its proper role: development evidence for representation and model
-selection, not a substitute for measuring Mochi before training.
+until the identified starting checkpoint is available with a model digest, four
+qualified candidates are selected from the public campaign, and the common
+learning contract, budget, probes, targets, regression margins, and seeds are
+fixed. The predictor follows the same measurement-first pattern as the released
+domain studies. For this Marin decision, the current evidence blocks are
+model-relative signal, effective coverage, target affinity, reliability, and
+cost. They are not a universal fixed representation: domain-native measurements
+and stronger models may be added or substituted when their prediction-time
+availability is fixed and their incremental value passes complete-intervention
+holdouts. Static source metadata remains a qualification input and transparent
+baseline, not a substitute for measuring Mochi before training. The
+already-observed `.123` outcome cannot select any of these choices.
 
 ## Mochi abstention replay
 

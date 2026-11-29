@@ -20,7 +20,7 @@ class MochiReadinessAndTraceModalityTest(unittest.TestCase):
         self.assertEqual(self.readiness["status"], "not_ready_to_freeze_prediction")
         self.assertEqual(
             self.readiness["current_phase"],
-            "source_measurement_complete_candidate_construction_blocked",
+            "target_and_candidate_archive_identified_starting_policy_measurement_blocked",
         )
         self.assertIn("retrospective", self.readiness["claim_boundary"])
         self.assertFalse(self.readiness["advancement_gate"]["execution_authorized"])
@@ -49,6 +49,20 @@ class MochiReadinessAndTraceModalityTest(unittest.TestCase):
         for term in ("robotics", "materials", "legal", "finance", "agentic coding"):
             self.assertIn(term, lessons)
         self.assertIn("failure-times-distance shortcut", lessons)
+
+    def test_successful_domain_formula_is_required_for_mochi(self) -> None:
+        contract = self.readiness["predictor_input_contract"]
+        inputs = " ".join(contract["current_marin_evidence_blocks"])
+        for term in ("starting-policy", "coverage", "affinity", "reliability", "cost"):
+            self.assertIn(term, inputs)
+        self.assertIn("cannot replace", contract["metadata_role"])
+        self.assertIn("abstain", contract["abstention_rule"].lower())
+        self.assertIn("not a universal feature vector", contract["adaptation_rule"])
+        self.assertIn("may be added or substituted", contract["adaptation_rule"])
+        self.assertIn(
+            "static source overlap as a substitute for model-environment interaction",
+            contract["forbidden_shortcuts"],
+        )
 
     def test_trace_sources_are_content_addressed(self) -> None:
         source = self.traces["source"]
