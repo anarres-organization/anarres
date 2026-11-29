@@ -592,6 +592,57 @@ python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/
 python experiments/surrogate-models/prospective-marin-rl-mixture-v1/audit_snowball_staged_sft_scale_transfer.py --check
 ```
 
+## Target gain and broad regression replay
+
+Marin's one-hour Snowball SFT comparison provides a separate matched data
+intervention. Both candidates start from the same checkpoint, use the same
+FP32 training policy, optimizer, learning rate, 60 updates, 1,920 packs, and
+planned FLOPs. The treatment replaces 164 general packs with 41 targeted
+edit-call packs and 123 TMax trace packs. It uses 1.39% fewer supervised target
+tokens than the control, so token exposure remains an explicit difference.
+
+The treatment improves the targeted edit-call evaluation by 13.22 points over
+the starting policy and 13.45 points over the matched control. It simultaneously
+falls 1.71 points below the starting policy on the Micro210 suite and 4.64
+points on its agent subset. Relative to the matched control, the corresponding
+declines are 2.13 and 5.01 points. Final held-out loss is also slightly higher.
+This is the decision pattern the surrogate must preserve: a targeted gain does
+not erase broader regressions.
+
+The [one-hour SFT replay](SNOWBALL_ONE_HOUR_SFT_REPLAY.json) keeps candidate
+construction and starting-policy scores in prediction inputs while storing
+candidate outcomes separately. Micro210 repeats remain nested evaluations of
+one trained checkpoint per candidate. The replay is retrospective development
+evidence, not a prospective prediction. The public record does not contain the
+candidate-independent starting-policy probes needed to claim that Anarres
+would have forecast the result.
+
+Rebuild and check the replay with:
+
+```bash
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_one_hour_sft_replay.py
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_one_hour_sft_replay.py --check
+python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/test_snowball_one_hour_sft_replay.py
+```
+
+Marin then announced a later matched intervention before publishing its
+outcomes. That panel starts from the pretraining base and isolates the 41 E12-B
+packs from TMax. The [chronological replay](SNOWBALL_E12_CHRONOLOGICAL_REPLAY.json)
+uses only the earlier panel and the announced design at its information cutoff.
+Its support rule transfers the targeted edit-call direction, abstains on the
+broad Micro210 direction, and does not select a candidate without target
+weights. The later result confirms the targeted direction: Run A gains 6.67
+points over its matched control. Aggregate Micro210 rises 1.09 points, while 5
+of 20 native sources decline. This is a retrospective time-ordered test of
+support and abstention, not a prospective forecast or a calibrated regression
+model.
+
+```bash
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_e12_chronological_replay.py
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_snowball_e12_chronological_replay.py --check
+python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/test_snowball_e12_chronological_replay.py
+```
+
 ## Candidate environment
 
 One candidate environment is one probability distribution over the same

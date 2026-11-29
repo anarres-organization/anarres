@@ -214,6 +214,8 @@ CHECKS = (
             "prospective-marin-rl-mixture-v1/test_public_loop_source_measurements.py",
             "prospective-marin-rl-mixture-v1/test_public_loop_review.py",
             "prospective-marin-rl-mixture-v1/test_public_cross_source_loops.py",
+            "prospective-marin-rl-mixture-v1/test_snowball_one_hour_sft_replay.py",
+            "prospective-marin-rl-mixture-v1/test_snowball_e12_chronological_replay.py",
         ),
     ),
     StudyCheck(
