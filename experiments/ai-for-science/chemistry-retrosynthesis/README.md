@@ -28,19 +28,22 @@ It integrates into the `anarres` monorepo today and can move into a dedicated
   train-visible reaction coverage.
 - **Live CPU qualification (`LIVE_QUALIFICATION.json`):** Passed `8/8` contract
   gates across `24` stratified `train` + `validation` tasks (`24/24` compliant
-  witness routes solved at v8 reward `1.0`, `0/24` no-op passes, first-step
-  reward-hack probe capped at max `0.10876` / mean `0.040503` vs `0.595` under
-  the pre-v8 reward, `0.0` repeat-scoring drift, `9 -> 8` tool count under
-  `unaided`, `71 -> 0` hidden precedents when renaming `split` away from
-  `"train"`, and `infrastructure_failure` separation).
+  witness routes solved at v8 reward `1.0`, `0/24` no-op passes, `0/24` malformed
+  passes or crashes, first-step reward-hack probe capped at max `0.10876` / mean
+  `0.040503` vs `0.595` under the pre-v8 reward, `0.0` drift and `0` solved
+  flips across `3` repeats of both oracle and first-step probes, `9 -> 8` tool
+  count under `unaided`, `3/3` sampled `train` tasks hiding precedents vs `0`
+  when renamed away from `"train"` plus live `reaction_precedent_search`, and
+  `infrastructure_failure` separation).
 - **Retrospective bridge (`RETROSPECTIVE_BRIDGE.json`):** Audited all `42`
   released GRPO checkpoints (`40` complete, `2` incomplete), quantified
   post-peak collapse under `beta=0` (`-0.1033` on `train-easy2k`, `-0.1433` on
-  `train-mixed2k`, `-0.0861` on `train-mixed-fresh`), and separated safety
+  `train-mixed2k`, `-0.0861` on `train-mixed-fresh`) while noting sequential
+  continuation confounding (`r2@125 -> r3 -> r4`), and separated safety
   refusals from scientific accuracy for `claude-opus-5-5` (`78/120 = 0.65` or
-  `65.0%` declined on `core30` with `39/42 = 0.9286` solved among answered, and
-  `112/150 = 0.747` or `74.7%` declined on `core150` with `31/38 = 0.8158`
-  solved among answered).
+  `65.0%` declined on `core30` with `39/42 = 0.9286` solved among answered
+  within at most `12` unique tasks, and `112/150 = 0.747` or `74.7%` declined
+  on `core150` with `31/38 = 0.8158` solved among answered).
 - **Frozen prospective study (`PROSPECTIVE_STUDY_PROTOCOL.json`):** Constructed
   4 equal-size (`N=2,000`) candidate training environments from
   `LiteFold/RetroEnv-Curated` `train`, exported Anarres

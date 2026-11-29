@@ -6,7 +6,9 @@ import contextlib
 import io
 import json
 import os
+import stat
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -133,6 +135,87 @@ class AdapterAndProfilesTests(unittest.TestCase):
                     pool_size=15,
                     require_rdkit=False,
                 )
+
+            failing_audit = Path(tmp) / "SOURCE_AUDIT.json"
+            failing_audit.write_text(
+                json.dumps(
+                    {
+                        "heldout_accessed": False,
+                        "heldout_sealed_verified": True,
+                        "non_heldout_checksums_verified": False,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            failing_live = Path(tmp) / "LIVE_QUALIFICATION.json"
+            failing_live.write_text(
+                json.dumps({"heldout_accessed": False, "all_checks_passed": False}),
+                encoding="utf-8",
+            )
+            export_prospective_study(
+                curated_dir=curated,
+                curated_revision="hf:59e54ce336297dca637e0d69b6b71eddd1c6c820",
+                output_profiles_dir=Path(tmp) / "profiles_fail",
+                protocol_path=Path(tmp) / "protocol_fail.json",
+                pool_size=15,
+                require_rdkit=False,
+                source_audit_path=failing_audit,
+                live_qualification_path=failing_live,
+            )
+            prof = read_json(
+                Path(tmp) / "profiles_fail" / "retroenv-easy-only-2k.profile-input.json"
+            )
+            statuses = {c["check_id"]: c["status"] for c in prof["qualification_checks"]}
+            self.assertEqual(statuses["source-qualified"], "fail")
+            self.assertEqual(statuses["verifier-live-qualified"], "fail")
+            self.assertEqual(statuses["heldout-sealed"], "pass")
+
+    def test_native_cli_inspect_and_qualify_handshake(self) -> None:
+        cli_bin = REPO_ROOT / "target/debug/anarres"
+        if not cli_bin.is_file():
+            self.skipTest("target/debug/anarres not built")
+        py_paths = os.pathsep.join(
+            [
+                str(REPO_ROOT / "packages/core/src"),
+                str(REPO_ROOT / "packages/environments/src"),
+                str(STUDY_ROOT / "src"),
+            ]
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            bin_dir = Path(tmp)
+            shim = bin_dir / "anarres-chemistry"
+            shim.write_text(
+                f'#!/bin/sh\nPYTHONPATH="{py_paths}" exec "{sys.executable}" '
+                '-m anarres_chemistry_adapter.cli "$@"\n',
+                encoding="utf-8",
+            )
+            shim.chmod(shim.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+            env = {**os.environ, "PATH": f"{bin_dir}{os.pathsep}{os.environ.get('PATH', '')}"}
+            manifest = str(STUDY_ROOT / "anarres.toml")
+
+            inspect_proc = subprocess.run(
+                [str(cli_bin), "inspect", manifest, "--json"],
+                capture_output=True,
+                text=True,
+                env=env,
+                check=False,
+            )
+            self.assertEqual(inspect_proc.returncode, 0, inspect_proc.stderr)
+            inspected = json.loads(inspect_proc.stdout)
+            self.assertTrue(inspected["source_valid"])
+            self.assertTrue(inspected["qualification_ready"])
+
+            qualify_proc = subprocess.run(
+                [str(cli_bin), "qualify", manifest, "--json"],
+                capture_output=True,
+                text=True,
+                env=env,
+                check=False,
+            )
+            self.assertEqual(qualify_proc.returncode, 0, qualify_proc.stderr)
+            qualified = json.loads(qualify_proc.stdout)
+            self.assertEqual(qualified["status"], "qualified")
+            self.assertFalse(qualified["heldout_accessed"])
 
     def test_cli_status_verify_and_qualify_guards(self) -> None:
         buf = io.StringIO()

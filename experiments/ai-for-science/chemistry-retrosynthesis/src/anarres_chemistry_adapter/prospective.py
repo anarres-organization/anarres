@@ -23,10 +23,12 @@ from .source import (
     CURATED_LICENSE,
     DOMAIN_NAME,
     MEASUREMENT_CONTRACT_ID,
+    STUDY_ROOT,
     ChemistrySourceError,
     assert_directory_excludes_heldout,
     assert_not_heldout,
     count_tiers_and_variants,
+    read_json,
     read_jsonl,
     reject_mutable_revision,
     round_robin_select,
@@ -269,26 +271,35 @@ def pool_membership_sha256(tasks: list[dict[str, Any]]) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
-def _qualification_checks() -> list[dict[str, str]]:
+def _qualification_checks(
+    source_audit: dict[str, Any], live_qualification: dict[str, Any]
+) -> list[dict[str, str]]:
+    source_ok = source_audit.get("non_heldout_checksums_verified") is True
+    heldout_ok = (
+        source_audit.get("heldout_accessed") is False
+        and source_audit.get("heldout_sealed_verified") is True
+        and live_qualification.get("heldout_accessed") is False
+    )
+    live_ok = live_qualification.get("all_checks_passed") is True
     return [
         qualification_check(
             check_id="source-qualified",
             category="source",
-            status="pass",
+            status="pass" if source_ok else "fail",
             severity="error",
             summary="Pinned RetroEnv-Curated checksums verified on train and validation.",
         ),
         qualification_check(
             check_id="heldout-sealed",
             category="source",
-            status="pass",
+            status="pass" if heldout_ok else "fail",
             severity="error",
             summary="Sealed 300-task heldout split remained unopened and uninspected.",
         ),
         qualification_check(
             check_id="verifier-live-qualified",
             category="verifier",
-            status="pass",
+            status="pass" if live_ok else "fail",
             severity="error",
             summary="Oracle, no-op, first-step hack cap, stability, and split checks passed.",
         ),
@@ -322,6 +333,7 @@ def _build_candidate_profile(
     digest: str,
     curated_revision: str,
     seed: int,
+    qualification_records: list[dict[str, str]],
 ) -> dict[str, Any]:
     reject_mutable_revision(curated_revision)
     clean_rev = curated_revision.strip().removeprefix("hf:")
@@ -350,7 +362,7 @@ def _build_candidate_profile(
             "repetitions": 1,
             "cost_unit": "tool_calls_and_steps",
         },
-        qualification_checks=_qualification_checks(),
+        qualification_checks=qualification_records,
         coordinates=_build_profile_coordinates(coords_map, len(tasks)),
         attributes={
             "candidate_pool": name,
@@ -363,6 +375,25 @@ def _build_candidate_profile(
             "heldout_accessed": False,
         },
     )
+
+
+SELECTION_METHODS = {
+    "retroenv-easy-only-2k": (
+        "Uniform random sample without replacement from easy standard train tasks (seed + 1)."
+    ),
+    "retroenv-difficulty-balanced-2k": (
+        "Tier-stratified uniform sample of 667 easy, 667 medium, and 666 hard tasks from "
+        "train (seeds +10, +11, +12)."
+    ),
+    "retroenv-reaction-diverse-2k": (
+        "Round-robin selection across shuffled primary disconnection reaction-class buckets "
+        "from train (seed + 20)."
+    ),
+    "retroenv-constraint-enriched-2k": (
+        "All 1,200 non-standard constraint-variant train tasks plus 800 uniformly sampled "
+        "standard train tasks (seed + 30)."
+    ),
+}
 
 
 def _protocol_payload(
@@ -381,9 +412,11 @@ def _protocol_payload(
         "starting_policy": {
             "id": STARTING_POLICY_ID,
             "revision": STARTING_POLICY_REVISION,
+            "revision_source": "FineEnvs/retroenv-rollouts checkpoints.json (base_model_revision)",
             "thinking": True,
             "effort": "low",
         },
+        "selection_methods": SELECTION_METHODS,
         "trainer_contract": {
             "algorithm": "AsyncGRPO",
             "reward": "v8-FINAL (solve >= 0.70, failure <= 0.20)",
@@ -412,6 +445,24 @@ def _protocol_payload(
     }
 
 
+def _load_qualification_evidence(
+    source_audit_path: Path | None, live_qualification_path: Path | None
+) -> list[dict[str, str]]:
+    audit_file = (
+        STUDY_ROOT / "SOURCE_AUDIT.json" if source_audit_path is None else source_audit_path
+    )
+    live_file = (
+        STUDY_ROOT / "LIVE_QUALIFICATION.json"
+        if live_qualification_path is None
+        else live_qualification_path
+    )
+    if not audit_file.is_file() or not live_file.is_file():
+        raise ChemistrySourceError(
+            "source audit and live qualification records must exist before profile export"
+        )
+    return _qualification_checks(read_json(audit_file), read_json(live_file))
+
+
 def export_prospective_study(
     *,
     curated_dir: Path,
@@ -421,12 +472,15 @@ def export_prospective_study(
     pool_size: int = 2000,
     seed: int = 20261129,
     require_rdkit: bool = True,
+    source_audit_path: Path | None = None,
+    live_qualification_path: Path | None = None,
 ) -> dict[str, Any]:
     """Build 4 candidate pools, write Anarres profile inputs, and save frozen protocol."""
 
     assert_directory_excludes_heldout(curated_dir)
     assert_not_heldout(output_profiles_dir)
     assert_not_heldout(protocol_path)
+    qualification_records = _load_qualification_evidence(source_audit_path, live_qualification_path)
     train_tasks = read_jsonl(curated_dir / "tasks-private" / "train.jsonl")
     pools = construct_candidate_pools(train_tasks, pool_size=pool_size, seed=seed)
     output_profiles_dir.mkdir(parents=True, exist_ok=True)
@@ -442,6 +496,7 @@ def export_prospective_study(
             digest=digest,
             curated_revision=curated_revision,
             seed=seed,
+            qualification_records=qualification_records,
         )
         out_path = output_profiles_dir / f"{name}.profile-input.json"
         write_profile_input(out_path, profile, force=True)

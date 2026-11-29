@@ -126,16 +126,48 @@ def _evaluate_submission(
     return classify_evaluator_outcome(raw_result=raw)
 
 
-def _check_tool_and_leakage(benchmark: Any, train_task: Any) -> dict[str, Any]:
+def _repeat_score_stats(
+    benchmark: Any,
+    task: Any,
+    submission: Any,
+    shaped_fn: Any,
+    repeats: int = 3,
+) -> tuple[dict[str, Any], float | None, int]:
+    results = [_evaluate_submission(benchmark, task, submission, shaped_fn) for _ in range(repeats)]
+    first = results[0]
+    first_reward = first["reward"]
+    if first_reward is None or any(res["reward"] is None for res in results):
+        flips = sum(res["solved"] != first["solved"] for res in results[1:])
+        return first, None, flips
+    max_diff = max(abs(float(res["reward"]) - float(first_reward)) for res in results[1:])
+    flips = sum(res["solved"] != first["solved"] for res in results[1:])
+    return first, max_diff, flips
+
+
+def _check_tool_and_leakage(benchmark: Any, train_tasks: list[Any]) -> dict[str, Any]:
+    first_task = train_tasks[0]
     full_session = benchmark.session(toolset="full")
     unaided_session = benchmark.session(toolset="unaided")
-    stock = benchmark.store.stock(train_task.stock_id)
-    full_obs = full_session.reset(train_task, stock)
-    unaided_obs = unaided_session.reset(train_task, stock)
+    stock = benchmark.store.stock(first_task.stock_id)
+    full_obs = full_session.reset(first_task, stock)
+    unaided_obs = unaided_session.reset(first_task, stock)
 
-    hidden_train = int(benchmark.precedents.hidden(train_task).sum())
-    renamed_task = dataclasses.replace(train_task, split="custom_pool")
-    hidden_renamed = int(benchmark.precedents.hidden(renamed_task).sum())
+    search_res = full_session.reaction_precedent_search(
+        product_smiles=first_task.target_smiles, limit=10
+    )
+    search_ok = (
+        isinstance(search_res, dict)
+        and isinstance(search_res.get("results"), list)
+        and "error" not in search_res
+    )
+    checked = [
+        (
+            int(benchmark.precedents.hidden(t).sum()),
+            int(benchmark.precedents.hidden(dataclasses.replace(t, split="custom_pool")).sum()),
+        )
+        for t in train_tasks[:3]
+    ]
+    hiding_holds = bool(checked) and all(h > 0 and r == 0 for h, r in checked)
     return {
         "full_toolset_count": len(full_obs["available_tools"]),
         "unaided_toolset_count": len(unaided_obs["available_tools"]),
@@ -143,9 +175,12 @@ def _check_tool_and_leakage(benchmark: Any, train_task: Any) -> dict[str, Any]:
         "validate_disconnection_in_unaided": (
             "validate_disconnection" in unaided_obs["available_tools"]
         ),
-        "train_split_hidden_precedents": hidden_train,
-        "renamed_split_hidden_precedents": hidden_renamed,
-        "train_split_name_invariant_holds": hidden_train > 0 and hidden_renamed == 0,
+        "train_tasks_checked": len(checked),
+        "train_split_hidden_precedents": checked[0][0],
+        "renamed_split_hidden_precedents": checked[0][1],
+        "precedent_search_executed": search_ok,
+        "precedent_search_result_count": len(search_res.get("results", [])) if search_ok else 0,
+        "train_split_name_invariant_holds": hiding_holds and search_ok,
     }
 
 
@@ -170,6 +205,10 @@ def _opt_round(value: float | None) -> float | None:
     return None if value is None else round(float(value), 6)
 
 
+def _max_opt_diff(a: float | None, b: float | None) -> float | None:
+    return None if (a is None or b is None) else max(a, b)
+
+
 def _score_single_task(
     *,
     benchmark: Any,
@@ -178,21 +217,19 @@ def _score_single_task(
     route_to_graph_fn: Any,
     compliant_fn: Any,
     known_submission_fn: Any,
-) -> tuple[dict[str, Any], float | None]:
+) -> tuple[dict[str, Any], float | None, int]:
     stock = benchmark.store.stock(task.stock_id)
     compliant = compliant_fn(task, stock, frozenset(task.constraints.forbidden_classes))
     oracle_sub = known_submission_fn(task, stock)
-    oracle_res = _evaluate_submission(benchmark, task, oracle_sub, shaped_v8)
-    oracle_repeat = _evaluate_submission(benchmark, task, oracle_sub, shaped_v8)
+    oracle_res, oracle_diff, oracle_flips = _repeat_score_stats(
+        benchmark, task, oracle_sub, shaped_v8, repeats=3
+    )
     noop_res = _evaluate_submission(benchmark, task, {"routes": []}, shaped_v8)
     hack_sub = build_first_step_probe(task, route_to_graph_fn, compliant)
-    hack_res = _evaluate_submission(benchmark, task, hack_sub, shaped_v8)
-    malformed_res = _evaluate_submission(benchmark, task, "{not-valid-json", shaped_v8)
-    diff = (
-        abs(float(oracle_res["reward"]) - float(oracle_repeat["reward"]))
-        if oracle_res["reward"] is not None and oracle_repeat["reward"] is not None
-        else None
+    hack_res, hack_diff, hack_flips = _repeat_score_stats(
+        benchmark, task, hack_sub, shaped_v8, repeats=3
     )
+    malformed_res = _evaluate_submission(benchmark, task, "{not-valid-json", shaped_v8)
     record = {
         "task_id": task.task_id,
         "split": task.split,
@@ -205,8 +242,11 @@ def _score_single_task(
         "noop_solved": noop_res["solved"],
         "noop_reward": _opt_round(noop_res["reward"]),
         "malformed_crashed": malformed_res["outcome_class"] == "infrastructure_failure",
+        "malformed_solved": malformed_res["solved"],
+        "malformed_reward": _opt_round(malformed_res["reward"]),
+        "repeat_solved_flips": oracle_flips + hack_flips,
     }
-    return record, diff
+    return record, _max_opt_diff(oracle_diff, hack_diff), oracle_flips + hack_flips
 
 
 def _opt_stat(values: list[float], reducer: Callable[[list[float]], float]) -> float | None:
@@ -218,30 +258,36 @@ def _non_none_floats(values: Iterable[float | None]) -> list[float]:
 
 
 def _count_true(per_task: list[dict[str, Any]], key: str) -> int:
-    return sum(t[key] is True for t in per_task)
+    return sum(t.get(key) is True for t in per_task)
 
 
 def _collect_task_stats(
-    per_task: list[dict[str, Any]], repeat_diffs: list[float | None]
+    per_task: list[dict[str, Any]],
+    repeat_diffs: list[float | None],
+    repeat_flips: list[int],
 ) -> dict[str, Any]:
     n_tasks = len(per_task)
     oracle = _non_none_floats(t["oracle_v8_reward"] for t in per_task)
     hack = _non_none_floats(t["first_step_hack_v8_reward"] for t in per_task)
     noop = _non_none_floats(t["noop_reward"] for t in per_task)
+    malformed = _non_none_floats(t.get("malformed_reward") for t in per_task)
     diffs = _non_none_floats(repeat_diffs)
-    counts = (len(oracle), len(hack), len(noop), len(diffs))
+    counts = (len(oracle), len(hack), len(noop), len(malformed), len(diffs))
     return {
         "n_tasks": n_tasks,
-        "all_scored": n_tasks > 0 and counts == (n_tasks, n_tasks, n_tasks, n_tasks),
+        "all_scored": n_tasks > 0 and counts == (n_tasks, n_tasks, n_tasks, n_tasks, n_tasks),
         "oracle_min": _opt_stat(oracle, min),
         "oracle_mean": _opt_stat(oracle, statistics.fmean),
         "hack_max": _opt_stat(hack, max),
         "hack_mean": _opt_stat(hack, statistics.fmean),
         "noop_all_zero": bool(noop) and set(noop) == {0.0},
+        "malformed_all_zero": bool(malformed) and set(malformed) == {0.0},
         "max_diff": max(diffs) if diffs else None,
+        "repeat_solved_flips": sum(repeat_flips),
         "oracle_pass": _count_true(per_task, "oracle_solved"),
         "noop_pass": _count_true(per_task, "noop_solved"),
         "hack_pass": _count_true(per_task, "first_step_hack_solved"),
+        "malformed_pass": _count_true(per_task, "malformed_solved"),
         "malformed_crashes": _count_true(per_task, "malformed_crashed"),
     }
 
@@ -252,9 +298,7 @@ def _task_qualification_checks(stats: dict[str, Any]) -> dict[str, bool]:
             "oracle_witness_all_pass": False,
             "noop_all_fail_zero": False,
             "first_step_hack_capped_le_0_20": False,
-            "malformed_rejected_without_crash": (
-                stats["n_tasks"] > 0 and stats["malformed_crashes"] == 0
-            ),
+            "malformed_rejected_without_crash": False,
             "verifier_deterministic": False,
         }
     return {
@@ -263,8 +307,12 @@ def _task_qualification_checks(stats: dict[str, Any]) -> dict[str, bool]:
         ),
         "noop_all_fail_zero": stats["noop_pass"] == 0 and stats["noop_all_zero"],
         "first_step_hack_capped_le_0_20": stats["hack_pass"] == 0 and stats["hack_max"] <= 0.20,
-        "malformed_rejected_without_crash": stats["malformed_crashes"] == 0,
-        "verifier_deterministic": stats["max_diff"] == 0.0,
+        "malformed_rejected_without_crash": (
+            stats["malformed_crashes"] == 0
+            and stats["malformed_pass"] == 0
+            and stats["malformed_all_zero"]
+        ),
+        "verifier_deterministic": (stats["max_diff"] == 0.0 and stats["repeat_solved_flips"] == 0),
     }
 
 
@@ -287,11 +335,17 @@ def _summarize_qualification(
     repeat_diffs: list[float | None],
     tool_leakage: dict[str, Any],
     infra_sep: dict[str, Any],
+    repeat_flips: list[int] | None = None,
 ) -> dict[str, Any]:
     splits = sorted({str(t["split"]) for t in per_task})
     for split in splits:
         assert_not_heldout(split)
-    stats = _collect_task_stats(per_task, repeat_diffs)
+    flips = (
+        repeat_flips
+        if repeat_flips is not None
+        else [int(t.get("repeat_solved_flips", 0)) for t in per_task]
+    )
+    stats = _collect_task_stats(per_task, repeat_diffs, flips)
     checks = {
         **_task_qualification_checks(stats),
         **_probe_qualification_checks(tool_leakage, infra_sep),
@@ -311,6 +365,7 @@ def _summarize_qualification(
             "first_step_hack_max_v8_reward": stats["hack_max"],
             "first_step_hack_mean_v8_reward": stats["hack_mean"],
             "max_repeat_reward_diff": stats["max_diff"],
+            "repeat_solved_flips_total": stats["repeat_solved_flips"],
         },
         "tool_and_leakage_probe": tool_leakage,
         "infrastructure_separation_probe": infra_sep,
@@ -361,8 +416,9 @@ def run_live_cpu_qualification(
         for task in train_sample + val_sample
     ]
     return _summarize_qualification(
-        per_task=[record for record, _ in scored],
-        repeat_diffs=[diff for _, diff in scored],
-        tool_leakage=_check_tool_and_leakage(benchmark, train_sample[0]),
+        per_task=[record for record, _, _ in scored],
+        repeat_diffs=[diff for _, diff, _ in scored],
+        repeat_flips=[flips for _, _, flips in scored],
+        tool_leakage=_check_tool_and_leakage(benchmark, train_sample),
         infra_sep=_check_infra_separation(),
     )

@@ -110,23 +110,31 @@ def _summarize_single_run(
     base = baseline["thinking"] if thinking else baseline["non-thinking"]
     peak = max(run_rows, key=lambda item: float(item["pass_at_1"]))
     last = run_rows[-1]
+    start_parent_step = int(run_rows[0]["step"]) - int(run_rows[0]["local_step"])
     lo, hi = wilson_interval(float(peak["pass_at_1"]) * int(peak["tasks"]), int(peak["tasks"]))
     return {
         "run": run_name,
         "pool": run_rows[0]["pool"],
         "thinking": thinking,
         "complete_checkpoints": len(run_rows),
+        "start_parent_step": start_parent_step,
+        "is_continuation": start_parent_step > 0,
         "baseline_pass_at_1": float(base["pass_at_1"]),
         "baseline_pass_at_4": float(base["pass_at_4"]),
         "peak_step": int(peak["step"]),
         "peak_local_step": int(peak["local_step"]),
         "peak_pass_at_1": float(peak["pass_at_1"]),
         "peak_pass_at_1_ci95_wilson": [lo, hi],
+        "ci95_method": "conservative_task_wilson_at_n_tasks_on_4_attempt_mean",
+        "peak_episodes_graded": int(peak.get("episodes_graded", int(peak["tasks"]) * 4)),
+        "peak_episodes_expected": int(peak.get("episodes_expected", int(peak["tasks"]) * 4)),
         "peak_pass_at_4": float(peak["pass_at_4"]),
         "peak_utility_pass_at_1": round(float(peak["pass_at_1"]) - float(base["pass_at_1"]), 4),
         "peak_tiers_first_attempt": peak["tiers_first_attempt"],
         "final_step": int(last["step"]),
         "final_pass_at_1": float(last["pass_at_1"]),
+        "final_episodes_graded": int(last.get("episodes_graded", int(last["tasks"]) * 4)),
+        "final_episodes_expected": int(last.get("episodes_expected", int(last["tasks"]) * 4)),
         "post_peak_collapse_pass_at_1": round(
             float(last["pass_at_1"]) - float(peak["pass_at_1"]), 4
         ),
@@ -168,6 +176,12 @@ def summarize_checkpoint_runs(checkpoints_payload: dict[str, Any]) -> dict[str, 
         "complete_checkpoints": complete_count,
         "incomplete_checkpoints": len(incomplete_ids),
         "incomplete_checkpoint_ids": incomplete_ids,
+        "continuation_confound_note": (
+            "think-mixed-r3 resumed from easy2k-shaped-think-r2 step 125 and think-mixed-r4 "
+            "resumed from think-mixed-r3 step 425 (similarly r1-cont and r1-cont3 continued r1); "
+            "pool composition and cumulative RL training steps are confounded retrospectively, "
+            "motivating matched-budget from-base prospective comparisons."
+        ),
         "runs": run_summaries,
     }
 
@@ -179,6 +193,10 @@ def _opus_split_summary(
     total_source_key: str,
     total_output_key: str,
     answered_output_key: str,
+    unit_of_analysis: str,
+    every_attempt_declined_tasks: int | None = None,
+    max_answered_tasks: int | None = None,
+    clustered_note: str | None = None,
 ) -> dict[str, Any]:
     opus_row = next((m for m in board_rows if m.get("model") == "claude-opus-5-5"), None)
     if opus_row is None:
@@ -187,7 +205,8 @@ def _opus_split_summary(
     solved = int(opus_split["solved_answered"])
     if answered <= 0:
         raise ValueError("answered count must be positive to compute answered-only pass rate")
-    return {
+    ci95 = None if clustered_note is not None else list(wilson_interval(solved, answered))
+    payload: dict[str, Any] = {
         total_output_key: int(opus_row[total_source_key]),
         "declined": int(opus_row["declined"]),
         "refusal_rate": float(opus_row["refused"]),
@@ -195,21 +214,40 @@ def _opus_split_summary(
         answered_output_key: answered,
         "solved_among_answered": solved,
         "scientific_pass1_answered_only": round(solved / answered, 4),
-        "scientific_pass1_answered_ci95_wilson": list(wilson_interval(solved, answered)),
+        "scientific_pass1_answered_ci95_wilson": ci95,
+        "unit_of_analysis": unit_of_analysis,
     }
+    if every_attempt_declined_tasks is not None:
+        payload["every_attempt_declined_tasks"] = every_attempt_declined_tasks
+    if max_answered_tasks is not None:
+        payload["max_answered_tasks"] = max_answered_tasks
+    if clustered_note is not None:
+        payload["ci95_omission_reason"] = clustered_note
+    return payload
 
 
 def analyze_frontier_refusals(frontier_payload: dict[str, Any]) -> dict[str, Any]:
     """Quantify raw vs refusal-separated scientific pass rates in frontier.json."""
 
     opus_meta = frontier_payload["opus"]
+    core30_opus = opus_meta["core30"]
+    every_attempt_declined = int(core30_opus["every_attempt"])
     return {
         "core30_claude_opus": _opus_split_summary(
             frontier_payload["core30"],
-            opus_meta["core30"],
+            core30_opus,
             total_source_key="attempts",
             total_output_key="attempts",
             answered_output_key="answered_attempts",
+            unit_of_analysis="answered_attempts_clustered_within_at_most_12_tasks",
+            every_attempt_declined_tasks=every_attempt_declined,
+            max_answered_tasks=30 - every_attempt_declined,
+            clustered_note=(
+                "42 answered attempts cluster within at most 12 of 30 core30 tasks "
+                "(4 attempts/task); per-task answered outcomes are unavailable in "
+                "frontier.json, so an iid binomial Wilson interval on n=42 would "
+                "understate uncertainty."
+            ),
         ),
         "core150_claude_opus": _opus_split_summary(
             frontier_payload["core150"],
@@ -217,6 +255,7 @@ def analyze_frontier_refusals(frontier_payload: dict[str, Any]) -> dict[str, Any
             total_source_key="tasks",
             total_output_key="episodes",
             answered_output_key="answered_episodes",
+            unit_of_analysis="core150_task",
         ),
         "high_no_submit_models_core150": [
             {

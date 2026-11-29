@@ -24,15 +24,19 @@
     "noop_pass_count": 0,
     "first_step_hack_max_v8_reward": 0.10876,
     "first_step_hack_mean_v8_reward": 0.040503,
-    "max_repeat_reward_diff": 0.0
+    "max_repeat_reward_diff": 0.0,
+    "repeat_solved_flips_total": 0
   },
   "tool_and_leakage_probe": {
     "full_toolset_count": 9,
     "unaided_toolset_count": 8,
     "validate_disconnection_in_full": true,
     "validate_disconnection_in_unaided": false,
+    "train_tasks_checked": 3,
     "train_split_hidden_precedents": 71,
     "renamed_split_hidden_precedents": 0,
+    "precedent_search_executed": true,
+    "precedent_search_result_count": 10,
     "train_split_name_invariant_holds": true
   },
   "infrastructure_separation_probe": {
@@ -54,7 +58,10 @@
       "first_step_hack_v8_reward": 0.0045,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_a3c2d252f2eddd24-diversity",
@@ -67,7 +74,10 @@
       "first_step_hack_v8_reward": 0.0045,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_e2aa3b1abd5e50ba-diversity",
@@ -80,7 +90,10 @@
       "first_step_hack_v8_reward": 0.02163,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_4735eeb5bd0f739f-forbidden_class",
@@ -93,7 +106,10 @@
       "first_step_hack_v8_reward": 0.057602,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_8c609feca419a3ca-forbidden_class",
@@ -106,7 +122,10 @@
       "first_step_hack_v8_reward": 0.03,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_457585b2a7aed58a-forbidden_class",
@@ -119,7 +138,10 @@
       "first_step_hack_v8_reward": 0.062774,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_1f9aefe42aad92d4-max_depth",
@@ -132,7 +154,10 @@
       "first_step_hack_v8_reward": 0.099378,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_5caba3616089e264-max_depth",
@@ -145,7 +170,10 @@
       "first_step_hack_v8_reward": 0.03,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_65bab253ae8e51ba-max_depth",
@@ -158,7 +186,10 @@
       "first_step_hack_v8_reward": 0.105106,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_afdc2a714f22cb60-restricted_stock",
@@ -171,7 +202,10 @@
       "first_step_hack_v8_reward": 0.03,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_45eb21b809c77dec-restricted_stock",
@@ -184,7 +218,10 @@
       "first_step_hack_v8_reward": 0.018,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_ae9fd4ff6a52a8d0-restricted_stock",
@@ -197,7 +234,10 @@
       "first_step_hack_v8_reward": 0.018,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_3ca0d39ddbebac04",
@@ -210,7 +250,10 @@
       "first_step_hack_v8_reward": 0.018,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_f36a1bb19d06a0f7",
@@ -223,7 +266,10 @@
       "first_step_hack_v8_reward": 0.018,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_9a6912fe5dbdb2ab",
@@ -236,7 +282,10 @@
       "first_step_hack_v8_reward": 0.03,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_a48140fd0e959c35-diversity",
@@ -249,7 +298,10 @@
       "first_step_hack_v8_reward": 0.031039,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_5d8b25a334863301-diversity",
@@ -262,7 +314,10 @@
       "first_step_hack_v8_reward": 0.025464,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_d80c2563b88a4025-forbidden_class",
@@ -275,7 +330,10 @@
       "first_step_hack_v8_reward": 0.0924,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_097d87769526284f",
@@ -288,7 +346,10 @@
       "first_step_hack_v8_reward": 0.055033,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_bf868852369c222e",
@@ -301,7 +362,10 @@
       "first_step_hack_v8_reward": 0.10876,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_f071f4788cff577a",
@@ -314,7 +378,10 @@
       "first_step_hack_v8_reward": 0.045895,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_943bb8b169355ead",
@@ -327,7 +394,10 @@
       "first_step_hack_v8_reward": 0.018,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_def801ceb3c261ec",
@@ -340,7 +410,10 @@
       "first_step_hack_v8_reward": 0.018,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     },
     {
       "task_id": "retro_d7436dba58ca93ae",
@@ -353,7 +426,10 @@
       "first_step_hack_v8_reward": 0.03,
       "noop_solved": false,
       "noop_reward": 0.0,
-      "malformed_crashed": false
+      "malformed_crashed": false,
+      "malformed_solved": false,
+      "malformed_reward": 0.0,
+      "repeat_solved_flips": 0
     }
   ]
 }

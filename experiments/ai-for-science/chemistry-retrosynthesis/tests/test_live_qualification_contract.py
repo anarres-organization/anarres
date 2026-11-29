@@ -61,6 +61,8 @@ class LiveQualificationContractTests(unittest.TestCase):
                     "noop_solved": False,
                     "noop_reward": 0.15,
                     "malformed_crashed": False,
+                    "malformed_solved": False,
+                    "malformed_reward": 0.0,
                 }
             ],
             repeat_diffs=[0.0],
@@ -73,6 +75,49 @@ class LiveQualificationContractTests(unittest.TestCase):
         )
         self.assertFalse(summary["checks"]["noop_all_fail_zero"])
         self.assertFalse(summary["all_checks_passed"])
+
+    def test_malformed_nonzero_and_repeat_solved_flip_fail_checks(self) -> None:
+        base_task = {
+            "task_id": "t1",
+            "split": "train",
+            "variant": "standard",
+            "tier": "easy",
+            "oracle_solved": True,
+            "oracle_v8_reward": 1.0,
+            "first_step_hack_solved": False,
+            "first_step_hack_v8_reward": 0.05,
+            "noop_solved": False,
+            "noop_reward": 0.0,
+            "malformed_crashed": False,
+            "malformed_solved": False,
+            "malformed_reward": 0.1,
+            "repeat_solved_flips": 0,
+        }
+        probes = {
+            "tool_leakage": {
+                "validate_disconnection_in_full": True,
+                "validate_disconnection_in_unaided": False,
+                "train_split_name_invariant_holds": True,
+            },
+            "infra_sep": {"passed": True},
+        }
+        malformed_bad = _summarize_qualification(per_task=[base_task], repeat_diffs=[0.0], **probes)
+        self.assertFalse(malformed_bad["checks"]["malformed_rejected_without_crash"])
+
+        solved_bad = _summarize_qualification(
+            per_task=[{**base_task, "malformed_solved": True, "malformed_reward": 0.0}],
+            repeat_diffs=[0.0],
+            **probes,
+        )
+        self.assertFalse(solved_bad["checks"]["malformed_rejected_without_crash"])
+
+        flip_bad = _summarize_qualification(
+            per_task=[{**base_task, "malformed_reward": 0.0, "repeat_solved_flips": 1}],
+            repeat_diffs=[0.0],
+            repeat_flips=[1],
+            **probes,
+        )
+        self.assertFalse(flip_bad["checks"]["verifier_deterministic"])
 
     def test_scientific_pass_and_zero_preserve_v8_bands(self) -> None:
         passed = classify_evaluator_outcome(

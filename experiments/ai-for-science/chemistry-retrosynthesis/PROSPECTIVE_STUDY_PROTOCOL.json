@@ -7,8 +7,15 @@
   "starting_policy": {
     "id": "Qwen/Qwen3.8-27B",
     "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "revision_source": "FineEnvs/retroenv-rollouts checkpoints.json (base_model_revision)",
     "thinking": true,
     "effort": "low"
+  },
+  "selection_methods": {
+    "retroenv-easy-only-2k": "Uniform random sample without replacement from easy standard train tasks (seed + 1).",
+    "retroenv-difficulty-balanced-2k": "Tier-stratified uniform sample of 667 easy, 667 medium, and 666 hard tasks from train (seeds +10, +11, +12).",
+    "retroenv-reaction-diverse-2k": "Round-robin selection across shuffled primary disconnection reaction-class buckets from train (seed + 20).",
+    "retroenv-constraint-enriched-2k": "All 1,200 non-standard constraint-variant train tasks plus 800 uniformly sampled standard train tasks (seed + 30)."
   },
   "trainer_contract": {
     "algorithm": "AsyncGRPO",

@@ -27,6 +27,16 @@ def main() -> int:
         type=Path,
         default=STUDY_ROOT / "PROSPECTIVE_STUDY_PROTOCOL.json",
     )
+    parser.add_argument(
+        "--source-audit",
+        type=Path,
+        default=STUDY_ROOT / "SOURCE_AUDIT.json",
+    )
+    parser.add_argument(
+        "--live-qualification",
+        type=Path,
+        default=STUDY_ROOT / "LIVE_QUALIFICATION.json",
+    )
     parser.add_argument("--pool-size", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=20261129)
     args = parser.parse_args()
@@ -38,6 +48,8 @@ def main() -> int:
         protocol_path=args.protocol_output,
         pool_size=args.pool_size,
         seed=args.seed,
+        source_audit_path=args.source_audit,
+        live_qualification_path=args.live_qualification,
     )
     print(f"Wrote {args.protocol_output} and {args.output_profiles_dir}")
     return 0

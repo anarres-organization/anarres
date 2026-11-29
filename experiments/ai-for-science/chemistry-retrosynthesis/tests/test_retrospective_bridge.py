@@ -39,16 +39,28 @@ class RetrospectiveBridgeTests(unittest.TestCase):
         self.assertEqual(ckpt["total_checkpoints"], 42)
         self.assertEqual(ckpt["complete_checkpoints"], 40)
         self.assertEqual(ckpt["incomplete_checkpoints"], 2)
+        self.assertIn("continuation_confound_note", ckpt)
 
         by_run = {row["run"]: row for row in ckpt["runs"]}
         self.assertAlmostEqual(by_run["think-mixed-r4"]["peak_pass_at_1"], 0.3383, places=4)
         self.assertLess(by_run["think-mixed-r3"]["post_peak_collapse_pass_at_1"], -0.10)
+        self.assertFalse(by_run["easy2k-shaped-think-r2"]["is_continuation"])
+        self.assertTrue(by_run["think-mixed-r3"]["is_continuation"])
+        self.assertEqual(by_run["think-mixed-r3"]["start_parent_step"], 125)
+        self.assertEqual(by_run["think-mixed-r4"]["start_parent_step"], 425)
+
+        opus_30 = bridge["frontier_refusal_separation"]["core30_claude_opus"]
+        self.assertIsNone(opus_30["scientific_pass1_answered_ci95_wilson"])
+        self.assertEqual(opus_30["every_attempt_declined_tasks"], 18)
+        self.assertEqual(opus_30["max_answered_tasks"], 12)
+        self.assertIn("ci95_omission_reason", opus_30)
 
         opus_150 = bridge["frontier_refusal_separation"]["core150_claude_opus"]
         self.assertEqual(opus_150["declined"], 112)
         self.assertEqual(opus_150["answered_episodes"], 38)
         self.assertEqual(opus_150["solved_among_answered"], 31)
         self.assertAlmostEqual(opus_150["scientific_pass1_answered_only"], 31 / 38, places=4)
+        self.assertEqual(opus_150["scientific_pass1_answered_ci95_wilson"], [0.6658, 0.9078])
 
         pools = bridge["released_training_pools"]
         self.assertEqual(pools["train-easy2k"]["pool_ids_count"], 2000)
