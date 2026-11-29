@@ -136,11 +136,10 @@ def _repeat_score_stats(
     results = [_evaluate_submission(benchmark, task, submission, shaped_fn) for _ in range(repeats)]
     first = results[0]
     first_reward = first["reward"]
+    flips = sum(res["solved"] != first["solved"] for res in results[1:])
     if first_reward is None or any(res["reward"] is None for res in results):
-        flips = sum(res["solved"] != first["solved"] for res in results[1:])
         return first, None, flips
     max_diff = max(abs(float(res["reward"]) - float(first_reward)) for res in results[1:])
-    flips = sum(res["solved"] != first["solved"] for res in results[1:])
     return first, max_diff, flips
 
 

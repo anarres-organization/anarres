@@ -327,8 +327,7 @@ def _summarize_file_checks(
     heldout_ok = (
         sealed == {"sealed_not_downloaded"} and _find_heldout_in_directory(curated_dir) is None
     )
-    regular_ok = curated_dir is not None and _all_regular_verified(file_checks)
-    return heldout_ok, regular_ok
+    return heldout_ok, _all_regular_verified(file_checks)
 
 
 def build_source_audit(
