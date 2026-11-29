@@ -1,8 +1,8 @@
 # Prospective Marin RL-mixture study
 
-**Status:** public-evidence reconstruction and prospective-design draft. No
-candidate panel, forecast, new training run, or prospective result has been
-frozen.
+**Status:** public-evidence reconstruction and prospectively frozen abstention.
+The live Mochi campaign supplies a real future-outcome boundary, but no
+candidate-ranking model has qualified.
 
 This study asks whether measurements made under a starting policy can predict
 which fixed-budget RL task mixture will improve a broad model while avoiding
@@ -330,6 +330,30 @@ starting-policy measurements. Opening the ranking gate requires source-level
 success and mixed-outcome measurements, cost and infrastructure-valid
 coverage, target affinity, and protected-capability coverage. Post-cutoff
 training reward and outcomes cannot revise the frozen artifact.
+
+Marin attempted
+[step-zero evaluations](https://github.com/marin-community/marin-logbooks/issues/91#issuecomment-7204071616)
+for three campaign mixtures before their first optimizer updates. All three
+completed 200 attempts, but only 155, 100, and 152 attempts received scores.
+Their 77.5%, 50.0%, and 76.0% coverage is below Marin's unchanged 180-of-200
+eligibility rule. Infrastructure failures and unavailable outcomes were not
+converted to failures. These evaluations therefore cannot be used as candidate
+measurements or as evidence that the starting policy failed the underlying
+tasks.
+
+The existing campaign telemetry also cannot reconstruct the missing
+source-stratified measurements after the fact. The
+[campaign audit](https://github.com/marin-community/marin-logbooks/issues/91#issuecomment-7246490961)
+shows that consumed-batch dumps omit rejected groups and the retained group
+events lack several rejection fields; a
+[separate reward audit](https://github.com/marin-community/marin-logbooks/issues/91#issuecomment-7200478229)
+reports that final dumps discard source identities. Marin's
+[forward-only telemetry repair](https://github.com/marin-community/marin/pull/12450)
+preserves those fields for future runs; it does not alter completed runs. The
+next predictor should use new source-stratified probes only after they pass a
+fixed coverage gate, keep infrastructure outcomes separate, and record
+repeated outcomes and generated-token cost by source. This is the same
+measurement-first pattern used by the strongest Anarres domain studies.
 
 Reproduce the freeze with:
 
