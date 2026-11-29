@@ -7,6 +7,7 @@ import itertools
 import json
 import os
 import re
+import stat
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
@@ -50,27 +51,39 @@ def is_heldout_identifier(label_or_path: str | Path) -> bool:
     return bool(_HELDOUT_TOKEN_RE.search(str(label_or_path).lower()))
 
 
-def _readlink_text(path: Path) -> str:
+def _symlink_target(path: Path) -> Path | None:
     try:
-        return str(path.readlink())
-    except OSError:
-        return ""
-
-
-def _resolve_text(path: Path) -> str:
+        mode = path.lstat().st_mode
+    except FileNotFoundError:
+        return None
+    except OSError as error:
+        raise ChemistrySourceError(f"cannot inspect source path: {path}") from error
+    if not stat.S_ISLNK(mode):
+        return None
     try:
-        return str(path.resolve())
-    except (OSError, RuntimeError):
-        return ""
+        target = path.readlink()
+    except OSError as error:
+        raise ChemistrySourceError(f"cannot inspect source symlink: {path}") from error
+    return target if target.is_absolute() else path.parent / target
 
 
 def _has_heldout_symlink(path: Path) -> bool:
-    symlinks = [part for part in (path, *path.parents) if part.is_symlink()]
-    if not symlinks:
-        return False
-    return is_heldout_identifier(_resolve_text(path)) or any(
-        is_heldout_identifier(_readlink_text(link)) for link in symlinks
-    )
+    try:
+        resolved = path.resolve()
+    except (OSError, RuntimeError) as error:
+        raise ChemistrySourceError(f"cannot resolve source path: {path}") from error
+    pending = [path.absolute(), resolved]
+    visited: set[Path] = set()
+    while pending:
+        candidate = pending.pop()
+        if candidate in visited:
+            continue
+        visited.add(candidate)
+        if is_heldout_identifier(candidate):
+            return True
+        targets = (_symlink_target(part) for part in (candidate, *candidate.parents))
+        pending.extend(target for target in targets if target is not None)
+    return False
 
 
 def assert_not_heldout(label_or_path: str | Path) -> None:
@@ -83,8 +96,8 @@ def assert_not_heldout(label_or_path: str | Path) -> None:
 def _claim_unvisited_dir(path: Path, visited: set[tuple[int, int]]) -> bool:
     try:
         stat = path.stat()
-    except OSError:
-        return False
+    except OSError as error:
+        raise ChemistrySourceError(f"cannot inspect source directory: {path}") from error
     key = (stat.st_dev, stat.st_ino)
     if key in visited:
         return False
@@ -95,11 +108,16 @@ def _claim_unvisited_dir(path: Path, visited: set[tuple[int, int]]) -> bool:
 def _iter_directory_entries(directory: Path) -> Iterable[Path]:
     visited: set[tuple[int, int]] = set()
     _claim_unvisited_dir(directory, visited)
-    for root_str, dirnames, filenames in os.walk(directory, followlinks=True):
+    errors: list[OSError] = []
+    for root_str, dirnames, filenames in os.walk(
+        directory, followlinks=True, onerror=errors.append
+    ):
         root = Path(root_str)
         for name in (*dirnames, *filenames):
             yield root / name
         dirnames[:] = [d for d in dirnames if _claim_unvisited_dir(root / d, visited)]
+    if errors:
+        raise ChemistrySourceError(f"cannot inspect source directory: {directory}") from errors[0]
 
 
 def _find_heldout_in_directory(directory: Path | None) -> Path | None:
@@ -206,8 +224,22 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
     ]
 
 
-def _check_single_file(curated_dir: Path, rel_path: str, expected: str) -> dict[str, Any]:
+def _checksum_target(curated_dir: Path, rel_path: str) -> Path:
+    relative = Path(rel_path)
+    if relative.is_absolute() or ".." in relative.parts:
+        raise ChemistrySourceError(f"checksum path must stay within curated directory: {rel_path}")
     target = curated_dir / rel_path
+    try:
+        contained = target.resolve().is_relative_to(curated_dir.resolve())
+    except (OSError, RuntimeError) as error:
+        raise ChemistrySourceError(f"cannot resolve checksum path: {rel_path}") from error
+    if not contained:
+        raise ChemistrySourceError(f"checksum path escapes curated directory: {rel_path}")
+    return target
+
+
+def _check_single_file(curated_dir: Path, rel_path: str, expected: str) -> dict[str, Any]:
+    target = _checksum_target(curated_dir, rel_path)
     if is_heldout_identifier(rel_path):
         present = target.exists() or target.is_symlink()
         return {
@@ -289,7 +321,7 @@ def _all_regular_verified(file_checks: dict[str, dict[str, Any]]) -> bool:
 def _summarize_file_checks(
     file_checks: dict[str, dict[str, Any]], curated_dir: Path | None
 ) -> tuple[bool, bool]:
-    if curated_dir is not None and not curated_dir.is_dir():
+    if curated_dir is None or not curated_dir.is_dir():
         return False, False
     sealed = {v["status"] for k, v in file_checks.items() if is_heldout_identifier(k)}
     heldout_ok = (

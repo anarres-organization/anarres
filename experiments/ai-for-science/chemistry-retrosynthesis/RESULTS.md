@@ -48,7 +48,8 @@ task, Wilson intervals at `n = 150` are conservative task-level bounds. In
 addition, `think-mixed-r3` continued `easy2k-shaped-think-r2` at step `125`
 and `think-mixed-r4` continued `think-mixed-r3` at step `425` (similarly
 `r1-cont` and `r1-cont3` continued `r1`), confounding pool composition with
-cumulative RL training steps:
+cumulative RL training steps. The `r4` continuation also halved the learning
+rate:
 
 | Run (`Qwen/Qwen3.8-27B`) | Pool (`N`) | Thinking | Start step | Peak step (graded) / `pass@1` [95% Wilson CI] | Peak `pass@4` | Final step / `pass@1` (collapse) |
 |---|---|---|---:|---|---:|---:|
@@ -64,12 +65,12 @@ with thinking on (`low` effort) and `pass@1 = 0.0150` / `pass@4 = 0.0470` with
 thinking off.
 
 Key retrospective findings:
-1. **Hard-tier transfer requires mixed difficulty:** At peak `easy2k-shaped-think-r2`
+1. **Higher hard-tier rates in mixed-difficulty continuations:** At peak `easy2k-shaped-think-r2`
    (step `125`), hard-tier first-attempt rate stayed at `0.02`, whereas
    `think-mixed-r3` reached `0.16` and `think-mixed-r4` reached `0.18`.
 2. **Zero-KL collapse and continuation confound:** All three multi-step
    thinking runs trained without a reference Kullback-Leibler (KL) penalty
-   (`beta = None`) regressed sharply after peaking (`-0.0861` to `-0.1433`
+   regressed sharply after peaking (`-0.0861` to `-0.1433`
    `pass@1`). Because `r3` and `r4` continued earlier runs, isolating pool
    composition requires matched-budget training from base.
 3. **Paired task-level attempt-1 test (`index.json`, `2026-11-25` re-run):**

@@ -147,6 +147,7 @@ def _validate_remote_manifest(data: dict[str, Any]) -> dict[str, str]:
     return {
         "environment_id": env_id,
         "native_format": SOURCE_FORMAT,
+        "source_uri": uri,
         "source_revision": revision,
         "source_license": license_id,
     }
@@ -183,6 +184,7 @@ def _validate_manifest_envelope(manifest_path: Path) -> dict[str, str]:
     return {
         "environment_id": loaded.environment_id,
         "native_format": loaded.native_format,
+        "source_uri": str(raw_uri).strip(),
         "source_revision": loaded.revision,
         "source_license": loaded.license,
     }
@@ -190,18 +192,24 @@ def _validate_manifest_envelope(manifest_path: Path) -> dict[str, str]:
 
 def _verify_pinned_curated_source(target_dir: Path, envelope: dict[str, str]) -> None:
     sources_path = target_dir / "SOURCES.json"
-    if (
-        not sources_path.is_file()
-        or envelope.get("environment_id") != "litefold-retroenv-curated-v1"
-    ):
-        return
+    if not sources_path.is_file():
+        raise ChemistrySourceError("source qualification requires SOURCES.json")
     artifacts = read_json(sources_path).get("artifacts", [])
     curated = next((a for a in artifacts if a.get("id") == "LiteFold/RetroEnv-Curated"), None)
     if curated is None:
-        return
-    clean_rev = envelope["source_revision"].removeprefix("hf:")
-    if clean_rev != curated.get("revision") or envelope["source_license"] != curated.get("license"):
-        raise ChemistrySourceError("manifest revision or license does not match SOURCES.json")
+        raise ChemistrySourceError("SOURCES.json omits the qualified RetroEnv-Curated source")
+    expected = {
+        "environment_id": "litefold-retroenv-curated-v1",
+        "source_uri": _require_manifest_text(curated.get("uri"), "source.uri"),
+        "source_revision": _require_manifest_text(curated.get("revision"), "source.revision"),
+        "source_license": _require_manifest_text(curated.get("license"), "source.license"),
+    }
+    actual = {key: envelope.get(key) for key in expected}
+    actual["source_revision"] = envelope["source_revision"].removeprefix("hf:")
+    if actual != expected:
+        raise ChemistrySourceError(
+            "manifest environment or source identity does not match SOURCES.json"
+        )
 
 
 def _qualify_payload(study_dir: Path, manifest_path: Path | None = None) -> dict[str, Any]:
@@ -230,14 +238,24 @@ def _qualify_payload(study_dir: Path, manifest_path: Path | None = None) -> dict
     }
 
 
+def _profile_path(directory: Path, filename: str) -> Path:
+    if not isinstance(filename, str) or Path(filename).name != filename:
+        raise ChemistrySourceError("profile_file must be a filename within its profile directory")
+    path = directory / filename
+    assert_not_heldout(path)
+    if not path.resolve().is_relative_to(directory.resolve()):
+        raise ChemistrySourceError("profile_file escapes its profile directory")
+    return path
+
+
 def _export_profiles(study_dir: Path, output_dir: Path, *, force: bool) -> dict[str, Any]:
     assert_not_heldout(output_dir)
     proto = read_json(study_dir / "PROSPECTIVE_STUDY_PROTOCOL.json")
     outputs: list[str] = []
     for name in sorted(proto["candidates"]):
         profile_name = proto["candidates"][name]["profile_file"]
-        profile = read_json(study_dir / "PROSPECTIVE_PROFILES" / profile_name)
-        dest = output_dir / profile_name
+        profile = read_json(_profile_path(study_dir / "PROSPECTIVE_PROFILES", profile_name))
+        dest = _profile_path(output_dir, profile_name)
         write_profile_input(dest, profile, force=force)
         outputs.append(str(dest))
     return {
@@ -249,7 +267,7 @@ def _export_profiles(study_dir: Path, output_dir: Path, *, force: bool) -> dict[
 
 
 def _verify_candidate_profile(study_dir: Path, name: str, candidate: dict[str, Any]) -> str:
-    profile_path = study_dir / "PROSPECTIVE_PROFILES" / candidate["profile_file"]
+    profile_path = _profile_path(study_dir / "PROSPECTIVE_PROFILES", candidate["profile_file"])
     profile = read_json(profile_path)
     attrs = profile.get("attributes", {})
     coords = {item["name"]: item["value"] for item in profile.get("coordinates", [])}

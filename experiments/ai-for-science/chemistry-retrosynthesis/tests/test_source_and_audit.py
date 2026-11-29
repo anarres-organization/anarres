@@ -3,18 +3,22 @@
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import tomllib
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from anarres_chemistry_adapter.source import (
     STUDY_ROOT,
+    ChemistrySourceError,
     SealedSplitError,
     assert_directory_excludes_heldout,
     assert_not_heldout,
     build_source_audit,
     read_json,
+    verify_non_heldout_checksums,
 )
 from jsonschema import Draft202012Validator
 
@@ -96,6 +100,67 @@ class SourceAndAuditTests(unittest.TestCase):
             with self.assertRaises(SealedSplitError):
                 assert_directory_excludes_heldout(broken_dir)
 
+    def test_heldout_guard_checks_cwd_and_intermediate_symlinks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sealed_dir = root / "heldout-synthetic"
+            sealed_dir.mkdir()
+            original_cwd = Path.cwd()
+            try:
+                os.chdir(sealed_dir)
+                with self.assertRaises(SealedSplitError):
+                    assert_not_heldout(Path("innocent.json"))
+                with self.assertRaises(SealedSplitError):
+                    assert_directory_excludes_heldout(Path("."))
+            finally:
+                os.chdir(original_cwd)
+
+            blob = root / "blob"
+            blob.write_text("synthetic fixture", encoding="utf-8")
+            sealed_link = root / "heldout.jsonl"
+            sealed_link.symlink_to(blob)
+            middle = root / "middle"
+            middle.symlink_to(sealed_link)
+            alias = root / "alias"
+            alias.symlink_to(middle)
+            with (
+                patch.object(Path, "read_text", side_effect=AssertionError("unexpected read")),
+                self.assertRaises(SealedSplitError),
+            ):
+                read_json(alias)
+
+    def test_heldout_guard_fails_closed_on_uninspectable_paths(self) -> None:
+        with (
+            patch.object(Path, "resolve", side_effect=OSError("permission denied")),
+            self.assertRaises(ChemistrySourceError),
+        ):
+            assert_not_heldout(Path("innocent.json"))
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+
+            def failed_walk(*args: object, **kwargs: object) -> tuple:
+                kwargs["onerror"](PermissionError("permission denied"))
+                return ()
+
+            with (
+                patch("anarres_chemistry_adapter.source.os.walk", side_effect=failed_walk),
+                self.assertRaises(ChemistrySourceError),
+            ):
+                assert_directory_excludes_heldout(directory)
+
+    def test_checksum_paths_cannot_escape_curated_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            curated = root / "curated"
+            curated.mkdir()
+            outside = root / "outside.json"
+            outside.write_text("{}", encoding="utf-8")
+            (curated / "alias.json").symlink_to(outside)
+            with patch.object(Path, "open", side_effect=AssertionError("unexpected open")):
+                for invalid in ("../outside.json", str(outside), "alias.json"):
+                    with self.subTest(path=invalid), self.assertRaises(ChemistrySourceError):
+                        verify_non_heldout_checksums(curated, {invalid: "0" * 64})
+
     def test_checked_in_source_audit_confirms_heldout_sealed(self) -> None:
         audit = read_json(STUDY_ROOT / "SOURCE_AUDIT.json")
         self.assertTrue(audit["heldout_sealed_verified"])
@@ -119,7 +184,7 @@ class SourceAndAuditTests(unittest.TestCase):
             curated_checksums={"sha256": {"tasks-public/heldout.jsonl": "a" * 64}},
             curated_dir=None,
         )
-        self.assertTrue(audit["heldout_sealed_verified"])
+        self.assertFalse(audit["heldout_sealed_verified"])
         self.assertEqual(audit["sources_count"], len(sources["artifacts"]))
 
 

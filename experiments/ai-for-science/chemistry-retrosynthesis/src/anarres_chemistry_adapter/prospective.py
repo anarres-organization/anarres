@@ -32,6 +32,7 @@ from .source import (
     read_jsonl,
     reject_mutable_revision,
     round_robin_select,
+    sha256_file,
     task_difficulty_tier,
     write_json,
 )
@@ -402,6 +403,7 @@ def _protocol_payload(
     pool_size: int,
     candidate_summaries: dict[str, Any],
     profile_files: dict[str, str],
+    train_variant_count: int = 1200,
 ) -> dict[str, Any]:
     return {
         "schema_version": "anarres.chemistry.prospective-protocol.v1",
@@ -416,7 +418,7 @@ def _protocol_payload(
             "thinking": True,
             "effort": "low",
         },
-        "selection_methods": SELECTION_METHODS,
+        "selection_methods": _selection_methods(candidate_summaries, train_variant_count),
         "trainer_contract": {
             "algorithm": "AsyncGRPO",
             "reward": "v8-FINAL (solve >= 0.70, failure <= 0.20)",
@@ -445,8 +447,71 @@ def _protocol_payload(
     }
 
 
+def _selection_methods(candidates: dict[str, Any], train_variant_count: int) -> dict[str, str]:
+    methods = dict(SELECTION_METHODS)
+    tiers = candidates["retroenv-difficulty-balanced-2k"]["tiers"]
+    methods["retroenv-difficulty-balanced-2k"] = (
+        f"Tier-stratified uniform sample of {tiers.get('easy', 0)} easy, "
+        f"{tiers.get('medium', 0)} medium, and {tiers.get('hard', 0)} hard tasks from "
+        "train (seeds +10, +11, +12)."
+    )
+    candidate = candidates["retroenv-constraint-enriched-2k"]
+    standard = candidate["variants"].get("standard", 0)
+    constrained = candidate["task_count"] - standard
+    if constrained < train_variant_count:
+        methods["retroenv-constraint-enriched-2k"] = (
+            f"Uniform random sample of {constrained:,} non-standard constraint-variant "
+            "train tasks (seed + 30)."
+        )
+    else:
+        methods["retroenv-constraint-enriched-2k"] = (
+            f"All {constrained:,} non-standard constraint-variant train tasks plus "
+            f"{standard} uniformly sampled standard train tasks (seed + 30)."
+        )
+    return methods
+
+
+def _check_export_destinations(output_profiles_dir: Path, protocol_path: Path) -> None:
+    paths = [protocol_path] + [
+        output_profiles_dir / f"{name}.profile-input.json" for name in SELECTION_METHODS
+    ]
+    for path in paths:
+        assert_not_heldout(path)
+        if path.exists() or path.is_symlink():
+            raise ChemistrySourceError(
+                f"refusing to overwrite frozen study output: {path}; use a new destination"
+            )
+
+
+def _source_evidence_matches(
+    audit: dict[str, Any], audit_file: Path, curated_dir: Path, curated_revision: str
+) -> bool:
+    sources_file = audit_file.parent / "SOURCES.json"
+    if not sources_file.is_file():
+        return False
+    artifacts = read_json(sources_file).get("artifacts", [])
+    curated = next((a for a in artifacts if a.get("id") == "LiteFold/RetroEnv-Curated"), {})
+    record = audit.get("file_checks", {}).get("tasks-private/train.jsonl", {})
+    digest = sha256_file(curated_dir / "tasks-private" / "train.jsonl")
+    return all(
+        (
+            curated.get("uri") == CURATED_DATASET_URI,
+            curated.get("license") == CURATED_LICENSE,
+            curated.get("revision") == curated_revision.strip().removeprefix("hf:"),
+            record.get("status") == "verified",
+            record.get("verified_match") is True,
+            record.get("expected_sha256") == digest,
+            record.get("observed_sha256") == digest,
+        )
+    )
+
+
 def _load_qualification_evidence(
-    source_audit_path: Path | None, live_qualification_path: Path | None
+    source_audit_path: Path | None,
+    live_qualification_path: Path | None,
+    *,
+    curated_dir: Path,
+    curated_revision: str,
 ) -> list[dict[str, str]]:
     audit_file = (
         STUDY_ROOT / "SOURCE_AUDIT.json" if source_audit_path is None else source_audit_path
@@ -460,7 +525,17 @@ def _load_qualification_evidence(
         raise ChemistrySourceError(
             "source audit and live qualification records must exist before profile export"
         )
-    return _qualification_checks(read_json(audit_file), read_json(live_file))
+    audit = read_json(audit_file)
+    checks = _qualification_checks(audit, read_json(live_file))
+    if _source_evidence_matches(audit, audit_file, curated_dir, curated_revision):
+        return checks
+    for check in checks:
+        if check["check_id"] in ("source-qualified", "verifier-live-qualified"):
+            check["status"] = "fail"
+            check["summary"] = (
+                "Current training source does not match the audit's pinned identity and checksum."
+            )
+    return checks
 
 
 def export_prospective_study(
@@ -478,9 +553,13 @@ def export_prospective_study(
     """Build 4 candidate pools, write Anarres profile inputs, and save frozen protocol."""
 
     assert_directory_excludes_heldout(curated_dir)
-    assert_not_heldout(output_profiles_dir)
-    assert_not_heldout(protocol_path)
-    qualification_records = _load_qualification_evidence(source_audit_path, live_qualification_path)
+    _check_export_destinations(output_profiles_dir, protocol_path)
+    qualification_records = _load_qualification_evidence(
+        source_audit_path,
+        live_qualification_path,
+        curated_dir=curated_dir,
+        curated_revision=curated_revision,
+    )
     train_tasks = read_jsonl(curated_dir / "tasks-private" / "train.jsonl")
     pools = construct_candidate_pools(train_tasks, pool_size=pool_size, seed=seed)
     output_profiles_dir.mkdir(parents=True, exist_ok=True)
@@ -499,7 +578,7 @@ def export_prospective_study(
             qualification_records=qualification_records,
         )
         out_path = output_profiles_dir / f"{name}.profile-input.json"
-        write_profile_input(out_path, profile, force=True)
+        write_profile_input(out_path, profile, force=False)
         profile_files[name] = out_path.name
         tiers, variants = count_tiers_and_variants(tasks)
         candidate_summaries[name] = {
@@ -515,6 +594,7 @@ def export_prospective_study(
         pool_size=pool_size,
         candidate_summaries=candidate_summaries,
         profile_files=profile_files,
+        train_variant_count=sum(r.get("variant", "standard") != "standard" for r in train_tasks),
     )
     write_json(protocol_path, protocol)
     return protocol

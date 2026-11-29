@@ -217,6 +217,38 @@ class AdapterAndProfilesTests(unittest.TestCase):
             self.assertEqual(qualified["status"], "qualified")
             self.assertFalse(qualified["heldout_accessed"])
 
+    def test_qualification_binds_complete_source_identity_and_requires_pin(self) -> None:
+        raw_toml = (STUDY_ROOT / "anarres.toml").read_text(encoding="utf-8")
+        changes = (
+            ("litefold-retroenv-curated-v1", "unrelated-environment"),
+            (
+                "https://huggingface.co/datasets/LiteFold/RetroEnv-Curated",
+                "https://example.invalid/data",
+            ),
+            ("59e54ce336297dca637e0d69b6b71eddd1c6c820", "0" * 40),
+            ("CC-BY-4.0", "CC0-1.0"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            study_dir = Path(tmp)
+            manifest = study_dir / "anarres.toml"
+            for name in ("SOURCES.json", "SOURCE_AUDIT.json", "LIVE_QUALIFICATION.json"):
+                (study_dir / name).write_text((STUDY_ROOT / name).read_text(), encoding="utf-8")
+            for original, replacement in changes:
+                with self.subTest(changed=original):
+                    manifest.write_text(raw_toml.replace(original, replacement), encoding="utf-8")
+                    with contextlib.redirect_stderr(io.StringIO()):
+                        self.assertEqual(main(["qualify-source", "--manifest", str(manifest)]), 1)
+            manifest.write_text(raw_toml, encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["qualify-source", "--manifest", str(manifest)]), 0)
+            sources_path = study_dir / "SOURCES.json"
+            sources_path.write_text(json.dumps({"artifacts": []}), encoding="utf-8")
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main(["qualify-source", "--manifest", str(manifest)]), 1)
+            sources_path.unlink()
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main(["qualify-source", "--manifest", str(manifest)]), 1)
+
     def test_cli_status_verify_and_qualify_guards(self) -> None:
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
