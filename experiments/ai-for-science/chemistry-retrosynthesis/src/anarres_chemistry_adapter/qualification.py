@@ -5,7 +5,7 @@ from __future__ import annotations
 import dataclasses
 import math
 import statistics
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +37,21 @@ def _finite_float(value: Any) -> float | None:
     return number if math.isfinite(number) else None
 
 
+def _parse_score_payload(raw_result: dict[str, Any] | None) -> tuple[bool, float, float] | str:
+    if not isinstance(raw_result, dict) or not isinstance(raw_result.get("score"), dict):
+        return "evaluator returned no score payload"
+    score = raw_result["score"]
+    reward_key = "shaped_reward" if "shaped_reward" in score else "reward"
+    reward = _finite_float(score.get(reward_key))
+    raw_reward = _finite_float(score.get("reward", 0.0))
+    if reward is None or raw_reward is None:
+        return "evaluator returned non-finite or invalid reward"
+    valid = score.get("valid")
+    if not isinstance(valid, bool):
+        return "evaluator score payload omitted boolean valid flag"
+    return valid, reward, raw_reward
+
+
 def classify_evaluator_outcome(
     *,
     raw_result: dict[str, Any] | None = None,
@@ -52,19 +67,10 @@ def classify_evaluator_outcome(
             "error_type": type(error).__name__,
             "error_message": str(error)[:240],
         }
-    if not isinstance(raw_result, dict) or not isinstance(raw_result.get("score"), dict):
-        return _missing_score_failure("evaluator returned no score payload")
-    score = raw_result["score"]
-    reward_key = "shaped_reward" if "shaped_reward" in score else "reward"
-    if score.get(reward_key) is None:
-        return _missing_score_failure("evaluator score payload omitted reward")
-    reward = _finite_float(score[reward_key])
-    raw_reward = _finite_float(score.get("reward", 0.0))
-    if reward is None or raw_reward is None:
-        return _missing_score_failure("evaluator returned non-finite or invalid reward")
-    valid = score.get("valid")
-    if not isinstance(valid, bool):
-        return _missing_score_failure("evaluator score payload omitted boolean valid flag")
+    parsed = _parse_score_payload(raw_result)
+    if isinstance(parsed, str):
+        return _missing_score_failure(parsed)
+    valid, reward, raw_reward = parsed
     return {
         "outcome_class": "scientific_pass" if valid else "scientific_zero",
         "solved": valid,
@@ -108,9 +114,13 @@ def _evaluate_submission(
         stock = benchmark.store.stock(task.stock_id)
         session.reset(task, stock)
         raw = session.emit_routes(submission)
-        if shaped_fn is not None and isinstance(raw, dict) and isinstance(raw.get("score"), dict):
-            passed = bool(raw["score"].get("valid"))
-            raw["score"].update(shaped_fn(task, submission, benchmark.library, stock, passed))
+        score = raw.get("score") if isinstance(raw, dict) else None
+        if (
+            shaped_fn is not None
+            and isinstance(score, dict)
+            and isinstance(score.get("valid"), bool)
+        ):
+            score.update(shaped_fn(task, submission, benchmark.library, stock, score["valid"]))
     except Exception as error:
         return classify_evaluator_outcome(error=error)
     return classify_evaluator_outcome(raw_result=raw)
@@ -203,12 +213,8 @@ def _opt_stat(values: list[float], reducer: Callable[[list[float]], float]) -> f
     return round(reducer(values), 6) if values else None
 
 
-def _non_none_floats(values: list[float | None]) -> list[float]:
+def _non_none_floats(values: Iterable[float | None]) -> list[float]:
     return [float(val) for val in values if val is not None]
-
-
-def _field_floats(per_task: list[dict[str, Any]], key: str) -> list[float]:
-    return _non_none_floats([t[key] for t in per_task])
 
 
 def _count_true(per_task: list[dict[str, Any]], key: str) -> int:
@@ -219,17 +225,18 @@ def _collect_task_stats(
     per_task: list[dict[str, Any]], repeat_diffs: list[float | None]
 ) -> dict[str, Any]:
     n_tasks = len(per_task)
-    oracle = _field_floats(per_task, "oracle_v8_reward")
-    hack = _field_floats(per_task, "first_step_hack_v8_reward")
-    noop = _field_floats(per_task, "noop_reward")
+    oracle = _non_none_floats(t["oracle_v8_reward"] for t in per_task)
+    hack = _non_none_floats(t["first_step_hack_v8_reward"] for t in per_task)
+    noop = _non_none_floats(t["noop_reward"] for t in per_task)
     diffs = _non_none_floats(repeat_diffs)
     counts = (len(oracle), len(hack), len(noop), len(diffs))
-    all_scored = n_tasks > 0 and counts == (n_tasks, n_tasks, n_tasks, n_tasks)
     return {
         "n_tasks": n_tasks,
-        "all_scored": all_scored,
-        "oracle_rewards": oracle,
-        "hack_rewards": hack,
+        "all_scored": n_tasks > 0 and counts == (n_tasks, n_tasks, n_tasks, n_tasks),
+        "oracle_min": _opt_stat(oracle, min),
+        "oracle_mean": _opt_stat(oracle, statistics.fmean),
+        "hack_max": _opt_stat(hack, max),
+        "hack_mean": _opt_stat(hack, statistics.fmean),
         "noop_all_zero": bool(noop) and set(noop) == {0.0},
         "max_diff": max(diffs) if diffs else None,
         "oracle_pass": _count_true(per_task, "oracle_solved"),
@@ -239,21 +246,32 @@ def _collect_task_stats(
     }
 
 
-def _evaluate_qualification_checks(
-    stats: dict[str, Any],
-    tool_leakage: dict[str, Any],
-    infra_sep: dict[str, Any],
-) -> dict[str, bool]:
-    scored = bool(stats["all_scored"])
-    oracle_ok = scored and stats["oracle_pass"] == stats["n_tasks"]
-    hack_ok = scored and stats["hack_pass"] == 0
+def _task_qualification_checks(stats: dict[str, Any]) -> dict[str, bool]:
+    if not stats["all_scored"]:
+        return {
+            "oracle_witness_all_pass": False,
+            "noop_all_fail_zero": False,
+            "first_step_hack_capped_le_0_20": False,
+            "malformed_rejected_without_crash": (
+                stats["n_tasks"] > 0 and stats["malformed_crashes"] == 0
+            ),
+            "verifier_deterministic": False,
+        }
     return {
-        "oracle_witness_all_pass": oracle_ok and min(stats["oracle_rewards"]) >= 0.70,
-        "noop_all_fail_zero": scored and stats["noop_pass"] == 0 and stats["noop_all_zero"],
-        "first_step_hack_capped_le_0_20": hack_ok and max(stats["hack_rewards"]) <= 0.20,
-        "malformed_rejected_without_crash": stats["n_tasks"] > 0
-        and stats["malformed_crashes"] == 0,
-        "verifier_deterministic": scored and stats["max_diff"] == 0.0,
+        "oracle_witness_all_pass": (
+            stats["oracle_pass"] == stats["n_tasks"] and stats["oracle_min"] >= 0.70
+        ),
+        "noop_all_fail_zero": stats["noop_pass"] == 0 and stats["noop_all_zero"],
+        "first_step_hack_capped_le_0_20": stats["hack_pass"] == 0 and stats["hack_max"] <= 0.20,
+        "malformed_rejected_without_crash": stats["malformed_crashes"] == 0,
+        "verifier_deterministic": stats["max_diff"] == 0.0,
+    }
+
+
+def _probe_qualification_checks(
+    tool_leakage: dict[str, Any], infra_sep: dict[str, Any]
+) -> dict[str, bool]:
+    return {
         "toolset_unaided_toggle": (
             bool(tool_leakage["validate_disconnection_in_full"])
             and not bool(tool_leakage["validate_disconnection_in_unaided"])
@@ -274,9 +292,10 @@ def _summarize_qualification(
     for split in splits:
         assert_not_heldout(split)
     stats = _collect_task_stats(per_task, repeat_diffs)
-    checks = _evaluate_qualification_checks(stats, tool_leakage, infra_sep)
-    oracle = stats["oracle_rewards"]
-    hack = stats["hack_rewards"]
+    checks = {
+        **_task_qualification_checks(stats),
+        **_probe_qualification_checks(tool_leakage, infra_sep),
+    }
     return {
         "schema_version": "anarres.chemistry.live-qualification.v1",
         "splits_inspected": splits,
@@ -286,11 +305,11 @@ def _summarize_qualification(
         "checks": checks,
         "summary": {
             "oracle_pass_count": stats["oracle_pass"],
-            "oracle_min_v8_reward": _opt_stat(oracle, min),
-            "oracle_mean_v8_reward": _opt_stat(oracle, statistics.fmean),
+            "oracle_min_v8_reward": stats["oracle_min"],
+            "oracle_mean_v8_reward": stats["oracle_mean"],
             "noop_pass_count": stats["noop_pass"],
-            "first_step_hack_max_v8_reward": _opt_stat(hack, max),
-            "first_step_hack_mean_v8_reward": _opt_stat(hack, statistics.fmean),
+            "first_step_hack_max_v8_reward": stats["hack_max"],
+            "first_step_hack_mean_v8_reward": stats["hack_mean"],
             "max_repeat_reward_diff": stats["max_diff"],
         },
         "tool_and_leakage_probe": tool_leakage,
@@ -312,6 +331,7 @@ def run_live_cpu_qualification(
     if sample_size < 2:
         raise ValueError("sample_size must be at least 2")
     assert_directory_excludes_heldout(benchmark_dir)
+    assert_not_heldout(fineenvs_repo_dir)
 
     retroenv_src = str(fineenvs_repo_dir / "09-retroenv")
     if retroenv_src not in sys.path:

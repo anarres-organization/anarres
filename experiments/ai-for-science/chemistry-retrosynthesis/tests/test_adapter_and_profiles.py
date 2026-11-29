@@ -5,18 +5,27 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
+from anarres_chemistry_adapter import cli as cli_mod
 from anarres_chemistry_adapter.cli import adapter_descriptor, main
 from anarres_chemistry_adapter.prospective import (
     _fallback_heavy_atoms,
     compute_pool_coordinates,
     construct_candidate_pools,
+    export_prospective_study,
 )
-from anarres_chemistry_adapter.source import STUDY_ROOT, SealedSplitError, read_json
+from anarres_chemistry_adapter.source import (
+    STUDY_ROOT,
+    ChemistrySourceError,
+    SealedSplitError,
+    read_json,
+)
 from jsonschema import Draft202012Validator
 
 REPO_ROOT = STUDY_ROOT.parents[2]
@@ -105,6 +114,26 @@ class AdapterAndProfilesTests(unittest.TestCase):
         with self.assertRaises(SealedSplitError):
             construct_candidate_pools(leaked, pool_size=15, seed=123)
 
+        non_train = [*synthetic, {**synthetic[0], "task_id": "t_val", "split": "validation"}]
+        with self.assertRaises(ValueError):
+            construct_candidate_pools(non_train, pool_size=15, seed=123)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            curated = Path(tmp) / "curated"
+            (curated / "tasks-private").mkdir(parents=True)
+            (curated / "tasks-private/train.jsonl").write_text(
+                "\n".join(json.dumps(r) for r in synthetic) + "\n", encoding="utf-8"
+            )
+            with self.assertRaises(ChemistrySourceError):
+                export_prospective_study(
+                    curated_dir=curated,
+                    curated_revision="hf:latest",
+                    output_profiles_dir=Path(tmp) / "profiles",
+                    protocol_path=Path(tmp) / "protocol.json",
+                    pool_size=15,
+                    require_rdkit=False,
+                )
+
     def test_cli_status_verify_and_qualify_guards(self) -> None:
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -183,6 +212,35 @@ class AdapterAndProfilesTests(unittest.TestCase):
                     main(["qualify-source", "--manifest", str(good_manifest)]),
                     1,
                 )
+
+            tampered_dir = tmp_dir / "tampered"
+            tampered_dir.mkdir()
+            (tampered_dir / "anarres.toml").write_text(
+                raw_toml.replace("59e54ce336297dca637e0d69b6b71eddd1c6c820", "0" * 40),
+                encoding="utf-8",
+            )
+            for fname in ("SOURCES.json", "SOURCE_AUDIT.json", "LIVE_QUALIFICATION.json"):
+                (tampered_dir / fname).write_text(
+                    (STUDY_ROOT / fname).read_text(encoding="utf-8"), encoding="utf-8"
+                )
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(
+                    main(["qualify-source", "--manifest", str(tampered_dir / "anarres.toml")]),
+                    1,
+                )
+
+            fake_installed_root = tmp_dir / "site_packages_parent"
+            fake_installed_root.mkdir()
+            old_cwd = Path.cwd()
+            try:
+                os.chdir(REPO_ROOT)
+                with (
+                    mock.patch.object(cli_mod, "STUDY_ROOT", fake_installed_root),
+                    contextlib.redirect_stdout(io.StringIO()),
+                ):
+                    self.assertEqual(main(["status"]), 0)
+            finally:
+                os.chdir(old_cwd)
 
 
 if __name__ == "__main__":

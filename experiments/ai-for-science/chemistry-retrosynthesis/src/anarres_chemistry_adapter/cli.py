@@ -23,11 +23,12 @@ from .source import (
     assert_directory_excludes_heldout,
     assert_not_heldout,
     read_json,
+    reject_mutable_revision,
     sha256_file,
 )
 
 DESCRIPTOR_FLAG = "--anarres-adapter-descriptor"
-MUTABLE_REVISIONS = frozenset({"latest", "main", "master", "head"})
+SUBPROJECT_REL = Path("experiments/ai-for-science/chemistry-retrosynthesis")
 EXPECTED_MANIFEST_KEYS = frozenset(
     {
         "schema_version",
@@ -64,11 +65,25 @@ def adapter_descriptor() -> dict[str, Any]:
     }
 
 
+def _discover_study_root() -> Path:
+    if (STUDY_ROOT / "SOURCE_AUDIT.json").is_file():
+        return STUDY_ROOT
+    cwd = Path.cwd()
+    assert_not_heldout(cwd)
+    resolved_cwd = cwd.resolve()
+    candidates = (
+        c for base in (resolved_cwd, *resolved_cwd.parents) for c in (base / SUBPROJECT_REL, base)
+    )
+    return next((c for c in candidates if (c / "SOURCE_AUDIT.json").is_file()), STUDY_ROOT)
+
+
 def _study_root(explicit: Path | None = None) -> Path:
     if explicit is None:
-        return STUDY_ROOT
+        return _discover_study_root()
+    assert_not_heldout(explicit)
     resolved = explicit.resolve()
-    candidate = resolved / "experiments/ai-for-science/chemistry-retrosynthesis"
+    assert_not_heldout(resolved)
+    candidate = resolved / SUBPROJECT_REL
     return candidate if candidate.is_dir() else resolved
 
 
@@ -107,12 +122,6 @@ def _require_manifest_text(value: Any, field: str) -> str:
     return value.strip()
 
 
-def _reject_mutable_revision(revision: str) -> None:
-    token = revision.rpartition(":")[2].lower() if ":" in revision else revision.lower()
-    if not token or token in MUTABLE_REVISIONS:
-        raise ChemistrySourceError(f"mutable or empty source revision is not permitted: {revision}")
-
-
 def _validate_remote_manifest(data: dict[str, Any]) -> dict[str, str]:
     source = data.get("source")
     if set(data) != EXPECTED_MANIFEST_KEYS or not isinstance(source, dict):
@@ -134,7 +143,7 @@ def _validate_remote_manifest(data: dict[str, Any]) -> dict[str, str]:
     revision = _require_manifest_text(source["revision"], "source.revision")
     license_id = _require_manifest_text(source["license"], "source.license")
     assert_not_heldout(uri)
-    _reject_mutable_revision(revision)
+    reject_mutable_revision(revision)
     return {
         "environment_id": env_id,
         "native_format": SOURCE_FORMAT,
@@ -143,15 +152,20 @@ def _validate_remote_manifest(data: dict[str, Any]) -> dict[str, str]:
     }
 
 
-def _validate_manifest_envelope(manifest_path: Path) -> dict[str, str]:
+def _read_manifest_toml(manifest_path: Path) -> dict[str, Any]:
     assert_not_heldout(manifest_path)
     if manifest_path.name != "anarres.toml" or not manifest_path.is_file():
         raise ChemistrySourceError(f"environment source manifest is missing: {manifest_path}")
     try:
-        data = tomllib.loads(manifest_path.read_text(encoding="utf-8"))
+        return tomllib.loads(manifest_path.read_text(encoding="utf-8"))
     except tomllib.TOMLDecodeError as error:
         raise ChemistrySourceError(f"invalid TOML in manifest: {error}") from error
-    raw_uri = (data.get("source") or {}).get("uri") if isinstance(data.get("source"), dict) else ""
+
+
+def _validate_manifest_envelope(manifest_path: Path) -> dict[str, str]:
+    data = _read_manifest_toml(manifest_path)
+    source = data.get("source")
+    raw_uri = source.get("uri") if isinstance(source, dict) else ""
     if isinstance(raw_uri, str) and "://" in raw_uri:
         return _validate_remote_manifest(data)
     try:
@@ -164,7 +178,7 @@ def _validate_manifest_envelope(manifest_path: Path) -> dict[str, str]:
         )
     except SourceManifestError as error:
         raise ChemistrySourceError(str(error)) from error
-    _reject_mutable_revision(loaded.revision)
+    reject_mutable_revision(loaded.revision)
     assert_directory_excludes_heldout(loaded.source)
     return {
         "environment_id": loaded.environment_id,
@@ -174,13 +188,31 @@ def _validate_manifest_envelope(manifest_path: Path) -> dict[str, str]:
     }
 
 
+def _verify_pinned_curated_source(target_dir: Path, envelope: dict[str, str]) -> None:
+    sources_path = target_dir / "SOURCES.json"
+    if (
+        not sources_path.is_file()
+        or envelope.get("environment_id") != "litefold-retroenv-curated-v1"
+    ):
+        return
+    artifacts = read_json(sources_path).get("artifacts", [])
+    curated = next((a for a in artifacts if a.get("id") == "LiteFold/RetroEnv-Curated"), None)
+    if curated is None:
+        return
+    clean_rev = envelope["source_revision"].removeprefix("hf:")
+    if clean_rev != curated.get("revision") or envelope["source_license"] != curated.get("license"):
+        raise ChemistrySourceError("manifest revision or license does not match SOURCES.json")
+
+
 def _qualify_payload(study_dir: Path, manifest_path: Path | None = None) -> dict[str, Any]:
     target_dir = study_dir
     envelope: dict[str, str] = {}
     if manifest_path is not None:
+        assert_not_heldout(manifest_path)
         resolved_manifest = manifest_path.resolve()
         envelope = _validate_manifest_envelope(resolved_manifest)
         target_dir = resolved_manifest.parent
+        _verify_pinned_curated_source(target_dir, envelope)
     audit = read_json(target_dir / "SOURCE_AUDIT.json")
     live = read_json(target_dir / "LIVE_QUALIFICATION.json")
     if audit.get("heldout_accessed") is not False or live.get("heldout_accessed") is not False:
@@ -235,6 +267,10 @@ def _verify_candidate_profile(study_dir: Path, name: str, candidate: dict[str, A
 
 
 def _verify_payload(study_dir: Path) -> dict[str, Any]:
+    manifest_file = study_dir / "anarres.toml"
+    if manifest_file.is_file():
+        envelope = _validate_manifest_envelope(manifest_file.resolve())
+        _verify_pinned_curated_source(study_dir, envelope)
     audit = read_json(study_dir / "SOURCE_AUDIT.json")
     live = read_json(study_dir / "LIVE_QUALIFICATION.json")
     retro = read_json(study_dir / "RETROSPECTIVE_BRIDGE.json")
@@ -302,6 +338,9 @@ def main(argv: list[str] | None = None) -> int:
         }
         print(json.dumps(handlers[parsed.command](), indent=2))
         return 0
+    except FileExistsError as error:
+        print(f"error: output already exists: {error}", file=sys.stderr)
+        return 1
     except (ValueError, OSError, KeyError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1

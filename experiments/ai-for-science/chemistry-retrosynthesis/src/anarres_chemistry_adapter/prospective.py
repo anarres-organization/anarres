@@ -26,7 +26,9 @@ from .source import (
     ChemistrySourceError,
     assert_directory_excludes_heldout,
     assert_not_heldout,
+    count_tiers_and_variants,
     read_jsonl,
+    reject_mutable_revision,
     round_robin_select,
     task_difficulty_tier,
     write_json,
@@ -188,6 +190,18 @@ def _select_diverse_pool(
     return selected
 
 
+def _validate_train_tasks(train_tasks: list[dict[str, Any]], pool_size: int) -> None:
+    if pool_size <= 0:
+        raise ValueError("pool_size must be positive")
+    if len(train_tasks) < pool_size:
+        raise ValueError(f"train split has fewer than {pool_size} tasks")
+    for row in train_tasks:
+        split = str(row.get("split", "train"))
+        assert_not_heldout(split)
+        if split != "train":
+            raise ValueError(f"candidate pools accept only 'train' tasks, got split={split!r}")
+
+
 def construct_candidate_pools(
     train_tasks: list[dict[str, Any]],
     *,
@@ -196,19 +210,14 @@ def construct_candidate_pools(
 ) -> dict[str, list[dict[str, Any]]]:
     """Construct 4 equal-size deterministic candidate pools from RetroEnv-Curated train."""
 
-    if pool_size <= 0:
-        raise ValueError("pool_size must be positive")
-    if len(train_tasks) < pool_size:
-        raise ValueError(f"train split has fewer than {pool_size} tasks")
-    for row in train_tasks:
-        assert_not_heldout(str(row.get("split", "train")))
+    _validate_train_tasks(train_tasks, pool_size)
     easy_standard = [
         r
         for r in train_tasks
         if task_difficulty_tier(r.get("difficulty")) == "easy"
         and r.get("variant", "standard") == "standard"
     ]
-    pools = {
+    return {
         "retroenv-easy-only-2k": _sample_quota(easy_standard, pool_size, seed + 1),
         "retroenv-difficulty-balanced-2k": _select_balanced_pool(train_tasks, pool_size, seed),
         "retroenv-reaction-diverse-2k": _select_diverse_pool(
@@ -216,10 +225,6 @@ def construct_candidate_pools(
         ),
         "retroenv-constraint-enriched-2k": _select_constraint_pool(train_tasks, pool_size, seed),
     }
-    for name, rows in pools.items():
-        if len(rows) != pool_size:
-            raise ValueError(f"candidate pool {name} has {len(rows)} tasks, expected {pool_size}")
-    return pools
 
 
 def _shannon_entropy(counts: Counter[str], total: int) -> float:
@@ -318,7 +323,8 @@ def _build_candidate_profile(
     curated_revision: str,
     seed: int,
 ) -> dict[str, Any]:
-    clean_rev = curated_revision.removeprefix("hf:")
+    reject_mutable_revision(curated_revision)
+    clean_rev = curated_revision.strip().removeprefix("hf:")
     return build_profile_input(
         environment_id=name,
         domain=DOMAIN_NAME,
@@ -351,7 +357,9 @@ def _build_candidate_profile(
             "task_count": len(tasks),
             "membership_sha256": digest,
             "selection_seed": seed,
-            "train_split_name_preserved": True,
+            "train_split_name_preserved": all(
+                str(r.get("split", "train")) == "train" for r in tasks
+            ),
             "heldout_accessed": False,
         },
     )
@@ -418,6 +426,7 @@ def export_prospective_study(
 
     assert_directory_excludes_heldout(curated_dir)
     assert_not_heldout(output_profiles_dir)
+    assert_not_heldout(protocol_path)
     train_tasks = read_jsonl(curated_dir / "tasks-private" / "train.jsonl")
     pools = construct_candidate_pools(train_tasks, pool_size=pool_size, seed=seed)
     output_profiles_dir.mkdir(parents=True, exist_ok=True)
@@ -437,13 +446,12 @@ def export_prospective_study(
         out_path = output_profiles_dir / f"{name}.profile-input.json"
         write_profile_input(out_path, profile, force=True)
         profile_files[name] = out_path.name
-        tiers = Counter(task_difficulty_tier(r.get("difficulty")) for r in tasks)
-        variants = Counter(str(r.get("variant", "standard")) for r in tasks)
+        tiers, variants = count_tiers_and_variants(tasks)
         candidate_summaries[name] = {
             "task_count": len(tasks),
             "membership_sha256": digest,
-            "tiers": dict(sorted(tiers.items())),
-            "variants": dict(sorted(variants.items())),
+            "tiers": tiers,
+            "variants": variants,
             "coordinates": coords_map,
             "profile_file": out_path.name,
         }

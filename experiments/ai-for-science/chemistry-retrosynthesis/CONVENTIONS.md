@@ -6,9 +6,9 @@
 
 This convention defines outcome-blind pre-training coordinates for comparing
 candidate retrosynthesis training environments before post-training. All
-measurements come from public task metadata, target molecules, and training
-partition statistics without opening `validation`, `test`, or the sealed
-`heldout` split.
+measurements come from training-partition task metadata, target molecules, and
+reference routes (`tasks-private/train.jsonl`) without running policy rollouts
+or opening `validation`, `test`, or the sealed `heldout` split.
 
 ## `difficulty_tier_entropy`
 

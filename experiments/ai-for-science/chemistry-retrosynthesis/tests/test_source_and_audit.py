@@ -66,7 +66,35 @@ class SourceAndAuditTests(unittest.TestCase):
             with self.assertRaises(SealedSplitError):
                 assert_not_heldout(alias)
             with self.assertRaises(SealedSplitError):
+                assert_not_heldout(str(alias))
+            with self.assertRaises(SealedSplitError):
                 assert_directory_excludes_heldout(symlink_dir)
+
+            heldout_dir = Path(tmp) / "sealed_heldout_dir"
+            heldout_dir.mkdir()
+            (heldout_dir / "clean.jsonl").write_text("{}\n", encoding="utf-8")
+            parent_link = Path(tmp) / "innocent_link"
+            parent_link.symlink_to(heldout_dir)
+            with self.assertRaises(SealedSplitError):
+                assert_not_heldout(parent_link / "clean.jsonl")
+
+            nested_secret_dir = Path(tmp) / "external_cache"
+            nested_secret_dir.mkdir()
+            (nested_secret_dir / "heldout.jsonl").write_text("{}\n", encoding="utf-8")
+            wrapper_dir = Path(tmp) / "wrapper_curated"
+            wrapper_dir.mkdir()
+            (wrapper_dir / "sub").symlink_to(nested_secret_dir)
+            with self.assertRaises(SealedSplitError):
+                assert_directory_excludes_heldout(wrapper_dir)
+
+            broken_dir = Path(tmp) / "broken_curated"
+            broken_dir.mkdir()
+            broken_link = broken_dir / "dangling.jsonl"
+            broken_link.symlink_to(Path(tmp) / "nonexistent_heldout.jsonl")
+            with self.assertRaises(SealedSplitError):
+                assert_not_heldout(broken_link)
+            with self.assertRaises(SealedSplitError):
+                assert_directory_excludes_heldout(broken_dir)
 
     def test_checked_in_source_audit_confirms_heldout_sealed(self) -> None:
         audit = read_json(STUDY_ROOT / "SOURCE_AUDIT.json")

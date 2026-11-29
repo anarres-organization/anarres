@@ -4,16 +4,15 @@ from __future__ import annotations
 
 import math
 import random
-from collections import Counter
 from pathlib import Path
 from typing import Any
 
 from .source import (
     assert_directory_excludes_heldout,
     assert_not_heldout,
+    count_tiers_and_variants,
     read_json,
     read_jsonl,
-    task_difficulty_tier,
 )
 
 RUN_ORDER = (
@@ -38,11 +37,13 @@ def wilson_interval(
 ) -> tuple[float, float]:
     """Compute a 95% Wilson score interval for a binomial proportion."""
 
-    if total <= 0:
+    if isinstance(total, bool) or total <= 0:
         raise ValueError("total must be positive")
-    if not math.isfinite(successes) or successes < -1e-9 or successes > total + 1e-9:
+    if isinstance(successes, bool) or not (
+        math.isfinite(successes) and -1e-9 <= successes <= total + 1e-9
+    ):
         raise ValueError("successes must lie within [0, total]")
-    if not math.isfinite(z) or z < 0:
+    if isinstance(z, bool) or not math.isfinite(z) or z < 0:
         raise ValueError("z must be finite and non-negative")
     p = max(0.0, min(1.0, successes / total))
     denom = 1.0 + (z * z) / total
@@ -272,14 +273,13 @@ def _nonempty_lines(path: Path) -> list[str]:
 def _summarize_one_pool(path: Path, by_id: dict[str, dict[str, Any]]) -> dict[str, Any]:
     ids = _nonempty_lines(path)
     matched = [by_id[tid] for tid in ids if tid in by_id]
-    tiers = Counter(task_difficulty_tier(r.get("difficulty")) for r in matched)
-    variants = Counter(str(r.get("variant", "standard")) for r in matched)
+    tiers, variants = count_tiers_and_variants(matched)
     depths = [int(r["max_depth"]) for r in matched]
     return {
         "pool_ids_count": len(ids),
         "matched_in_curated_train12k": len(matched),
-        "tiers": dict(sorted(tiers.items())),
-        "variants": dict(sorted(variants.items())),
+        "tiers": tiers,
+        "variants": variants,
         "mean_max_depth": round(sum(depths) / len(depths), 4) if depths else None,
     }
 
@@ -291,8 +291,11 @@ def summarize_training_pools(
     """Compute exact task composition coordinates for the released GRPO sweep pools."""
 
     by_id = {row["task_id"]: row for row in train_tasks}
-    pool_paths = [(name, sweeps_dir / f"{name}.txt") for name in POOL_NAMES]
-    return {name: _summarize_one_pool(path, by_id) for name, path in pool_paths if path.is_file()}
+    return {
+        name: _summarize_one_pool(path, by_id)
+        for name in POOL_NAMES
+        if (path := sweeps_dir / f"{name}.txt").is_file()
+    }
 
 
 def build_retrospective_bridge(
@@ -303,8 +306,9 @@ def build_retrospective_bridge(
 ) -> dict[str, Any]:
     """Build the complete retrospective evidence bridge JSON."""
 
-    assert_not_heldout(rollouts_dir)
+    assert_directory_excludes_heldout(rollouts_dir)
     assert_directory_excludes_heldout(curated_dir)
+    assert_not_heldout(fineenvs_repo_dir)
     checkpoints = read_json(rollouts_dir / "checkpoints.json")
     frontier = read_json(rollouts_dir / "frontier.json")
     index_data = read_json(rollouts_dir / "index.json")

@@ -5,7 +5,9 @@ from __future__ import annotations
 import hashlib
 import itertools
 import json
+import os
 import re
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 from typing import Any, TypeVar
@@ -18,6 +20,7 @@ MEASUREMENT_CONTRACT_ID = "retroenv-curated-train-pool-v1"
 CURATED_DATASET_URI = "https://huggingface.co/datasets/LiteFold/RetroEnv-Curated"
 CURATED_LICENSE = "CC-BY-4.0"
 STUDY_ROOT = Path(__file__).resolve().parents[2]
+MUTABLE_REVISIONS = frozenset({"latest", "main", "master", "head"})
 _HELDOUT_TOKEN_RE = re.compile(r"(?:^|[^a-z])held[\s_-]?out")
 _MISSING = object()
 _T = TypeVar("_T")
@@ -31,39 +34,80 @@ class ChemistrySourceError(ValueError):
     """Raised when pinned source metadata or checksums fail validation."""
 
 
+def reject_mutable_revision(revision: str) -> None:
+    """Reject empty or mutable revision aliases such as latest, main, master, or HEAD."""
+
+    cleaned = revision.strip()
+    parts = cleaned.split(":")
+    leaf = re.split(r"[:/]", cleaned.lower())[-1] if cleaned else ""
+    if not cleaned or any(not part for part in parts) or leaf in MUTABLE_REVISIONS:
+        raise ChemistrySourceError(f"mutable or empty source revision is not permitted: {revision}")
+
+
 def is_heldout_identifier(label_or_path: str | Path) -> bool:
     """Return True when a split name or path references sealed held-out tasks."""
 
     return bool(_HELDOUT_TOKEN_RE.search(str(label_or_path).lower()))
 
 
+def _readlink_text(path: Path) -> str:
+    try:
+        return str(path.readlink())
+    except OSError:
+        return ""
+
+
+def _resolve_text(path: Path) -> str:
+    try:
+        return str(path.resolve())
+    except (OSError, RuntimeError):
+        return ""
+
+
+def _has_heldout_symlink(path: Path) -> bool:
+    symlinks = [part for part in (path, *path.parents) if part.is_symlink()]
+    if not symlinks:
+        return False
+    return is_heldout_identifier(_resolve_text(path)) or any(
+        is_heldout_identifier(_readlink_text(link)) for link in symlinks
+    )
+
+
 def assert_not_heldout(label_or_path: str | Path) -> None:
     """Reject any path or split identifier touching sealed held-out tasks."""
 
-    if is_heldout_identifier(label_or_path):
+    if is_heldout_identifier(label_or_path) or _has_heldout_symlink(Path(label_or_path)):
         raise SealedSplitError(f"refusing access to sealed held-out split: {label_or_path}")
-    if isinstance(label_or_path, Path) and label_or_path.is_symlink():
-        try:
-            resolved = label_or_path.resolve()
-        except (OSError, RuntimeError):
-            resolved = None
-        if resolved is not None and is_heldout_identifier(resolved):
-            raise SealedSplitError(f"refusing access to sealed held-out split: {label_or_path}")
+
+
+def _claim_unvisited_dir(path: Path, visited: set[tuple[int, int]]) -> bool:
+    try:
+        stat = path.stat()
+    except OSError:
+        return False
+    key = (stat.st_dev, stat.st_ino)
+    if key in visited:
+        return False
+    visited.add(key)
+    return True
+
+
+def _iter_directory_entries(directory: Path) -> Iterable[Path]:
+    visited: set[tuple[int, int]] = set()
+    _claim_unvisited_dir(directory, visited)
+    for root_str, dirnames, filenames in os.walk(directory, followlinks=True):
+        root = Path(root_str)
+        for name in (*dirnames, *filenames):
+            yield root / name
+        dirnames[:] = [d for d in dirnames if _claim_unvisited_dir(root / d, visited)]
 
 
 def _find_heldout_in_directory(directory: Path | None) -> Path | None:
     if directory is None or not directory.is_dir():
         return None
-    for child in directory.rglob("*"):
-        if is_heldout_identifier(child.relative_to(directory)):
+    for child in _iter_directory_entries(directory):
+        if is_heldout_identifier(child.relative_to(directory)) or _has_heldout_symlink(child):
             return child
-        if child.is_symlink():
-            try:
-                resolved = child.resolve()
-            except (OSError, RuntimeError):
-                continue
-            if is_heldout_identifier(resolved):
-                return child
     return None
 
 
@@ -81,6 +125,19 @@ def task_difficulty_tier(difficulty: Any) -> str:
     if isinstance(difficulty, Mapping):
         return str(difficulty.get("tier", "unknown"))
     return "unknown"
+
+
+def count_tiers_and_variants(
+    tasks: Iterable[Mapping[str, Any]],
+) -> tuple[dict[str, int], dict[str, int]]:
+    """Return sorted difficulty-tier and constraint-variant counts for task records."""
+
+    tiers: Counter[str] = Counter()
+    variants: Counter[str] = Counter()
+    for row in tasks:
+        tiers[task_difficulty_tier(row.get("difficulty"))] += 1
+        variants[str(row.get("variant", "standard"))] += 1
+    return dict(sorted(tiers.items())), dict(sorted(variants.items()))
 
 
 def round_robin_select(
@@ -152,9 +209,10 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
 def _check_single_file(curated_dir: Path, rel_path: str, expected: str) -> dict[str, Any]:
     target = curated_dir / rel_path
     if is_heldout_identifier(rel_path):
+        present = target.exists() or target.is_symlink()
         return {
             "expected_sha256": expected,
-            "status": "violation_present" if target.exists() else "sealed_not_downloaded",
+            "status": "violation_present" if present else "sealed_not_downloaded",
             "verified_match": False,
         }
     if not target.is_file():
@@ -221,19 +279,23 @@ def _parse_checksum_map(curated_checksums: dict[str, Any]) -> dict[str, str]:
     return {str(k): str(v) for k, v in raw_map.items()}
 
 
-def _summarize_file_checks(
-    file_checks: dict[str, dict[str, Any]], curated_dir: Path | None
-) -> tuple[bool, bool]:
-    heldout = [
-        v["status"] == "sealed_not_downloaded"
-        for k, v in file_checks.items()
-        if is_heldout_identifier(k)
-    ]
+def _all_regular_verified(file_checks: dict[str, dict[str, Any]]) -> bool:
     regular = [
         bool(v["verified_match"]) for k, v in file_checks.items() if not is_heldout_identifier(k)
     ]
-    heldout_ok = bool(heldout) and all(heldout) and _find_heldout_in_directory(curated_dir) is None
-    regular_ok = curated_dir is not None and bool(regular) and all(regular)
+    return bool(regular) and all(regular)
+
+
+def _summarize_file_checks(
+    file_checks: dict[str, dict[str, Any]], curated_dir: Path | None
+) -> tuple[bool, bool]:
+    if curated_dir is not None and not curated_dir.is_dir():
+        return False, False
+    sealed = {v["status"] for k, v in file_checks.items() if is_heldout_identifier(k)}
+    heldout_ok = (
+        sealed == {"sealed_not_downloaded"} and _find_heldout_in_directory(curated_dir) is None
+    )
+    regular_ok = curated_dir is not None and _all_regular_verified(file_checks)
     return heldout_ok, regular_ok
 
 
