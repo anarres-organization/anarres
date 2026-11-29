@@ -19,12 +19,21 @@ from anarres.environments import (
 
 from .source import (
     ADAPTER_VERSION,
+    CURATED_DATASET_URI,
+    CURATED_LICENSE,
+    DOMAIN_NAME,
+    MEASUREMENT_CONTRACT_ID,
+    ChemistrySourceError,
+    assert_directory_excludes_heldout,
     assert_not_heldout,
     read_jsonl,
     round_robin_select,
+    task_difficulty_tier,
     write_json,
 )
 
+STARTING_POLICY_ID = "Qwen/Qwen3.8-27B"
+STARTING_POLICY_REVISION = "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
 CONVENTION_URI = (
     "https://github.com/anarres-organization/anarres/blob/main/"
     "experiments/ai-for-science/chemistry-retrosynthesis/CONVENTIONS.md"
@@ -79,7 +88,7 @@ COORDINATE_SPECS = {
         "arithmetic mean episode max_depth budget across candidate tasks",
     ),
 }
-_HEAVY_TOKEN_RE = re.compile(r"Cl|Br|Si|Se|Na|Li|Mg|Ca|Al|Fe|Cu|Zn|Sn|Ge|As|Te|Bi|[BCNOPSFIbcnops]")
+_SMILES_ATOM_RE = re.compile(r"\[\d*([A-Z][a-z]?|[a-z]{1,2})[^\]]*\]|Cl|Br|[BCNOPSFIbcnops]")
 
 
 def _first_reaction_class(task: dict[str, Any]) -> str:
@@ -89,37 +98,47 @@ def _first_reaction_class(task: dict[str, Any]) -> str:
 
 
 def _shortest_depth(task: dict[str, Any]) -> int:
-    diff = task.get("difficulty") or {}
-    if isinstance(diff.get("min_depth"), int):
-        return int(diff["min_depth"])
+    min_depth = (task.get("difficulty") or {}).get("min_depth")
+    if isinstance(min_depth, int) and not isinstance(min_depth, bool):
+        return min_depth
     routes = task.get("reference_routes") or []
     if routes:
         return min(len(r.get("steps") or []) for r in routes)
     return int(task.get("max_depth", 0))
 
 
-def _heavy_atom_count(smiles: str) -> int:
+def _fallback_heavy_atoms(smiles: str) -> int:
+    return sum(0 if m.group(1) == "H" else 1 for m in _SMILES_ATOM_RE.finditer(smiles))
+
+
+def _heavy_atom_count(smiles: str, *, require_rdkit: bool = False) -> int:
     try:
         from rdkit import Chem
+    except ImportError as exc:
+        if require_rdkit:
+            raise ChemistrySourceError("RDKit is required for heavy-atom coordinates") from exc
+        return _fallback_heavy_atoms(smiles)
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is not None:
+        return int(mol.GetNumHeavyAtoms())
+    if require_rdkit:
+        raise ChemistrySourceError(f"invalid target SMILES for RDKit: {smiles}")
+    return _fallback_heavy_atoms(smiles)
 
-        mol = Chem.MolFromSmiles(smiles)
-        if mol is not None:
-            return int(mol.GetNumHeavyAtoms())
-    except Exception:
-        pass
-    return len(_HEAVY_TOKEN_RE.findall(smiles))
 
-
-def _scaffold_signature(smiles: str) -> str:
+def _scaffold_signature(smiles: str, *, require_rdkit: bool = False) -> str:
     try:
         from rdkit import Chem
         from rdkit.Chem.Scaffolds import MurckoScaffold
-
-        mol = Chem.MolFromSmiles(smiles)
-        if mol is not None:
-            return MurckoScaffold.MurckoScaffoldSmiles(mol=mol) or "ACYCLIC"
-    except Exception:
-        pass
+    except ImportError as exc:
+        if require_rdkit:
+            raise ChemistrySourceError("RDKit is required for Bemis-Murcko scaffolds") from exc
+        return f"smiles:{smiles}"
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is not None:
+        return MurckoScaffold.MurckoScaffoldSmiles(mol=mol) or "ACYCLIC"
+    if require_rdkit:
+        raise ChemistrySourceError(f"invalid target SMILES for RDKit scaffold: {smiles}")
     return f"smiles:{smiles}"
 
 
@@ -131,10 +150,6 @@ def _sample_quota(rows: list[dict[str, Any]], quota: int, seed: int) -> list[dic
     return ordered[:quota]
 
 
-def _task_tier(row: dict[str, Any]) -> str:
-    return str((row.get("difficulty") or {}).get("tier", "unknown"))
-
-
 def _select_balanced_pool(
     train_tasks: list[dict[str, Any]], pool_size: int, seed: int
 ) -> list[dict[str, Any]]:
@@ -143,7 +158,7 @@ def _select_balanced_pool(
     quotas = (("easy", q_easy), ("medium", q_med), ("hard", pool_size - q_easy - q_med))
     balanced: list[dict[str, Any]] = []
     for idx, (tier, quota) in enumerate(quotas):
-        tier_rows = [r for r in train_tasks if _task_tier(r) == tier]
+        tier_rows = [r for r in train_tasks if task_difficulty_tier(r.get("difficulty")) == tier]
         balanced.extend(_sample_quota(tier_rows, quota, seed + 10 + idx))
     return balanced
 
@@ -189,10 +204,13 @@ def construct_candidate_pools(
         raise ValueError("pool_size must be positive")
     if len(train_tasks) < pool_size:
         raise ValueError(f"train split has fewer than {pool_size} tasks")
+    for row in train_tasks:
+        assert_not_heldout(str(row.get("split", "train")))
     easy_standard = [
         r
         for r in train_tasks
-        if _task_tier(r) == "easy" and r.get("variant", "standard") == "standard"
+        if task_difficulty_tier(r.get("difficulty")) == "easy"
+        and r.get("variant", "standard") == "standard"
     ]
     pools = {
         "retroenv-easy-only-2k": _sample_quota(easy_standard, pool_size, seed + 1),
@@ -212,27 +230,36 @@ def _shannon_entropy(counts: Counter[str], total: int) -> float:
     return -sum((c / total) * math.log(c / total) for c in counts.values() if c > 0)
 
 
-def compute_pool_coordinates(tasks: list[dict[str, Any]]) -> dict[str, Any]:
+def _mean_coord(values: list[int | float]) -> float:
+    return round(sum(values) / len(values), 6)
+
+
+def compute_pool_coordinates(
+    tasks: list[dict[str, Any]], *, require_rdkit: bool = False
+) -> dict[str, Any]:
     """Compute outcome-blind pre-training coordinates for one candidate pool."""
 
     if not tasks:
         raise ValueError("tasks must be non-empty")
     n = len(tasks)
-    tiers = Counter(_task_tier(r) for r in tasks)
+    tiers = Counter(task_difficulty_tier(r.get("difficulty")) for r in tasks)
     class_counts = Counter(_first_reaction_class(r) for r in tasks)
-    variant_count = sum(1 for r in tasks if r.get("variant", "standard") != "standard")
-    scaffolds = {_scaffold_signature(r["target_smiles"]) for r in tasks}
+    variant_flags = [int(r.get("variant", "standard") != "standard") for r in tasks]
+    scaffolds = {
+        _scaffold_signature(r["target_smiles"], require_rdkit=require_rdkit) for r in tasks
+    }
+    heavy_atoms = [
+        _heavy_atom_count(r["target_smiles"], require_rdkit=require_rdkit) for r in tasks
+    ]
     return {
         "difficulty_tier_entropy": round(_shannon_entropy(tiers, n), 6),
-        "mean_shortest_route_depth": round(sum(_shortest_depth(r) for r in tasks) / n, 6),
-        "constraint_variant_fraction": round(variant_count / n, 6),
+        "mean_shortest_route_depth": _mean_coord([_shortest_depth(r) for r in tasks]),
+        "constraint_variant_fraction": _mean_coord(variant_flags),
         "unique_first_reaction_class_count": float(len(class_counts)),
         "first_reaction_class_entropy": round(_shannon_entropy(class_counts, n), 6),
         "unique_target_scaffold_fraction": round(len(scaffolds) / n, 6),
-        "mean_target_heavy_atoms": round(
-            sum(_heavy_atom_count(r["target_smiles"]) for r in tasks) / n, 6
-        ),
-        "mean_depth_budget": round(sum(int(r["max_depth"]) for r in tasks) / n, 6),
+        "mean_target_heavy_atoms": _mean_coord(heavy_atoms),
+        "mean_depth_budget": _mean_coord([int(r["max_depth"]) for r in tasks]),
     }
 
 
@@ -267,16 +294,10 @@ def _qualification_checks() -> list[dict[str, str]]:
     ]
 
 
-def _build_candidate_profile(
-    *,
-    name: str,
-    tasks: list[dict[str, Any]],
-    coords_map: dict[str, Any],
-    digest: str,
-    curated_revision: str,
-    seed: int,
-) -> dict[str, Any]:
-    profile_coords = [
+def _build_profile_coordinates(
+    coords_map: dict[str, Any], sample_count: int
+) -> list[dict[str, Any]]:
+    return [
         coordinate(
             name=cname,
             definition_uri=CONVENTION_URI,
@@ -286,17 +307,29 @@ def _build_candidate_profile(
             unit=unit,
             direction=direction,
             estimator=estimator,
-            sample_count=len(tasks),
+            sample_count=sample_count,
         )
         for cname, (role, unit, direction, estimator) in COORDINATE_SPECS.items()
     ]
+
+
+def _build_candidate_profile(
+    *,
+    name: str,
+    tasks: list[dict[str, Any]],
+    coords_map: dict[str, Any],
+    digest: str,
+    curated_revision: str,
+    seed: int,
+) -> dict[str, Any]:
+    clean_rev = curated_revision.removeprefix("hf:")
     return build_profile_input(
         environment_id=name,
-        domain="chemistry-retrosynthesis",
+        domain=DOMAIN_NAME,
         subject={
             "kind": "open-weights-llm",
-            "id": "Qwen/Qwen3.8-27B",
-            "revision": "hf:1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+            "id": STARTING_POLICY_ID,
+            "revision": f"hf:{STARTING_POLICY_REVISION}",
         },
         producer={
             "kind": "domain-adapter",
@@ -304,19 +337,19 @@ def _build_candidate_profile(
             "revision": ADAPTER_VERSION,
         },
         source={
-            "uri": "https://huggingface.co/datasets/LiteFold/RetroEnv-Curated",
-            "revision": f"hf:{curated_revision}",
-            "license": "CC-BY-4.0",
+            "uri": CURATED_DATASET_URI,
+            "revision": f"hf:{clean_rev}",
+            "license": CURATED_LICENSE,
         },
         measurement_contract={
             "kind": "chemistry-retroenv-pool-profile",
-            "id": "retroenv-curated-train-pool-v1",
+            "id": MEASUREMENT_CONTRACT_ID,
             "revision": "v1",
             "repetitions": 1,
             "cost_unit": "tool_calls_and_steps",
         },
         qualification_checks=_qualification_checks(),
-        coordinates=profile_coords,
+        coordinates=_build_profile_coordinates(coords_map, len(tasks)),
         attributes={
             "candidate_pool": name,
             "task_count": len(tasks),
@@ -342,8 +375,8 @@ def _protocol_payload(
         "selection_seed": seed,
         "pool_size": pool_size,
         "starting_policy": {
-            "id": "Qwen/Qwen3.8-27B",
-            "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+            "id": STARTING_POLICY_ID,
+            "revision": STARTING_POLICY_REVISION,
             "thinking": True,
             "effort": "low",
         },
@@ -383,17 +416,19 @@ def export_prospective_study(
     protocol_path: Path,
     pool_size: int = 2000,
     seed: int = 20261129,
+    require_rdkit: bool = True,
 ) -> dict[str, Any]:
     """Build 4 candidate pools, write Anarres profile inputs, and save frozen protocol."""
 
-    assert_not_heldout(curated_dir)
+    assert_directory_excludes_heldout(curated_dir)
+    assert_not_heldout(output_profiles_dir)
     train_tasks = read_jsonl(curated_dir / "tasks-private" / "train.jsonl")
     pools = construct_candidate_pools(train_tasks, pool_size=pool_size, seed=seed)
     output_profiles_dir.mkdir(parents=True, exist_ok=True)
     candidate_summaries: dict[str, Any] = {}
     profile_files: dict[str, str] = {}
     for name, tasks in pools.items():
-        coords_map = compute_pool_coordinates(tasks)
+        coords_map = compute_pool_coordinates(tasks, require_rdkit=require_rdkit)
         digest = pool_membership_sha256(tasks)
         profile = _build_candidate_profile(
             name=name,
@@ -406,13 +441,13 @@ def export_prospective_study(
         out_path = output_profiles_dir / f"{name}.profile-input.json"
         write_profile_input(out_path, profile, force=True)
         profile_files[name] = out_path.name
+        tiers = Counter(task_difficulty_tier(r.get("difficulty")) for r in tasks)
+        variants = Counter(str(r.get("variant", "standard")) for r in tasks)
         candidate_summaries[name] = {
             "task_count": len(tasks),
             "membership_sha256": digest,
-            "tiers": dict(sorted(Counter(_task_tier(r) for r in tasks).items())),
-            "variants": dict(
-                sorted(Counter(str(r.get("variant", "standard")) for r in tasks).items())
-            ),
+            "tiers": dict(sorted(tiers.items())),
+            "variants": dict(sorted(variants.items())),
             "coordinates": coords_map,
             "profile_file": out_path.name,
         }

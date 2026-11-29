@@ -6,16 +6,20 @@ import hashlib
 import itertools
 import json
 import re
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 from typing import Any, TypeVar
 
 ADAPTER_NAME = "chemistry"
 ADAPTER_VERSION = "0.1.0"
+DOMAIN_NAME = "chemistry-retrosynthesis"
 SOURCE_FORMAT = "openenv"
+MEASUREMENT_CONTRACT_ID = "retroenv-curated-train-pool-v1"
+CURATED_DATASET_URI = "https://huggingface.co/datasets/LiteFold/RetroEnv-Curated"
+CURATED_LICENSE = "CC-BY-4.0"
 STUDY_ROOT = Path(__file__).resolve().parents[2]
 SEALED_SPLIT_NAMES = frozenset({"heldout", "heldout300", "held_out", "held-out"})
-_HELDOUT_TOKEN_RE = re.compile(r"(?:^|[^a-z0-9])held[_-]?out(?:300)?(?:$|[^a-z0-9])")
+_HELDOUT_TOKEN_RE = re.compile(r"(?:^|[^a-z])held[_-]?out")
 _MISSING = object()
 _T = TypeVar("_T")
 
@@ -31,8 +35,7 @@ class ChemistrySourceError(ValueError):
 def is_heldout_identifier(label_or_path: str | Path) -> bool:
     """Return True when a split name or path references sealed held-out tasks."""
 
-    text = str(label_or_path).lower()
-    return text in SEALED_SPLIT_NAMES or "heldout" in text or bool(_HELDOUT_TOKEN_RE.search(text))
+    return bool(_HELDOUT_TOKEN_RE.search(str(label_or_path).lower()))
 
 
 def assert_not_heldout(label_or_path: str | Path) -> None:
@@ -40,6 +43,25 @@ def assert_not_heldout(label_or_path: str | Path) -> None:
 
     if is_heldout_identifier(label_or_path):
         raise SealedSplitError(f"refusing access to sealed held-out split: {label_or_path}")
+
+
+def assert_directory_excludes_heldout(directory: Path) -> None:
+    """Reject a directory path or any descendant referencing sealed held-out tasks."""
+
+    assert_not_heldout(directory)
+    if not directory.is_dir():
+        return
+    for child in directory.rglob("*"):
+        if is_heldout_identifier(child.relative_to(directory)):
+            raise SealedSplitError(f"sealed heldout file present in directory: {child}")
+
+
+def task_difficulty_tier(difficulty: Any) -> str:
+    """Extract normalized task difficulty tier from a task difficulty mapping."""
+
+    if isinstance(difficulty, Mapping):
+        return str(difficulty.get("tier", "unknown"))
+    return "unknown"
 
 
 def round_robin_select(
@@ -55,18 +77,18 @@ def round_robin_select(
         return []
     selected: list[_T] = []
     seen: set[str] = set()
-    for row_slice in itertools.zip_longest(*bucket_list, fillvalue=_MISSING):
-        for item in row_slice:
-            if item is _MISSING:
-                continue
-            typed_item: _T = item  # type: ignore[assignment]
-            item_key = key_fn(typed_item)
-            if item_key in seen:
-                continue
-            seen.add(item_key)
-            selected.append(typed_item)
-            if len(selected) >= limit:
-                return selected
+    stream = itertools.chain.from_iterable(itertools.zip_longest(*bucket_list, fillvalue=_MISSING))
+    for item in stream:
+        if item is _MISSING:
+            continue
+        typed_item: _T = item  # type: ignore[assignment]
+        item_key = key_fn(typed_item)
+        if item_key in seen:
+            continue
+        seen.add(item_key)
+        selected.append(typed_item)
+        if len(selected) >= limit:
+            break
     return selected
 
 
@@ -173,6 +195,35 @@ def _upstream_summary(
     }
 
 
+def _parse_checksum_map(curated_checksums: dict[str, Any]) -> dict[str, str]:
+    raw_map = curated_checksums.get("sha256", curated_checksums)
+    if not isinstance(raw_map, dict):
+        raise ChemistrySourceError("curated_checksums must map relative paths to SHA-256 digests")
+    return {str(k): str(v) for k, v in raw_map.items()}
+
+
+def _has_unlisted_heldout(curated_dir: Path | None) -> bool:
+    if curated_dir is None or not curated_dir.is_dir():
+        return False
+    return any(is_heldout_identifier(p.relative_to(curated_dir)) for p in curated_dir.rglob("*"))
+
+
+def _summarize_file_checks(
+    file_checks: dict[str, dict[str, Any]], curated_dir: Path | None
+) -> tuple[bool, bool]:
+    heldout = [
+        v["status"] == "sealed_not_downloaded"
+        for k, v in file_checks.items()
+        if is_heldout_identifier(k)
+    ]
+    regular = [
+        bool(v["verified_match"]) for k, v in file_checks.items() if not is_heldout_identifier(k)
+    ]
+    heldout_ok = bool(heldout) and all(heldout) and not _has_unlisted_heldout(curated_dir)
+    regular_ok = curated_dir is not None and bool(regular) and all(regular)
+    return heldout_ok, regular_ok
+
+
 def build_source_audit(
     *,
     sources_manifest: dict[str, Any],
@@ -184,25 +235,13 @@ def build_source_audit(
 ) -> dict[str, Any]:
     """Assemble the compact machine-readable source audit without opening heldout."""
 
-    raw_map = curated_checksums.get("sha256", curated_checksums)
-    if not isinstance(raw_map, dict):
-        raise ChemistrySourceError("curated_checksums must map relative paths to SHA-256 digests")
-    checksum_map = {str(k): str(v) for k, v in raw_map.items()}
+    checksum_map = _parse_checksum_map(curated_checksums)
     file_checks = (
         verify_non_heldout_checksums(curated_dir, checksum_map)
         if curated_dir is not None
         else _unverified_checksums(checksum_map)
     )
-    heldout_entries = [v for k, v in file_checks.items() if is_heldout_identifier(k)]
-    non_heldout_entries = [v for k, v in file_checks.items() if not is_heldout_identifier(k)]
-    heldout_ok = bool(heldout_entries) and all(
-        entry["status"] == "sealed_not_downloaded" for entry in heldout_entries
-    )
-    non_heldout_ok = (
-        curated_dir is not None
-        and bool(non_heldout_entries)
-        and all(entry["verified_match"] for entry in non_heldout_entries)
-    )
+    heldout_ok, non_heldout_ok = _summarize_file_checks(file_checks, curated_dir)
     return {
         "schema_version": "anarres.chemistry.source-audit.v1",
         "sources_count": len(sources_manifest.get("artifacts", [])),

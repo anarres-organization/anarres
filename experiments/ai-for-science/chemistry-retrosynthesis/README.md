@@ -37,10 +37,10 @@ It integrates into the `anarres` monorepo today and can move into a dedicated
   released GRPO checkpoints (`40` complete, `2` incomplete), quantified
   post-peak collapse under `beta=0` (`-0.1033` on `train-easy2k`, `-0.1433` on
   `train-mixed2k`, `-0.0861` on `train-mixed-fresh`), and separated safety
-  refusals from scientific accuracy for `claude-opus-5-5` (`78/120 = 65.0%`
-  declined on `core30` with `39/42 = 92.9%` solved among answered;
-  `112/150 = 74.7%` declined on `core150` with `31/38 = 81.6%` solved among
-  answered).
+  refusals from scientific accuracy for `claude-opus-5-5` (`78/120 = 0.65` or
+  `65.0%` declined on `core30` with `39/42 = 0.9286` solved among answered, and
+  `112/150 = 0.747` or `74.7%` declined on `core150` with `31/38 = 0.8158`
+  solved among answered).
 - **Frozen prospective study (`PROSPECTIVE_STUDY_PROTOCOL.json`):** Constructed
   4 equal-size (`N=2,000`) candidate training environments from
   `LiteFold/RetroEnv-Curated` `train`, exported Anarres

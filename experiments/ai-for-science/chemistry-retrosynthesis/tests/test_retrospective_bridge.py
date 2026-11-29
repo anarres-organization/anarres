@@ -6,6 +6,7 @@ import unittest
 
 from anarres_chemistry_adapter.retrospective import (
     bootstrap_paired_diff_ci,
+    summarize_checkpoint_runs,
     wilson_interval,
 )
 from anarres_chemistry_adapter.source import STUDY_ROOT, read_json
@@ -50,6 +51,29 @@ class RetrospectiveBridgeTests(unittest.TestCase):
         pools = bridge["released_training_pools"]
         self.assertEqual(pools["train-easy2k"]["pool_ids_count"], 2000)
         self.assertEqual(pools["train-mixed2k"]["pool_ids_count"], 2000)
+
+    def test_summarize_checkpoint_runs_retains_additional_runs(self) -> None:
+        summary = summarize_checkpoint_runs(
+            {
+                "baseline": {"thinking": {"pass_at_1": 0.1, "pass_at_4": 0.2}},
+                "checkpoints": [
+                    {
+                        "run": "custom-run-alpha",
+                        "checkpoint": "checkpoint-50",
+                        "pool": "train-mixed2k",
+                        "thinking": True,
+                        "complete": True,
+                        "step": 50,
+                        "local_step": 50,
+                        "tasks": 150,
+                        "pass_at_1": 0.25,
+                        "pass_at_4": 0.45,
+                        "tiers_first_attempt": {"easy": 0.4, "medium": 0.2, "hard": 0.1},
+                    }
+                ],
+            }
+        )
+        self.assertEqual([r["run"] for r in summary["runs"]], ["custom-run-alpha"])
 
 
 if __name__ == "__main__":

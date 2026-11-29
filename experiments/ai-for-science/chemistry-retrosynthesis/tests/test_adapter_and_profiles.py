@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import subprocess
 import tempfile
@@ -10,10 +12,11 @@ from pathlib import Path
 
 from anarres_chemistry_adapter.cli import adapter_descriptor, main
 from anarres_chemistry_adapter.prospective import (
+    _fallback_heavy_atoms,
     compute_pool_coordinates,
     construct_candidate_pools,
 )
-from anarres_chemistry_adapter.source import STUDY_ROOT, read_json
+from anarres_chemistry_adapter.source import STUDY_ROOT, SealedSplitError, read_json
 from jsonschema import Draft202012Validator
 
 REPO_ROOT = STUDY_ROOT.parents[2]
@@ -92,9 +95,76 @@ class AdapterAndProfilesTests(unittest.TestCase):
             coords = compute_pool_coordinates(rows)
             self.assertEqual(len(coords), 8)
 
-    def test_cli_status_returns_zero_when_live_qualification_exists(self) -> None:
-        if (STUDY_ROOT / "LIVE_QUALIFICATION.json").is_file():
-            self.assertEqual(main(["--repository", str(REPO_ROOT), "status"]), 0)
+        self.assertEqual(_fallback_heavy_atoms("CSn1cccc1"), 7)
+        self.assertEqual(_fallback_heavy_atoms("[Na+].[Cl-]"), 2)
+        self.assertEqual(_fallback_heavy_atoms("[2H]C([2H])([2H])O"), 2)
+
+        leaked = [*synthetic, {**synthetic[0], "task_id": "t_bad", "split": "heldout"}]
+        with self.assertRaises(SealedSplitError):
+            construct_candidate_pools(leaked, pool_size=15, seed=123)
+
+    def test_cli_status_verify_and_qualify_guards(self) -> None:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = main(["--repository", str(REPO_ROOT), "status"])
+        self.assertEqual(rc, 0)
+        status = json.loads(buf.getvalue())
+        self.assertFalse(status["heldout_accessed"])
+
+        verify_buf = io.StringIO()
+        with contextlib.redirect_stdout(verify_buf):
+            self.assertEqual(main(["--repository", str(REPO_ROOT), "verify"]), 0)
+        self.assertEqual(json.loads(verify_buf.getvalue())["status"], "pass")
+
+        qual_buf = io.StringIO()
+        with contextlib.redirect_stdout(qual_buf):
+            rc_qual = main(
+                [
+                    "--repository",
+                    str(REPO_ROOT),
+                    "qualify-source",
+                    "--manifest",
+                    str(STUDY_ROOT / "anarres.toml"),
+                ]
+            )
+        self.assertEqual(rc_qual, 0)
+        self.assertEqual(json.loads(qual_buf.getvalue())["status"], "qualified")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            mutable_toml = (STUDY_ROOT / "anarres.toml").read_text(encoding="utf-8")
+            mutable_toml = mutable_toml.replace(
+                "hf:59e54ce336297dca637e0d69b6b71eddd1c6c820", "hf:latest"
+            )
+            bad_manifest = tmp_dir / "anarres.toml"
+            bad_manifest.write_text(mutable_toml, encoding="utf-8")
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(
+                    main(["qualify-source", "--manifest", str(bad_manifest)]),
+                    1,
+                )
+
+            good_manifest = tmp_dir / "sub" / "anarres.toml"
+            good_manifest.parent.mkdir()
+            good_manifest.write_text(
+                (STUDY_ROOT / "anarres.toml").read_text(encoding="utf-8"), encoding="utf-8"
+            )
+            bad_audit = {
+                **read_json(STUDY_ROOT / "SOURCE_AUDIT.json"),
+                "non_heldout_checksums_verified": False,
+            }
+            (good_manifest.parent / "SOURCE_AUDIT.json").write_text(
+                json.dumps(bad_audit), encoding="utf-8"
+            )
+            (good_manifest.parent / "LIVE_QUALIFICATION.json").write_text(
+                (STUDY_ROOT / "LIVE_QUALIFICATION.json").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(
+                    main(["qualify-source", "--manifest", str(good_manifest)]),
+                    1,
+                )
 
 
 if __name__ == "__main__":

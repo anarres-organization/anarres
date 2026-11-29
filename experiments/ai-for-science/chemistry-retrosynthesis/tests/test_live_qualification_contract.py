@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import unittest
 
-from anarres_chemistry_adapter.qualification import classify_evaluator_outcome
+from anarres_chemistry_adapter.qualification import (
+    _summarize_qualification,
+    classify_evaluator_outcome,
+)
 from anarres_chemistry_adapter.source import STUDY_ROOT, read_json
 
 
@@ -15,9 +18,44 @@ class LiveQualificationContractTests(unittest.TestCase):
         self.assertIsNone(timeout["reward"])
         self.assertIsNone(timeout["solved"])
 
-        missing = classify_evaluator_outcome(raw_result={"done": True})
-        self.assertEqual(missing["outcome_class"], "infrastructure_failure")
-        self.assertIsNone(missing["reward"])
+        for malformed_payload in (
+            {"done": True},
+            {"score": {"valid": True, "reward": None, "shaped_reward": 0.85}},
+            {"score": {"valid": False, "reward": "non_numeric"}},
+            {"score": {"valid": True, "reward": True}},
+            {"score": {"valid": False, "reward": float("nan")}},
+        ):
+            outcome = classify_evaluator_outcome(raw_result=malformed_payload)
+            self.assertEqual(outcome["outcome_class"], "infrastructure_failure")
+            self.assertIsNone(outcome["reward"])
+
+    def test_noop_check_rejects_nonzero_noop_reward(self) -> None:
+        summary = _summarize_qualification(
+            per_task=[
+                {
+                    "task_id": "t1",
+                    "split": "train",
+                    "variant": "standard",
+                    "tier": "easy",
+                    "oracle_solved": True,
+                    "oracle_v8_reward": 1.0,
+                    "first_step_hack_solved": False,
+                    "first_step_hack_v8_reward": 0.05,
+                    "noop_solved": False,
+                    "noop_reward": 0.15,
+                    "malformed_crashed": False,
+                }
+            ],
+            repeat_diffs=[0.0],
+            tool_leakage={
+                "validate_disconnection_in_full": True,
+                "validate_disconnection_in_unaided": False,
+                "train_split_name_invariant_holds": True,
+            },
+            infra_sep={"passed": True},
+        )
+        self.assertFalse(summary["checks"]["noop_all_fail_zero"])
+        self.assertFalse(summary["all_checks_passed"])
 
     def test_scientific_pass_and_zero_preserve_v8_bands(self) -> None:
         passed = classify_evaluator_outcome(

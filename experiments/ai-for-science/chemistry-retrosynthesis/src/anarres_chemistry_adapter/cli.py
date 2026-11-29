@@ -9,24 +9,25 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
-from anarres.core import consume_adapter_invocation
+from anarres.core import SourceManifestError, consume_adapter_invocation, load_source_manifest
 from anarres.environments import write_profile_input
 
 from .source import (
     ADAPTER_NAME,
     ADAPTER_VERSION,
+    DOMAIN_NAME,
+    MEASUREMENT_CONTRACT_ID,
     SOURCE_FORMAT,
     STUDY_ROOT,
     ChemistrySourceError,
-    SealedSplitError,
+    assert_directory_excludes_heldout,
     assert_not_heldout,
-    is_heldout_identifier,
     read_json,
     sha256_file,
 )
 
 DESCRIPTOR_FLAG = "--anarres-adapter-descriptor"
-DOMAIN_NAME = "chemistry-retrosynthesis"
+MUTABLE_REVISIONS = frozenset({"latest", "main", "master", "head"})
 EXPECTED_MANIFEST_KEYS = frozenset(
     {
         "schema_version",
@@ -58,7 +59,7 @@ def adapter_descriptor() -> dict[str, Any]:
             "status",
             "verify",
         ],
-        "measurement_contracts": ["retroenv-curated-train-pool-v1"],
+        "measurement_contracts": [MEASUREMENT_CONTRACT_ID],
         "source_formats": [SOURCE_FORMAT],
     }
 
@@ -76,9 +77,12 @@ def _status_payload(study_dir: Path) -> dict[str, Any]:
     live = read_json(study_dir / "LIVE_QUALIFICATION.json")
     retro = read_json(study_dir / "RETROSPECTIVE_BRIDGE.json")
     proto = read_json(study_dir / "PROSPECTIVE_STUDY_PROTOCOL.json")
+    heldout_accessed = any(
+        doc.get("heldout_accessed") is not False for doc in (audit, live, retro, proto)
+    )
     return {
         "domain": DOMAIN_NAME,
-        "heldout_accessed": False,
+        "heldout_accessed": heldout_accessed,
         "heldout_sealed_verified": audit["heldout_sealed_verified"],
         "live_qualification_passed": live["all_checks_passed"],
         "retrospective_checkpoints": retro["checkpoint_trajectory_summary"]["total_checkpoints"],
@@ -87,57 +91,95 @@ def _status_payload(study_dir: Path) -> dict[str, Any]:
     }
 
 
-def _validate_manifest_envelope(manifest_path: Path) -> tuple[dict[str, Any], Path | None]:
-    assert_not_heldout(manifest_path)
-    if manifest_path.name != "anarres.toml" or not manifest_path.is_file():
-        raise ChemistrySourceError(f"environment source manifest is missing: {manifest_path}")
-    data = tomllib.loads(manifest_path.read_text(encoding="utf-8"))
+def _require_manifest_text(value: Any, field: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ChemistrySourceError(f"{field} must be non-empty text")
+    return value.strip()
+
+
+def _reject_mutable_revision(revision: str) -> None:
+    token = revision.rpartition(":")[2].lower() if ":" in revision else revision.lower()
+    if token in MUTABLE_REVISIONS:
+        raise ChemistrySourceError(f"mutable source revision alias is not permitted: {revision}")
+
+
+def _validate_remote_manifest(data: dict[str, Any]) -> dict[str, str]:
     source = data.get("source")
     if set(data) != EXPECTED_MANIFEST_KEYS or not isinstance(source, dict):
         raise ChemistrySourceError("environment source manifest has invalid structure")
-    checks = (
-        (data["schema_version"] == "anarres.environment-source.v1", "unsupported schema_version"),
-        (data["adapter"] == ADAPTER_NAME, "manifest adapter mismatch"),
-        (data["adapter_version"] == ADAPTER_VERSION, "manifest adapter_version mismatch"),
-        (data["domain"] == DOMAIN_NAME, "manifest domain mismatch"),
-        (data["native_format"] == SOURCE_FORMAT, "manifest native_format mismatch"),
-        (set(source) == {"uri", "revision", "license"}, "manifest source identity incomplete"),
-    )
-    for ok, msg in checks:
-        if not ok:
-            raise ChemistrySourceError(msg)
-    uri = str(source["uri"]).strip()
+    if set(source) != {"uri", "revision", "license"}:
+        raise ChemistrySourceError("manifest source identity incomplete")
+    expected = {
+        "schema_version": "anarres.environment-source.v1",
+        "adapter": ADAPTER_NAME,
+        "adapter_version": ADAPTER_VERSION,
+        "domain": DOMAIN_NAME,
+        "native_format": SOURCE_FORMAT,
+    }
+    for key, required_val in expected.items():
+        if _require_manifest_text(data[key], key) != required_val:
+            raise ChemistrySourceError(f"manifest {key} mismatch")
+    env_id = _require_manifest_text(data["environment_id"], "environment_id")
+    uri = _require_manifest_text(source["uri"], "source.uri")
+    revision = _require_manifest_text(source["revision"], "source.revision")
+    license_id = _require_manifest_text(source["license"], "source.license")
     assert_not_heldout(uri)
-    if "://" in uri:
-        return data, None
-    local_source = (manifest_path.parent / uri).resolve()
-    assert_not_heldout(local_source)
-    if not local_source.exists():
-        raise ChemistrySourceError(f"local native source does not exist: {local_source}")
-    return data, local_source
+    _reject_mutable_revision(revision)
+    return {
+        "environment_id": env_id,
+        "native_format": SOURCE_FORMAT,
+        "source_revision": revision,
+        "source_license": license_id,
+    }
+
+
+def _validate_manifest_envelope(manifest_path: Path) -> dict[str, str]:
+    assert_not_heldout(manifest_path)
+    if manifest_path.name != "anarres.toml" or not manifest_path.is_file():
+        raise ChemistrySourceError(f"environment source manifest is missing: {manifest_path}")
+    try:
+        data = tomllib.loads(manifest_path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as error:
+        raise ChemistrySourceError(f"invalid TOML in manifest: {error}") from error
+    raw_uri = (data.get("source") or {}).get("uri") if isinstance(data.get("source"), dict) else ""
+    if isinstance(raw_uri, str) and "://" in raw_uri:
+        return _validate_remote_manifest(data)
+    try:
+        loaded = load_source_manifest(
+            manifest_path,
+            expected_adapter=ADAPTER_NAME,
+            expected_version=ADAPTER_VERSION,
+            expected_domain=DOMAIN_NAME,
+            accepted_formats=(SOURCE_FORMAT,),
+        )
+    except SourceManifestError as error:
+        raise ChemistrySourceError(str(error)) from error
+    _reject_mutable_revision(loaded.revision)
+    assert_directory_excludes_heldout(loaded.source)
+    return {
+        "environment_id": loaded.environment_id,
+        "native_format": loaded.native_format,
+        "source_revision": loaded.revision,
+        "source_license": loaded.license,
+    }
 
 
 def _qualify_payload(study_dir: Path, manifest_path: Path | None = None) -> dict[str, Any]:
     target_dir = study_dir
-    envelope: dict[str, Any] = {}
+    envelope: dict[str, str] = {}
     if manifest_path is not None:
-        data, local_source = _validate_manifest_envelope(manifest_path.resolve())
-        if local_source is not None:
-            for child in local_source.rglob("*"):
-                if is_heldout_identifier(child.relative_to(local_source)):
-                    raise SealedSplitError(f"sealed heldout file present in source: {child}")
-        if (manifest_path.parent / "SOURCE_AUDIT.json").is_file():
-            target_dir = manifest_path.parent
-        envelope = {
-            "environment_id": data["environment_id"],
-            "native_format": data["native_format"],
-            "source_revision": data["source"]["revision"],
-            "source_license": data["source"]["license"],
-        }
+        resolved_manifest = manifest_path.resolve()
+        envelope = _validate_manifest_envelope(resolved_manifest)
+        if (resolved_manifest.parent / "SOURCE_AUDIT.json").is_file():
+            target_dir = resolved_manifest.parent
     audit = read_json(target_dir / "SOURCE_AUDIT.json")
     live = read_json(target_dir / "LIVE_QUALIFICATION.json")
-    if not audit.get("heldout_sealed_verified") or live.get("heldout_accessed") is not False:
+    if audit.get("heldout_accessed") is not False or live.get("heldout_accessed") is not False:
         raise ChemistrySourceError("source qualification violated heldout boundary")
+    if not audit.get("heldout_sealed_verified") or not audit.get("non_heldout_checksums_verified"):
+        raise ChemistrySourceError("source audit checksum or sealed-split verification failed")
+    if live.get("all_checks_passed") is not True:
+        raise ChemistrySourceError("live CPU qualification checks did not pass")
     return {
         "status": "qualified",
         "heldout_accessed": False,
@@ -170,14 +212,15 @@ def _verify_candidate_profile(study_dir: Path, name: str, candidate: dict[str, A
     profile = read_json(profile_path)
     attrs = profile.get("attributes", {})
     coords = {item["name"]: item["value"] for item in profile.get("coordinates", [])}
-    valid = (
-        profile.get("schema_version") == "anarres.environment-profile-input.v1"
-        and profile.get("environment_id") == name
-        and attrs.get("heldout_accessed") is False
-        and attrs.get("membership_sha256") == candidate["membership_sha256"]
-        and coords == candidate["coordinates"]
+    checks = (
+        profile.get("schema_version") == "anarres.environment-profile-input.v1",
+        profile.get("environment_id") == name,
+        attrs.get("heldout_accessed") is False,
+        attrs.get("task_count") == candidate["task_count"],
+        attrs.get("membership_sha256") == candidate["membership_sha256"],
+        coords == candidate["coordinates"],
     )
-    if not valid:
+    if not all(checks):
         raise ChemistrySourceError(f"profile record {profile_path.name} failed consistency check")
     return f"sha256:{sha256_file(profile_path)}"
 
@@ -187,6 +230,7 @@ def _verify_payload(study_dir: Path) -> dict[str, Any]:
     live = read_json(study_dir / "LIVE_QUALIFICATION.json")
     retro = read_json(study_dir / "RETROSPECTIVE_BRIDGE.json")
     proto = read_json(study_dir / "PROSPECTIVE_STUDY_PROTOCOL.json")
+    expected_files = {name: item["profile_file"] for name, item in proto["candidates"].items()}
     invariants = (
         audit.get("heldout_accessed") is False,
         audit.get("heldout_sealed_verified") is True,
@@ -196,6 +240,7 @@ def _verify_payload(study_dir: Path) -> dict[str, Any]:
         retro.get("heldout_accessed") is False,
         retro.get("evidence_status") == "retrospective_only",
         proto.get("heldout_accessed") is False,
+        proto.get("profile_files") == expected_files,
     )
     if not all(invariants):
         raise ChemistrySourceError("study verification invariants failed")
@@ -247,7 +292,7 @@ def main(argv: list[str] | None = None) -> int:
         }
         print(json.dumps(handlers[parsed.command](), indent=2))
         return 0
-    except (ChemistrySourceError, SealedSplitError, FileExistsError, ValueError, OSError) as error:
+    except (ValueError, OSError, KeyError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
 

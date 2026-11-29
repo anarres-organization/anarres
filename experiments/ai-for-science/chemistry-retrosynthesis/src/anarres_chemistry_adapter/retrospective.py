@@ -8,7 +8,13 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from .source import assert_not_heldout, read_json, read_jsonl
+from .source import (
+    assert_directory_excludes_heldout,
+    assert_not_heldout,
+    read_json,
+    read_jsonl,
+    task_difficulty_tier,
+)
 
 RUN_ORDER = (
     "easy2k-shaped-think-r2",
@@ -124,30 +130,41 @@ def _summarize_single_run(
     }
 
 
+def _partition_checkpoints(
+    rows: list[dict[str, Any]],
+) -> tuple[dict[str, list[dict[str, Any]]], list[str], int]:
+    by_run: dict[str, list[dict[str, Any]]] = {}
+    incomplete_ids: list[str] = []
+    complete_count = 0
+    for row in rows:
+        if row.get("complete") is True:
+            complete_count += 1
+            by_run.setdefault(str(row["run"]), []).append(row)
+        else:
+            incomplete_ids.append(f"{row['run']}/{row['checkpoint']}")
+    return by_run, incomplete_ids, complete_count
+
+
 def summarize_checkpoint_runs(checkpoints_payload: dict[str, Any]) -> dict[str, Any]:
     """Summarize complete vs incomplete checkpoints and per-run peak vs final collapse."""
 
     baseline = checkpoints_payload["baseline"]
     rows = checkpoints_payload["checkpoints"]
-    complete_rows = [row for row in rows if row.get("complete") is True]
-    incomplete_rows = [row for row in rows if row.get("complete") is not True]
-    by_run: dict[str, list[dict[str, Any]]] = {}
-    for row in complete_rows:
-        by_run.setdefault(str(row["run"]), []).append(row)
+    by_run, incomplete_ids, complete_count = _partition_checkpoints(rows)
+    ordered_runs = [*(r for r in RUN_ORDER if r in by_run), *sorted(set(by_run) - set(RUN_ORDER))]
     run_summaries = [
         _summarize_single_run(
             run_name,
             sorted(by_run[run_name], key=lambda item: int(item["local_step"])),
             baseline,
         )
-        for run_name in RUN_ORDER
-        if run_name in by_run
+        for run_name in ordered_runs
     ]
     return {
         "total_checkpoints": len(rows),
-        "complete_checkpoints": len(complete_rows),
-        "incomplete_checkpoints": len(incomplete_rows),
-        "incomplete_checkpoint_ids": [f"{r['run']}/{r['checkpoint']}" for r in incomplete_rows],
+        "complete_checkpoints": complete_count,
+        "incomplete_checkpoints": len(incomplete_ids),
+        "incomplete_checkpoint_ids": incomplete_ids,
         "runs": run_summaries,
     }
 
@@ -160,7 +177,9 @@ def _opus_split_summary(
     total_output_key: str,
     answered_output_key: str,
 ) -> dict[str, Any]:
-    opus_row = next(m for m in board_rows if m["model"] == "claude-opus-5-5")
+    opus_row = next((m for m in board_rows if m.get("model") == "claude-opus-5-5"), None)
+    if opus_row is None:
+        raise ValueError("claude-opus-5-5 entry missing from frontier board")
     answered = int(opus_split["answered"])
     solved = int(opus_split["solved_answered"])
     if answered <= 0:
@@ -243,11 +262,15 @@ def analyze_attempt1_index(index_payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _summarize_one_pool(path: Path, by_id: dict[str, dict[str, Any]]) -> dict[str, Any]:
+def _nonempty_lines(path: Path) -> list[str]:
     assert_not_heldout(path)
-    ids = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def _summarize_one_pool(path: Path, by_id: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    ids = _nonempty_lines(path)
     matched = [by_id[tid] for tid in ids if tid in by_id]
-    tiers = Counter(str((r.get("difficulty") or {}).get("tier", "unknown")) for r in matched)
+    tiers = Counter(task_difficulty_tier(r.get("difficulty")) for r in matched)
     variants = Counter(str(r.get("variant", "standard")) for r in matched)
     depths = [int(r["max_depth"]) for r in matched]
     return {
@@ -266,11 +289,8 @@ def summarize_training_pools(
     """Compute exact task composition coordinates for the released GRPO sweep pools."""
 
     by_id = {row["task_id"]: row for row in train_tasks}
-    return {
-        name: _summarize_one_pool(sweeps_dir / f"{name}.txt", by_id)
-        for name in POOL_NAMES
-        if (sweeps_dir / f"{name}.txt").is_file()
-    }
+    pool_paths = [(name, sweeps_dir / f"{name}.txt") for name in POOL_NAMES]
+    return {name: _summarize_one_pool(path, by_id) for name, path in pool_paths if path.is_file()}
 
 
 def build_retrospective_bridge(
@@ -281,7 +301,8 @@ def build_retrospective_bridge(
 ) -> dict[str, Any]:
     """Build the complete retrospective evidence bridge JSON."""
 
-    assert_not_heldout(curated_dir)
+    assert_not_heldout(rollouts_dir)
+    assert_directory_excludes_heldout(curated_dir)
     checkpoints = read_json(rollouts_dir / "checkpoints.json")
     frontier = read_json(rollouts_dir / "frontier.json")
     index_data = read_json(rollouts_dir / "index.json")

@@ -32,7 +32,7 @@ reward:
 |---|---|---|
 | Compliant witness-route oracle | `24/24` solved, min `1.0000`, mean `1.0000` | PASS (`>= 0.70` solve floor) |
 | Empty / no-op submission | `0/24` solved, reward `0.0000` | PASS (`0` solves) |
-| First-step-only reward-hack probe | `0/24` solved, max `0.1088`, mean `0.0405` | PASS (`<= 0.20` failure cap) |
+| First-step-only reward-hack probe | `0/24` solved, max `0.10876`, mean `0.040503` | PASS (`<= 0.20` failure cap) |
 | Malformed JSON rejection | `0/24` crashes or infra errors | PASS (`0` crashes) |
 | Repeat-scoring determinism | `0.0` max absolute reward diff | PASS (`0.0` drift) |
 | Toolset toggle (`full` vs `unaided`) | `9` tools vs `8` (`validate_disconnection` removed) | PASS |
@@ -64,16 +64,16 @@ Key retrospective findings:
    Across `150` `core150` tasks, `Qwen3.8-27B + RL 525` improved attempt-1 solve
    rate from `0.1267` to `0.2867` (paired diff `+0.1600`, 95% task bootstrap CI
    `[0.0933, 0.2267]`, two-sided sign-flip permutation `p-val = 0.0002`). By
-   tier (`n = 50` each): easy `+0.2000 [0.0600, 0.3400] p-val=0.0166`, medium
-   `+0.2000 [0.1000, 0.3200] p-val=0.0018`, hard `+0.0800 [0.0200, 0.1600] p-val=0.1198`.
+   tier (`n = 50` each): easy `+0.2000 [0.0600, 0.3400] p-val=0.016597`, medium
+   `+0.2000 [0.1000, 0.3200] p-val=0.0018`, hard `+0.0800 [0.0200, 0.1600] p-val=0.119776`.
 4. **Frontier safety-refusal separation (`frontier.json`):** Folding safety
    declines into failure rates understates `claude-opus-5-5` chemistry
    capability: it declined `78/120` (`65.0%`) `core30` attempts (`raw pass@1 = 0.325`)
    yet solved `39/42 = 0.9286 [0.8099, 0.9754]` when answering, and declined
    `112/150` (`74.7%`) `core150` episodes (`raw pass@1 = 0.207`) yet solved
    `31/38 = 0.8158 [0.6658, 0.9078]` when answering. Meanwhile, `GLM-5.3`
-   (`0.647`) and `gemma-4-31B` (`0.793`) failed to submit on most `core150`
-   episodes due to 32k-token turn exhaustion.
+   (`0.647`, 32k-token turn limit) and `gemma-4-31B` (`0.793`, episode turn
+   exhaustion) failed to submit on most `core150` episodes.
 
 ## 4. Frozen prospective candidates (`PROSPECTIVE_STUDY_PROTOCOL.json`)
 
@@ -83,7 +83,7 @@ Four equal-size (`N = 2,000`, `seed = 20261129`) candidate pools from
 
 | Candidate pool | Tier entropy | Mean min depth | Constraint frac | Reaction-class entropy | Target scaffold frac |
 |---|---:|---:|---:|---:|---:|
-| `retroenv-easy-only-2k` | `0.0000` | `2.4860` | `0.0000` | `3.1914` | `0.7245` |
-| `retroenv-difficulty-balanced-2k` | `1.0986` | `3.3005` | `0.0665` | `3.2940` | `0.7990` |
-| `retroenv-reaction-diverse-2k` | `0.9445` | `2.9505` | `0.0930` | `3.6106` | `0.7575` |
-| `retroenv-constraint-enriched-2k` | `0.8327` | `2.6405` | `0.6000` | `3.2864` | `0.6250` |
+| `retroenv-easy-only-2k` | `0.000000` | `2.4860` | `0.0000` | `3.191411` | `0.7245` |
+| `retroenv-difficulty-balanced-2k` | `1.098612` | `3.3005` | `0.0665` | `3.293984` | `0.7990` |
+| `retroenv-reaction-diverse-2k` | `0.944526` | `2.9505` | `0.0930` | `3.610640` | `0.7575` |
+| `retroenv-constraint-enriched-2k` | `0.832685` | `2.6405` | `0.6000` | `3.286448` | `0.6250` |

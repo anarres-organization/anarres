@@ -6,8 +6,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from anarres_chemistry_adapter.qualification import run_live_cpu_qualification, save_json
-from anarres_chemistry_adapter.source import STUDY_ROOT
+from anarres_chemistry_adapter.qualification import run_live_cpu_qualification
+from anarres_chemistry_adapter.source import STUDY_ROOT, write_json
 
 
 def main() -> int:
@@ -23,7 +23,7 @@ def main() -> int:
         fineenvs_repo_dir=args.fineenvs_dir,
         sample_size=args.sample_size,
     )
-    save_json(args.output, result)
+    write_json(args.output, result)
     print(f"Wrote {args.output} (all_checks_passed={result['all_checks_passed']})")
     return 0 if result["all_checks_passed"] else 1
 
