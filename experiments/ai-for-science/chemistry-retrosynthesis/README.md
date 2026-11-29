@@ -30,7 +30,8 @@ It integrates into the `anarres` monorepo today and can move into a dedicated
   gates across `24` stratified `train` + `validation` tasks (`24/24` compliant
   witness routes solved at v8 reward `1.0`, `0/24` no-op passes, `0/24` malformed
   passes or crashes, first-step reward-hack probe capped at max `0.10876` / mean
-  `0.040503` vs `0.595` under the pre-v8 reward, `0.0` drift and `0` solved
+  `0.040503` vs the upstream `50`-task pre-v8 mean of `0.595` on a different
+  sample, `0.0` drift and `0` solved
   flips across `3` repeats of both oracle and first-step probes, `9 -> 8` tool
   count under `unaided`, `3/3` sampled `train` tasks hiding precedents vs `0`
   when renamed away from `"train"` plus live `reaction_precedent_search`, and
