@@ -311,18 +311,25 @@ one candidate would prevent Anarres from identifying why an outcome changed.
 ## Live Mochi RL data-campaign freeze
 
 Marin's public RL data campaign now provides a direct prospective boundary:
-100 equal-weight candidate mixtures share the Mochi SFT step-400407 starting
-checkpoint and a 50-update contract. At the 2026-11-29 03:23:35 UTC cutoff,
-seven candidates had completed Micro210 results and 93 had not.
+100 equal-weight candidate mixtures share the V5 SFT step-2100 initializer and
+a 50-update contract. At the 2026-11-29 03:23:35 UTC cutoff, seven candidates
+had completed Micro210 results and 93 had not.
 
-[`MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE.json`](MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE.json)
-records the decision before those 93 outcomes open. The seven completed runs
-average a 0.88-point decline from the starting policy; three improve, and the
-best observed candidate improves by 1.48 points. A source-overlap baseline
-achieves 47.6% leave-two-candidate-out pairwise ordering and fails its
-advancement gate. The freeze therefore retains the best observed candidate and
-abstains from ranking unopened mixtures. It also fixes a campaign base-rate
-reference that can be scored as each later result opens.
+[`MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE_V2.json`](MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE_V2.json)
+records the corrected decision before those 93 outcomes open. The published
+SFT step-400407 score is a historical reference, not an evaluation of the
+campaign initializer. Relative to that reference, the seven completed runs
+average a 0.88-point decline; three score higher, and the best is 1.48 points
+higher. Change from the actual starting policy remains unknown. A
+source-overlap baseline achieves 47.6% leave-two-candidate-out pairwise
+ordering and fails its advancement gate. The freeze therefore retains the best
+observed candidate and abstains from ranking unopened mixtures. It also fixes a
+campaign reference that can be scored as each later result opens.
+
+The original freeze is retained as a superseded record. It incorrectly treated
+the published SFT step-400407 score as the matched starting-policy result. The
+v2 freeze corrects that identity without changing the information cutoff,
+observed candidate ordering, or prospective abstention.
 
 This is a useful prospective result even though it is not yet a successful
 surrogate. Static mixture metadata does not replace candidate-specific
@@ -355,11 +362,21 @@ fixed coverage gate, keep infrastructure outcomes separate, and record
 repeated outcomes and generated-token cost by source. This is the same
 measurement-first pattern used by the strongest Anarres domain studies.
 
+[`MOCHI_STARTING_POLICY_PROBE_PLAN.json`](MOCHI_STARTING_POLICY_PROBE_PLAN.json)
+turns that requirement into a bounded measurement plan. The seven development
+mixtures span 26 sources. Sampling 16 prompt groups per source with eight
+attempts per group requires 3,328 starting-policy attempts, generated once and
+reweighted across mixtures. The plan pins the actual initializer, prohibits
+optimizer updates, separates verifier and infrastructure failures, and defers
+target selection until every source in the candidate passes qualification.
+
 Reproduce the freeze with:
 
 ```bash
 python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_mochi_rl_campaign_freeze.py --check
 python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/test_mochi_rl_campaign_freeze.py
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_mochi_starting_policy_probe_plan.py --check
+python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/test_mochi_starting_policy_probe_plan.py
 ```
 
 [`NEXT_MOCHI_SFT_PANEL_PROPOSAL.json`](NEXT_MOCHI_SFT_PANEL_PROPOSAL.json)

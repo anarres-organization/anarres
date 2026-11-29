@@ -11,8 +11,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 CANDIDATES = ROOT / "MOCHI_RL_CAMPAIGN_CANDIDATES.json"
-CUTOFF = ROOT / "MOCHI_RL_CAMPAIGN_CUTOFF.json"
-OUTPUT = ROOT / "MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE.json"
+CUTOFF = ROOT / "MOCHI_RL_CAMPAIGN_CUTOFF_V2.json"
+OUTPUT = ROOT / "MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE_V2.json"
 
 
 def read_object(path: Path) -> dict[str, Any]:
@@ -36,9 +36,9 @@ def overlap_prediction(candidate: dict[str, Any], training: list[dict[str, Any]]
     for row in training:
         similarity = jaccard(candidate_sources, set(row["sources"]))
         if similarity > 0:
-            weighted.append((similarity, row["delta_vs_starting_policy"]))
+            weighted.append((similarity, row["delta_vs_published_reference"]))
     if not weighted:
-        return sum(row["delta_vs_starting_policy"] for row in training) / len(training)
+        return sum(row["delta_vs_published_reference"] for row in training) / len(training)
     return sum(weight * value for weight, value in weighted) / sum(weight for weight, _ in weighted)
 
 
@@ -50,7 +50,7 @@ def audit_overlap_baseline(
     for index, row in enumerate(rows):
         predictions[row["candidate_id"]] = overlap_prediction(row, rows[:index] + rows[index + 1 :])
     absolute_errors = [
-        abs(predictions[row["candidate_id"]] - row["delta_vs_starting_policy"]) for row in rows
+        abs(predictions[row["candidate_id"]] - row["delta_vs_published_reference"]) for row in rows
     ]
     correct = 0
     total = 0
@@ -65,7 +65,7 @@ def audit_overlap_baseline(
                 right, pair_training
             )
             observed_difference = (
-                left["delta_vs_starting_policy"] - right["delta_vs_starting_policy"]
+                left["delta_vs_published_reference"] - right["delta_vs_published_reference"]
             )
             correct += predicted_difference * observed_difference > 0
             total += 1
@@ -102,13 +102,15 @@ def build() -> dict[str, Any]:
     if overlap_audit["advancement_gate"]["passed"]:
         raise ValueError("the selective freeze assumes the overlap baseline fails")
 
-    deltas = [row["delta_vs_starting_policy"] for row in observed]
+    deltas = [row["delta_vs_published_reference"] for row in observed]
     unopened = sorted(set(candidates) - observed_ids)
     incumbent = max(observed, key=lambda row: row["micro210_score"])
     positive = sum(delta > 0 for delta in deltas)
 
     return {
-        "artifact": "anarres_mochi_rl_data_campaign_prospective_freeze_v1",
+        "artifact": "anarres_mochi_rl_data_campaign_prospective_freeze_v2",
+        "supersedes": "MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE.json",
+        "correction": cutoff["correction"],
         "evidence_class": "prospective_selective_prediction",
         "information_cutoff": cutoff["information_cutoff"],
         "input_digests": {
@@ -123,10 +125,11 @@ def build() -> dict[str, Any]:
             "completed_candidate_count": len(observed),
             "positive_delta_count": positive,
             "positive_delta_rate": positive / len(observed),
-            "mean_delta_pp": 100 * sum(deltas) / len(deltas),
-            "observed_delta_range_pp": [100 * min(deltas), 100 * max(deltas)],
+            "mean_delta_vs_reference_pp": 100 * sum(deltas) / len(deltas),
+            "observed_delta_vs_reference_range_pp": [100 * min(deltas), 100 * max(deltas)],
             "best_observed_candidate": incumbent["candidate_id"],
-            "best_observed_delta_pp": 100 * incumbent["delta_vs_starting_policy"],
+            "best_observed_delta_vs_reference_pp": 100 * incumbent["delta_vs_published_reference"],
+            "matched_initializer_delta_available": False,
         },
         "candidate_conditioned_baseline_audit": overlap_audit,
         "prediction_targets": {
@@ -138,11 +141,15 @@ def build() -> dict[str, Any]:
             "candidate_specific_ordering": "abstain",
             "candidate_specific_regression": "abstain",
             "shared_reference_prediction": {
-                "expected_micro210_delta_pp": 100 * sum(deltas) / len(deltas),
-                "empirical_development_range_pp": [100 * min(deltas), 100 * max(deltas)],
+                "expected_micro210_delta_vs_reference_pp": 100 * sum(deltas) / len(deltas),
+                "empirical_development_delta_vs_reference_range_pp": [
+                    100 * min(deltas),
+                    100 * max(deltas),
+                ],
                 "boundary": (
-                    "This is a campaign base-rate reference, not a calibrated interval or a "
-                    "candidate-specific forecast."
+                    "This is a campaign base-rate reference against SFT step-400407, not a "
+                    "matched initializer delta, calibrated interval, or candidate-specific "
+                    "forecast."
                 ),
             },
             "decision": "retain_best_observed_candidate",
@@ -154,6 +161,10 @@ def build() -> dict[str, Any]:
             ),
         },
         "required_to_open_candidate_specific_predictions": [
+            (
+                "a content-addressed identity and matched Micro210 evaluation for the V5 SFT "
+                "step-2100 initializer"
+            ),
             "source-stratified starting-policy success and mixed-outcome measurements",
             "generated-token cost and infrastructure-valid coverage by source",
             "target affinity and protected-capability coverage by source",

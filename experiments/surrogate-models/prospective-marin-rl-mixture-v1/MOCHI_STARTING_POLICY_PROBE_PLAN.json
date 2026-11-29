@@ -1,0 +1,210 @@
+{
+  "advancement_gate": {
+    "evaluation": "complete-candidate holdouts over the seven development mixtures",
+    "requirements": [
+      "ordering accuracy above 50 percent",
+      "absolute error below the campaign base-rate baseline",
+      "lower allocation regret than retaining the incumbent",
+      "calibrated abstention when support or measurement validity is insufficient"
+    ],
+    "stronger_model_policy": "Use a larger or multimodal model only after the structured record is complete and the same blinded holdouts show an improvement."
+  },
+  "artifact": "anarres_mochi_starting_policy_probe_plan_v1",
+  "candidate_aggregation": "Apply each mixture's frozen source weights to the source-level records. Recompute coverage from weighted prompt-group advantage mass rather than averaging source coverage.",
+  "claim_boundary": "This artifact plans measurement; it does not claim that a probe ran or that an unopened candidate can already be ranked.",
+  "development_panel": {
+    "candidate_count": 7,
+    "candidate_ids": [
+      "v2-mix-019",
+      "v2-mix-026",
+      "v2-mix-033",
+      "v2-mix-043",
+      "v3-mix-014",
+      "v3-mix-036",
+      "v3-mix-048"
+    ],
+    "source_count": 26,
+    "source_ids": [
+      "BytedTsinghua-SIA:dapo_math",
+      "FWeindel:validated-tasks/fineenvs_v2",
+      "Nemotron:Nemotron-Cascade-2-RL-data/MOPD",
+      "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_comp_coding",
+      "Nemotron:nemotron_ultra_mopd/ultra_sft_step3200_stem_mcqa",
+      "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_math_tir",
+      "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_nvarc_inductive",
+      "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_reasoning_gym",
+      "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_abstention",
+      "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_math_cot",
+      "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_nvarc_inductive",
+      "Nemotron:nvidia/Nemotron-RL-Agentic-Terminal-Pivot-v1",
+      "POLARIS-Project:Polaris-Dataset-53K",
+      "TaskTrove:DCAgent2__nl2bash-tasks-cleaned-oracle-v2",
+      "TaskTrove:DCAgent__exp_rpt_curriculum-easy",
+      "TaskTrove:DCAgent__exp_rpt_e2egit-large",
+      "TaskTrove:laion__all-puzzles-v2",
+      "TaskTrove:laion__nemotron-gym-structured-outputs-v4",
+      "TaskTrove:smartie-calibforge-rebuilt-v1",
+      "TaskTrove:swesmith-verifier-repaired-v5",
+      "TaskTrove:tasktrove-codeforces-rebuilt-v1",
+      "TaskTrove:tasktrove-knowledge-openqa-qa",
+      "TaskTrove:tasktrove-math_gym-qa",
+      "agentica-org:deepscaler",
+      "di-zhang-fdu:aime_1983_2024",
+      "pafitis:hardmath@rhs"
+    ]
+  },
+  "inputs": {
+    "candidates_sha256": "25486b45ec40bcd91dc3217b28581504e5d9f3869c94d3b3539adb7b293f893c",
+    "cutoff_sha256": "9c18ce94c0f90490b735876b9d3abfd660f08ad65f8d7aad40844bf73360ab90"
+  },
+  "measurements": [
+    "starting-policy success rate",
+    "mixed-outcome prompt-group rate",
+    "admitted advantage mass per million generated tokens",
+    "effective prompt-group coverage",
+    "response-admission rate and advantage-weighted survival",
+    "mean and upper-tail generated tokens",
+    "verifier failures by source",
+    "infrastructure failures by source",
+    "target and protected-capability coverage without target outcomes"
+  ],
+  "model_ladder": [
+    "campaign base-rate and source-overlap baselines",
+    "compact structured model using the probe measurements",
+    "record-conditioned cross-domain model using the same normalized record"
+  ],
+  "probe_bank": {
+    "attempts_per_prompt_group": 8,
+    "no_optimizer_updates": true,
+    "planned_attempts": 3328,
+    "planned_prompt_groups": 416,
+    "prompt_groups_per_source": 16,
+    "selection_rule": "For each qualified source, rank eligible prompt groups by SHA-256(selection seed, source id, prompt-group id) and take the fixed prefix.",
+    "selection_seed": 20261129,
+    "shared_evidence_rule": "Generate each source-level attempt once and reweight the same evidence for every candidate. Do not rerun a prompt because a candidate outcome is favorable.",
+    "unit": "prompt group"
+  },
+  "repository_work": {
+    "anarres": [
+      "validate and aggregate the released probe records",
+      "fit the model ladder under complete-candidate holdouts",
+      "freeze the target, predictions, uncertainty, regression risks, and abstention before scoring"
+    ],
+    "marin": [
+      "add or reuse a measurement-only entry point that loads the exact initializer and cannot update weights",
+      "retain source id, prompt-group id, all repeated outcomes, admission, token cost, and failure class",
+      "finish the forward telemetry repair before launching the probe bank"
+    ],
+    "marin-logbooks": [
+      "publish the immutable run receipt, artifact references, hashes, coverage, and failure accounting",
+      "do not publish candidate training outcomes until the Anarres prediction is frozen"
+    ]
+  },
+  "starting_policy": {
+    "id": "mochi_v5_sft_step_2100",
+    "matched_micro210_score": null,
+    "required_identity": [
+      "immutable model manifest and SHA-256 digest",
+      "tokenizer revision and digest",
+      "sampler, decoding, tool, verifier, and runtime revisions"
+    ],
+    "source": "https://github.com/marin-community/marin/issues/12267",
+    "uri": "s3://marin-us-east-08a/marin/users/benfeuer/mochi-long-loop/long-loop-mochi-sft-exp3-v5-bankadam-128/sft/2026.11.24.128/exports/step-2100"
+  },
+  "status": "proposed_not_executed",
+  "target_selection": {
+    "candidate_count": 93,
+    "metadata_only_ranking_top_10": [
+      {
+        "candidate_id": "v3-mix-005",
+        "new_sources": [],
+        "represented_source_count": 4,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v2-mix-004",
+        "new_sources": [
+          "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v2-mix-006",
+        "new_sources": [
+          "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v2-mix-008",
+        "new_sources": [
+          "TaskTrove:laion__exp_rpt_taco-v2"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v2-mix-009",
+        "new_sources": [
+          "TaskTrove:DCAgent__exp_rpt_pymethods2test-large-v2@repaired-20261118"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v2-mix-010",
+        "new_sources": [
+          "Nemotron:nemotron_ultra_rlvr2/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v2-mix-013",
+        "new_sources": [
+          "TaskTrove:DCAgent__exp_rpt_unitsyn-python-large-v2"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v3-mix-004",
+        "new_sources": [
+          "TaskTrove:laion__codeforces-v3"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v3-mix-006",
+        "new_sources": [
+          "TaskTrove:DCAgent__exp_rpt_unitsyn-python-large-v2"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      },
+      {
+        "candidate_id": "v3-mix-008",
+        "new_sources": [
+          "Nemotron:nemotron_ultra_rlvr1/ultra_sft_step3200_swe_pivot_len40k/SWE-Gym/SWE-Gym"
+        ],
+        "represented_source_count": 3,
+        "source_count": 4
+      }
+    ],
+    "reason_selection_is_deferred": "The best metadata-only candidate contains a source with a documented verifier defect. Source qualification must run before a target is frozen.",
+    "rule": "Among candidates unopened at the cutoff, first require every source to pass current qualification. Then minimize new sources outside the development probe bank, minimize total source count, and break ties by candidate id.",
+    "selected_candidate": null,
+    "source_qualification_evidence": "https://github.com/marin-community/marin-logbooks/issues/91#issuecomment-7246490961"
+  },
+  "validity_gates": [
+    "the exact campaign initializer passes a matched Micro210 evaluation without imputing missing scores",
+    "every source revision, license, task identity, verifier, and qualification rule is pinned",
+    "at least 90 percent of selected prompt groups retain all eight scientifically valid attempts",
+    "at least 95 percent of attempts retain generated-token and admission telemetry",
+    "verifier and infrastructure failures remain separate from scientific failures",
+    "no optimizer update occurs during measurement"
+  ]
+}

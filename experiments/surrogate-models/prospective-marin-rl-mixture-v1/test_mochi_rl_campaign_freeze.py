@@ -35,6 +35,12 @@ class MochiRLCampaignFreezeTest(unittest.TestCase):
         self.assertEqual(result["prediction"]["candidate_specific_ordering"], "abstain")
         self.assertEqual(result["prediction"]["selected_candidate"], "v2-mix-026")
 
+    def test_reference_baseline_is_not_the_campaign_initializer(self) -> None:
+        cutoff = MODULE.read_object(MODULE.CUTOFF)
+        self.assertEqual(cutoff["campaign_initializer"]["id"], "mochi_v5_sft_step_2100")
+        self.assertIsNone(cutoff["campaign_initializer"]["matched_micro210_score"])
+        self.assertEqual(cutoff["published_reference_baseline"]["id"], "mochi_sft_step_400407")
+
 
 if __name__ == "__main__":
     unittest.main()
