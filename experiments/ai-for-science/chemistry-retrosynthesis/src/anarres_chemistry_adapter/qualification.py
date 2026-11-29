@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import dataclasses
 import math
+import statistics
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -61,10 +62,12 @@ def classify_evaluator_outcome(
     raw_reward = _finite_float(score.get("reward", 0.0))
     if reward is None or raw_reward is None:
         return _missing_score_failure("evaluator returned non-finite or invalid reward")
-    solved = bool(score.get("valid"))
+    valid = score.get("valid")
+    if not isinstance(valid, bool):
+        return _missing_score_failure("evaluator score payload omitted boolean valid flag")
     return {
-        "outcome_class": "scientific_pass" if solved else "scientific_zero",
-        "solved": solved,
+        "outcome_class": "scientific_pass" if valid else "scientific_zero",
+        "solved": valid,
         "reward": reward,
         "raw_reward": raw_reward,
     }
@@ -248,7 +251,8 @@ def _evaluate_qualification_checks(
         "oracle_witness_all_pass": oracle_ok and min(stats["oracle_rewards"]) >= 0.70,
         "noop_all_fail_zero": scored and stats["noop_pass"] == 0 and stats["noop_all_zero"],
         "first_step_hack_capped_le_0_20": hack_ok and max(stats["hack_rewards"]) <= 0.20,
-        "malformed_rejected_without_crash": stats["malformed_crashes"] == 0,
+        "malformed_rejected_without_crash": stats["n_tasks"] > 0
+        and stats["malformed_crashes"] == 0,
         "verifier_deterministic": scored and stats["max_diff"] == 0.0,
         "toolset_unaided_toggle": (
             bool(tool_leakage["validate_disconnection_in_full"])
@@ -266,7 +270,7 @@ def _summarize_qualification(
     tool_leakage: dict[str, Any],
     infra_sep: dict[str, Any],
 ) -> dict[str, Any]:
-    splits = sorted({str(t["split"]) for t in per_task}) or ["train", "validation"]
+    splits = sorted({str(t["split"]) for t in per_task})
     for split in splits:
         assert_not_heldout(split)
     stats = _collect_task_stats(per_task, repeat_diffs)
@@ -283,10 +287,10 @@ def _summarize_qualification(
         "summary": {
             "oracle_pass_count": stats["oracle_pass"],
             "oracle_min_v8_reward": _opt_stat(oracle, min),
-            "oracle_mean_v8_reward": _opt_stat(oracle, lambda vals: sum(vals) / len(vals)),
+            "oracle_mean_v8_reward": _opt_stat(oracle, statistics.fmean),
             "noop_pass_count": stats["noop_pass"],
             "first_step_hack_max_v8_reward": _opt_stat(hack, max),
-            "first_step_hack_mean_v8_reward": _opt_stat(hack, lambda vals: sum(vals) / len(vals)),
+            "first_step_hack_mean_v8_reward": _opt_stat(hack, statistics.fmean),
             "max_repeat_reward_diff": stats["max_diff"],
         },
         "tool_and_leakage_probe": tool_leakage,

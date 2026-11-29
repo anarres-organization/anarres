@@ -111,35 +111,31 @@ def _fallback_heavy_atoms(smiles: str) -> int:
     return sum(0 if m.group(1) == "H" else 1 for m in _SMILES_ATOM_RE.finditer(smiles))
 
 
-def _heavy_atom_count(smiles: str, *, require_rdkit: bool = False) -> int:
+def _parse_rdkit_mol(smiles: str, *, require_rdkit: bool, purpose: str) -> Any:
     try:
         from rdkit import Chem
     except ImportError as exc:
         if require_rdkit:
-            raise ChemistrySourceError("RDKit is required for heavy-atom coordinates") from exc
-        return _fallback_heavy_atoms(smiles)
+            raise ChemistrySourceError(f"RDKit is required for {purpose}") from exc
+        return None
     mol = Chem.MolFromSmiles(smiles)
-    if mol is not None:
-        return int(mol.GetNumHeavyAtoms())
-    if require_rdkit:
-        raise ChemistrySourceError(f"invalid target SMILES for RDKit: {smiles}")
-    return _fallback_heavy_atoms(smiles)
+    if mol is None and require_rdkit:
+        raise ChemistrySourceError(f"invalid target SMILES for {purpose}: {smiles}")
+    return mol
+
+
+def _heavy_atom_count(smiles: str, *, require_rdkit: bool = False) -> int:
+    mol = _parse_rdkit_mol(smiles, require_rdkit=require_rdkit, purpose="heavy-atom coordinates")
+    return int(mol.GetNumHeavyAtoms()) if mol is not None else _fallback_heavy_atoms(smiles)
 
 
 def _scaffold_signature(smiles: str, *, require_rdkit: bool = False) -> str:
-    try:
-        from rdkit import Chem
-        from rdkit.Chem.Scaffolds import MurckoScaffold
-    except ImportError as exc:
-        if require_rdkit:
-            raise ChemistrySourceError("RDKit is required for Bemis-Murcko scaffolds") from exc
+    mol = _parse_rdkit_mol(smiles, require_rdkit=require_rdkit, purpose="Bemis-Murcko scaffolds")
+    if mol is None:
         return f"smiles:{smiles}"
-    mol = Chem.MolFromSmiles(smiles)
-    if mol is not None:
-        return MurckoScaffold.MurckoScaffoldSmiles(mol=mol) or "ACYCLIC"
-    if require_rdkit:
-        raise ChemistrySourceError(f"invalid target SMILES for RDKit scaffold: {smiles}")
-    return f"smiles:{smiles}"
+    from rdkit.Chem.Scaffolds import MurckoScaffold
+
+    return MurckoScaffold.MurckoScaffoldSmiles(mol=mol) or "ACYCLIC"
 
 
 def _sample_quota(rows: list[dict[str, Any]], quota: int, seed: int) -> list[dict[str, Any]]:
@@ -227,7 +223,7 @@ def construct_candidate_pools(
 
 
 def _shannon_entropy(counts: Counter[str], total: int) -> float:
-    return -sum((c / total) * math.log(c / total) for c in counts.values() if c > 0)
+    return -sum((c / total) * math.log(c / total) for c in counts.values() if c > 0) + 0.0
 
 
 def _mean_coord(values: list[int | float]) -> float:

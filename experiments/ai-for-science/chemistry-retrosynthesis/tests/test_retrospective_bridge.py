@@ -19,6 +19,8 @@ class RetrospectiveBridgeTests(unittest.TestCase):
         self.assertLess(hi, 1.0)
         self.assertLess(lo, 39 / 42)
         self.assertGreater(hi, 39 / 42)
+        with self.assertRaises(ValueError):
+            wilson_interval(float("nan"), 10)
 
     def test_paired_bootstrap_ci_detects_improvement(self) -> None:
         base = [0] * 80 + [1] * 20

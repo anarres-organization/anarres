@@ -94,6 +94,8 @@ class AdapterAndProfilesTests(unittest.TestCase):
             self.assertEqual(len(rows), 15)
             coords = compute_pool_coordinates(rows)
             self.assertEqual(len(coords), 8)
+        easy_coords = compute_pool_coordinates(pools["retroenv-easy-only-2k"])
+        self.assertEqual(json.dumps(easy_coords["difficulty_tier_entropy"]), "0.0")
 
         self.assertEqual(_fallback_heavy_atoms("CSn1cccc1"), 7)
         self.assertEqual(_fallback_heavy_atoms("[Na+].[Cl-]"), 2)
@@ -132,15 +134,31 @@ class AdapterAndProfilesTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)
-            mutable_toml = (STUDY_ROOT / "anarres.toml").read_text(encoding="utf-8")
-            mutable_toml = mutable_toml.replace(
-                "hf:59e54ce336297dca637e0d69b6b71eddd1c6c820", "hf:latest"
-            )
-            bad_manifest = tmp_dir / "anarres.toml"
-            bad_manifest.write_text(mutable_toml, encoding="utf-8")
+            raw_toml = (STUDY_ROOT / "anarres.toml").read_text(encoding="utf-8")
+            for bad_rev in ("hf:latest", "hf:"):
+                bad_toml = raw_toml.replace("hf:59e54ce336297dca637e0d69b6b71eddd1c6c820", bad_rev)
+                bad_manifest = tmp_dir / "anarres.toml"
+                bad_manifest.write_text(bad_toml, encoding="utf-8")
+                with contextlib.redirect_stderr(io.StringIO()):
+                    self.assertEqual(
+                        main(["qualify-source", "--manifest", str(bad_manifest)]),
+                        1,
+                    )
+
+            isolated_manifest = tmp_dir / "isolated" / "anarres.toml"
+            isolated_manifest.parent.mkdir()
+            isolated_manifest.write_text(raw_toml, encoding="utf-8")
             with contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(
-                    main(["qualify-source", "--manifest", str(bad_manifest)]),
+                    main(
+                        [
+                            "--repository",
+                            str(REPO_ROOT),
+                            "qualify-source",
+                            "--manifest",
+                            str(isolated_manifest),
+                        ]
+                    ),
                     1,
                 )
 

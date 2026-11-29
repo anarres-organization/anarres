@@ -37,6 +37,7 @@ class SourceAndAuditTests(unittest.TestCase):
         for bad in (
             "heldout",
             "heldout300",
+            "held out",
             "tasks-public/heldout.jsonl",
             "foo/held_out/a.json",
             "tasks/held_out150.jsonl",
@@ -55,6 +56,17 @@ class SourceAndAuditTests(unittest.TestCase):
             (clean_dir / "held_out_extra.jsonl").write_text("{}\n", encoding="utf-8")
             with self.assertRaises(SealedSplitError):
                 assert_directory_excludes_heldout(clean_dir)
+
+            secret_target = Path(tmp) / "heldout.jsonl"
+            secret_target.write_text("{}\n", encoding="utf-8")
+            symlink_dir = Path(tmp) / "symlink_curated"
+            symlink_dir.mkdir()
+            alias = symlink_dir / "alias.jsonl"
+            alias.symlink_to(secret_target)
+            with self.assertRaises(SealedSplitError):
+                assert_not_heldout(alias)
+            with self.assertRaises(SealedSplitError):
+                assert_directory_excludes_heldout(symlink_dir)
 
     def test_checked_in_source_audit_confirms_heldout_sealed(self) -> None:
         audit = read_json(STUDY_ROOT / "SOURCE_AUDIT.json")

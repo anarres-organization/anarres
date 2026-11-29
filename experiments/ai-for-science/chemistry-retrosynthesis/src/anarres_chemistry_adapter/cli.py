@@ -72,11 +72,12 @@ def _study_root(explicit: Path | None = None) -> Path:
     return candidate if candidate.is_dir() else resolved
 
 
-def _status_payload(study_dir: Path) -> dict[str, Any]:
-    audit = read_json(study_dir / "SOURCE_AUDIT.json")
-    live = read_json(study_dir / "LIVE_QUALIFICATION.json")
-    retro = read_json(study_dir / "RETROSPECTIVE_BRIDGE.json")
-    proto = read_json(study_dir / "PROSPECTIVE_STUDY_PROTOCOL.json")
+def _status_from_docs(
+    audit: dict[str, Any],
+    live: dict[str, Any],
+    retro: dict[str, Any],
+    proto: dict[str, Any],
+) -> dict[str, Any]:
     heldout_accessed = any(
         doc.get("heldout_accessed") is not False for doc in (audit, live, retro, proto)
     )
@@ -91,6 +92,15 @@ def _status_payload(study_dir: Path) -> dict[str, Any]:
     }
 
 
+def _status_payload(study_dir: Path) -> dict[str, Any]:
+    return _status_from_docs(
+        read_json(study_dir / "SOURCE_AUDIT.json"),
+        read_json(study_dir / "LIVE_QUALIFICATION.json"),
+        read_json(study_dir / "RETROSPECTIVE_BRIDGE.json"),
+        read_json(study_dir / "PROSPECTIVE_STUDY_PROTOCOL.json"),
+    )
+
+
 def _require_manifest_text(value: Any, field: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise ChemistrySourceError(f"{field} must be non-empty text")
@@ -99,8 +109,8 @@ def _require_manifest_text(value: Any, field: str) -> str:
 
 def _reject_mutable_revision(revision: str) -> None:
     token = revision.rpartition(":")[2].lower() if ":" in revision else revision.lower()
-    if token in MUTABLE_REVISIONS:
-        raise ChemistrySourceError(f"mutable source revision alias is not permitted: {revision}")
+    if not token or token in MUTABLE_REVISIONS:
+        raise ChemistrySourceError(f"mutable or empty source revision is not permitted: {revision}")
 
 
 def _validate_remote_manifest(data: dict[str, Any]) -> dict[str, str]:
@@ -170,8 +180,7 @@ def _qualify_payload(study_dir: Path, manifest_path: Path | None = None) -> dict
     if manifest_path is not None:
         resolved_manifest = manifest_path.resolve()
         envelope = _validate_manifest_envelope(resolved_manifest)
-        if (resolved_manifest.parent / "SOURCE_AUDIT.json").is_file():
-            target_dir = resolved_manifest.parent
+        target_dir = resolved_manifest.parent
     audit = read_json(target_dir / "SOURCE_AUDIT.json")
     live = read_json(target_dir / "LIVE_QUALIFICATION.json")
     if audit.get("heldout_accessed") is not False or live.get("heldout_accessed") is not False:
@@ -240,6 +249,7 @@ def _verify_payload(study_dir: Path) -> dict[str, Any]:
         retro.get("heldout_accessed") is False,
         retro.get("evidence_status") == "retrospective_only",
         proto.get("heldout_accessed") is False,
+        bool(proto["candidates"]),
         proto.get("profile_files") == expected_files,
     )
     if not all(invariants):
@@ -249,7 +259,7 @@ def _verify_payload(study_dir: Path) -> dict[str, Any]:
         for name, candidate in sorted(proto["candidates"].items())
     }
     return {
-        **_status_payload(study_dir),
+        **_status_from_docs(audit, live, retro, proto),
         "status": "pass",
         "profile_digests": digests,
     }

@@ -20,6 +20,8 @@ class LiveQualificationContractTests(unittest.TestCase):
 
         for malformed_payload in (
             {"done": True},
+            {"score": {"reward": 0.5}},
+            {"score": {"valid": None, "reward": 0.5}},
             {"score": {"valid": True, "reward": None, "shaped_reward": 0.85}},
             {"score": {"valid": False, "reward": "non_numeric"}},
             {"score": {"valid": True, "reward": True}},
@@ -28,6 +30,21 @@ class LiveQualificationContractTests(unittest.TestCase):
             outcome = classify_evaluator_outcome(raw_result=malformed_payload)
             self.assertEqual(outcome["outcome_class"], "infrastructure_failure")
             self.assertIsNone(outcome["reward"])
+
+    def test_empty_qualification_does_not_fabricate_splits_or_pass_malformed_check(self) -> None:
+        summary = _summarize_qualification(
+            per_task=[],
+            repeat_diffs=[],
+            tool_leakage={
+                "validate_disconnection_in_full": True,
+                "validate_disconnection_in_unaided": False,
+                "train_split_name_invariant_holds": True,
+            },
+            infra_sep={"passed": True},
+        )
+        self.assertEqual(summary["splits_inspected"], [])
+        self.assertFalse(summary["checks"]["malformed_rejected_without_crash"])
+        self.assertFalse(summary["all_checks_passed"])
 
     def test_noop_check_rejects_nonzero_noop_reward(self) -> None:
         summary = _summarize_qualification(

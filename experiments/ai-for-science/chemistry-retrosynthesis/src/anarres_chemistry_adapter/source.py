@@ -18,8 +18,7 @@ MEASUREMENT_CONTRACT_ID = "retroenv-curated-train-pool-v1"
 CURATED_DATASET_URI = "https://huggingface.co/datasets/LiteFold/RetroEnv-Curated"
 CURATED_LICENSE = "CC-BY-4.0"
 STUDY_ROOT = Path(__file__).resolve().parents[2]
-SEALED_SPLIT_NAMES = frozenset({"heldout", "heldout300", "held_out", "held-out"})
-_HELDOUT_TOKEN_RE = re.compile(r"(?:^|[^a-z])held[_-]?out")
+_HELDOUT_TOKEN_RE = re.compile(r"(?:^|[^a-z])held[\s_-]?out")
 _MISSING = object()
 _T = TypeVar("_T")
 
@@ -43,17 +42,37 @@ def assert_not_heldout(label_or_path: str | Path) -> None:
 
     if is_heldout_identifier(label_or_path):
         raise SealedSplitError(f"refusing access to sealed held-out split: {label_or_path}")
+    if isinstance(label_or_path, Path) and label_or_path.is_symlink():
+        try:
+            resolved = label_or_path.resolve()
+        except (OSError, RuntimeError):
+            resolved = None
+        if resolved is not None and is_heldout_identifier(resolved):
+            raise SealedSplitError(f"refusing access to sealed held-out split: {label_or_path}")
+
+
+def _find_heldout_in_directory(directory: Path | None) -> Path | None:
+    if directory is None or not directory.is_dir():
+        return None
+    for child in directory.rglob("*"):
+        if is_heldout_identifier(child.relative_to(directory)):
+            return child
+        if child.is_symlink():
+            try:
+                resolved = child.resolve()
+            except (OSError, RuntimeError):
+                continue
+            if is_heldout_identifier(resolved):
+                return child
+    return None
 
 
 def assert_directory_excludes_heldout(directory: Path) -> None:
     """Reject a directory path or any descendant referencing sealed held-out tasks."""
 
     assert_not_heldout(directory)
-    if not directory.is_dir():
-        return
-    for child in directory.rglob("*"):
-        if is_heldout_identifier(child.relative_to(directory)):
-            raise SealedSplitError(f"sealed heldout file present in directory: {child}")
+    if (found := _find_heldout_in_directory(directory)) is not None:
+        raise SealedSplitError(f"sealed heldout file present in directory: {found}")
 
 
 def task_difficulty_tier(difficulty: Any) -> str:
@@ -202,12 +221,6 @@ def _parse_checksum_map(curated_checksums: dict[str, Any]) -> dict[str, str]:
     return {str(k): str(v) for k, v in raw_map.items()}
 
 
-def _has_unlisted_heldout(curated_dir: Path | None) -> bool:
-    if curated_dir is None or not curated_dir.is_dir():
-        return False
-    return any(is_heldout_identifier(p.relative_to(curated_dir)) for p in curated_dir.rglob("*"))
-
-
 def _summarize_file_checks(
     file_checks: dict[str, dict[str, Any]], curated_dir: Path | None
 ) -> tuple[bool, bool]:
@@ -219,7 +232,7 @@ def _summarize_file_checks(
     regular = [
         bool(v["verified_match"]) for k, v in file_checks.items() if not is_heldout_identifier(k)
     ]
-    heldout_ok = bool(heldout) and all(heldout) and not _has_unlisted_heldout(curated_dir)
+    heldout_ok = bool(heldout) and all(heldout) and _find_heldout_in_directory(curated_dir) is None
     regular_ok = curated_dir is not None and bool(regular) and all(regular)
     return heldout_ok, regular_ok
 

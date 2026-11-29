@@ -40,8 +40,10 @@ def wilson_interval(
 
     if total <= 0:
         raise ValueError("total must be positive")
-    if successes < -1e-9 or successes > total + 1e-9:
+    if not math.isfinite(successes) or successes < -1e-9 or successes > total + 1e-9:
         raise ValueError("successes must lie within [0, total]")
+    if not math.isfinite(z) or z < 0:
+        raise ValueError("z must be finite and non-negative")
     p = max(0.0, min(1.0, successes / total))
     denom = 1.0 + (z * z) / total
     center = (p + (z * z) / (2.0 * total)) / denom
