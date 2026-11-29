@@ -15,6 +15,21 @@ The study is a prospective test of the
 to Marin's published outcomes. Real training and held-out evaluation remain
 the verifier.
 
+The measurement route is deliberately smaller than a training launch. Marin's
+generation-only entry point loads the exact campaign initializer and produces
+eight attempts per prompt group without creating trainer workers or applying an
+optimizer update. It must retain every trajectory. An offline replay then runs
+the pinned campaign's task projection and group-admission rules over those
+records. If the retained record is insufficient to reproduce admission exactly,
+the analysis reports raw reward variation and withholds admitted signal, rho,
+and effective coverage rather than approximating them.
+
+Execution is staged. A 64-attempt canary must first demonstrate complete
+identity, token, verifier, failure, and admission telemetry. Only then does the
+development stage measure the 26 source pools and seven observed mixtures. The
+four unopened mixtures remain untouched until the development model, target
+panel, and scoring rules are frozen.
+
 This proposal is based only on public Marin records and does not imply Marin's
 endorsement or commitment of compute.
 
@@ -365,10 +380,20 @@ measurement-first pattern used by the strongest Anarres domain studies.
 [`MOCHI_STARTING_POLICY_PROBE_PLAN.json`](MOCHI_STARTING_POLICY_PROBE_PLAN.json)
 turns that requirement into a bounded measurement plan. The seven development
 mixtures span 26 sources. Sampling 16 prompt groups per source with eight
-attempts per group requires 3,328 starting-policy attempts, generated once and
-reweighted across mixtures. The plan pins the actual initializer, prohibits
-optimizer updates, separates verifier and infrastructure failures, and defers
-target selection until every source in the candidate passes qualification.
+attempts per group requires 3,328 source-level attempts, generated once and
+reweighted across mixtures. A second layer directly probes 64 prompt groups
+from each development mixture and four prospective candidates. It checks
+whether source-level measurements survive the native mixture sampler,
+verification, admission, and shared runtime. Failed composition transfer sends
+the predictor to the direct mixture measurement rather than silently trusting
+source averages.
+
+The execution plan uses Marin's existing generation-only entry point. It loads
+the pinned SFT step-2100 export, runs the campaign task and verifier contract,
+and retains trajectories without allocating a trainer or applying an optimizer
+update. The plan records the model-manifest, configuration, tokenizer, recipe,
+and minimum runtime revisions. Target selection remains blocked until every
+source in the candidate passes qualification.
 
 Reproduce the freeze with:
 
