@@ -308,6 +308,36 @@ learning and evaluation contract. Data filtering, rollout stopping, reward
 penalties, and decoding changes are different interventions; combining them in
 one candidate would prevent Anarres from identifying why an outcome changed.
 
+## Live Mochi RL data-campaign freeze
+
+Marin's public RL data campaign now provides a direct prospective boundary:
+100 equal-weight candidate mixtures share the Mochi SFT step-400407 starting
+checkpoint and a 50-update contract. At the 2026-11-29 03:23:35 UTC cutoff,
+seven candidates had completed Micro210 results and 93 had not.
+
+[`MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE.json`](MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE.json)
+records the decision before those 93 outcomes open. The seven completed runs
+average a 0.88-point decline from the starting policy; three improve, and the
+best observed candidate improves by 1.48 points. A source-overlap baseline
+achieves 47.6% leave-two-candidate-out pairwise ordering and fails its
+advancement gate. The freeze therefore retains the best observed candidate and
+abstains from ranking unopened mixtures. It also fixes a campaign base-rate
+reference that can be scored as each later result opens.
+
+This is a useful prospective result even though it is not yet a successful
+surrogate. Static mixture metadata does not replace candidate-specific
+starting-policy measurements. Opening the ranking gate requires source-level
+success and mixed-outcome measurements, cost and infrastructure-valid
+coverage, target affinity, and protected-capability coverage. Post-cutoff
+training reward and outcomes cannot revise the frozen artifact.
+
+Reproduce the freeze with:
+
+```bash
+python experiments/surrogate-models/prospective-marin-rl-mixture-v1/build_mochi_rl_campaign_freeze.py --check
+python -m unittest experiments/surrogate-models/prospective-marin-rl-mixture-v1/test_mochi_rl_campaign_freeze.py
+```
+
 [`NEXT_MOCHI_SFT_PANEL_PROPOSAL.json`](NEXT_MOCHI_SFT_PANEL_PROPOSAL.json)
 turns the two data changes in Marin's public loop-guard proposal into a four-way
 factorial comparison: current mixture, loop filtering, wait demonstrations,
