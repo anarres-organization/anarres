@@ -335,21 +335,27 @@ Marin's public RL data campaign now provides a direct prospective boundary:
 a 50-update contract. At the 2026-11-29 03:23:35 UTC cutoff, seven candidates
 had completed Micro210 results and 93 had not.
 
-[`MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE_V2.json`](MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE_V2.json)
-records the corrected decision before those 93 outcomes open. The published
-SFT step-400407 score is a historical reference, not an evaluation of the
-campaign initializer. Relative to that reference, the seven completed runs
-average a 0.88-point decline; three score higher, and the best is 1.48 points
-higher. Change from the actual starting policy remains unknown. A
-source-overlap baseline achieves 47.6% leave-two-candidate-out pairwise
-ordering and fails its advancement gate. The freeze therefore retains the best
-observed candidate and abstains from ranking unopened mixtures. It also fixes a
-campaign reference that can be scored as each later result opens.
+[`MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE_V3.json`](MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE_V3.json)
+records the corrected decision before those 93 outcomes open. The campaign
+values are pooled partial-credit verifier rewards. The published 0.5971 score
+for SFT step 400407 and 0.5819 score for the V5 step-2100 initializer are binary
+pass@1, so subtracting either from the campaign values would mix different
+statistics. Marin separately reports a 0.5693 mean verifier score over 421
+attempts for the V5 initializer. Its later BixBench repair adds ten verdicts
+with reward mass two. Accounting for the published value's four-decimal
+rounding places the comparable initializer in 0.56068--0.56078. All seven
+completed candidates are above that interval, although the smallest margin is
+only 0.06 points. The candidates define a campaign base-rate score of 0.5883
+and an observed range of 0.5614--0.6119. A source-overlap baseline achieves 47.6%
+leave-two-candidate-out pairwise ordering and fails its advancement gate. The
+freeze therefore retains the best observed candidate and abstains from ranking
+unopened mixtures.
 
-The original freeze is retained as a superseded record. It incorrectly treated
-the published SFT step-400407 score as the matched starting-policy result. The
-v2 freeze corrects that identity without changing the information cutoff,
-observed candidate ordering, or prospective abstention.
+The original and v2 freezes are retained as superseded records. The original
+used the wrong starting-policy identity. V2 corrected the identity but still
+subtracted pass@1 from pooled verifier reward. V3 corrects both errors without
+changing the information cutoff, observed candidate ordering, or prospective
+abstention.
 
 This is a useful prospective result even though it is not yet a successful
 surrogate. Static mixture metadata does not replace candidate-specific
@@ -493,6 +499,16 @@ gate therefore blocks prediction freezing and Snowball training until the
 loop-filtered and wait-demonstration mixtures have content-addressed
 memberships, correct behavior definitions, matched token counts, and
 source-level error audits.
+
+The completed loop-guard study now provides outcomes for two inference-time
+guards and one matched four-update RL comparison. The normalized
+[`MOCHI_LOOP_GUARD_RESULTS.json`](MOCHI_LOOP_GUARD_RESULTS.json) keeps these
+intervention classes separate. Stall stopping missed one of three registered
+loop gates, and repetition penalty missed all three. The RL treatment also
+missed its loop gates, but its antithrash penalty fired on zero measured
+trajectories at every update. That pair is therefore a negative control for
+mechanism exposure, not evidence about an actively applied penalty and not a
+training-environment ranking example.
 
 The original mixture composition is public. The pinned
 [`MOCHI_PUBLIC_SFT_MANIFEST_AUDIT.json`](MOCHI_PUBLIC_SFT_MANIFEST_AUDIT.json)

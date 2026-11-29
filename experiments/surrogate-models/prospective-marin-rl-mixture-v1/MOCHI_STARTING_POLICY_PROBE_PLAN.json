@@ -19,7 +19,7 @@
     ],
     "stronger_model_policy": "Use a larger or multimodal model only after the structured record is complete and the same blinded holdouts show an improvement."
   },
-  "artifact": "anarres_mochi_starting_policy_probe_plan_v2",
+  "artifact": "anarres_mochi_starting_policy_probe_plan_v3",
   "candidate_aggregation": "Apply each mixture's frozen source weights to the source-level records. Recompute coverage from weighted prompt-group advantage mass rather than averaging source coverage.",
   "claim_boundary": "This artifact plans measurement; it does not claim that a probe ran or that an unopened candidate can already be ranked.",
   "composition_transfer_gate": {
@@ -156,7 +156,7 @@
   ],
   "inputs": {
     "candidates_sha256": "25486b45ec40bcd91dc3217b28581504e5d9f3869c94d3b3539adb7b293f893c",
-    "cutoff_sha256": "9c18ce94c0f90490b735876b9d3abfd660f08ad65f8d7aad40844bf73360ab90",
+    "cutoff_sha256": "31524b4faa8db4310b37660b3c04c9f588d8dae09926a418e25903bda1f9ef79",
     "starting_policy_identity_sha256": "d17eccb52018e6db25480abcc5feb73f67eee0d1ad412cf1c0efcf7652b1bceb"
   },
   "measurements": [
@@ -205,13 +205,27 @@
   },
   "starting_policy": {
     "artifact": "mochi_v5_sft_step_2100_identity_v1",
+    "binary_pass_at_1": 0.5819,
+    "bixbench_repair": {
+      "added_reward_mass": 2,
+      "added_scored_attempts": 10,
+      "source": "https://github.com/marin-community/marin/issues/11337#issuecomment-7177577750"
+    },
     "checkpoint_step": 2100,
     "claim_boundary": "These values identify the released campaign initializer and runtime source. They do not show that the model artifact has been copied or evaluated outside Marin.",
     "config_sha256": "1a05f3dbaddd2c1aa28064dc0d4140d53d80cf5c25a7c8418b0e013c91b1a43e",
+    "derivation": "((published mean +/- 0.00005) * 421 + 2) / 431",
     "export_manifest_sha256": "b4b8316a9b74556543e2eb4ed433436e31dd0d9b93c1f888d3ee0cd3b2ee01b1",
     "id": "mochi_v5_sft_step_2100",
-    "matched_micro210_score": null,
+    "matched_pooled_scored_attempt_verifier_reward_interval": [
+      0.5606827146171695,
+      0.5607803944315545
+    ],
+    "matched_scored_attempts_after_repair": 431,
     "model_uri": "s3://marin-us-east-08a/marin/users/benfeuer/mochi-long-loop/long-loop-mochi-sft-exp3-v5-bankadam-128/sft/2026.11.24.128/exports/step-2100",
+    "published_mean_decimal_places": 4,
+    "published_mean_verifier_score": 0.5693,
+    "published_scored_attempts": 421,
     "reference_measurement_runtime_revision": "1d6114d2332272b73d8e27b39331de794888ffb0",
     "reference_recipe_revision": "fe4695fbcd27e365284dccab649a40d6caa9fb2b",
     "required_runtime_change": "https://github.com/marin-community/marin/pull/12463",
@@ -222,7 +236,7 @@
     "uri": "s3://marin-us-east-08a/marin/users/benfeuer/mochi-long-loop/long-loop-mochi-sft-exp3-v5-bankadam-128/sft/2026.11.24.128/exports/step-2100"
   },
   "status": "proposed_not_executed",
-  "supersedes": "anarres_mochi_starting_policy_probe_plan_v1",
+  "supersedes": "anarres_mochi_starting_policy_probe_plan_v2",
   "target_selection": {
     "candidate_count": 93,
     "metadata_only_ranking_top_10": [

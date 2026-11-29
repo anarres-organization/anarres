@@ -11,8 +11,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 CANDIDATES = ROOT / "MOCHI_RL_CAMPAIGN_CANDIDATES.json"
-CUTOFF = ROOT / "MOCHI_RL_CAMPAIGN_CUTOFF_V2.json"
-OUTPUT = ROOT / "MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE_V2.json"
+CUTOFF = ROOT / "MOCHI_RL_CAMPAIGN_CUTOFF_V3.json"
+OUTPUT = ROOT / "MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE_V3.json"
 
 
 def read_object(path: Path) -> dict[str, Any]:
@@ -36,9 +36,9 @@ def overlap_prediction(candidate: dict[str, Any], training: list[dict[str, Any]]
     for row in training:
         similarity = jaccard(candidate_sources, set(row["sources"]))
         if similarity > 0:
-            weighted.append((similarity, row["delta_vs_published_reference"]))
+            weighted.append((similarity, row["pooled_scored_attempt_verifier_reward"]))
     if not weighted:
-        return sum(row["delta_vs_published_reference"] for row in training) / len(training)
+        return sum(row["pooled_scored_attempt_verifier_reward"] for row in training) / len(training)
     return sum(weight * value for weight, value in weighted) / sum(weight for weight, _ in weighted)
 
 
@@ -50,7 +50,8 @@ def audit_overlap_baseline(
     for index, row in enumerate(rows):
         predictions[row["candidate_id"]] = overlap_prediction(row, rows[:index] + rows[index + 1 :])
     absolute_errors = [
-        abs(predictions[row["candidate_id"]] - row["delta_vs_published_reference"]) for row in rows
+        abs(predictions[row["candidate_id"]] - row["pooled_scored_attempt_verifier_reward"])
+        for row in rows
     ]
     correct = 0
     total = 0
@@ -65,7 +66,8 @@ def audit_overlap_baseline(
                 right, pair_training
             )
             observed_difference = (
-                left["delta_vs_published_reference"] - right["delta_vs_published_reference"]
+                left["pooled_scored_attempt_verifier_reward"]
+                - right["pooled_scored_attempt_verifier_reward"]
             )
             correct += predicted_difference * observed_difference > 0
             total += 1
@@ -102,14 +104,18 @@ def build() -> dict[str, Any]:
     if overlap_audit["advancement_gate"]["passed"]:
         raise ValueError("the selective freeze assumes the overlap baseline fails")
 
-    deltas = [row["delta_vs_published_reference"] for row in observed]
+    scores = [row["pooled_scored_attempt_verifier_reward"] for row in observed]
+    initializer_low, initializer_high = cutoff["campaign_initializer"][
+        "matched_pooled_scored_attempt_verifier_reward_interval"
+    ]
+    delta_lower_bounds = [score - initializer_high for score in scores]
+    delta_upper_bounds = [score - initializer_low for score in scores]
     unopened = sorted(set(candidates) - observed_ids)
-    incumbent = max(observed, key=lambda row: row["micro210_score"])
-    positive = sum(delta > 0 for delta in deltas)
+    incumbent = max(observed, key=lambda row: row["pooled_scored_attempt_verifier_reward"])
 
     return {
-        "artifact": "anarres_mochi_rl_data_campaign_prospective_freeze_v2",
-        "supersedes": "MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE.json",
+        "artifact": "anarres_mochi_rl_data_campaign_prospective_freeze_v3",
+        "supersedes": "MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE_V2.json",
         "correction": cutoff["correction"],
         "evidence_class": "prospective_selective_prediction",
         "information_cutoff": cutoff["information_cutoff"],
@@ -123,13 +129,20 @@ def build() -> dict[str, Any]:
         ),
         "development_evidence": {
             "completed_candidate_count": len(observed),
-            "positive_delta_count": positive,
-            "positive_delta_rate": positive / len(observed),
-            "mean_delta_vs_reference_pp": 100 * sum(deltas) / len(deltas),
-            "observed_delta_vs_reference_range_pp": [100 * min(deltas), 100 * max(deltas)],
+            "outcome_metric": cutoff["outcome_metric"]["name"],
+            "mean_score": sum(scores) / len(scores),
+            "observed_score_range": [min(scores), max(scores)],
             "best_observed_candidate": incumbent["candidate_id"],
-            "best_observed_delta_vs_reference_pp": 100 * incumbent["delta_vs_published_reference"],
-            "matched_initializer_delta_available": False,
+            "best_observed_score": incumbent["pooled_scored_attempt_verifier_reward"],
+            "matched_initializer_score_interval": [initializer_low, initializer_high],
+            "candidate_change_range_pp": [
+                100 * min(delta_lower_bounds),
+                100 * max(delta_upper_bounds),
+            ],
+            "candidates_strictly_above_initializer_interval": sum(
+                lower_bound > 0 for lower_bound in delta_lower_bounds
+            ),
+            "exact_matched_initializer_change_available": False,
         },
         "candidate_conditioned_baseline_audit": overlap_audit,
         "prediction_targets": {
@@ -140,15 +153,12 @@ def build() -> dict[str, Any]:
         "prediction": {
             "candidate_specific_ordering": "abstain",
             "candidate_specific_regression": "abstain",
-            "shared_reference_prediction": {
-                "expected_micro210_delta_vs_reference_pp": 100 * sum(deltas) / len(deltas),
-                "empirical_development_delta_vs_reference_range_pp": [
-                    100 * min(deltas),
-                    100 * max(deltas),
-                ],
+            "campaign_base_rate_prediction": {
+                "expected_pooled_scored_attempt_verifier_reward": sum(scores) / len(scores),
+                "empirical_development_score_range": [min(scores), max(scores)],
                 "boundary": (
-                    "This is a campaign base-rate reference against SFT step-400407, not a "
-                    "matched initializer delta, calibrated interval, or candidate-specific "
+                    "This predicts the campaign outcome statistic directly. It is not an "
+                    "initializer-relative change, calibrated interval, or candidate-specific "
                     "forecast."
                 ),
             },
@@ -162,8 +172,8 @@ def build() -> dict[str, Any]:
         },
         "required_to_open_candidate_specific_predictions": [
             (
-                "a content-addressed identity and matched Micro210 evaluation for the V5 SFT "
-                "step-2100 initializer"
+                "the exact, unrounded pooled scored-attempt verifier reward for the repaired "
+                "V5 SFT step-2100 initializer"
             ),
             "source-stratified starting-policy success and mixed-outcome measurements",
             "generated-token cost and infrastructure-valid coverage by source",

@@ -35,11 +35,27 @@ class MochiRLCampaignFreezeTest(unittest.TestCase):
         self.assertEqual(result["prediction"]["candidate_specific_ordering"], "abstain")
         self.assertEqual(result["prediction"]["selected_candidate"], "v2-mix-026")
 
-    def test_reference_baseline_is_not_the_campaign_initializer(self) -> None:
+    def test_pass_at_one_is_not_used_as_the_campaign_outcome_statistic(self) -> None:
         cutoff = MODULE.read_object(MODULE.CUTOFF)
         self.assertEqual(cutoff["campaign_initializer"]["id"], "mochi_v5_sft_step_2100")
-        self.assertIsNone(cutoff["campaign_initializer"]["matched_micro210_score"])
-        self.assertEqual(cutoff["published_reference_baseline"]["id"], "mochi_sft_step_400407")
+        self.assertEqual(cutoff["campaign_initializer"]["binary_pass_at_1"], 0.5819)
+        self.assertEqual(
+            len(
+                cutoff["campaign_initializer"][
+                    "matched_pooled_scored_attempt_verifier_reward_interval"
+                ]
+            ),
+            2,
+        )
+        self.assertEqual(cutoff["noncomparable_reference"]["id"], "mochi_sft_step_400407")
+        self.assertNotIn("delta_vs_published_reference", cutoff["observed_outcomes"][0])
+
+    def test_all_development_candidates_are_above_the_repaired_initializer_interval(self) -> None:
+        result = MODULE.build()
+        self.assertEqual(
+            result["development_evidence"]["candidates_strictly_above_initializer_interval"],
+            7,
+        )
 
 
 if __name__ == "__main__":

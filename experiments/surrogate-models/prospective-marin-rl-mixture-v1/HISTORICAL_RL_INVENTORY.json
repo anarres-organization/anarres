@@ -140,6 +140,14 @@
       "reason": "used only after Snowball development choices are frozen; no holdout evaluation met the declared 180-of-200 coverage gate"
     },
     {
+      "record_id": "mochi_loop_guards_86",
+      "model": "Mochi 535B-A23B",
+      "source": "https://github.com/marin-community/marin-logbooks/issues/86",
+      "intervention": "stall stopping, repetition penalty, and a matched four-update antithrash control/treatment comparison",
+      "surrogate_use": "intervention_exposure_negative_control",
+      "reason": "the inference guards are not training environments, and the matched RL treatment logged zero penalty exposure at every update; the record tests intervention typing and exposure gates rather than environment ranking"
+    },
+    {
       "record_id": "snowball_mochi_comparison_12201",
       "model": "Snowball and Mochi",
       "source": "https://github.com/marin-community/marin/issues/12201",

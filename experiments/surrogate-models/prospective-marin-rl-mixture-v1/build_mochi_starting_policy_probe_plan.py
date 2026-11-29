@@ -11,7 +11,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 CANDIDATES = ROOT / "MOCHI_RL_CAMPAIGN_CANDIDATES.json"
-CUTOFF = ROOT / "MOCHI_RL_CAMPAIGN_CUTOFF_V2.json"
+CUTOFF = ROOT / "MOCHI_RL_CAMPAIGN_CUTOFF_V3.json"
 IDENTITY = ROOT / "MOCHI_STARTING_POLICY_IDENTITY.json"
 OUTPUT = ROOT / "MOCHI_STARTING_POLICY_PROBE_PLAN.json"
 
@@ -62,8 +62,8 @@ def build() -> dict[str, Any]:
     prospective_candidate_count = 4
     canary_prompt_groups = 8
     return {
-        "artifact": "anarres_mochi_starting_policy_probe_plan_v2",
-        "supersedes": "anarres_mochi_starting_policy_probe_plan_v1",
+        "artifact": "anarres_mochi_starting_policy_probe_plan_v3",
+        "supersedes": "anarres_mochi_starting_policy_probe_plan_v2",
         "status": "proposed_not_executed",
         "inputs": {
             "candidates_sha256": digest(CANDIDATES),

@@ -22,7 +22,10 @@ class MochiStartingPolicyProbePlanTest(unittest.TestCase):
     def test_plan_uses_the_actual_campaign_initializer(self) -> None:
         plan = MODULE.build()
         self.assertEqual(plan["starting_policy"]["id"], "mochi_v5_sft_step_2100")
-        self.assertIsNone(plan["starting_policy"]["matched_micro210_score"])
+        self.assertEqual(
+            len(plan["starting_policy"]["matched_pooled_scored_attempt_verifier_reward_interval"]),
+            2,
+        )
         self.assertEqual(
             plan["starting_policy"]["export_manifest_sha256"],
             "b4b8316a9b74556543e2eb4ed433436e31dd0d9b93c1f888d3ee0cd3b2ee01b1",
