@@ -11,7 +11,7 @@
       "absolute_error": "leave one complete candidate out",
       "pairwise_ordering": "leave both compared candidates out"
     },
-    "mean_absolute_error_pp": 1.7288327591256727,
+    "mean_absolute_error_pp": 1.728832759126,
     "name": "source_overlap_complete_candidate_holdouts",
     "pairwise_ordering_accuracy": 0.47619047619047616
   },
@@ -21,8 +21,8 @@
     "best_observed_candidate": "v2-mix-026",
     "best_observed_score": 0.6118904207,
     "candidate_change_range_pp": [
-      0.05981239684454964,
-      5.120770608283054
+      0.059812396845,
+      5.120770608283
     ],
     "candidates_strictly_above_initializer_interval": 7,
     "completed_candidate_count": 7,
@@ -31,7 +31,7 @@
       0.5606827146171695,
       0.5607803944315545
     ],
-    "mean_score": 0.5882710855428571,
+    "mean_score": 0.588271085543,
     "observed_score_range": [
       0.5613785184,
       0.6118904207
@@ -57,7 +57,7 @@
         0.5613785184,
         0.6118904207
       ],
-      "expected_pooled_scored_attempt_verifier_reward": 0.5882710855428571
+      "expected_pooled_scored_attempt_verifier_reward": 0.588271085543
     },
     "candidate_specific_ordering": "abstain",
     "candidate_specific_regression": "abstain",

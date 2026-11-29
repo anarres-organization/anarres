@@ -30,6 +30,11 @@ def jaccard(left: set[str], right: set[str]) -> float:
     return len(left & right) / len(left | right)
 
 
+def stable_float(value: float) -> float:
+    """Keep generated JSON stable across supported Python versions."""
+    return round(value, 12)
+
+
 def overlap_prediction(candidate: dict[str, Any], training: list[dict[str, Any]]) -> float:
     candidate_sources = set(candidate["sources"])
     weighted: list[tuple[float, float]] = []
@@ -78,7 +83,7 @@ def audit_overlap_baseline(
             "pairwise_ordering": "leave both compared candidates out",
         },
         "candidate_count": len(rows),
-        "mean_absolute_error_pp": 100 * sum(absolute_errors) / len(absolute_errors),
+        "mean_absolute_error_pp": stable_float(100 * sum(absolute_errors) / len(absolute_errors)),
         "pairwise_ordering_accuracy": correct / total,
         "advancement_gate": {
             "required_pairwise_ordering_accuracy": 0.5,
@@ -130,14 +135,14 @@ def build() -> dict[str, Any]:
         "development_evidence": {
             "completed_candidate_count": len(observed),
             "outcome_metric": cutoff["outcome_metric"]["name"],
-            "mean_score": sum(scores) / len(scores),
+            "mean_score": stable_float(sum(scores) / len(scores)),
             "observed_score_range": [min(scores), max(scores)],
             "best_observed_candidate": incumbent["candidate_id"],
             "best_observed_score": incumbent["pooled_scored_attempt_verifier_reward"],
             "matched_initializer_score_interval": [initializer_low, initializer_high],
             "candidate_change_range_pp": [
-                100 * min(delta_lower_bounds),
-                100 * max(delta_upper_bounds),
+                stable_float(100 * min(delta_lower_bounds)),
+                stable_float(100 * max(delta_upper_bounds)),
             ],
             "candidates_strictly_above_initializer_interval": sum(
                 lower_bound > 0 for lower_bound in delta_lower_bounds
@@ -154,7 +159,9 @@ def build() -> dict[str, Any]:
             "candidate_specific_ordering": "abstain",
             "candidate_specific_regression": "abstain",
             "campaign_base_rate_prediction": {
-                "expected_pooled_scored_attempt_verifier_reward": sum(scores) / len(scores),
+                "expected_pooled_scored_attempt_verifier_reward": stable_float(
+                    sum(scores) / len(scores)
+                ),
                 "empirical_development_score_range": [min(scores), max(scores)],
                 "boundary": (
                     "This predicts the campaign outcome statistic directly. It is not an "
