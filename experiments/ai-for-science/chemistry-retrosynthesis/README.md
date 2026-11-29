@@ -1,0 +1,65 @@
+# Predictable post-training for chemical retrosynthesis (RetroEnv)
+
+Date: 11-29-2026
+
+This self-contained subproject applies Anarres to **RetroEnv**
+(`https://huggingface.co/collections/FineEnvs/retroenv`), the open
+retrosynthesis reinforcement-learning (RL) environment released by FineEnvs and
+LiteFold (`78,505` tasks, `343,665` corpus reactions, `28,619` `rdchiral`
+templates, `102,915` purchasable building blocks, and `42` Group Relative Policy
+Optimization (GRPO) checkpoints on `Qwen/Qwen3.8-27B`).
+
+## Organization (Monorepo-compatible and extractable)
+
+Everything for this subproject lives inside
+`experiments/ai-for-science/chemistry-retrosynthesis/` (`pyproject.toml`,
+`anarres.toml`, adapter code, scripts, compact JSON evidence, and unit tests).
+It integrates into the `anarres` monorepo today and can move into a dedicated
+`anarres-organization` repository cleanly if maintainers split subprojects out.
+
+## Evidence status
+
+- **Source qualification (`SOURCE_AUDIT.json`):** Pinned all 8 upstream
+  revisions, verified SHA-256 checksums for all downloaded non-heldout files in
+  `LiteFold/RetroEnv-Curated`, and confirmed the `300`-task `heldout` split
+  remains sealed and uninspected. Preserved the upstream `LiteFold/RetroEnv`
+  `audit.json` finding (`passed: false` due to shared scaffold
+  `C1CCC2(CC1)OCCO2` between two held-out parents) and `177,822 / 343,665`
+  train-visible reaction coverage.
+- **Live CPU qualification (`LIVE_QUALIFICATION.json`):** Passed `8/8` contract
+  gates across `24` stratified `train` + `validation` tasks (`24/24` compliant
+  witness routes solved at v8 reward `1.0`, `0/24` no-op passes, first-step
+  reward-hack probe capped at max `0.10876` / mean `0.040503` vs `0.595` under
+  the pre-v8 reward, `0.0` repeat-scoring drift, `9 -> 8` tool count under
+  `unaided`, `71 -> 0` hidden precedents when renaming `split` away from
+  `"train"`, and `infrastructure_failure` separation).
+- **Retrospective bridge (`RETROSPECTIVE_BRIDGE.json`):** Audited all `42`
+  released GRPO checkpoints (`40` complete, `2` incomplete), quantified
+  post-peak collapse under `beta=0` (`-0.1033` on `train-easy2k`, `-0.1433` on
+  `train-mixed2k`, `-0.0861` on `train-mixed-fresh`), and separated safety
+  refusals from scientific accuracy for `claude-opus-5-5` (`78/120 = 65.0%`
+  declined on `core30` with `39/42 = 92.9%` solved among answered;
+  `112/150 = 74.7%` declined on `core150` with `31/38 = 81.6%` solved among
+  answered).
+- **Frozen prospective study (`PROSPECTIVE_STUDY_PROTOCOL.json`):** Constructed
+  4 equal-size (`N=2,000`) candidate training environments from
+  `LiteFold/RetroEnv-Curated` `train`, exported Anarres
+  `environment-profile-input.v1` records under `PROSPECTIVE_PROFILES/`, and
+  verified compatibility with `anarres measure` and `anarres design`.
+
+## Quick start (offline)
+
+```bash
+PYTHONPATH="packages/core/src:packages/environments/src:experiments/ai-for-science/chemistry-retrosynthesis/src" \
+  uv run python -m unittest discover -s experiments/ai-for-science/chemistry-retrosynthesis/tests -p "test_*.py" -v
+
+PYTHONPATH="packages/core/src:packages/environments/src:experiments/ai-for-science/chemistry-retrosynthesis/src" \
+  uv run python -m anarres_chemistry_adapter.cli --repository . status
+```
+
+## Scientific boundary
+
+RetroEnv's verifier checks reaction support against a frozen PaRoutes/USPTO
+corpus and leaf membership in a frozen building-block stock. It establishes
+synthetic-route plausibility within that library rather than experimental
+yield, regioselectivity, stereoselectivity, or wet-lab safety.

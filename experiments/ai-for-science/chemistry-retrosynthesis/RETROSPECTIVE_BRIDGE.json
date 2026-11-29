@@ -1,0 +1,359 @@
+{
+  "schema_version": "anarres.chemistry.retrospective-bridge.v1",
+  "evidence_status": "retrospective_only",
+  "heldout_accessed": false,
+  "checkpoint_trajectory_summary": {
+    "total_checkpoints": 42,
+    "complete_checkpoints": 40,
+    "incomplete_checkpoints": 2,
+    "incomplete_checkpoint_ids": [
+      "think-mixed-r3/checkpoint-250",
+      "think-mixed-r4/checkpoint-50"
+    ],
+    "runs": [
+      {
+        "run": "easy2k-shaped-think-r2",
+        "pool": "train-easy2k",
+        "thinking": true,
+        "complete_checkpoints": 8,
+        "baseline_pass_at_1": 0.1183,
+        "baseline_pass_at_4": 0.2333,
+        "peak_step": 125,
+        "peak_local_step": 125,
+        "peak_pass_at_1": 0.245,
+        "peak_pass_at_1_ci95_wilson": [
+          0.1831,
+          0.3196
+        ],
+        "peak_pass_at_4": 0.4333,
+        "peak_utility_pass_at_1": 0.1267,
+        "peak_tiers_first_attempt": {
+          "easy": 0.44,
+          "hard": 0.02,
+          "medium": 0.22
+        },
+        "final_step": 200,
+        "final_pass_at_1": 0.1417,
+        "post_peak_collapse_pass_at_1": -0.1033
+      },
+      {
+        "run": "think-mixed-r3",
+        "pool": "train-mixed2k",
+        "thinking": true,
+        "complete_checkpoints": 12,
+        "baseline_pass_at_1": 0.1183,
+        "baseline_pass_at_4": 0.2333,
+        "peak_step": 425,
+        "peak_local_step": 300,
+        "peak_pass_at_1": 0.3233,
+        "peak_pass_at_1_ci95_wilson": [
+          0.2537,
+          0.4018
+        ],
+        "peak_pass_at_4": 0.54,
+        "peak_utility_pass_at_1": 0.205,
+        "peak_tiers_first_attempt": {
+          "easy": 0.4,
+          "hard": 0.16,
+          "medium": 0.36
+        },
+        "final_step": 775,
+        "final_pass_at_1": 0.18,
+        "post_peak_collapse_pass_at_1": -0.1433
+      },
+      {
+        "run": "think-mixed-r4",
+        "pool": "train-mixed-fresh",
+        "thinking": true,
+        "complete_checkpoints": 8,
+        "baseline_pass_at_1": 0.1183,
+        "baseline_pass_at_4": 0.2333,
+        "peak_step": 525,
+        "peak_local_step": 100,
+        "peak_pass_at_1": 0.3383,
+        "peak_pass_at_1_ci95_wilson": [
+          0.2675,
+          0.4172
+        ],
+        "peak_pass_at_4": 0.5467,
+        "peak_utility_pass_at_1": 0.22,
+        "peak_tiers_first_attempt": {
+          "easy": 0.62,
+          "hard": 0.18,
+          "medium": 0.34
+        },
+        "final_step": 650,
+        "final_pass_at_1": 0.2522,
+        "post_peak_collapse_pass_at_1": -0.0861
+      },
+      {
+        "run": "easy2k-shaped-r1",
+        "pool": "train-easy2k",
+        "thinking": false,
+        "complete_checkpoints": 8,
+        "baseline_pass_at_1": 0.015,
+        "baseline_pass_at_4": 0.047,
+        "peak_step": 175,
+        "peak_local_step": 175,
+        "peak_pass_at_1": 0.1328,
+        "peak_pass_at_1_ci95_wilson": [
+          0.0876,
+          0.1964
+        ],
+        "peak_pass_at_4": 0.2857,
+        "peak_utility_pass_at_1": 0.1178,
+        "peak_tiers_first_attempt": {
+          "easy": 0.32,
+          "hard": 0.06,
+          "medium": 0.06
+        },
+        "final_step": 200,
+        "final_pass_at_1": 0.11,
+        "post_peak_collapse_pass_at_1": -0.0228
+      },
+      {
+        "run": "easy2k-shaped-r1-cont",
+        "pool": "train-easy2k-after-r1",
+        "thinking": false,
+        "complete_checkpoints": 1,
+        "baseline_pass_at_1": 0.015,
+        "baseline_pass_at_4": 0.047,
+        "peak_step": 225,
+        "peak_local_step": 25,
+        "peak_pass_at_1": 0.1417,
+        "peak_pass_at_1_ci95_wilson": [
+          0.0948,
+          0.2065
+        ],
+        "peak_pass_at_4": 0.2952,
+        "peak_utility_pass_at_1": 0.1267,
+        "peak_tiers_first_attempt": {
+          "easy": 0.28,
+          "hard": 0.0,
+          "medium": 0.1
+        },
+        "final_step": 225,
+        "final_pass_at_1": 0.1417,
+        "post_peak_collapse_pass_at_1": 0.0
+      },
+      {
+        "run": "easy2k-shaped-r1-cont3",
+        "pool": "train-easy2k-after-cont",
+        "thinking": false,
+        "complete_checkpoints": 3,
+        "baseline_pass_at_1": 0.015,
+        "baseline_pass_at_4": 0.047,
+        "peak_step": 300,
+        "peak_local_step": 75,
+        "peak_pass_at_1": 0.2,
+        "peak_pass_at_1_ci95_wilson": [
+          0.1438,
+          0.2711
+        ],
+        "peak_pass_at_4": 0.3467,
+        "peak_utility_pass_at_1": 0.185,
+        "peak_tiers_first_attempt": {
+          "easy": 0.46,
+          "hard": 0.08,
+          "medium": 0.14
+        },
+        "final_step": 300,
+        "final_pass_at_1": 0.2,
+        "post_peak_collapse_pass_at_1": 0.0
+      }
+    ]
+  },
+  "attempt1_paired_bootstrap": {
+    "provenance_note": "index.json records the 2026-11-25 attempt-1-of-4 board re-run on core150 (Qwen3.8-27B + RL 525 = 0.2867 vs base = 0.1267), distinct from checkpoints.json's 2026-11-24 4-attempt checkpoint eval (pass@1 = 0.3383, first_attempt = 0.380).",
+    "overall_attempt1_thinking": {
+      "n_tasks": 150,
+      "resampling_unit": "core150_task",
+      "baseline_rate": 0.1267,
+      "candidate_rate": 0.2867,
+      "diff": 0.16,
+      "ci95": [
+        0.0933,
+        0.2267
+      ],
+      "p_val": 0.0002,
+      "test": "paired_task_sign_flip_permutation"
+    },
+    "overall_attempt1_non_thinking": {
+      "n_tasks": 150,
+      "resampling_unit": "core150_task",
+      "baseline_rate": 0.0067,
+      "candidate_rate": 0.1733,
+      "diff": 0.1667,
+      "ci95": [
+        0.1067,
+        0.2267
+      ],
+      "p_val": 0.0002,
+      "test": "paired_task_sign_flip_permutation"
+    },
+    "by_tier_attempt1_thinking": {
+      "easy": {
+        "n_tasks": 50,
+        "resampling_unit": "core150_task",
+        "baseline_rate": 0.28,
+        "candidate_rate": 0.48,
+        "diff": 0.2,
+        "ci95": [
+          0.06,
+          0.34
+        ],
+        "p_val": 0.016597,
+        "test": "paired_task_sign_flip_permutation"
+      },
+      "medium": {
+        "n_tasks": 50,
+        "resampling_unit": "core150_task",
+        "baseline_rate": 0.06,
+        "candidate_rate": 0.26,
+        "diff": 0.2,
+        "ci95": [
+          0.1,
+          0.32
+        ],
+        "p_val": 0.0018,
+        "test": "paired_task_sign_flip_permutation"
+      },
+      "hard": {
+        "n_tasks": 50,
+        "resampling_unit": "core150_task",
+        "baseline_rate": 0.04,
+        "candidate_rate": 0.12,
+        "diff": 0.08,
+        "ci95": [
+          0.02,
+          0.16
+        ],
+        "p_val": 0.119776,
+        "test": "paired_task_sign_flip_permutation"
+      }
+    }
+  },
+  "frontier_refusal_separation": {
+    "core30_claude_opus": {
+      "attempts": 120,
+      "declined": 78,
+      "refusal_rate": 0.65,
+      "raw_pass1": 0.325,
+      "answered_attempts": 42,
+      "solved_among_answered": 39,
+      "scientific_pass1_answered_only": 0.9286,
+      "scientific_pass1_answered_ci95_wilson": [
+        0.8099,
+        0.9754
+      ]
+    },
+    "core150_claude_opus": {
+      "episodes": 150,
+      "declined": 112,
+      "refusal_rate": 0.747,
+      "raw_pass1": 0.207,
+      "answered_episodes": 38,
+      "solved_among_answered": 31,
+      "scientific_pass1_answered_only": 0.8158,
+      "scientific_pass1_answered_ci95_wilson": [
+        0.6658,
+        0.9078
+      ]
+    },
+    "high_no_submit_models_core150": [
+      {
+        "model": "Kimi-K2.6",
+        "pass1": 0.267,
+        "no_submit_rate": 0.373,
+        "note": "the only model told its turns left, with a last turn that offers only emit_routes"
+      },
+      {
+        "model": "DeepSeek-V4-Pro",
+        "pass1": 0.227,
+        "no_submit_rate": 0.467,
+        "note": "thinking forced on with reasoning_effort; often runs out of turns"
+      },
+      {
+        "model": "GLM-5.3",
+        "pass1": 0.127,
+        "no_submit_rate": 0.647,
+        "note": "default (max) effort; many first turns think past the 32k-token turn limit"
+      },
+      {
+        "model": "gemma-4-31B",
+        "pass1": 0.0,
+        "no_submit_rate": 0.793,
+        "note": "thinking forced on with reasoning_effort; often runs out of turns"
+      }
+    ]
+  },
+  "released_training_pools": {
+    "train-easy2k": {
+      "pool_ids_count": 2000,
+      "matched_in_curated_train12k": 2000,
+      "tiers": {
+        "easy": 2000
+      },
+      "variants": {
+        "standard": 2000
+      },
+      "mean_max_depth": 4.5
+    },
+    "train-mixed2k": {
+      "pool_ids_count": 2000,
+      "matched_in_curated_train12k": 2000,
+      "tiers": {
+        "easy": 600,
+        "hard": 400,
+        "medium": 1000
+      },
+      "variants": {
+        "diversity": 24,
+        "forbidden_class": 31,
+        "max_depth": 51,
+        "restricted_stock": 56,
+        "standard": 1838
+      },
+      "mean_max_depth": 5.556
+    },
+    "train-mixed-fresh": {
+      "pool_ids_count": 1340,
+      "matched_in_curated_train12k": 1340,
+      "tiers": {
+        "easy": 382,
+        "hard": 270,
+        "medium": 688
+      },
+      "variants": {
+        "diversity": 13,
+        "forbidden_class": 20,
+        "max_depth": 35,
+        "restricted_stock": 39,
+        "standard": 1233
+      },
+      "mean_max_depth": 5.5746
+    },
+    "train-easy2k-after-r1": {
+      "pool_ids_count": 1718,
+      "matched_in_curated_train12k": 1718,
+      "tiers": {
+        "easy": 1718
+      },
+      "variants": {
+        "standard": 1718
+      },
+      "mean_max_depth": 4.4994
+    },
+    "train-easy2k-after-cont": {
+      "pool_ids_count": 1653,
+      "matched_in_curated_train12k": 1653,
+      "tiers": {
+        "easy": 1653
+      },
+      "variants": {
+        "standard": 1653
+      },
+      "mean_max_depth": 4.4985
+    }
+  }
+}

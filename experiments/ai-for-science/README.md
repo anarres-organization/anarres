@@ -18,6 +18,9 @@ planned studies currently cover:
 - [materials science](materials-science/README.md), where atomistic training
   distributions are measured before fine-tuning and utility is evaluated on a
   frozen physical target.
+- [chemistry retrosynthesis](chemistry-retrosynthesis/README.md), where a
+  tool-using policy plans synthesis trees against a frozen PaRoutes/USPTO
+  reaction library and purchasable building-block stock in RetroEnv.
 
 Later studies may examine scientific tool use, biological sequence models, or
 other scientific systems under separate domain-specific contracts.
