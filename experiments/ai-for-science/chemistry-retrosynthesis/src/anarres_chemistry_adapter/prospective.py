@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import math
 import random
 import re
@@ -18,7 +17,13 @@ from anarres.environments import (
     write_profile_input,
 )
 
-from .source import ADAPTER_VERSION, read_jsonl
+from .source import (
+    ADAPTER_VERSION,
+    assert_not_heldout,
+    read_jsonl,
+    round_robin_select,
+    write_json,
+)
 
 CONVENTION_URI = (
     "https://github.com/anarres-organization/anarres/blob/main/"
@@ -74,16 +79,13 @@ COORDINATE_SPECS = {
         "arithmetic mean episode max_depth budget across candidate tasks",
     ),
 }
+_HEAVY_TOKEN_RE = re.compile(r"Cl|Br|Si|Se|Na|Li|Mg|Ca|Al|Fe|Cu|Zn|Sn|Ge|As|Te|Bi|[BCNOPSFIbcnops]")
 
 
 def _first_reaction_class(task: dict[str, Any]) -> str:
     routes = task.get("reference_routes") or []
-    if not routes:
-        return "unknown"
-    steps = routes[0].get("steps") or []
-    if not steps:
-        return "unknown"
-    return str(steps[0].get("reaction_class") or "unknown")
+    steps = routes[0].get("steps") or [] if routes else []
+    return str(steps[0].get("reaction_class") or "unknown") if steps else "unknown"
 
 
 def _shortest_depth(task: dict[str, Any]) -> int:
@@ -94,9 +96,6 @@ def _shortest_depth(task: dict[str, Any]) -> int:
     if routes:
         return min(len(r.get("steps") or []) for r in routes)
     return int(task.get("max_depth", 0))
-
-
-_HEAVY_TOKEN_RE = re.compile(r"Cl|Br|Si|Se|Na|Li|Mg|Ca|Al|Fe|Cu|Zn|Sn|Ge|As|Te|Bi|[BCNOPSFIbcnops]")
 
 
 def _heavy_atom_count(smiles: str) -> int:
@@ -118,17 +117,17 @@ def _scaffold_signature(smiles: str) -> str:
 
         mol = Chem.MolFromSmiles(smiles)
         if mol is not None:
-            scaf = MurckoScaffold.MurckoScaffoldSmiles(mol=mol)
-            return scaf or "ACYCLIC"
+            return MurckoScaffold.MurckoScaffoldSmiles(mol=mol) or "ACYCLIC"
     except Exception:
         pass
     return f"smiles:{smiles}"
 
 
 def _sample_quota(rows: list[dict[str, Any]], quota: int, seed: int) -> list[dict[str, Any]]:
-    ordered = sorted(rows, key=lambda r: r["task_id"])
-    rng = random.Random(seed)
-    rng.shuffle(ordered)
+    if quota < 0 or len(rows) < quota:
+        raise ValueError(f"cannot sample quota={quota} from {len(rows)} candidate tasks")
+    ordered = sorted(rows, key=lambda r: str(r["task_id"]))
+    random.Random(seed).shuffle(ordered)
     return ordered[:quota]
 
 
@@ -141,11 +140,11 @@ def _select_balanced_pool(
 ) -> list[dict[str, Any]]:
     q_easy = (pool_size + 2) // 3
     q_med = (pool_size + 1) // 3
-    quotas = {"easy": q_easy, "medium": q_med, "hard": pool_size - q_easy - q_med}
+    quotas = (("easy", q_easy), ("medium", q_med), ("hard", pool_size - q_easy - q_med))
     balanced: list[dict[str, Any]] = []
-    for idx, (tier, q) in enumerate(quotas.items()):
+    for idx, (tier, quota) in enumerate(quotas):
         tier_rows = [r for r in train_tasks if _task_tier(r) == tier]
-        balanced.extend(_sample_quota(tier_rows, q, seed + 10 + idx))
+        balanced.extend(_sample_quota(tier_rows, quota, seed + 10 + idx))
     return balanced
 
 
@@ -153,12 +152,29 @@ def _select_constraint_pool(
     train_tasks: list[dict[str, Any]], pool_size: int, seed: int
 ) -> list[dict[str, Any]]:
     variants = [r for r in train_tasks if r.get("variant", "standard") != "standard"]
+    if len(variants) > pool_size:
+        return _sample_quota(variants, pool_size, seed + 30)
     standard = [r for r in train_tasks if r.get("variant", "standard") == "standard"]
-    pool = list(variants[:pool_size])
-    remaining = pool_size - len(pool)
-    if remaining > 0:
-        pool.extend(_sample_quota(standard, remaining, seed + 30))
-    return pool
+    remaining = pool_size - len(variants)
+    return list(variants) + (_sample_quota(standard, remaining, seed + 30) if remaining else [])
+
+
+def _select_diverse_pool(
+    train_tasks: list[dict[str, Any]],
+    *,
+    pool_size: int,
+    seed: int,
+) -> list[dict[str, Any]]:
+    ordered = sorted(train_tasks, key=lambda r: str(r["task_id"]))
+    random.Random(seed).shuffle(ordered)
+    by_class: dict[str, list[dict[str, Any]]] = {}
+    for row in ordered:
+        by_class.setdefault(_first_reaction_class(row), []).append(row)
+    buckets = [by_class[cls] for cls in sorted(by_class)]
+    selected = round_robin_select(buckets, key_fn=lambda r: str(r["task_id"]), limit=pool_size)
+    if len(selected) != pool_size:
+        raise ValueError(f"diverse pool yielded {len(selected)} unique tasks, expected {pool_size}")
+    return selected
 
 
 def construct_candidate_pools(
@@ -169,6 +185,8 @@ def construct_candidate_pools(
 ) -> dict[str, list[dict[str, Any]]]:
     """Construct 4 equal-size deterministic candidate pools from RetroEnv-Curated train."""
 
+    if pool_size <= 0:
+        raise ValueError("pool_size must be positive")
     if len(train_tasks) < pool_size:
         raise ValueError(f"train split has fewer than {pool_size} tasks")
     easy_standard = [
@@ -176,7 +194,7 @@ def construct_candidate_pools(
         for r in train_tasks
         if _task_tier(r) == "easy" and r.get("variant", "standard") == "standard"
     ]
-    return {
+    pools = {
         "retroenv-easy-only-2k": _sample_quota(easy_standard, pool_size, seed + 1),
         "retroenv-difficulty-balanced-2k": _select_balanced_pool(train_tasks, pool_size, seed),
         "retroenv-reaction-diverse-2k": _select_diverse_pool(
@@ -184,78 +202,42 @@ def construct_candidate_pools(
         ),
         "retroenv-constraint-enriched-2k": _select_constraint_pool(train_tasks, pool_size, seed),
     }
-
-
-def _select_diverse_pool(
-    train_tasks: list[dict[str, Any]],
-    *,
-    pool_size: int,
-    seed: int,
-) -> list[dict[str, Any]]:
-    ordered = sorted(train_tasks, key=lambda r: r["task_id"])
-    rng = random.Random(seed)
-    rng.shuffle(ordered)
-    by_class: dict[str, list[dict[str, Any]]] = {}
-    for row in ordered:
-        by_class.setdefault(_first_reaction_class(row), []).append(row)
-    selected: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    classes = sorted(by_class)
-    idx = 0
-    while len(selected) < pool_size:
-        progressed = False
-        for cls in classes:
-            bucket = by_class[cls]
-            if idx < len(bucket):
-                row = bucket[idx]
-                if row["task_id"] not in seen:
-                    seen.add(row["task_id"])
-                    selected.append(row)
-                    progressed = True
-                    if len(selected) >= pool_size:
-                        break
-        if not progressed:
-            break
-        idx += 1
-    return selected
+    for name, rows in pools.items():
+        if len(rows) != pool_size:
+            raise ValueError(f"candidate pool {name} has {len(rows)} tasks, expected {pool_size}")
+    return pools
 
 
 def _shannon_entropy(counts: Counter[str], total: int) -> float:
-    entropy = 0.0
-    for count in counts.values():
-        p = count / total
-        if p > 0:
-            entropy -= p * math.log(p)
-    return entropy
+    return -sum((c / total) * math.log(c / total) for c in counts.values() if c > 0)
 
 
 def compute_pool_coordinates(tasks: list[dict[str, Any]]) -> dict[str, Any]:
     """Compute outcome-blind pre-training coordinates for one candidate pool."""
 
+    if not tasks:
+        raise ValueError("tasks must be non-empty")
     n = len(tasks)
-    tiers = Counter(str((r.get("difficulty") or {}).get("tier", "unknown")) for r in tasks)
-    entropy = _shannon_entropy(tiers, n)
-    depths = [_shortest_depth(r) for r in tasks]
-    budgets = [int(r["max_depth"]) for r in tasks]
-    variant_frac = sum(1 for r in tasks if r.get("variant", "standard") != "standard") / n
+    tiers = Counter(_task_tier(r) for r in tasks)
     class_counts = Counter(_first_reaction_class(r) for r in tasks)
-    class_entropy = _shannon_entropy(class_counts, n)
+    variant_count = sum(1 for r in tasks if r.get("variant", "standard") != "standard")
     scaffolds = {_scaffold_signature(r["target_smiles"]) for r in tasks}
-    heavy = [_heavy_atom_count(r["target_smiles"]) for r in tasks]
     return {
-        "difficulty_tier_entropy": round(entropy, 6),
-        "mean_shortest_route_depth": round(sum(depths) / n, 6),
-        "constraint_variant_fraction": round(variant_frac, 6),
+        "difficulty_tier_entropy": round(_shannon_entropy(tiers, n), 6),
+        "mean_shortest_route_depth": round(sum(_shortest_depth(r) for r in tasks) / n, 6),
+        "constraint_variant_fraction": round(variant_count / n, 6),
         "unique_first_reaction_class_count": float(len(class_counts)),
-        "first_reaction_class_entropy": round(class_entropy, 6),
+        "first_reaction_class_entropy": round(_shannon_entropy(class_counts, n), 6),
         "unique_target_scaffold_fraction": round(len(scaffolds) / n, 6),
-        "mean_target_heavy_atoms": round(sum(heavy) / n, 6),
-        "mean_depth_budget": round(sum(budgets) / n, 6),
+        "mean_target_heavy_atoms": round(
+            sum(_heavy_atom_count(r["target_smiles"]) for r in tasks) / n, 6
+        ),
+        "mean_depth_budget": round(sum(int(r["max_depth"]) for r in tasks) / n, 6),
     }
 
 
 def pool_membership_sha256(tasks: list[dict[str, Any]]) -> str:
-    payload = ("\n".join(sorted(r["task_id"] for r in tasks)) + "\n").encode("utf-8")
+    payload = ("\n".join(sorted(str(r["task_id"]) for r in tasks)) + "\n").encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
 
 
@@ -356,6 +338,7 @@ def _protocol_payload(
     return {
         "schema_version": "anarres.chemistry.prospective-protocol.v1",
         "status": "frozen_before_prospective_gpu_runs",
+        "heldout_accessed": False,
         "selection_seed": seed,
         "pool_size": pool_size,
         "starting_policy": {
@@ -403,6 +386,7 @@ def export_prospective_study(
 ) -> dict[str, Any]:
     """Build 4 candidate pools, write Anarres profile inputs, and save frozen protocol."""
 
+    assert_not_heldout(curated_dir)
     train_tasks = read_jsonl(curated_dir / "tasks-private" / "train.jsonl")
     pools = construct_candidate_pools(train_tasks, pool_size=pool_size, seed=seed)
     output_profiles_dir.mkdir(parents=True, exist_ok=True)
@@ -421,7 +405,7 @@ def export_prospective_study(
         )
         out_path = output_profiles_dir / f"{name}.profile-input.json"
         write_profile_input(out_path, profile, force=True)
-        profile_files[name] = str(out_path.name)
+        profile_files[name] = out_path.name
         candidate_summaries[name] = {
             "task_count": len(tasks),
             "membership_sha256": digest,
@@ -438,5 +422,5 @@ def export_prospective_study(
         candidate_summaries=candidate_summaries,
         profile_files=profile_files,
     )
-    protocol_path.write_text(json.dumps(protocol, indent=2) + "\n", encoding="utf-8")
+    write_json(protocol_path, protocol)
     return protocol

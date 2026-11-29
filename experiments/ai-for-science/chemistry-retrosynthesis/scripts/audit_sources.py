@@ -4,10 +4,9 @@
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 
-from anarres_chemistry_adapter.source import STUDY_ROOT, build_source_audit, read_json
+from anarres_chemistry_adapter.source import STUDY_ROOT, build_source_audit, read_json, write_json
 
 
 def main() -> int:
@@ -29,7 +28,7 @@ def main() -> int:
         curated_checksums=read_json(args.curated_checksums),
         curated_dir=args.curated_dir,
     )
-    args.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    write_json(args.output, payload)
     print(f"Wrote {args.output}")
     return 0
 

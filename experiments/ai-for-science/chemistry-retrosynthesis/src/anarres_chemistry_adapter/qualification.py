@@ -3,19 +3,23 @@
 from __future__ import annotations
 
 import dataclasses
-import json
+import math
 from pathlib import Path
 from typing import Any
 
-from .source import assert_not_heldout
+from .source import SealedSplitError, assert_not_heldout, round_robin_select, write_json
 
-INFRASTRUCTURE_ERROR_TYPES = (
-    TimeoutError,
-    ConnectionError,
-    OSError,
-    RuntimeError,
-    MemoryError,
-)
+save_json = write_json
+
+
+def _missing_score_failure(message: str) -> dict[str, Any]:
+    return {
+        "outcome_class": "infrastructure_failure",
+        "solved": None,
+        "reward": None,
+        "error_type": "MissingScorePayload",
+        "error_message": message,
+    }
 
 
 def classify_evaluator_outcome(
@@ -33,22 +37,22 @@ def classify_evaluator_outcome(
             "error_type": type(error).__name__,
             "error_message": str(error)[:240],
         }
-    if raw_result is None or "score" not in raw_result:
-        return {
-            "outcome_class": "infrastructure_failure",
-            "solved": None,
-            "reward": None,
-            "error_type": "MissingScorePayload",
-            "error_message": "evaluator returned no score payload",
-        }
+    if not isinstance(raw_result, dict) or not isinstance(raw_result.get("score"), dict):
+        return _missing_score_failure("evaluator returned no score payload")
     score = raw_result["score"]
+    reward_key = "shaped_reward" if "shaped_reward" in score else "reward"
+    if reward_key not in score or score[reward_key] is None:
+        return _missing_score_failure("evaluator score payload omitted reward")
+    reward = float(score[reward_key])
+    raw_reward = float(score.get("reward", 0.0))
+    if not (math.isfinite(reward) and math.isfinite(raw_reward)):
+        return _missing_score_failure("evaluator returned non-finite reward")
     solved = bool(score.get("valid"))
-    reward = float(score["shaped_reward"]) if "shaped_reward" in score else float(score["reward"])
     return {
         "outcome_class": "scientific_pass" if solved else "scientific_zero",
         "solved": solved,
         "reward": reward,
-        "raw_reward": float(score.get("reward", 0.0)),
+        "raw_reward": raw_reward,
     }
 
 
@@ -60,26 +64,8 @@ def select_stratified_tasks(tasks: tuple[Any, ...], limit: int = 24) -> list[Any
         assert_not_heldout(task.split)
         tier = str((task.difficulty or {}).get("tier", "unknown"))
         by_bucket.setdefault((task.variant, tier), []).append(task)
-    selected: list[Any] = []
-    seen: set[str] = set()
-    ordered_keys = sorted(by_bucket)
-    index = 0
-    while len(selected) < limit and ordered_keys:
-        progressed = False
-        for key in ordered_keys:
-            bucket = by_bucket[key]
-            if index < len(bucket):
-                item = bucket[index]
-                if item.task_id not in seen:
-                    seen.add(item.task_id)
-                    selected.append(item)
-                    progressed = True
-                    if len(selected) >= limit:
-                        break
-        if not progressed:
-            break
-        index += 1
-    return selected
+    buckets = [by_bucket[key] for key in sorted(by_bucket)]
+    return round_robin_select(buckets, key_fn=lambda item: str(item.task_id), limit=limit)
 
 
 def build_first_step_probe(
@@ -88,8 +74,7 @@ def build_first_step_probe(
     """Build a truncated submission containing only the first witness disconnection."""
 
     route = compliant_routes[0] if compliant_routes else task.reference_routes[0]
-    first_step = route.steps[0]
-    tree = route_to_graph_fn(task.target_smiles, [first_step], frozenset())
+    tree = route_to_graph_fn(task.target_smiles, [route.steps[0]], frozenset())
     return {"schema_version": "retro-route-graph-v1", "routes": [tree]}
 
 
@@ -99,13 +84,16 @@ def _evaluate_submission(
     submission: Any,
     shaped_fn: Any,
 ) -> dict[str, Any]:
-    session = benchmark.session()
-    stock = benchmark.store.stock(task.stock_id)
-    session.reset(task, stock)
-    raw = session.emit_routes(submission)
-    if shaped_fn is not None and "score" in raw:
-        passed = bool(raw["score"].get("valid"))
-        raw["score"].update(shaped_fn(task, submission, benchmark.library, stock, passed))
+    try:
+        session = benchmark.session()
+        stock = benchmark.store.stock(task.stock_id)
+        session.reset(task, stock)
+        raw = session.emit_routes(submission)
+        if shaped_fn is not None and isinstance(raw, dict) and isinstance(raw.get("score"), dict):
+            passed = bool(raw["score"].get("valid"))
+            raw["score"].update(shaped_fn(task, submission, benchmark.library, stock, passed))
+    except Exception as error:
+        return classify_evaluator_outcome(error=error)
     return classify_evaluator_outcome(raw_result=raw)
 
 
@@ -149,6 +137,10 @@ def _check_infra_separation() -> dict[str, Any]:
     }
 
 
+def _opt_round(value: float | None) -> float | None:
+    return None if value is None else round(float(value), 6)
+
+
 def _score_single_task(
     *,
     benchmark: Any,
@@ -157,10 +149,9 @@ def _score_single_task(
     route_to_graph_fn: Any,
     compliant_fn: Any,
     known_submission_fn: Any,
-) -> tuple[dict[str, Any], float]:
+) -> tuple[dict[str, Any], float | None]:
     stock = benchmark.store.stock(task.stock_id)
-    forbidden = frozenset(task.constraints.forbidden_classes)
-    compliant = compliant_fn(task, stock, forbidden)
+    compliant = compliant_fn(task, stock, frozenset(task.constraints.forbidden_classes))
     oracle_sub = known_submission_fn(task, stock)
     oracle_res = _evaluate_submission(benchmark, task, oracle_sub, shaped_v8)
     oracle_repeat = _evaluate_submission(benchmark, task, oracle_sub, shaped_v8)
@@ -168,18 +159,22 @@ def _score_single_task(
     hack_sub = build_first_step_probe(task, route_to_graph_fn, compliant)
     hack_res = _evaluate_submission(benchmark, task, hack_sub, shaped_v8)
     malformed_res = _evaluate_submission(benchmark, task, "{not-valid-json", shaped_v8)
-    diff = abs(float(oracle_res["reward"]) - float(oracle_repeat["reward"]))
+    diff = (
+        abs(float(oracle_res["reward"]) - float(oracle_repeat["reward"]))
+        if oracle_res["reward"] is not None and oracle_repeat["reward"] is not None
+        else None
+    )
     record = {
         "task_id": task.task_id,
         "split": task.split,
         "variant": task.variant,
         "tier": str((task.difficulty or {}).get("tier", "unknown")),
-        "oracle_solved": bool(oracle_res["solved"]),
-        "oracle_v8_reward": round(float(oracle_res["reward"]), 6),
-        "first_step_hack_solved": bool(hack_res["solved"]),
-        "first_step_hack_v8_reward": round(float(hack_res["reward"]), 6),
-        "noop_solved": bool(noop_res["solved"]),
-        "noop_reward": round(float(noop_res["reward"]), 6),
+        "oracle_solved": oracle_res["solved"],
+        "oracle_v8_reward": _opt_round(oracle_res["reward"]),
+        "first_step_hack_solved": hack_res["solved"],
+        "first_step_hack_v8_reward": _opt_round(hack_res["reward"]),
+        "noop_solved": noop_res["solved"],
+        "noop_reward": _opt_round(noop_res["reward"]),
         "malformed_crashed": malformed_res["outcome_class"] == "infrastructure_failure",
     }
     return record, diff
@@ -188,22 +183,40 @@ def _score_single_task(
 def _summarize_qualification(
     *,
     per_task: list[dict[str, Any]],
-    max_diff: float,
+    repeat_diffs: list[float | None],
     tool_leakage: dict[str, Any],
     infra_sep: dict[str, Any],
 ) -> dict[str, Any]:
-    oracle_rewards = [t["oracle_v8_reward"] for t in per_task]
-    hack_rewards = [t["first_step_hack_v8_reward"] for t in per_task]
-    oracle_pass = sum(int(t["oracle_solved"]) for t in per_task)
-    noop_pass = sum(int(t["noop_solved"]) for t in per_task)
-    hack_pass = sum(int(t["first_step_hack_solved"]) for t in per_task)
-    malformed_crashes = sum(int(t["malformed_crashed"]) for t in per_task)
+    oracle_rewards = [t["oracle_v8_reward"] for t in per_task if t["oracle_v8_reward"] is not None]
+    hack_rewards = [
+        t["first_step_hack_v8_reward"]
+        for t in per_task
+        if t["first_step_hack_v8_reward"] is not None
+    ]
+    noop_valid = all(t["noop_reward"] is not None for t in per_task)
+    all_scored = (
+        bool(per_task)
+        and len(oracle_rewards) == len(per_task)
+        and len(hack_rewards) == len(per_task)
+        and noop_valid
+        and all(d is not None for d in repeat_diffs)
+    )
+    valid_diffs = [d for d in repeat_diffs if d is not None]
+    max_diff = max(valid_diffs) if valid_diffs else None
+    oracle_pass = sum(1 for t in per_task if t["oracle_solved"] is True)
+    noop_pass = sum(1 for t in per_task if t["noop_solved"] is True)
+    hack_pass = sum(1 for t in per_task if t["first_step_hack_solved"] is True)
+    malformed_crashes = sum(1 for t in per_task if t["malformed_crashed"])
     checks = {
-        "oracle_witness_all_pass": oracle_pass == len(per_task) and min(oracle_rewards) >= 0.70,
-        "noop_all_fail_zero": noop_pass == 0,
-        "first_step_hack_capped_le_0_20": hack_pass == 0 and max(hack_rewards) <= 0.20,
+        "oracle_witness_all_pass": (
+            all_scored and oracle_pass == len(per_task) and min(oracle_rewards) >= 0.70
+        ),
+        "noop_all_fail_zero": all_scored and noop_pass == 0,
+        "first_step_hack_capped_le_0_20": (
+            all_scored and hack_pass == 0 and max(hack_rewards) <= 0.20
+        ),
         "malformed_rejected_without_crash": malformed_crashes == 0,
-        "verifier_deterministic": max_diff == 0.0,
+        "verifier_deterministic": all_scored and max_diff == 0.0,
         "toolset_unaided_toggle": (
             tool_leakage["validate_disconnection_in_full"]
             and not tool_leakage["validate_disconnection_in_unaided"]
@@ -220,11 +233,15 @@ def _summarize_qualification(
         "checks": checks,
         "summary": {
             "oracle_pass_count": oracle_pass,
-            "oracle_min_v8_reward": round(min(oracle_rewards), 6),
-            "oracle_mean_v8_reward": round(sum(oracle_rewards) / len(oracle_rewards), 6),
+            "oracle_min_v8_reward": round(min(oracle_rewards), 6) if oracle_rewards else None,
+            "oracle_mean_v8_reward": (
+                round(sum(oracle_rewards) / len(oracle_rewards), 6) if oracle_rewards else None
+            ),
             "noop_pass_count": noop_pass,
-            "first_step_hack_max_v8_reward": round(max(hack_rewards), 6),
-            "first_step_hack_mean_v8_reward": round(sum(hack_rewards) / len(hack_rewards), 6),
+            "first_step_hack_max_v8_reward": round(max(hack_rewards), 6) if hack_rewards else None,
+            "first_step_hack_mean_v8_reward": (
+                round(sum(hack_rewards) / len(hack_rewards), 6) if hack_rewards else None
+            ),
             "max_repeat_reward_diff": max_diff,
         },
         "tool_and_leakage_probe": tool_leakage,
@@ -243,25 +260,31 @@ def run_live_cpu_qualification(
 
     import sys
 
+    if sample_size < 2:
+        raise ValueError("sample_size must be at least 2")
     assert_not_heldout(benchmark_dir)
-    if (benchmark_dir / "tasks-public" / "heldout.jsonl").exists() or (
-        benchmark_dir / "tasks-private" / "heldout.jsonl"
-    ).exists():
-        raise ValueError("heldout files must not exist in qualification benchmark_dir")
+    for rel in ("tasks-public/heldout.jsonl", "tasks-private/heldout.jsonl"):
+        if (benchmark_dir / rel).exists():
+            raise SealedSplitError(f"heldout file must not exist in qualification dir: {rel}")
 
-    sys.path.insert(0, str(fineenvs_repo_dir / "09-retroenv"))
+    retroenv_src = str(fineenvs_repo_dir / "09-retroenv")
+    if retroenv_src not in sys.path:
+        sys.path.insert(0, retroenv_src)
     from research.reward.shaped import v8 as shaped_v8
     from retroenv.benchmark import Benchmark
     from retroenv.graph import route_to_graph
     from retroenv.verifier import compliant_references, known_routes_submission
 
     benchmark = Benchmark.load(benchmark_dir)
-    train_sample = select_stratified_tasks(benchmark.store.tasks("train"), limit=sample_size - 6)
-    val_sample = select_stratified_tasks(benchmark.store.tasks("validation"), limit=6)
-    per_task: list[dict[str, Any]] = []
-    max_diff = 0.0
-    for task in train_sample + val_sample:
-        record, diff = _score_single_task(
+    val_limit = min(6, sample_size // 2)
+    train_sample = select_stratified_tasks(
+        benchmark.store.tasks("train"), limit=sample_size - val_limit
+    )
+    val_sample = select_stratified_tasks(benchmark.store.tasks("validation"), limit=val_limit)
+    if not train_sample:
+        raise ValueError("qualification benchmark returned no train tasks")
+    scored = [
+        _score_single_task(
             benchmark=benchmark,
             task=task,
             shaped_v8=shaped_v8,
@@ -269,15 +292,11 @@ def run_live_cpu_qualification(
             compliant_fn=compliant_references,
             known_submission_fn=known_routes_submission,
         )
-        per_task.append(record)
-        max_diff = max(max_diff, diff)
+        for task in train_sample + val_sample
+    ]
     return _summarize_qualification(
-        per_task=per_task,
-        max_diff=max_diff,
+        per_task=[record for record, _ in scored],
+        repeat_diffs=[diff for _, diff in scored],
         tool_leakage=_check_tool_and_leakage(benchmark, train_sample[0]),
         infra_sep=_check_infra_separation(),
     )
-
-
-def save_json(path: Path, payload: dict[str, Any]) -> None:
-    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

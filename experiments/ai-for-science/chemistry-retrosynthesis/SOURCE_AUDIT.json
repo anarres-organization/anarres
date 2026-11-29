@@ -1,6 +1,7 @@
 {
   "schema_version": "anarres.chemistry.source-audit.v1",
   "sources_count": 8,
+  "heldout_accessed": false,
   "heldout_sealed_verified": true,
   "non_heldout_checksums_verified": true,
   "upstream_retroenv": {

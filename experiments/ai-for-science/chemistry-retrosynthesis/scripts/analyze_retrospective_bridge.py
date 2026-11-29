@@ -4,11 +4,10 @@
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 
 from anarres_chemistry_adapter.retrospective import build_retrospective_bridge
-from anarres_chemistry_adapter.source import STUDY_ROOT
+from anarres_chemistry_adapter.source import STUDY_ROOT, write_json
 
 
 def main() -> int:
@@ -24,7 +23,7 @@ def main() -> int:
         curated_dir=args.curated_dir,
         fineenvs_repo_dir=args.fineenvs_dir,
     )
-    args.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    write_json(args.output, payload)
     print(f"Wrote {args.output}")
     return 0
 

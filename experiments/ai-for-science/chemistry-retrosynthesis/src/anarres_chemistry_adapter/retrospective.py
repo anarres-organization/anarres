@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from .source import read_json, read_jsonl
+from .source import assert_not_heldout, read_json, read_jsonl
 
 RUN_ORDER = (
     "easy2k-shaped-think-r2",
@@ -17,6 +17,13 @@ RUN_ORDER = (
     "easy2k-shaped-r1",
     "easy2k-shaped-r1-cont",
     "easy2k-shaped-r1-cont3",
+)
+POOL_NAMES = (
+    "train-easy2k",
+    "train-mixed2k",
+    "train-mixed-fresh",
+    "train-easy2k-after-r1",
+    "train-easy2k-after-cont",
 )
 
 
@@ -27,6 +34,8 @@ def wilson_interval(
 
     if total <= 0:
         raise ValueError("total must be positive")
+    if successes < -1e-9 or successes > total + 1e-9:
+        raise ValueError("successes must lie within [0, total]")
     p = max(0.0, min(1.0, successes / total))
     denom = 1.0 + (z * z) / total
     center = (p + (z * z) / (2.0 * total)) / denom
@@ -40,11 +49,11 @@ def _sign_flip_p_value(
     if not any(diffs):
         return 1.0
     n = len(diffs)
-    ge_count = 0
-    for _ in range(n_resamples):
-        perm_mean = sum(d if rng.random() < 0.5 else -d for d in diffs) / n
-        if abs(perm_mean) >= abs(observed) - 1e-12:
-            ge_count += 1
+    ge_count = sum(
+        1
+        for _ in range(n_resamples)
+        if abs(sum(d if rng.random() < 0.5 else -d for d in diffs) / n) >= abs(observed) - 1e-12
+    )
     return (ge_count + 1) / (n_resamples + 1)
 
 
@@ -59,6 +68,8 @@ def bootstrap_paired_diff_ci(
 
     if len(baseline) != len(candidate) or not baseline:
         raise ValueError("baseline and candidate must be non-empty equal-length lists")
+    if n_resamples <= 0:
+        raise ValueError("n_resamples must be positive")
     n = len(baseline)
     diffs = [c - b for b, c in zip(baseline, candidate, strict=True)]
     observed = sum(diffs) / n
@@ -120,14 +131,18 @@ def summarize_checkpoint_runs(checkpoints_payload: dict[str, Any]) -> dict[str, 
     rows = checkpoints_payload["checkpoints"]
     complete_rows = [row for row in rows if row.get("complete") is True]
     incomplete_rows = [row for row in rows if row.get("complete") is not True]
-    run_summaries = []
-    for run_name in RUN_ORDER:
-        run_rows = sorted(
-            (r for r in complete_rows if r["run"] == run_name),
-            key=lambda item: int(item["local_step"]),
+    by_run: dict[str, list[dict[str, Any]]] = {}
+    for row in complete_rows:
+        by_run.setdefault(str(row["run"]), []).append(row)
+    run_summaries = [
+        _summarize_single_run(
+            run_name,
+            sorted(by_run[run_name], key=lambda item: int(item["local_step"])),
+            baseline,
         )
-        if run_rows:
-            run_summaries.append(_summarize_single_run(run_name, run_rows, baseline))
+        for run_name in RUN_ORDER
+        if run_name in by_run
+    ]
     return {
         "total_checkpoints": len(rows),
         "complete_checkpoints": len(complete_rows),
@@ -137,43 +152,50 @@ def summarize_checkpoint_runs(checkpoints_payload: dict[str, Any]) -> dict[str, 
     }
 
 
+def _opus_split_summary(
+    board_rows: list[dict[str, Any]],
+    opus_split: dict[str, Any],
+    *,
+    total_source_key: str,
+    total_output_key: str,
+    answered_output_key: str,
+) -> dict[str, Any]:
+    opus_row = next(m for m in board_rows if m["model"] == "claude-opus-5-5")
+    answered = int(opus_split["answered"])
+    solved = int(opus_split["solved_answered"])
+    if answered <= 0:
+        raise ValueError("answered count must be positive to compute answered-only pass rate")
+    return {
+        total_output_key: int(opus_row[total_source_key]),
+        "declined": int(opus_row["declined"]),
+        "refusal_rate": float(opus_row["refused"]),
+        "raw_pass1": float(opus_row["pass1"]),
+        answered_output_key: answered,
+        "solved_among_answered": solved,
+        "scientific_pass1_answered_only": round(solved / answered, 4),
+        "scientific_pass1_answered_ci95_wilson": list(wilson_interval(solved, answered)),
+    }
+
+
 def analyze_frontier_refusals(frontier_payload: dict[str, Any]) -> dict[str, Any]:
     """Quantify raw vs refusal-separated scientific pass rates in frontier.json."""
 
     opus_meta = frontier_payload["opus"]
-    c30_opus = next(m for m in frontier_payload["core30"] if m["model"] == "claude-opus-5-5")
-    c150_opus = next(m for m in frontier_payload["core150"] if m["model"] == "claude-opus-5-5")
-
-    c30_answered = int(opus_meta["core30"]["answered"])
-    c30_solved = int(opus_meta["core30"]["solved_answered"])
-    c150_answered = int(opus_meta["core150"]["answered"])
-    c150_solved = int(opus_meta["core150"]["solved_answered"])
-
     return {
-        "core30_claude_opus": {
-            "attempts": int(c30_opus["attempts"]),
-            "declined": int(c30_opus["declined"]),
-            "refusal_rate": float(c30_opus["refused"]),
-            "raw_pass1": float(c30_opus["pass1"]),
-            "answered_attempts": c30_answered,
-            "solved_among_answered": c30_solved,
-            "scientific_pass1_answered_only": round(c30_solved / c30_answered, 4),
-            "scientific_pass1_answered_ci95_wilson": list(
-                wilson_interval(c30_solved, c30_answered)
-            ),
-        },
-        "core150_claude_opus": {
-            "episodes": int(c150_opus["tasks"]),
-            "declined": int(c150_opus["declined"]),
-            "refusal_rate": float(c150_opus["refused"]),
-            "raw_pass1": float(c150_opus["pass1"]),
-            "answered_episodes": c150_answered,
-            "solved_among_answered": c150_solved,
-            "scientific_pass1_answered_only": round(c150_solved / c150_answered, 4),
-            "scientific_pass1_answered_ci95_wilson": list(
-                wilson_interval(c150_solved, c150_answered)
-            ),
-        },
+        "core30_claude_opus": _opus_split_summary(
+            frontier_payload["core30"],
+            opus_meta["core30"],
+            total_source_key="attempts",
+            total_output_key="attempts",
+            answered_output_key="answered_attempts",
+        ),
+        "core150_claude_opus": _opus_split_summary(
+            frontier_payload["core150"],
+            opus_meta["core150"],
+            total_source_key="tasks",
+            total_output_key="episodes",
+            answered_output_key="answered_episodes",
+        ),
         "high_no_submit_models_core150": [
             {
                 "model": row["model"],
@@ -187,28 +209,20 @@ def analyze_frontier_refusals(frontier_payload: dict[str, Any]) -> dict[str, Any
     }
 
 
+def _paired_model_diff(
+    rows: list[dict[str, Any]], base_model: str, cand_model: str
+) -> dict[str, Any]:
+    base_vec = [int(bool(t["solved"][base_model])) for t in rows]
+    cand_vec = [int(bool(t["solved"][cand_model])) for t in rows]
+    return bootstrap_paired_diff_ci(base_vec, cand_vec)
+
+
 def analyze_attempt1_index(index_payload: dict[str, Any]) -> dict[str, Any]:
     """Compare Qwen3.8-27B + RL 525 vs base on attempt-1 across all 150 core150 tasks."""
 
     base_key = "Qwen3.8-27B base"
     rl_key = "Qwen3.8-27B + RL 525"
-    nothink_base_key = "Qwen3.8-27B base, non-thinking"
-    nothink_rl_key = "Qwen3.8-27B + RL 300, non-thinking"
     tasks = list(index_payload["tasks"]) + list(index_payload["tasks150"])
-
-    base_vec = [int(bool(t["solved"][base_key])) for t in tasks]
-    rl_vec = [int(bool(t["solved"][rl_key])) for t in tasks]
-    overall = bootstrap_paired_diff_ci(base_vec, rl_vec)
-
-    nt_base_vec = [int(bool(t["solved"][nothink_base_key])) for t in tasks]
-    nt_rl_vec = [int(bool(t["solved"][nothink_rl_key])) for t in tasks]
-    overall_nothink = bootstrap_paired_diff_ci(nt_base_vec, nt_rl_vec)
-
-    per_tier: dict[str, Any] = {}
-    for tier in ("easy", "medium", "hard"):
-        t_base = [int(bool(t["solved"][base_key])) for t in tasks if t["tier"] == tier]
-        t_rl = [int(bool(t["solved"][rl_key])) for t in tasks if t["tier"] == tier]
-        per_tier[tier] = bootstrap_paired_diff_ci(t_base, t_rl)
     return {
         "provenance_note": (
             "index.json records the 2026-11-25 attempt-1-of-4 board re-run on core150 "
@@ -216,13 +230,21 @@ def analyze_attempt1_index(index_payload: dict[str, Any]) -> dict[str, Any]:
             "checkpoints.json's 2026-11-24 4-attempt checkpoint eval (pass@1 = 0.3383, "
             "first_attempt = 0.380)."
         ),
-        "overall_attempt1_thinking": overall,
-        "overall_attempt1_non_thinking": overall_nothink,
-        "by_tier_attempt1_thinking": per_tier,
+        "overall_attempt1_thinking": _paired_model_diff(tasks, base_key, rl_key),
+        "overall_attempt1_non_thinking": _paired_model_diff(
+            tasks,
+            "Qwen3.8-27B base, non-thinking",
+            "Qwen3.8-27B + RL 300, non-thinking",
+        ),
+        "by_tier_attempt1_thinking": {
+            tier: _paired_model_diff([t for t in tasks if t["tier"] == tier], base_key, rl_key)
+            for tier in ("easy", "medium", "hard")
+        },
     }
 
 
 def _summarize_one_pool(path: Path, by_id: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    assert_not_heldout(path)
     ids = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     matched = [by_id[tid] for tid in ids if tid in by_id]
     tiers = Counter(str((r.get("difficulty") or {}).get("tier", "unknown")) for r in matched)
@@ -244,19 +266,11 @@ def summarize_training_pools(
     """Compute exact task composition coordinates for the released GRPO sweep pools."""
 
     by_id = {row["task_id"]: row for row in train_tasks}
-    pool_names = (
-        "train-easy2k",
-        "train-mixed2k",
-        "train-mixed-fresh",
-        "train-easy2k-after-r1",
-        "train-easy2k-after-cont",
-    )
-    summaries: dict[str, Any] = {}
-    for name in pool_names:
-        path = sweeps_dir / f"{name}.txt"
-        if path.is_file():
-            summaries[name] = _summarize_one_pool(path, by_id)
-    return summaries
+    return {
+        name: _summarize_one_pool(sweeps_dir / f"{name}.txt", by_id)
+        for name in POOL_NAMES
+        if (sweeps_dir / f"{name}.txt").is_file()
+    }
 
 
 def build_retrospective_bridge(
@@ -267,6 +281,7 @@ def build_retrospective_bridge(
 ) -> dict[str, Any]:
     """Build the complete retrospective evidence bridge JSON."""
 
+    assert_not_heldout(curated_dir)
     checkpoints = read_json(rollouts_dir / "checkpoints.json")
     frontier = read_json(rollouts_dir / "frontier.json")
     index_data = read_json(rollouts_dir / "index.json")

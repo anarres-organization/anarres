@@ -1,6 +1,7 @@
 {
   "schema_version": "anarres.chemistry.prospective-protocol.v1",
   "status": "frozen_before_prospective_gpu_runs",
+  "heldout_accessed": false,
   "selection_seed": 20261129,
   "pool_size": 2000,
   "starting_policy": {
