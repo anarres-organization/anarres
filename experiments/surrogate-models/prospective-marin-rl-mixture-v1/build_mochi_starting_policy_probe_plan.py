@@ -150,6 +150,14 @@ def build() -> dict[str, Any]:
             "operation": "generation-only evaluation",
             "training_inputs": [],
             "eval_n_samples_per_prompt": attempts_per_prompt_group,
+            "runtime_requirements": {
+                "reference_revision": identity["reference_measurement_runtime_revision"],
+                "eligibility_retention_change": identity["required_runtime_change"],
+                "minimum_trajectory_record_schema_version": identity[
+                    "required_trajectory_record_schema_version"
+                ],
+                "required_disposition_fields": ["loss_eligible", "baseline_eligible"],
+            },
             "trajectory_retention": {
                 "phases": ["eval"],
                 "eval_sample_fraction": 1.0,
@@ -164,6 +172,7 @@ def build() -> dict[str, Any]:
             "required_behavior": [
                 "load the pinned SFT step-2100 model and tokenizer",
                 "reuse the campaign generator, TaskSpec, tool, verifier, and sampling settings",
+                "require the eligibility-retention change or an equivalent merged revision",
                 (
                     "retain every evaluation trajectory with source id, prompt-group id, "
                     "repetition id, response tokens, loss mask, reward, verifier result, stop "

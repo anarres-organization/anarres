@@ -24,6 +24,11 @@ records. If the retained record is insufficient to reproduce admission exactly,
 the analysis reports raw reward variation and withholds admitted signal, rho,
 and effective coverage rather than approximating them.
 
+Marin [PR 12463](https://github.com/marin-community/marin/pull/12463)
+adds the missing loss-eligibility and baseline-eligibility fields to retained
+records. The canary requires that change, or an equivalent merged revision,
+and trajectory-record schema version 8 or later.
+
 Execution is staged. A 64-attempt canary must first demonstrate complete
 identity, token, verifier, failure, and admission telemetry. Only then does the
 development stage measure the 26 source pools and seven observed mixtures. The

@@ -7,7 +7,9 @@
   "tokenizer_uri": "marin-community/marin-tokenizer-tools",
   "tokenizer_revision": "3f6879acdaf3dae7874b2d48c7d11b9d8c6faf09",
   "reference_recipe_revision": "fe4695fbcd27e365284dccab649a40d6caa9fb2b",
-  "minimum_measurement_runtime_revision": "1d6114d2332272b73d8e27b39331de794888ffb0",
+  "reference_measurement_runtime_revision": "1d6114d2332272b73d8e27b39331de794888ffb0",
+  "required_runtime_change": "https://github.com/marin-community/marin/pull/12463",
+  "required_trajectory_record_schema_version": 8,
   "source": "https://github.com/marin-community/marin/blob/1d6114d2332272b73d8e27b39331de794888ffb0/experiments/post_training/long_loop/campaign/mochi131.yaml",
   "claim_boundary": "These values identify the released campaign initializer and runtime source. They do not show that the model artifact has been copied or evaluated outside Marin."
 }

@@ -58,6 +58,11 @@ class MochiStartingPolicyProbePlanTest(unittest.TestCase):
         self.assertEqual(retention["phases"], ["eval"])
         self.assertEqual(retention["eval_sample_fraction"], 1.0)
         self.assertTrue(retention["required"])
+        runtime = plan["execution_route"]["runtime_requirements"]
+        self.assertEqual(runtime["minimum_trajectory_record_schema_version"], 8)
+        self.assertEqual(
+            runtime["required_disposition_fields"], ["loss_eligible", "baseline_eligible"]
+        )
 
     def test_admission_is_replayed_exactly_or_withheld(self) -> None:
         plan = MODULE.build()
