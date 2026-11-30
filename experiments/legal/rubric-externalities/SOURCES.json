@@ -14,6 +14,13 @@
       "license": "MIT with third-party notices",
       "media_type": "application/zstd",
       "role": "released starting-policy and checkpoint work products"
+    },
+    {
+      "name": "JudgmentBench",
+      "uri": "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
+      "revision": "945ff52f4c63c17006dc30ec35fefbddf3ccf58d",
+      "license": "MIT",
+      "role": "public attorney-preference calibration source; no calibration sample has been scored"
     }
   ],
   "archives": {
@@ -21,5 +28,10 @@
     "step_40": {"path": "archives/train/run_16x16_v6.tar.zst", "bytes": 11703052, "sha256": "a200c4f8cd74e08974e2b89a5ec7373bb8b7d764d5d88e89e03dee939aa05e6a"},
     "step_65": {"path": "archives/train/run_16x8_v12.tar.zst", "bytes": 13138914, "sha256": "a80966d105c1d0139f07299f02c121f6ad65175f1bc7acd4a54c784e6b7443a8"},
     "step_70": {"path": "archives/train/run_16x8_v13.tar.zst", "bytes": 13311509, "sha256": "39380fb9dae62c65728ea59e54d645c324cffa825d2b5451ed7b09e9f7ac3eaa"}
+  },
+  "calibration_files": {
+    "tasks.csv": "96d32a709796b476d8b493f6e2448bc22bce670a0949188e78aceb1f2e9a5903",
+    "outputs.csv": "05c6b5219e12790c453b77d95fa86ed01c713323721bab2ff147febc943d49e5",
+    "annotations_comparative_judgment.csv": "9dd45a24911e233299cb8de6984d565ff6f71ee6e08fa44fd370d4fb2b57e392"
   }
 }

@@ -76,7 +76,17 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
     def test_tacit_preference_boundary_is_explicit(self) -> None:
         boundary = " ".join(self.protocol["claim_boundary"]).lower()
         self.assertIn("do not measure tacit professional preference", boundary)
-        self.assertIn("human legal-review subset", boundary)
+        self.assertIn("articulability gap is not identified", boundary)
+        self.assertIn("model-judge matrix remains locked", boundary)
+
+    def test_scoring_is_staged_and_raw_matters_are_excluded(self) -> None:
+        stages = [row["name"] for row in self.protocol["staged_scoring"]]
+        self.assertEqual(
+            stages,
+            ["expert endpoint review", "judge calibration", "trajectory scale-up"],
+        )
+        excluded = " ".join(self.protocol["judge_context"]["excluded"]).lower()
+        self.assertIn("raw matter documents", excluded)
 
     def test_release_manifest(self) -> None:
         repository = ROOT.parents[2]
