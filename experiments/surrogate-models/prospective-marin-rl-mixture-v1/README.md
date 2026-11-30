@@ -377,12 +377,25 @@ for three campaign mixtures before their first optimizer updates. All three
 completed 200 attempts, but only 155, 100, and 152 attempts received scores.
 Their 77.5%, 50.0%, and 76.0% coverage is below Marin's unchanged 180-of-200
 eligibility rule. Infrastructure failures and unavailable outcomes were not
-converted to failures. These evaluations therefore cannot be used as candidate
-measurements or as evidence that the starting policy failed the underlying
-tasks.
+converted to failures. They therefore cannot open the candidate-ranking gate
+or show that the starting policy failed the underlying tasks.
 
-The existing campaign telemetry also cannot reconstruct the missing
-source-stratified measurements after the fact. The
+The campaign launch configuration nevertheless requested full evaluation
+dumps. It set
+[`dump_eval_results: true`](https://github.com/marin-community/marin/blob/976ff9395d7d9f5c779b2990732ca39437909853/experiments/post_training/long_loop/campaign/mochi131.yaml#L164)
+and used the evaluator's default of
+[`eval_n_samples_per_prompt: 1`](https://github.com/marin-community/marin/blob/976ff9395d7d9f5c779b2990732ca39437909853/vendor/skyrl/skyrl-train/skyrl_train/config/ppo_base_config.yaml#L469).
+The evaluator writes source-specific JSONL with prompt and response tokens,
+score, failure state, task identity, and verification fields. The public
+campaign record does not provide a content-addressed receipt for those three
+dump roots, so their existence and completeness remain unverified. If they are
+recovered, they can support one-sample source success, cost, and failure
+diagnostics. They cannot recover within-prompt reward variation, effective
+prompt-group coverage, admitted advantage mass, or exact admission state: each
+prompt has only one attempt, and the dump schema does not retain loss or
+baseline eligibility.
+
+The training telemetry has a separate and stronger recovery limit. The
 [campaign audit](https://github.com/marin-community/marin-logbooks/issues/91#issuecomment-7246490961)
 shows that consumed-batch dumps omit rejected groups and the retained group
 events lack several rejection fields; a
@@ -390,10 +403,14 @@ events lack several rejection fields; a
 reports that final dumps discard source identities. Marin's
 [forward-only telemetry repair](https://github.com/marin-community/marin/pull/12450)
 preserves those fields for future runs; it does not alter completed runs. The
-next predictor should use new source-stratified probes only after they pass a
-fixed coverage gate, keep infrastructure outcomes separate, and record
-repeated outcomes and generated-token cost by source. This is the same
-measurement-first pattern used by the strongest Anarres domain studies.
+complete rejected training population therefore cannot be reconstructed after
+the fact. [`MOCHI_MEASUREMENT_RECOVERY_AUDIT.json`](MOCHI_MEASUREMENT_RECOVERY_AUDIT.json)
+records the distinction. The next predictor should first recover and audit the
+one-sample evaluation dumps if possible, then use new repeated,
+source-stratified probes that pass a fixed coverage gate, keep infrastructure
+outcomes separate, and record generated-token cost and admission state by
+source. This is the same measurement-first pattern used by the strongest
+Anarres domain studies.
 
 [`MOCHI_STARTING_POLICY_PROBE_PLAN.json`](MOCHI_STARTING_POLICY_PROBE_PLAN.json)
 turns that requirement into a bounded measurement plan. The seven development

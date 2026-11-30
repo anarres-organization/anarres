@@ -15,12 +15,13 @@ class MochiReadinessAndTraceModalityTest(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.readiness = json.loads((HERE / "MOCHI_DECISION_READINESS.json").read_text())
         cls.traces = json.loads((HERE / "MARIN_TRACE_MODALITY_AUDIT.json").read_text())
+        cls.recovery = json.loads((HERE / "MOCHI_MEASUREMENT_RECOVERY_AUDIT.json").read_text())
 
     def test_observed_mochi_result_cannot_select_next_predictor(self) -> None:
         self.assertEqual(self.readiness["status"], "not_ready_to_freeze_prediction")
         self.assertEqual(
             self.readiness["current_phase"],
-            "target_and_candidate_archive_identified_starting_policy_measurement_blocked",
+            "target_and_candidate_archive_identified_repeated_starting_policy_measurement_blocked",
         )
         self.assertIn("retrospective", self.readiness["claim_boundary"])
         self.assertFalse(self.readiness["advancement_gate"]["execution_authorized"])
@@ -95,6 +96,20 @@ class MochiReadinessAndTraceModalityTest(unittest.TestCase):
         self.assertEqual(ablation["split"], "complete intervention or study holdout")
         self.assertTrue(ablation["advance_only_if_incremental_value_is_positive"])
         self.assertFalse(self.traces["first_representation"]["visual_model_required"])
+
+    def test_measurement_recovery_boundary_is_explicit(self) -> None:
+        self.assertEqual(
+            self.recovery["status"],
+            "partial_recovery_path_requires_artifact_verification",
+        )
+        self.assertEqual(self.recovery["launch_contract"]["eval_n_samples_per_prompt"], 1)
+        self.assertTrue(self.recovery["launch_contract"]["dump_eval_results"])
+        unavailable = " ".join(self.recovery["not_recoverable_from_step_zero_dumps"])
+        self.assertIn("within-prompt outcome variation", unavailable)
+        self.assertIn("admitted advantage mass", unavailable)
+        self.assertFalse(
+            self.recovery["training_telemetry_boundary"]["complete_rejected_groups_available"]
+        )
 
 
 if __name__ == "__main__":

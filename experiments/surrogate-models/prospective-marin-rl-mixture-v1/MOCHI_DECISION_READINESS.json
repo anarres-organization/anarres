@@ -1,8 +1,8 @@
 {
-  "artifact": "anarres_mochi_decision_readiness_v6",
-  "audited_on": "2026-11-29",
+  "artifact": "anarres_mochi_decision_readiness_v7",
+  "audited_on": "2026-11-30",
   "status": "not_ready_to_freeze_prediction",
-  "current_phase": "target_and_candidate_archive_identified_starting_policy_measurement_blocked",
+  "current_phase": "target_and_candidate_archive_identified_repeated_starting_policy_measurement_blocked",
   "decision": "select among fixed-budget candidate post-training environments for the next Mochi comparison",
   "claim_boundary": "The already-observed Mochi outcomes are retrospective development evidence. The S1-to-S2 replay is accurate but its rule was written after both outcomes were public, so it cannot establish prospective validity or select the final rule alone.",
   "public_records": [
@@ -52,7 +52,7 @@
       "id": "marin_logbooks_91",
       "url": "https://github.com/marin-community/marin-logbooks/issues/91",
       "role": "Mochi RL data-mixture campaign",
-      "observation": "the campaign identifies the V5 SFT step-2100 initializer, seven completed development mixtures, and 93 unopened candidate definitions; static source overlap fails candidate ordering, and source-stratified starting-policy measurements remain unavailable"
+      "observation": "the campaign identifies the V5 SFT step-2100 initializer, seven completed development mixtures, and 93 unopened candidate definitions; its three step-zero evaluations used one attempt per prompt, and no public content-addressed receipt establishes that their configured source-specific dumps remain available"
     },
     {
       "id": "marin_12463",
@@ -81,6 +81,7 @@
     "the completed exact-loop FTPO intervention as a retrospective abstention replay",
     "the time-ordered S1-to-S2 aggregate prediction and its localized-regression miss",
     "the sealed 823-trial Mochi loop baseline with infrastructure outcomes kept separate",
+    "three completed 200-prompt campaign step-zero summaries whose configured one-attempt source dumps remain to be recovered and verified",
     "an independently reproduced 10,398-trace AgentTrove loop and wait audit",
     "independently reproduced 2,500-trace OpenHands and SWE-agent loop-rule audits",
     "a separate deterministic 1,998-trace Nemotron loop-rule audit with its membership boundary retained",
@@ -128,7 +129,8 @@
   "missing_before_prediction_freeze": [
     "portable access to the identified V5 SFT step-2100 checkpoint and a digest of the model weights",
     "qualification of every source used by the unopened campaign mixtures and a frozen rule selecting four prospective candidates",
-    "source-stratified and direct-mixture starting-policy measurements that pass the fixed coverage and composition-transfer gates",
+    "recovery and integrity checks for the three configured one-attempt step-zero dump roots, if they still exist",
+    "repeated source-stratified and direct-mixture starting-policy measurements that pass the fixed coverage and composition-transfer gates",
     "retained loss and baseline eligibility needed to reproduce admission without inference",
     "one fixed learning operator, optimizer, sampler, rollout, verifier, and checkpoint rule",
     "one fixed generated-token and accelerator-hour budget",
