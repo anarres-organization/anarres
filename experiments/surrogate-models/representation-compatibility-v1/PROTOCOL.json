@@ -1,6 +1,6 @@
 {
   "artifact": "anarres_representation_compatibility_protocol_v1",
-  "status": "frozen_development_protocol_no_results",
+  "status": "frozen_development_panel_no_model_activations",
   "question": "Does starting-policy representation compatibility improve cross-scale prediction of environment effects beyond the existing d512 transfer baseline?",
   "prediction_cutoff": "Before opening the target scale's mixture-swap outcome",
   "dataset": {

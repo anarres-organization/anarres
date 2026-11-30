@@ -41,7 +41,8 @@ features, labels, and advancement gates. GPU extraction writes one NPZ artifact
 per baseline model. [`fit_alignment.py`](fit_alignment.py) consumes two such
 artifacts and produces the held-out compatibility record used by the utility
 ablation. [`LITERATURE.md`](LITERATURE.md) records the evidence and limitations
-that motivate the test.
+that motivate the test. [`PANEL_RECEIPT.json`](PANEL_RECEIPT.json) records the
+content digest and size of the frozen text-free panel.
 
 No candidate training is required. The first canary uses two 0.6B exports; the
 larger baseline models are opened only after the canary passes.
