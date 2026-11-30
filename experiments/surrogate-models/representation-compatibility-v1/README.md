@@ -45,3 +45,30 @@ that motivate the test.
 
 No candidate training is required. The first canary uses two 0.6B exports; the
 larger baseline models are opened only after the canary passes.
+
+## Reproduce the extraction
+
+Paloma requires accepting its publisher's dataset agreement. After accepting
+the agreement and authenticating with `hf auth login`, build the frozen panel:
+
+```bash
+python experiments/surrogate-models/representation-compatibility-v1/prepare_panel.py \
+  --work-directory .anarres/representation-compatibility-v1
+```
+
+The released Mochi ladder uses Marin's Hero architecture. Extract its hidden
+states through the pinned Marin Megatron runtime rather than a generic
+Transformers loader:
+
+```bash
+python experiments/surrogate-models/representation-compatibility-v1/extract_grug_megatron_activations.py \
+  --model open-athena/Marin-Mochi-Ladder-Base-d512-H100 \
+  --revision 476e1f7e063fdd0666f816ef2a1a3309c2942f66 \
+  --panel .anarres/representation-compatibility-v1/panel.jsonl \
+  --output .anarres/representation-compatibility-v1/d512.npz
+```
+
+Run the same command for each baseline model pinned in `PROTOCOL.json`. The
+extractor checks the first example twice and refuses to write an artifact if
+the captured hidden states are not byte-identical. It never reads a treatment
+checkpoint.

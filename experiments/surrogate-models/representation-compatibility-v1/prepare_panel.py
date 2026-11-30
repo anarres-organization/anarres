@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 from huggingface_hub import snapshot_download
+from huggingface_hub.errors import GatedRepoError
 
 
 def _load_builder():
@@ -36,15 +37,22 @@ def main() -> None:
         for source in dataset["sources"]
         for split in (dataset["fit_split"], dataset["heldout_split"])
     ]
-    dataset_root = Path(
-        snapshot_download(
-            repo_id=dataset["repository"],
-            repo_type="dataset",
-            revision=dataset["revision"],
-            allow_patterns=patterns,
-            local_dir=args.work_directory / "paloma",
+    try:
+        dataset_root = Path(
+            snapshot_download(
+                repo_id=dataset["repository"],
+                repo_type="dataset",
+                revision=dataset["revision"],
+                allow_patterns=patterns,
+                local_dir=args.work_directory / "paloma",
+            )
         )
-    )
+    except GatedRepoError as error:
+        raise SystemExit(
+            "Paloma is gated by its publisher. Accept the dataset agreement at "
+            "https://huggingface.co/datasets/allenai/paloma and authenticate with "
+            "`hf auth login`, then rerun this command."
+        ) from error
     builder = _load_builder()
     builder.build(
         args.protocol,

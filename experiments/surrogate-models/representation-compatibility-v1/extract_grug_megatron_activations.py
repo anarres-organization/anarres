@@ -11,15 +11,14 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import skyrl_train.models.grug_megatron_bridge  # noqa: F401  # registers the bridge
 import torch
 from megatron.bridge import AutoBridge
 from megatron.core import parallel_state
 from megatron.core.transformer.enums import AttnBackend
 from megatron.core.transformer.module import Float16Module
-from transformers import AutoTokenizer
-
-import skyrl_train.models.grug_megatron_bridge  # noqa: F401  # registers the bridge
 from skyrl_train.workers.megatron.bridge_provider_config import configure_bridge_provider
+from transformers import AutoTokenizer
 
 
 def load_panel(path: Path) -> list[dict[str, str]]:
@@ -50,16 +49,14 @@ def _summarize(state: torch.Tensor, final_tokens: int) -> np.ndarray:
 
 def _initialize_model(model_id: str, revision: str):
     torch.cuda.set_device(0)
-    rendezvous = tempfile.NamedTemporaryFile(prefix="anarres-megatron-", delete=False)
-    rendezvous.close()
+    with tempfile.NamedTemporaryFile(prefix="anarres-megatron-", delete=False) as rendezvous:
+        rendezvous_path = rendezvous.name
     torch.distributed.init_process_group(
-        "nccl", init_method=f"file://{rendezvous.name}", rank=0, world_size=1
+        "nccl", init_method=f"file://{rendezvous_path}", rank=0, world_size=1
     )
     parallel_state.initialize_model_parallel()
     try:
-        bridge = AutoBridge.from_hf_pretrained(
-            model_id, trust_remote_code=True, revision=revision
-        )
+        bridge = AutoBridge.from_hf_pretrained(model_id, trust_remote_code=True, revision=revision)
         provider = bridge.to_megatron_provider()
         configure_bridge_provider(
             provider,
@@ -77,11 +74,11 @@ def _initialize_model(model_id: str, revision: str):
         provider.finalize()
         chunk = provider.provide_distributed_model(wrap_with_ddp=False, bf16=True)[0]
         model = chunk.module if isinstance(chunk, Float16Module) else chunk
-        return model.eval(), rendezvous.name
+        return model.eval(), rendezvous_path
     except Exception:
         parallel_state.destroy_model_parallel()
         torch.distributed.destroy_process_group()
-        Path(rendezvous.name).unlink(missing_ok=True)
+        Path(rendezvous_path).unlink(missing_ok=True)
         raise
 
 
@@ -188,9 +185,7 @@ def main() -> None:
     parser.add_argument("--model", required=True)
     parser.add_argument("--revision", required=True)
     parser.add_argument("--tokenizer", default="marin-community/marin-tokenizer")
-    parser.add_argument(
-        "--tokenizer-revision", default="a5ca45f2feb6c959bd87b81689aa7279b5bdcaa2"
-    )
+    parser.add_argument("--tokenizer-revision", default="a5ca45f2feb6c959bd87b81689aa7279b5bdcaa2")
     parser.add_argument("--panel", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--maximum-tokens", type=int, default=512)
