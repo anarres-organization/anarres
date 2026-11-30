@@ -47,13 +47,13 @@ def _captured_tensor(output: Any) -> torch.Tensor:
     return value
 
 
-def _summarize(state: torch.Tensor, final_tokens: int) -> np.ndarray:
-    # Megatron layers use [sequence, batch, hidden]. The extractor processes one
-    # unpadded document at a time, so the last positions are always valid.
-    if state.ndim != 3 or state.shape[1] != 1:
+def _summarize_batch(state: torch.Tensor, final_tokens: int) -> np.ndarray:
+    # Megatron layers use [sequence, batch, hidden]. Frozen token-window batches
+    # are unpadded and equal length, so the last positions are always valid.
+    if state.ndim != 3:
         raise ValueError(f"unexpected decoder state shape {tuple(state.shape)}")
     start = max(0, state.shape[0] - final_tokens)
-    return state[start:, 0, :].float().mean(dim=0).cpu().numpy()
+    return state[start:, :, :].float().mean(dim=0).cpu().numpy()
 
 
 def _initialize_model(model_id: str, revision: str):
@@ -101,6 +101,7 @@ def extract(
     output_path: Path,
     maximum_tokens: int,
     final_tokens: int,
+    batch_size: int,
     verify_repeatability: bool,
 ) -> dict[str, object]:
     torch.manual_seed(0)
@@ -110,22 +111,30 @@ def extract(
     layers = list(model.decoder.layers)
     rows = load_panel(panel_path)
 
-    def run_row(row: dict[str, Any]) -> np.ndarray:
-        if "token_ids" in row:
-            if len(row["token_ids"]) > maximum_tokens:
-                raise ValueError(
-                    f"panel row {row['example_id']} contains more than {maximum_tokens} tokens"
-                )
-            tokens = torch.tensor([row["token_ids"]], dtype=torch.long, device="cuda")
+    def run_rows(batch: list[dict[str, Any]]) -> np.ndarray:
+        if all("token_ids" in row for row in batch):
+            lengths = {len(row["token_ids"]) for row in batch}
+            if len(lengths) != 1:
+                raise ValueError("token-window batches must have equal lengths")
+            token_count = next(iter(lengths))
+            if token_count > maximum_tokens:
+                detail = f"{token_count} tokens per row; maximum is {maximum_tokens}"
+                raise ValueError(f"panel batch contains {detail}")
+            tokens = torch.tensor(
+                [row["token_ids"] for row in batch], dtype=torch.long, device="cuda"
+            )
         else:
+            if len(batch) != 1 or "text" not in batch[0]:
+                raise ValueError("free-text panel rows must be processed one at a time")
             tokens = tokenizer(
-                row["text"],
+                batch[0]["text"],
                 return_tensors="pt",
                 truncation=True,
                 max_length=maximum_tokens,
                 add_special_tokens=True,
             )["input_ids"].cuda()
         position_ids = torch.arange(tokens.shape[1], device="cuda").unsqueeze(0)
+        position_ids = position_ids.expand(tokens.shape[0], -1)
         captured: list[torch.Tensor] = []
         hooks = [
             layer.register_forward_hook(
@@ -141,27 +150,30 @@ def extract(
                 hook.remove()
         if len(captured) != len(layers):
             raise RuntimeError(f"captured {len(captured)} of {len(layers)} decoder layers")
-        return np.stack([_summarize(state, final_tokens) for state in captured])
+        per_layer = np.stack([_summarize_batch(state, final_tokens) for state in captured], axis=1)
+        return per_layer
 
     try:
-        activation_rows = []
+        activation_batches = []
         first = None
-        for index, row in enumerate(rows):
-            summary = run_row(row)
-            if index == 0:
+        effective_batch_size = batch_size if all("token_ids" in row for row in rows) else 1
+        for start in range(0, len(rows), effective_batch_size):
+            batch = rows[start : start + effective_batch_size]
+            summary = run_rows(batch)
+            if start == 0:
                 first = summary
                 if verify_repeatability:
-                    repeated = run_row(row)
+                    repeated = run_rows(batch)
                     if not np.array_equal(summary, repeated):
                         difference = float(np.max(np.abs(summary - repeated)))
                         raise RuntimeError(
                             "hidden-state extraction is not byte-deterministic; "
                             f"maximum absolute difference={difference}"
                         )
-            activation_rows.append(summary)
+            activation_batches.append(summary)
         if first is None:
             raise ValueError("the panel is empty")
-        activations = np.stack(activation_rows)
+        activations = np.concatenate(activation_batches, axis=0)
     finally:
         parallel_state.destroy_model_parallel()
         torch.distributed.destroy_process_group()
@@ -187,6 +199,7 @@ def extract(
         "hidden_size": int(activations.shape[2]),
         "maximum_tokens": maximum_tokens,
         "final_tokens": final_tokens,
+        "batch_size": effective_batch_size,
         "repeatability_check": "byte_exact" if verify_repeatability else "not_run",
         "output_sha256": hashlib.sha256(output_path.read_bytes()).hexdigest(),
     }
@@ -206,6 +219,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--maximum-tokens", type=int, default=512)
     parser.add_argument("--final-tokens", type=int, default=32)
+    parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--skip-repeatability-check", action="store_true")
     args = parser.parse_args()
     result = extract(
@@ -217,6 +231,7 @@ def main() -> None:
         output_path=args.output,
         maximum_tokens=args.maximum_tokens,
         final_tokens=args.final_tokens,
+        batch_size=args.batch_size,
         verify_repeatability=not args.skip_repeatability_check,
     )
     print(json.dumps(result, indent=2, sort_keys=True))

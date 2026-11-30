@@ -72,7 +72,8 @@ python experiments/surrogate-models/representation-compatibility-v1/extract_grug
 Run the same command for each baseline model pinned in `PROTOCOL.json`. The
 extractor checks the first example twice and refuses to write an artifact if
 the captured hidden states are not byte-identical. It never reads a treatment
-checkpoint.
+checkpoint. Equal-length token windows are processed in batches of 16 by
+default; free-text canaries fall back to one example at a time.
 
 The panel balances sources by tokens rather than native documents. Paloma
 sources range from one long document to tens of thousands of short documents,
