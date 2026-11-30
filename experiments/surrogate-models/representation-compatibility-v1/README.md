@@ -72,3 +72,9 @@ Run the same command for each baseline model pinned in `PROTOCOL.json`. The
 extractor checks the first example twice and refuses to write an artifact if
 the captured hidden states are not byte-identical. It never reads a treatment
 checkpoint.
+
+The panel balances sources by tokens rather than native documents. Paloma
+sources range from one long document to tens of thousands of short documents,
+so the builder packs each source into non-overlapping 256-token windows before
+selecting 64 fitting, 64 layer-selection, and 64 scoring windows. The two held-
+out partitions are disjoint.

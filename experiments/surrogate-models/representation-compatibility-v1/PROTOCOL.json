@@ -26,8 +26,9 @@
       "twitterAAE_HELM_fixed",
       "wikitext_103"
     ],
-    "documents_per_source_per_partition": 64,
-    "selection_rule": "Rank documents by SHA-256(partition seed, source id, stable document id) and take the fixed prefix.",
+    "windows_per_source_per_partition": 64,
+    "tokens_per_window": 256,
+    "selection_rule": "Tokenize documents in stable file and row order, insert the tokenizer EOS token between documents, pack non-overlapping 256-token windows, rank windows by SHA-256(partition seed, source id, stable window id), and take the fixed prefix.",
     "partition_seeds": {
       "fit": 2026113001,
       "layer_selection": 2026113002,

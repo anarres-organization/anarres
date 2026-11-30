@@ -21,13 +21,22 @@ from skyrl_train.workers.megatron.bridge_provider_config import configure_bridge
 from transformers import AutoTokenizer
 
 
-def load_panel(path: Path) -> list[dict[str, str]]:
+def load_panel(path: Path) -> list[dict[str, Any]]:
     rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
-    required = {"partition", "source_id", "example_id", "text"}
+    required = {"partition", "source_id", "example_id"}
     for index, row in enumerate(rows):
         missing = required.difference(row)
         if missing:
             raise ValueError(f"panel row {index} is missing {sorted(missing)}")
+        has_text = isinstance(row.get("text"), str) and bool(row["text"].strip())
+        token_ids = row.get("token_ids")
+        has_tokens = (
+            isinstance(token_ids, list)
+            and bool(token_ids)
+            and all(isinstance(token_id, int) for token_id in token_ids)
+        )
+        if has_text == has_tokens:
+            raise ValueError(f"panel row {index} must contain exactly one of text or token_ids")
     return rows
 
 
@@ -101,14 +110,21 @@ def extract(
     layers = list(model.decoder.layers)
     rows = load_panel(panel_path)
 
-    def run_row(text: str) -> np.ndarray:
-        tokens = tokenizer(
-            text,
-            return_tensors="pt",
-            truncation=True,
-            max_length=maximum_tokens,
-            add_special_tokens=True,
-        )["input_ids"].cuda()
+    def run_row(row: dict[str, Any]) -> np.ndarray:
+        if "token_ids" in row:
+            if len(row["token_ids"]) > maximum_tokens:
+                raise ValueError(
+                    f"panel row {row['example_id']} contains more than {maximum_tokens} tokens"
+                )
+            tokens = torch.tensor([row["token_ids"]], dtype=torch.long, device="cuda")
+        else:
+            tokens = tokenizer(
+                row["text"],
+                return_tensors="pt",
+                truncation=True,
+                max_length=maximum_tokens,
+                add_special_tokens=True,
+            )["input_ids"].cuda()
         position_ids = torch.arange(tokens.shape[1], device="cuda").unsqueeze(0)
         captured: list[torch.Tensor] = []
         hooks = [
@@ -131,11 +147,11 @@ def extract(
         activation_rows = []
         first = None
         for index, row in enumerate(rows):
-            summary = run_row(row["text"])
+            summary = run_row(row)
             if index == 0:
                 first = summary
                 if verify_repeatability:
-                    repeated = run_row(row["text"])
+                    repeated = run_row(row)
                     if not np.array_equal(summary, repeated):
                         difference = float(np.max(np.abs(summary - repeated)))
                         raise RuntimeError(
