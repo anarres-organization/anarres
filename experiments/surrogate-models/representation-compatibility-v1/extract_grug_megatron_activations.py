@@ -70,7 +70,10 @@ def _initialize_model(model_id: str, revision: str):
             expert_tensor_parallel_size=1,
             bf16=True,
         )
-        provider.attention_backend = AttnBackend.flash
+        # The experiment is inference-only. Auto permits the qualified cuDNN
+        # backend on Blackwell hosts where the pinned FlashAttention wheel is
+        # built for Hopper.
+        provider.attention_backend = AttnBackend.auto
         provider.finalize()
         chunk = provider.provide_distributed_model(wrap_with_ddp=False, bf16=True)[0]
         model = chunk.module if isinstance(chunk, Float16Module) else chunk
