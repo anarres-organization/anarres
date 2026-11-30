@@ -324,6 +324,11 @@ uv run --group surrogate-test python \
 
 The [model program](MULTIMODAL_SURROGATE.md) compares a fixed ladder of structured, record-conditioned, and multimodal predictors under identical information cutoffs. Multimodality is central to the research question, but each modality must earn its place through held-out ablation. The independent unit remains a training intervention, not a task, checkpoint, trace, or evaluation row.
 
+The [representation-compatibility ablation](representation-compatibility-v1/README.md)
+tests one such modality on Marin's released model ladder. Its activation
+features do not improve complete-scale prediction over the existing transfer
+baseline, so they do not advance to the Mochi probe.
+
 Primary transfer tests hold out complete studies, model families, time periods, or domains. Methods must expose support and uncertainty and may abstain when a candidate lies outside the evidence represented in the archive.
 
 ### 3. Frozen prospective test

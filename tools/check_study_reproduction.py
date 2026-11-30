@@ -219,6 +219,13 @@ CHECKS = (
             "prospective-marin-rl-mixture-v1/test_mochi_rl_campaign_freeze.py",
         ),
     ),
+    python_check(
+        "representation compatibility ablation",
+        "experiments/surrogate-models/representation-compatibility-v1",
+        "-m",
+        "unittest",
+        "test_released_result.py",
+    ),
     StudyCheck(
         "formal-verification adapter",
         ROOT,
