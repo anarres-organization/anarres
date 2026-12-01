@@ -291,6 +291,11 @@ rejects held-out task IDs, records local token usage and latency, and binds each
 score to the source trajectory, task definition, benchmark prompts, model
 revision, seed, and decoding settings. It can safely resume when existing
 sidecars are byte-identical and refuses to replace different results.
+Before writing a sidecar, it also checks that every requirement decision is a
+boolean, the aggregate score agrees with those decisions, and no rationale
+explicitly states the opposite of its serialized decision. A contradictory
+record fails closed and remains an incomplete score; the scorer never repairs
+or silently reinterprets a judge result.
 Each request disables Qwen's thinking mode through vLLM's versioned chat-template
 arguments, and the setting is included in the recorded judge contract. Other
 open models can use an empty JSON object for
