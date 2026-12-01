@@ -1,0 +1,15 @@
+{
+  "schema_version": "anarres.formal-verification-codex-sol-execution-authorization.v1",
+  "protocol_id": "vero-codex-sol-repeated-measurement-v1",
+  "protocol": "policy-probe-protocol.codex-sol-v1.json",
+  "protocol_sha256": "08bc80f95dfa664563e0f1f8e5cfdba4bb709200c5bfdfaafb41fc562c66c1fb",
+  "queue": "probe-queue.codex-sol-v1.json",
+  "queue_sha256": "eb4b78fa30320d4c0dd2f3d2f6a693475741c65c5bee87aa3b5878af1ba6de20",
+  "authorized": true,
+  "authorized_on": "2026-11-23",
+  "spend_ceiling_usd": 250,
+  "per_attempt_reserve_usd": 20,
+  "spend_basis": "planning prices in the analysis contract; the ceiling bounds when attempts start and is never raised after the first run",
+  "planned_attempts": 32,
+  "rebinding": "rebound on 2026-11-23, before any run, to the protocol refrozen on the rebuilt runtime image; the ceiling and reserve are unchanged"
+}

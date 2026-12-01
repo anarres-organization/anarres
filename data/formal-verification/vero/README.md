@@ -317,14 +317,16 @@ records zero failed, unfilled, overfilled, tainted, or unapproved-axiom
 outcomes. One attempt establishes strict task support without estimating
 reliability. The post-run audit found broader read and temporary-write scope
 than the intended task-only boundary, although no reference proof or protected
-repository was accessed. Repeated measurement remains blocked until the task
-sandbox is tightened and requalified.
+repository was accessed. The task-only boundary below closed that gap before
+the repeated measurement ran.
 
 ### Task-only execution boundary
 
 [`containment-contract-codex-sol.v3.json`](containment-contract-codex-sol.v3.json)
 freezes the tightened route for GPT-5.6 Sol attempts and the seventeen negative
 controls it must pass. It supersedes the v2 record, which remains unchanged.
+[`containment-contract-codex-sol.v4.json`](containment-contract-codex-sol.v4.json)
+keeps that route and adds request validation, described below.
 The v2 runner tested a container it started itself rather than the model's
 route, and two of its tests passed unconditionally. The v3 route runs the task
 as the unprivileged host user with network and IPC namespaces disabled, a
@@ -366,7 +368,7 @@ python data/formal-verification/vero/run_containment_tests.py \
   --work-root /path/to/scratch \
   --output /path/to/new/receipt-directory
 python data/formal-verification/vero/validate_task_boundary_receipt.py \
-  --contract data/formal-verification/vero/containment-contract-codex-sol.v3.json \
+  --contract data/formal-verification/vero/containment-contract-codex-sol.v4.json \
   --receipt /path/to/new/receipt-directory/task-boundary-receipt.json \
   --route-root data/formal-verification/vero
 ```
@@ -472,6 +474,25 @@ cannot state this route's filesystem layout or Lake location, and its cleanup
 fields are not compared, so the receipt names those three as uncompared and the
 runner's own controls observe them instead.
 
+That image was pruned from the execution host before any repeated-measurement
+attempt. It was rebuilt from [`runtime/Dockerfile`](runtime/Dockerfile) as
+`sha256:9ca594ce645b2be8903dcdadd7c58c11bb0d8b7448077842ee559e0a4dfb574c`, and
+the same seventeen controls passed on it under the same contract, route,
+controller, and Lean build. That receipt is in
+[`results/task-boundary-qualification.codex-sol-v4/`](results/task-boundary-qualification.codex-sol-v4/),
+and the first repeated-measurement protocol cited it and its image.
+
+The v3 sandbox server recorded any unexpected error while serving a policy
+request as an infrastructure failure. GPT-5.6 Sol sometimes writes a Lean
+focusing dot as a NUL byte, which no process argument can hold, so one of its
+own commands voided an attempt and forced a rerun. An unpaired surrogate or an
+argument longer than the kernel accepts would have done the same.
+[`containment-contract-codex-sol.v4.json`](containment-contract-codex-sol.v4.json)
+answers such requests to the policy as invalid requests instead. The same
+seventeen controls passed on the rebuilt image under that contract, and its
+receipt is in
+[`results/task-boundary-qualification.codex-sol-v5/`](results/task-boundary-qualification.codex-sol-v5/).
+
 The earlier GPT-5.6 Sol development attempts were graded before contained
 grading and the trusted checker existed. Every one of them that has a grading
 report and at least one passed specification was regraded through the current
@@ -483,8 +504,14 @@ available, so that attempt was not regraded.
 
 ### Repeated measurement
 
-[`policy-probe-protocol.codex-sol-v1.json`](policy-probe-protocol.codex-sol-v1.json)
+[`policy-probe-protocol.codex-sol-v2.json`](policy-probe-protocol.codex-sol-v2.json)
 freezes the repeated GPT-5.6 Sol measurement before any of its attempts. It
+replaces protocol v1, whose queue was stopped after six runs over five entries
+because of the NUL-byte classification above. The
+[v1 stop record](results/repeated-measurement-stop.codex-sol-v1.json) lists
+those runs with their tokens and planning cost and no specification outcome.
+None of them enters the v2 aggregate, and no v1 specification outcome was read
+before v2 was frozen. It
 measures the same four development repositories as the earlier starting-policy
 measurement, with four attempts per repository and mode, 32 in all, under the
 qualified task-only route. The protocol binds the model, reasoning setting,
@@ -517,7 +544,7 @@ gate passes, each mode has mixed outcomes in at least two repositories, and
 leaving out any one repository still leaves eight mixed specification groups.
 Otherwise the release records an abstention.
 
-[`probe-queue.codex-sol-v1.json`](probe-queue.codex-sol-v1.json) fixes the 32
+[`probe-queue.codex-sol-v2.json`](probe-queue.codex-sol-v2.json) fixes the 32
 attempt identities in an outcome-blind hash order.
 [`run_codex_sol_queue_item.py`](run_codex_sol_queue_item.py) runs one entry at
 a time, in queue order, through the unchanged harness. Before every run it
@@ -530,20 +557,106 @@ record that binds the protocol, the queue, a spend ceiling, and a per-attempt
 reserve. An attempt starts only while the planning cost so far plus the reserve
 stays within the ceiling. One run can still cost more than the reserve. The
 ceiling is never raised after the first run, and a queue stopped at the ceiling
-is released as an abstention. No authorization record exists yet. The screen's
-token use suggests about $150 at the contract's planning prices.
+is released as an abstention.
+[`execution-authorization.codex-sol-v2.json`](execution-authorization.codex-sol-v2.json)
+sets the ceiling to the approved $250 less the planning cost of the stopped v1
+queue. The screen's token use suggests about $150 at the contract's planning
+prices.
 [`aggregate_codex_sol_measurements.py`](aggregate_codex_sol_measurements.py)
 checks the protocol, queue, and authorization, confirms that each receipt
 restates its run records, and records the digest of every input.
 
 ```bash
 python data/formal-verification/vero/validate_codex_sol_probe_protocol.py \
-  --protocol data/formal-verification/vero/policy-probe-protocol.codex-sol-v1.json
+  --protocol data/formal-verification/vero/policy-probe-protocol.codex-sol-v2.json
 python data/formal-verification/vero/build_probe_queue.py \
-  --protocol data/formal-verification/vero/policy-probe-protocol.codex-sol-v1.json \
+  --protocol data/formal-verification/vero/policy-probe-protocol.codex-sol-v2.json \
   --panel data/formal-verification/vero/development-lifecycle-panel-v2.json \
-  --output data/formal-verification/vero/probe-queue.codex-sol-v1.json --check
+  --output data/formal-verification/vero/probe-queue.codex-sol-v2.json --check
 ```
+
+### Repeated-measurement result
+
+The v2 queue completed on 24 November 2026 with one run per entry. Thirty-one
+attempts were scored and one was a policy-caused integrity failure. No run
+failed for infrastructure reasons, so no entry used its retry. The
+[released measurement](results/repeated-measurement.codex-sol-v2/measurement.json)
+is ready. Of 2,776 specification trials, 1,653 passed strictly, and 289
+specification groups were mixed. Both modes have mixed groups in Arithmetic and
+Verified Bitmasks. Leaving out Arithmetic, the repository with the most mixed
+groups, still leaves 81. PiggyBank and PrimePy passed every specification in
+every attempt, so they contribute no signal.
+
+| Repository | Proof: strict passes | Proof: mixed groups | Code and proof: strict passes | Code and proof: mixed groups |
+| --- | --- | --- | --- | --- |
+| Arithmetic | 224 / 764 | 112 of 191 | 553 / 764 | 96 of 191 |
+| Verified Bitmasks | 235 / 496 | 39 of 124 | 385 / 496 | 42 of 124 |
+| PiggyBank | 92 / 92 | 0 of 23 | 92 / 92 | 0 of 23 |
+| PrimePy | 36 / 36 | 0 of 9 | 36 / 36 | 0 of 9 |
+
+| Mode | Signal density $\rho$ per million model tokens | Coverage $H$ | 90% repository bootstrap for $\rho$ and $H$ |
+| --- | --- | --- | --- |
+| Proof | 4.17 | 0.43 | $\rho$ 0 to 6.55, $H$ 0 to 0.55 |
+| Code and proof | 3.24 | 0.39 | $\rho$ 0 to 5.25, $H$ 0 to 0.47 |
+
+The bootstrap intervals reach zero because only two of the four repositories
+carry signal. The queue used 177.8 million model tokens and 3.7 agent hours. Its
+planning cost is $134.54, and the stopped v1 queue adds $26.53. These are
+estimates at the contract's planning prices, not a billing record.
+
+Four details shape how the result can be read.
+
+- In the Arithmetic proof attempt `r02` the policy wrote `native_decide` in two
+  proof slots of `Proof/Power2.lean`. The frozen contract scores every one of
+  that attempt's 191 specifications as zero. The prompt and task instruction
+  forbid `axiom`, `sorry`, and `admit` and require `#print axioms` to report
+  only the three standard axioms, which `native_decide` breaks. They do not
+  name `native_decide` itself. Because that attempt is zero, no Arithmetic
+  proof specification reaches four successes, and 28 specifications that passed in the other three attempts
+  count as mixed. Treating the attempt as missing, a sensitivity check outside
+  the frozen analysis, gives 123 mixed proof groups, $\rho$ of 3.32, and $H$ of
+  0.35.
+  The gates still pass.
+- In the Verified Bitmasks proof attempt `r02` five passes were downgraded to
+  `axiom_recheck_failed`. The policy imported `Impl/BitFieldsAxioms.lean`, which
+  is unchanged from the task, and used its curator-declared axiom
+  `axiom_as_uint64_as_bv64`. The trusted checker builds its reference from the
+  untouched task's import closure, which never loads that module, so it refuses
+  the axiom. The strict rule counts these five as failures. Counting them as
+  passes, another check outside the frozen analysis, gives 1,658 passes and 294
+  mixed groups, with no change to any gate. The frozen upper bound, which counts
+  `check_incomplete` and `sat_unverified` as passes, equals the primary result
+  because no run reported either status.
+- All 16 attempts that stopped at the 100-turn limit are Arithmetic or Verified
+  Bitmasks attempts, so every mixed group comes from an attempt the turn budget
+  ended. The 92 build errors come from four runs whose last edit left one module
+  failing to compile. The measurement describes the policy under this budget.
+- The run records bind the authorization, which binds the protocol that names
+  the model and pins the harness. The transcripts do not show which model the
+  API served.
+
+The next frozen protocol should name every banned tactic in the prompt and
+should build the checker's reference from the task's trusted-axiom modules.
+Both changes touch hash-pinned files, so they wait for a new protocol and
+boundary receipt instead of changing this one. GPT-5.6 Sol is a hosted model
+that this project cannot train, so a prospective environment comparison also
+needs a trainable starting policy measured under the same contract.
+
+The [release directory](results/repeated-measurement.codex-sol-v2/) holds the
+grade receipt and run records of every entry. The started records omit the host
+interpreter path and are otherwise unchanged. The directory's
+`MANIFEST.sha256` lists the digest of every released file. `anarres formal verify` checks every file
+against that manifest, then reruns the frozen aggregator over the records. It
+requires exact structural and discrete agreement and permits only floating-point
+roundoff within $10^{-12}$ across supported Python versions.
+
+The earlier v1 protocol was corrected twice at its original paths before the
+first attempt: once to harden execution semantics and once to bind a newly
+qualified runtime image after the prior local image was pruned. The
+[freeze-history record](repeated-measurement-freeze-history.json) preserves the
+commit, digest, and size of every revision. Only the final v1 revision was
+executed, then stopped and superseded by v2. The v2 protocol, queue, and
+authorization remained byte-stable through execution and release.
 
 Project the completed measurement into the shared Anarres profile contract
 without changing that interpretation:
@@ -560,23 +673,31 @@ anarres formal profile --repository /path/to/anarres \
 # The native exporter remains available for repository development.
 uv run python data/formal-verification/vero/export_environment_profiles.py \
   --output-dir /tmp/vero-profiles
-anarres qualify /tmp/vero-profiles/vero-development-proof-v5.profile-input.json
-anarres measure /tmp/vero-profiles/vero-development-proof-v5.profile-input.json \
-  --output /tmp/vero-profiles/vero-development-proof-v5.profile.json
+anarres qualify \
+  /tmp/vero-profiles/vero-codex-sol-development-proof-v2.profile-input.json
+anarres measure \
+  /tmp/vero-profiles/vero-codex-sol-development-proof-v2.profile-input.json \
+  --output /tmp/vero-profiles/vero-codex-sol-development-proof-v2.profile.json
 anarres validate \
-  /tmp/vero-profiles/vero-development-proof-v5.profile-input.json \
-  /tmp/vero-profiles/vero-development-proof-v5.profile.json
+  /tmp/vero-profiles/vero-codex-sol-development-proof-v2.profile-input.json \
+  /tmp/vero-profiles/vero-codex-sol-development-proof-v2.profile.json
+
+# The superseded Leanstral negative measurement remains reproducible.
+anarres formal profile --repository /path/to/anarres \
+  --measurement leanstral-v5 \
+  --output-dir /tmp/vero-leanstral-profiles
 ```
 
 The adapter emits separate `proof` and `codeproof` profiles because their
-native rewards are not interchangeable. Both preserve exact zero signal and
-coverage, positive measured token cost, released evidence digests, and the
-failed support gate. They are valid negative measurements but remain unready
-for candidate ranking or downstream training. `anarres qualify` therefore
-reports `ready: false`, while `anarres measure` and `anarres validate` retain
-the negative record as valid evidence. `anarres design` rejects the pair
-because the modes have different native measurement contracts and unresolved
-support checks.
+native rewards are not interchangeable. By default, `anarres formal profile`
+projects the completed GPT-5.6 Sol measurement, preserving its positive signal
+density, effective coverage, measured token cost, readiness decision, and
+released evidence digests. The profiles remain development evidence: the
+hosted starting policy cannot support the planned matched training comparison,
+and neither candidate ranking nor downstream training is authorized. The
+superseded Leanstral profiles preserve exact zero signal and coverage, positive
+measured cost, and the failed support gate. They remain available through the
+explicit `leanstral-v5` selector.
 
 `anarres formal qualification` reports the separate GPT-5.6 development
 support test. It reproduces the strict 9/9 PrimePy result, realized cost,

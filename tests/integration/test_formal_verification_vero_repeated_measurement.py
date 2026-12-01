@@ -5,6 +5,7 @@ import copy
 import hashlib
 import importlib.util
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -18,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[2]
 VERO_ROOT = ROOT / "data" / "formal-verification" / "vero"
 if str(VERO_ROOT) not in sys.path:
     sys.path.insert(0, str(VERO_ROOT))
-PROTOCOL_PATH = VERO_ROOT / "policy-probe-protocol.codex-sol-v1.json"
-QUEUE_PATH = VERO_ROOT / "probe-queue.codex-sol-v1.json"
+PROTOCOL_PATH = VERO_ROOT / "policy-probe-protocol.codex-sol-v2.json"
+QUEUE_PATH = VERO_ROOT / "probe-queue.codex-sol-v2.json"
 ANALYSIS_PATH = VERO_ROOT / "measurement-analysis.codex-sol-v1.json"
 PROTOCOL = json.loads(PROTOCOL_PATH.read_text(encoding="utf-8"))
 QUEUE = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
@@ -128,12 +129,84 @@ def mixed_receipts() -> dict[str, dict]:
 
 
 class FrozenProtocolTest(unittest.TestCase):
+    def test_v1_freeze_history_preserves_each_pre_execution_revision(self) -> None:
+        history = json.loads(
+            (VERO_ROOT / "repeated-measurement-freeze-history.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            [revision["event"] for revision in history["revisions"]],
+            [
+                "initial_freeze",
+                "execution_semantics_refreeze",
+                "first_authorization",
+                "runtime_image_refreeze",
+            ],
+        )
+        self.assertEqual(
+            [revision["executed"] for revision in history["revisions"]],
+            [False, False, False, True],
+        )
+        final = {
+            Path(artifact["path"]).name: artifact["sha256"].removeprefix("sha256:")
+            for artifact in history["revisions"][-1]["artifacts"]
+        }
+        for name, expected in final.items():
+            self.assertEqual(digest(VERO_ROOT / name), expected)
+
     def test_protocol_validates_against_the_qualified_route(self) -> None:
         VALIDATOR.validate(PROTOCOL)
         self.assertFalse(PROTOCOL["execution_authorized"])
         self.assertEqual(
             PROTOCOL["execution_interface"]["runtime_image_id"],
-            "sha256:c48a1075ff53f6107f8f812b5072f5b6d470e5d722b40ff3bce589b5b6015825",
+            "sha256:9ca594ce645b2be8903dcdadd7c58c11bb0d8b7448077842ee559e0a4dfb574c",
+        )
+
+    def test_stopped_v1_queue_counts_against_the_approved_total(self) -> None:
+        stop = json.loads(
+            (VERO_ROOT / "results/repeated-measurement-stop.codex-sol-v1.json").read_text()
+        )
+        authorization = json.loads(
+            (VERO_ROOT / "execution-authorization.codex-sol-v2.json").read_text()
+        )
+        self.assertEqual(authorization["protocol_sha256"], digest(PROTOCOL_PATH))
+        self.assertEqual(authorization["queue_sha256"], digest(QUEUE_PATH))
+        self.assertAlmostEqual(
+            stop["planning_usd_total"] + authorization["spend_ceiling_usd"], 250, places=2
+        )
+        self.assertAlmostEqual(
+            sum(run["planning_usd"] or 0 for run in stop["runs"]),
+            stop["planning_usd_total"],
+            places=2,
+        )
+        # The stop record must stay outcome-blind: only run identity, cost, and infrastructure.
+        allowed = {
+            "attempt_id",
+            "run",
+            "kind",
+            "outcome",
+            "input_tokens",
+            "cached_input_tokens",
+            "output_tokens",
+            "reasoning_output_tokens",
+            "turns",
+            "stop_reason",
+            "infrastructure_errors",
+            "planning_usd",
+        }
+        for run in stop["runs"]:
+            self.assertLessEqual(set(run), allowed)
+            self.assertIn(run["outcome"], {"scored", "integrity_failure", "infrastructure_failure"})
+        # The executed v1 artifacts stay frozen exactly as the stop record names them.
+        frozen = {
+            "policy-probe-protocol.codex-sol-v1.json": stop["protocol_sha256"],
+            "probe-queue.codex-sol-v1.json": stop["queue_sha256"],
+            "execution-authorization.codex-sol-v1.json": stop["authorization_sha256"],
+        }
+        for name, expected in frozen.items():
+            self.assertEqual(digest(VERO_ROOT / name), expected, name)
+        self.assertEqual(
+            stop["protocol_sha256"],
+            "08bc80f95dfa664563e0f1f8e5cfdba4bb709200c5bfdfaafb41fc562c66c1fb",
         )
 
     def test_queue_matches_the_protocol_and_panel(self) -> None:
@@ -148,7 +221,7 @@ class FrozenProtocolTest(unittest.TestCase):
         self.assertEqual(len(QUEUE["attempts"]), 32)
         self.assertEqual(len({entry["attempt_id"] for entry in QUEUE["attempts"]}), 32)
         for entry in QUEUE["attempts"]:
-            self.assertIn("-sol-v1-r0", entry["attempt_id"])
+            self.assertIn("-sol-v2-r0", entry["attempt_id"])
             self.assertEqual(entry["output_token_stop_threshold"], 200_000)
             self.assertEqual(entry["maximum_agent_turns"], 100)
 
@@ -768,8 +841,118 @@ class QueueItemTest(unittest.TestCase):
                 RUNNER.bind_root(output, "b" * 64)
 
 
+RELEASE_ROOT = VERO_ROOT / "results" / "repeated-measurement.codex-sol-v2"
+
+
+class ReleasedRepeatedMeasurementTest(unittest.TestCase):
+    def test_release_holds_one_finished_run_per_queue_entry(self) -> None:
+        grades = RELEASE_ROOT / "grades"
+        self.assertEqual(
+            sorted(path.name for path in grades.iterdir() if path.is_dir()),
+            sorted(entry["attempt_id"] for entry in QUEUE["attempts"]),
+        )
+        for entry in QUEUE["attempts"]:
+            self.assertEqual(
+                sorted(path.name for path in (grades / entry["attempt_id"]).iterdir()),
+                ["grade-receipt.json", "run-1.json", "run-1.started.json"],
+            )
+
+    def test_release_carries_no_host_paths(self) -> None:
+        # The host interpreter path is the one field removed from the started records.
+        for path in RELEASE_ROOT.glob("grades/*/run-1.started.json"):
+            self.assertEqual(
+                sorted(json.loads(path.read_text(encoding="utf-8"))),
+                [
+                    "attempt_id",
+                    "authorization_sha256",
+                    "kind",
+                    "run",
+                    "schema_version",
+                    "started_at",
+                    "vero_commit",
+                ],
+            )
+
+        def strings(value: object) -> list[str]:
+            if isinstance(value, dict):
+                return [text for item in value.values() for text in strings(item)]
+            if isinstance(value, list):
+                return [text for item in value for text in strings(item)]
+            return [value] if isinstance(value, str) else []
+
+        # An absolute path starts a string or follows a space, quote, or separator.
+        absolute = re.compile(r"(?:^|[\s\"'=:(])[/~][A-Za-z]")
+        for path in RELEASE_ROOT.rglob("*.json"):
+            for text in strings(json.loads(path.read_text(encoding="utf-8"))):
+                self.assertIsNone(absolute.search(text), f"{path}: {text}")
+
+    def test_release_reproduces_from_its_run_records(self) -> None:
+        sys.path.insert(0, str(VERO_ROOT / "src"))
+        from anarres_formal_adapter import cli
+
+        self.assertEqual(
+            cli.reproduce_repeated_measurement(ROOT),
+            f"sha256:{digest(RELEASE_ROOT / 'measurement.json')}",
+        )
+
+    def test_manifest_covers_fields_the_aggregator_ignores(self) -> None:
+        sys.path.insert(0, str(VERO_ROOT / "src"))
+        from anarres_formal_adapter import cli
+
+        with tempfile.TemporaryDirectory() as directory:
+            release = Path(directory) / "release"
+            shutil.copytree(RELEASE_ROOT, release)
+            cli.verify_release_manifest(release)
+            record = release / "grades" / QUEUE["attempts"][0]["attempt_id"] / "run-1.json"
+            value = json.loads(record.read_text(encoding="utf-8"))
+            value["tool_calls"] += 1
+            record.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(cli.FormalCliError, "manifest"):
+                cli.verify_release_manifest(release)
+            record.unlink()
+            with self.assertRaisesRegex(cli.FormalCliError, "manifest"):
+                cli.verify_release_manifest(release)
+
+    def test_release_records_the_ready_decision(self) -> None:
+        measurement = json.loads((RELEASE_ROOT / "measurement.json").read_text(encoding="utf-8"))
+        self.assertEqual(measurement["decision"], "ready")
+        self.assertEqual(measurement["attempt_outcomes"], {"integrity_failure": 1, "scored": 31})
+        self.assertEqual(measurement["runs"]["infrastructure_failure_runs"], 0)
+        self.assertEqual(measurement["support"]["pooled_strict_successes"], 1653)
+        self.assertEqual(measurement["support"]["pooled_strict_trials"], 2776)
+        self.assertTrue(measurement["readiness"]["passes_readiness_gate"])
+        self.assertEqual(
+            measurement["inputs"]["authorization_sha256"],
+            digest(VERO_ROOT / "execution-authorization.codex-sol-v2.json"),
+        )
+
+
 class FormalCliRepeatedMeasurementTest(unittest.TestCase):
-    def test_status_reports_the_frozen_unauthorized_protocol(self) -> None:
+    def test_profile_export_validates_release_without_rerunning_aggregator(self) -> None:
+        sys.path.insert(0, str(VERO_ROOT / "src"))
+        from anarres_formal_adapter import cli
+
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            mock.patch.object(cli, "run_aggregator") as aggregator,
+        ):
+            outputs = cli.export_profiles(ROOT, Path(directory))
+        self.assertEqual(len(outputs), 2)
+        aggregator.assert_not_called()
+
+    def test_reproduction_comparison_allows_only_float_roundoff(self) -> None:
+        sys.path.insert(0, str(VERO_ROOT / "src"))
+        from anarres_formal_adapter import cli
+
+        released = {"count": 3, "coordinate": 1.25, "nested": [True, "ready"]}
+        reproduced = {"count": 3, "coordinate": 1.25 + 1e-14, "nested": [True, "ready"]}
+        self.assertIsNone(cli.measurement_difference(released, reproduced))
+        reproduced["count"] = 4
+        self.assertEqual(cli.measurement_difference(released, reproduced), "$.count")
+        reproduced = {"count": 3, "coordinate": 1.2501, "nested": [True, "ready"]}
+        self.assertEqual(cli.measurement_difference(released, reproduced), "$.coordinate")
+
+    def test_status_reports_the_released_measurement(self) -> None:
         sys.path.insert(0, str(VERO_ROOT / "src"))
         from anarres_formal_adapter import cli
 
@@ -780,15 +963,37 @@ class FormalCliRepeatedMeasurementTest(unittest.TestCase):
         self.assertEqual(repeated["queue_sha256"], f"sha256:{digest(QUEUE_PATH)}")
         self.assertEqual(repeated["queued_attempts"], 32)
         self.assertTrue(repeated["frozen"])
-        self.assertFalse(repeated["execution_authorized"])
+        self.assertTrue(repeated["execution_authorized"])
+        self.assertTrue(repeated["released"])
+        self.assertEqual(repeated["measurement"]["decision"], "ready")
+        self.assertEqual(repeated["measurement"]["strict_successes"], 1653)
+        self.assertEqual(status["strict_successes"], 1653)
+        self.assertTrue(status["support_gate_passed"])
+        self.assertEqual(status["legacy_measurement"]["strict_successes"], 0)
+        self.assertTrue(status["profile_ready"])
         self.assertFalse(status["policy_probe_available"])
+        self.assertFalse(status["candidate_ranking_authorized"])
+        self.assertFalse(status["downstream_training_authorized"])
         self.assertEqual(
             status["next_required_gate"],
-            "execution authorization for the frozen repeated measurement",
+            "a trainable starting policy and a frozen prospective candidate panel",
         )
         report = cli.command_qualification(arguments)
         self.assertEqual(report["repeated_measurement"], repeated)
-        self.assertFalse(report["decision"]["repeated_measurement_authorized"])
+        self.assertTrue(report["decision"]["repeated_measurement_authorized"])
+        self.assertFalse(report["decision"]["candidate_ranking_authorized"])
+
+    def test_next_gate_follows_the_measurement_lifecycle(self) -> None:
+        sys.path.insert(0, str(VERO_ROOT / "src"))
+        from anarres_formal_adapter import cli
+
+        frozen = {"frozen": True, "execution_authorized": False, "released": False}
+        self.assertIn("containment", cli.next_gate(False, frozen))
+        self.assertIn("authorization", cli.next_gate(True, frozen))
+        authorized = {**frozen, "execution_authorized": True}
+        self.assertIn("release", cli.next_gate(True, authorized))
+        abstained = {**authorized, "released": True, "measurement": {"decision": "abstain"}}
+        self.assertIn("abstention", cli.next_gate(True, abstained))
 
 
 if __name__ == "__main__":
