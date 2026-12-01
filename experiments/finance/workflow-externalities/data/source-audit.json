@@ -1,0 +1,24 @@
+{
+  "audit_date": "2026-12-01",
+  "decision": "QUALIFY_TWO_FINANCE_PROTECTED_OUTCOME_LANES",
+  "findings": [
+    "Business Bench remains the qualified source for generated stateful candidates, executable checks, and published attempt provenance.",
+    "FinBalance supplies deterministic ledger replay and labeled accounting inconsistencies under reusable code and data licenses.",
+    "MBABench 2.0 supplies 101 complete financial-modeling tasks, golden workbooks, a multi-axis rubric, and an executable judge. The paper and website describe 129 criteria, while the pinned repository rubric contains 132 across the same 12 categories. Its audited dataset release does not include model attempts and reports a nonstandard dataset license.",
+    "Finch supplies realistic multi-file finance and accounting workflows and reports human evaluation, while the audited public dataset contains source and reference artifacts rather than model outputs or human labels.",
+    "BlueFin supplies a granular finance-spreadsheet rubric and public evaluation subset under CC BY-NC 4.0, so it is not admitted as a training source.",
+    "No audited source alone provides candidate environments, a common starting policy, matched post-training budgets, and independent protected outcomes."
+  ],
+  "qualified_now": [
+    "stateful control-integrity protocol construction",
+    "spreadsheet accuracy-versus-auditability protocol construction",
+    "source-pinned evaluator and license planning"
+  ],
+  "not_qualified_now": [
+    "a new predictive finance result",
+    "pooling benchmark scores across sources",
+    "using noncommercial data for training",
+    "claiming automated rubric scores measure professional acceptance",
+    "a universal finance-environment selector"
+  ]
+}

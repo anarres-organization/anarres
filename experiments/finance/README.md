@@ -88,6 +88,8 @@ retrospectively calibrated and still requires prospective validation.
   reconciliation, spreadsheet work, grounded research, and orchestration.
 - [`adaptive-environment-generation/`](adaptive-environment-generation/)
   specifies a repeated generate, screen, admit, and evaluate loop.
+- [`workflow-externalities/`](workflow-externalities/) separates nominal task
+  utility from protected control-integrity and reviewability outcomes.
 - [`DOMAIN_PRIORITIES.md`](DOMAIN_PRIORITIES.md) explains why reconciliation
   and exception handling are the first operational targets.
 

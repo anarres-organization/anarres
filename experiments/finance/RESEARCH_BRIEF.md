@@ -153,6 +153,13 @@ controls in addition to final-answer accuracy.
 
 ## The next tests
 
+The [workflow-externalities protocol](workflow-externalities/README.md) adds a
+protected-outcome test to the prospective finance path. It keeps executable
+task completion separate from ledger integrity, authorization, provenance, and
+spreadsheet auditability, using source-pinned designs from Business Bench,
+FinBalance, MBABench 2.0, Finch, and BlueFin. The source audit is complete; no
+new training result is reported yet.
+
 The lowest-cost next test turns released longitudinal finance studies into a
 source-held-out decision bridge. FinSkillBench, FinEvo-Bench, FINSKILLOPS,
 FilingLoop, and the financial-agent self-evolution audit expose repeated choices

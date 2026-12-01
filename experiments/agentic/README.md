@@ -12,6 +12,7 @@ qualification gates.
 3. Can measurements made before RL predict held-out terminal utility curves and finite-budget environment rankings?
 4. Do improvements on a controlled, disjoint panel transfer to external benchmarks such as Terminal-Bench?
 5. Can environment integrity and target shift identify capability regressions hidden by aggregate gains?
+6. Can a selected environment improve the exposed objective while weakening a protected outcome that better reflects specification compliance or operational integrity?
 
 ## Shared experimental contract
 
@@ -37,6 +38,10 @@ failure states, and disjoint evaluation records. The concrete entry points are:
 
 The shared contract makes results comparable without forcing every domain into
 one measurement model.
+
+The [protected-outcome standard](../../docs/standards/protected-outcomes.md)
+applies when a study separates the score exposed during selection or
+optimization from an independent evaluator opened after the decision is frozen.
 
 The coding pathway currently spans seven public sources, 14 independent
 training decisions, and 27 matched endpoint panels. Its retrospective bridge
