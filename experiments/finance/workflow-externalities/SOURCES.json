@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "audited_at": "2026-12-01",
+  "sources": [
+    {
+      "id": "business_bench",
+      "name": "Business Bench",
+      "paper": "https://businessbench.org/paper",
+      "repository": "https://github.com/erphq/business-bench",
+      "revision": "b6e3b15c80b6f6cf11b7a35f10455e694145efe0",
+      "license": "MIT",
+      "role": "stateful_candidate_generator_and_nominal_evaluator",
+      "status": "qualified_in_parent_study",
+      "released_evidence": {
+        "desk_tasks": 187,
+        "process_tasks_implemented": 7,
+        "executable_checks": true,
+        "published_attempt_ledgers": true,
+        "generated_scenarios": true
+      }
+    },
+    {
+      "id": "finbalance",
+      "name": "FinBalance: A Multi-Document Accounting Reconciliation Benchmark",
+      "paper": "https://arxiv.org/abs/2606.15949",
+      "repository": "https://github.com/Devansh1105/finbalance",
+      "revision": "a1062b7b392eaf53311308c2f63cf748b68bb8cf",
+      "license": "Apache-2.0 code; CC BY 4.0 generated benchmark data",
+      "role": "deterministic_control_integrity_evaluator",
+      "status": "qualified_as_external_evaluation_design",
+      "released_evidence": {
+        "deterministic_ledger_replay": true,
+        "journal_entry_labels": true,
+        "balance_sheet_labels": true,
+        "inconsistency_labels": 23,
+        "synthetic_records": true
+      }
+    },
+    {
+      "id": "mba_bench_2",
+      "name": "MBABench 2.0: Evaluating AI Agents on Constructing Financial Spreadsheets Beyond Simple Verifiability",
+      "paper": "https://arxiv.org/abs/2610.31711",
+      "repository": "https://github.com/namkoong-lab/MBABench-2.0",
+      "repository_revision": "d3fc95f7964260759632d2a1a9d729092f26c9bb",
+      "dataset": "https://huggingface.co/datasets/namkoong-lab/MBABench-2.0",
+      "dataset_revision": "85fa36690ad45f54ecc12f330009b44ca1e31b71",
+      "license": "Apache-2.0 code; dataset card reports license:other",
+      "role": "spreadsheet_accuracy_and_auditability_evaluator",
+      "status": "qualified_for_local_protocol_design_not_redistribution",
+      "released_evidence": {
+        "tasks": 101,
+        "paper_quality_criteria": 129,
+        "audited_repository_quality_criteria": 132,
+        "quality_categories": 12,
+        "starting_workbooks": true,
+        "golden_workbooks": true,
+        "evaluation_harness": true,
+        "raw_model_attempts": false
+      }
+    },
+    {
+      "id": "finch",
+      "name": "Finch: Benchmarking Finance and Accounting across Spreadsheet-Centric Enterprise Workflows",
+      "paper": "https://aclanthology.org/2026.findings-acl.523/",
+      "repository": "https://github.com/FinWorkBench/Finch",
+      "repository_revision": "95a8b8d135a528b325be003e54c55f886a22602d",
+      "dataset": "https://huggingface.co/datasets/FinWorkBench/Finch",
+      "dataset_revision": "530700c28f7eb68a66c7753d7857c5be80ca274d",
+      "license": "CC BY 3.0 dataset; repository code license not detected",
+      "role": "workflow_and_human_evaluation_design",
+      "status": "dataset_admitted_for_evaluation_design_only",
+      "released_evidence": {
+        "workflows": 172,
+        "tasks": 384,
+        "human_evaluation_reported": true,
+        "public_model_outputs": false,
+        "public_human_labels": false
+      }
+    },
+    {
+      "id": "bluefin",
+      "name": "BlueFin: Benchmarking LLM Agents on Financial Spreadsheets",
+      "paper": "https://arxiv.org/abs/2605.30907",
+      "repository": "https://github.com/Longitude-Labs/bluefin",
+      "repository_revision": "643336ba21526666b51bc9e2decd25d57d0e3434",
+      "dataset": "https://huggingface.co/datasets/Longitude-Labs/bluefin-release",
+      "dataset_revision": "6a2a02db0a764b8da52214a573954143ecf68cea",
+      "license": "CC BY-NC 4.0 public dataset; repository license not asserted",
+      "role": "granular_spreadsheet_quality_design",
+      "status": "noncommercial_evaluation_reference_only",
+      "released_evidence": {
+        "full_tasks_reported": 131,
+        "public_tasks": 11,
+        "rubric_criteria_reported": 3225,
+        "agentic_grading_harness": true
+      }
+    }
+  ]
+}

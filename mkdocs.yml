@@ -91,5 +91,6 @@ nav:
   - Research standards:
       - Artifacts: standards/artifacts.md
       - Reproducibility: standards/reproducibility.md
+      - Protected outcomes: standards/protected-outcomes.md
   - Research proposals:
       - Automated post-training surrogates: research/post-training-surrogate-models.md

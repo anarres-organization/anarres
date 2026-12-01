@@ -45,6 +45,8 @@ The public evidence separates three decisions that are often conflated. TMax and
 
 The immediate boundary is composition transfer. The two exact panels do not qualify a universal predictor, and reward information remains a competent simple baseline. The next decisive test is a source-separated candidate set whose environments were assembled independently of these coordinates, with multiple training seeds and the selection rule frozen before outcomes.
 
+The [verifier-externalities study](verifier-externalities/) adds a protected-outcome lane. It uses separate visible and held-out coding evaluators to test whether an environment improves specification satisfaction rather than only the score exposed during optimization. The source and protocol audit is complete; candidate construction and scoring have not started.
+
 ## Marin interoperability boundary
 
 Marin's public Qwen3-Coder sweep provides a frontier-relevant integration target: four agentic data sources, fixed-validation records, preserved training diagnostics, and explicit contamination and supersession states. The released BugsInPy and SWE-Gym records use separate held-out task families. They can support recipe comparisons within each dataset when split and runtime contracts match, but they do not form one cross-dataset allocation decision.
