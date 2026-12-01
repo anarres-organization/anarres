@@ -254,7 +254,7 @@ def audit_numbers(records: dict, readme: str) -> None:
     states(
         "outcomes",
         "It is the cube root of the product of the mean IC_tests, the mean IC_proofs, and the mean"
-        " FSC over a model's cells, with FSC counted as 0 when IC_tests is 0",
+        " FSC over a model's attempts, with FSC counted as 0 when IC_tests is 0",
         "e08 aggregate rule",
     )
     require(
@@ -317,12 +317,13 @@ def audit_numbers(records: dict, readme: str) -> None:
     )
     require(
         g["e25.strict_function"] == "reward_kernel_binary",
-        "experiment 25 strict success is the kernel_binary reward of each scored cell",
+        "experiment 25 strict success is the kernel_binary reward of each scored attempt",
     )
     states(
         "outcomes",
         "Experiment 19 reports strict success, which is 1 when IC_tests and IC_proofs both equal 1."
-        " Experiment 25 reports strict success as the `kernel_binary` value of each scored cell.",
+        " Experiment 25 reports strict success as the `kernel_binary` value of each scored"
+        " attempt.",
         "e19 panel loader and e25 analysis",
     )
     states("outcomes", "Neither `kernel_binary` nor strict success includes FSC", "definitions")
@@ -341,7 +342,7 @@ def audit_numbers(records: dict, readme: str) -> None:
         " train and validation for training and selection, then evaluated each selected trained"
         f" checkpoint once on its {g['e08.test.n_tasks']} test tasks. Historical baseline and"
         " teacher outcomes on those tasks had already been inspected.",
-        "e01 cells, e05 tasks, e08 test tasks",
+        "e01 attempts, e05 tasks, e08 test tasks",
     )
 
     # Experiment 01.
@@ -349,15 +350,17 @@ def audit_numbers(records: dict, readme: str) -> None:
     states("01", "gate G1 is PASS", "e01.gate_g1.verdict")
     require(g["e01.gate_g1.locked_channel"] == "kernel_binary", "the locked channel is recorded")
     require(len(SINGLE_CALL) == 9, "nine single-call models")
-    states("01", f"Nine models were run once on all {tasks} tasks", "nine labels, 896 cells each")
+    states(
+        "01", f"Nine models were run once on all {tasks} tasks", "nine labels, 896 attempts each"
+    )
     proved = {m: g[f"e01.{m}.compiling_proved_cells"] for m in SINGLE_CALL}
     require(
         proved["qwen3-14b"] == 1 and sum(proved.values()) == 1,
-        "only Qwen3-14B has a cell with positive IC_tests and IC_proofs, and it has one",
+        "only Qwen3-14B has an attempt with positive IC_tests and IC_proofs, and it has one",
     )
     states(
         "01",
-        f"Qwen3-14B produced one cell with positive IC_tests and IC_proofs in {tasks}, and the"
+        f"Qwen3-14B produced one attempt with positive IC_tests and IC_proofs in {tasks}, and the"
         " other eight models produced none",
         "e01 compiling_proved_cells",
     )
@@ -426,11 +429,12 @@ def audit_numbers(records: dict, readme: str) -> None:
             g[f"e05.{m}.cells_declared"] == g[f"e05.{m}.cells_scored"] == tasks * 8
             for m in BASE_MODELS
         ),
-        "experiment 05 scored every declared cell, 896 tasks with eight samples per model",
+        "experiment 05 scored every declared attempt, 896 tasks with eight samples per model",
     )
     states(
         "05",
-        f"All {cells:,} cells (three Qwen3 Base models, {tasks} tasks each, eight samples per task)"
+        f"All {cells:,} attempts (three Qwen3 Base models, {tasks} tasks each, eight samples per"
+        " task)"
         " were kernel-scored",
         "e05 execution",
     )
@@ -484,7 +488,7 @@ def audit_numbers(records: dict, readme: str) -> None:
     )
     require(
         g["e08.test.selected_8B.known_cells"] == 8 * g["e08.test.n_tasks"],
-        "known cells are eight samples for each test task",
+        "known attempts are eight samples for each test task",
     )
     test_tasks = g["e08.test.n_tasks"]
     states("08", f"On {test_tasks} held-out test tasks with eight samples each", "e08 test")
@@ -693,7 +697,7 @@ def audit_numbers(records: dict, readme: str) -> None:
         "19",
         f"The second endpoint uses {g['e19.strict.cells']:,} measured system-task outcomes from"
         f" {systems} systems in leave-one-system-out prediction",
-        "e19 E1 strict cells and panel systems",
+        "e19 E1 strict attempts and panel systems",
     )
     draws, note = g["e19.bootstrap_note"]
     require(
@@ -713,11 +717,13 @@ def audit_numbers(records: dict, readme: str) -> None:
 
     # Experiment 25.
     start = g["e25.u0.strict_successes"] / g["e25.u0.cells"]
-    require(abs(start - g["e25.u0.pass_at_1"]) < 1e-12, "update-0 pass@1 is successes over cells")
+    require(
+        abs(start - g["e25.u0.pass_at_1"]) < 1e-12, "update-0 pass@1 is successes over attempts"
+    )
     require(
         g["e25.u0.cells"] == g["e25.tasks"] * g["e25.u0.samples"]
         and g["e25.u48.cells_per_run"] == g["e25.tasks"] * g["e25.u48.samples"],
-        "cells are tasks times samples at both updates",
+        "attempts are tasks times samples at both updates",
     )
     checkpoint = g["e25.start_checkpoint.seeds_0_1"]
     step = re.fullmatch(r"step_(\d+)_float16", checkpoint)
@@ -764,7 +770,7 @@ def audit_numbers(records: dict, readme: str) -> None:
     states(
         "25",
         f"At update {update}, on {g['e25.tasks']} validation tasks with {g['e25.u48.samples']}"
-        f" samples each ({g['e25.u48.cells_per_run']:,} cells per run)",
+        f" samples each ({g['e25.u48.cells_per_run']:,} attempts per run)",
         "e25 evaluation size",
     )
     strict, smooth = g["e25.u48.strict.pass_at_1"], g["e25.u48.smooth.pass_at_1"]
@@ -800,9 +806,10 @@ def audit_numbers(records: dict, readme: str) -> None:
     states("25", f"seeds {series([str(n) for n in seed_numbers])} in each arm", "e25 per-run keys")
     states(
         "25",
-        f"exact permutation test over the {number_word(len(runs))} run means gives"
-        f" p={g['e25.u48.run_level_permutation_p']:.2f}",
-        "e25 derived permutation test",
+        "exact sign-flip test over the"
+        f" {number_word(len(seed_numbers))} seed-paired differences gives"
+        f" p={g['e25.u48.seed_paired_sign_flip_p']:.2f}",
+        "e25 derived sign-flip test",
     )
     require(
         g["e25.trainer_dtype.seeds_0_1"] == g["e25.trainer_dtype.seed_2"] == "float16",
@@ -880,7 +887,7 @@ def audit_numbers(records: dict, readme: str) -> None:
     states(
         "namespace",
         f"raised Qwen3-14B from {g['e01.qwen3-14b.compiling_proved_cells']} to"
-        f" {g['e01.qwen3-14b.namespace_rewrite.compiling_proved_cells']} of {tasks} cells with"
+        f" {g['e01.qwen3-14b.namespace_rewrite.compiling_proved_cells']} of {tasks} attempts with"
         " positive IC_tests and IC_proofs",
         "e01 diagnostics",
     )

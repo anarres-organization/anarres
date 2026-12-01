@@ -396,19 +396,18 @@ for _model in ("qwen3-1.7b-base", "qwen3-4b-base", "qwen3-8b-base"):
     )
 
 
-def permutation_p(per_run: dict[str, float]) -> float:
-    """Exact two-sided permutation p over run means: arm A against arm B, three runs each."""
-    values = [per_run[name] for name in sorted(per_run)]
-    arm_a = [per_run[name] for name in sorted(per_run) if name.startswith("A")]
-    observed = abs(
-        sum(arm_a) / len(arm_a) - (sum(values) - sum(arm_a)) / (len(values) - len(arm_a))
-    )
+def sign_flip_p(per_run: dict[str, float]) -> float:
+    """Exact two-sided sign-flip p over the seed-paired differences, arm A minus arm B."""
+    seeds = sorted(name[1:] for name in per_run if name.startswith("A"))
+    differences = [per_run[f"A{seed}"] - per_run[f"B{seed}"] for seed in seeds]
+    observed = abs(sum(differences))
     extreme = total = 0
-    for chosen in itertools.combinations(range(len(values)), len(arm_a)):
-        mean_a = sum(values[i] for i in chosen) / len(arm_a)
-        rest = [values[i] for i in range(len(values)) if i not in chosen]
+    for signs in itertools.product((1, -1), repeat=len(differences)):
         total += 1
-        extreme += abs(sum(rest) / len(rest) - mean_a) >= observed - 1e-9
+        extreme += (
+            abs(sum(sign * value for sign, value in zip(signs, differences, strict=True)))
+            >= observed - 1e-9
+        )
     return extreme / total
 
 
@@ -593,10 +592,10 @@ def judge_efforts(configs: dict[str, dict]) -> dict[str, str]:
 # Derived figures: (id, source file, key path of the input, function of the input).
 DERIVED = [
     (
-        "e25.u48.run_level_permutation_p",
+        "e25.u48.seed_paired_sign_flip_p",
         E25,
         ("per_seed_u48_points",),
-        permutation_p,
+        sign_flip_p,
     ),
     *(
         (

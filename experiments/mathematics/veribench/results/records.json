@@ -1118,11 +1118,11 @@
       "value": 896
     },
     {
-      "derivation": "Exact two-sided permutation p over run means: arm A against arm B, three runs each.",
+      "derivation": "Exact two-sided sign-flip p over the seed-paired differences, arm A minus arm B.",
       "file": "experiments/25_smooth_vs_strict_reward_grpo_qwen3_1p7b_sft_vbv1_3_d013/expt_v1/results/full_run_at2925/analysis_e25.json",
-      "id": "e25.u48.run_level_permutation_p",
-      "key": "permutation_p(per_seed_u48_points)",
-      "value": 0.5
+      "id": "e25.u48.seed_paired_sign_flip_p",
+      "key": "sign_flip_p(per_seed_u48_points)",
+      "value": 0.75
     },
     {
       "derivation": "Names of the reward channels that the analysis scored.",

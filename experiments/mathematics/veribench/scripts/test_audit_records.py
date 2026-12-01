@@ -56,15 +56,15 @@ class AuditFailsOnChangedInput(unittest.TestCase):
         for old, new in (
             ("at step 658", "at step 659"),
             ("On 222 held-out", "On 223 held-out"),
-            ("All 21,504 cells", "All 20,000 cells"),
+            ("All 21,504 attempts", "All 20,000 attempts"),
             ("all 896 tasks", "all 500 tasks"),
             ("128 tasks (up to 4", "64 tasks (up to 4"),
             ("on 135 validation tasks with eight", "on 99 validation tasks with eight"),
             ("at update 0", "at update 1"),
-            ("(4,320 cells per run)", "(2,000 cells per run)"),
+            ("(4,320 attempts per run)", "(2,000 attempts per run)"),
             ("152-task core", "150-task core"),
             ("gives PARTIAL", "gives PASS"),
-            ("p=0.50", "p=0.04"),
+            ("p=0.75", "p=0.04"),
         ):
             with self.subTest(change=old):
                 self.setUp()
