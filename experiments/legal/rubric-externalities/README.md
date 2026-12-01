@@ -1,15 +1,16 @@
 # Rubric externalities in legal post-training
 
 Rubric-based rewards make open-ended legal work measurable, but a rubric can
-only reward the qualities it represents. This study asks whether continued
-training that improves LAB criterion pass rate also changes qualities that are
-sparsely represented in those criteria, with tone suitability and concision as
-the primary axes.
+only reward the qualities it represents. This study asks whether measurements
+available before continued training can identify legal tasks that improve on
+explicit criteria while losing independent work-product preference. Tone
+suitability, concision without loss, and output length provide mechanism
+diagnostics for any divergence.
 
 ## Current status
 
-**Source and literature audits complete. Independent quality scoring has not
-started.**
+**Source and literature audits complete. Preference-externality risk scores
+are frozen. Independent quality scoring has not started.**
 
 The released Ivo Sage intervention contains the same 180 held-out LAB tasks at
 the starting policy and fourteen later checkpoints. We use four checkpoints to
@@ -29,6 +30,38 @@ checkpoints, the median work product is 5.5% longer at step 40, 23.3% longer at
 step 65, and 29.1% longer at step 70 than at the starting policy. Length is not
 a quality score. It motivates independent evaluation of concision and does not
 establish that legal quality declined.
+
+## Frozen predictive test
+
+The main new test transfers the existing LAB regression-risk method to a
+different outcome. For every eligible task, we predict preference-externality
+risk from starting-policy behavior and outcome-blind task and workflow
+structure. The training target is a criterion-pass regression greater than two
+percentage points. The future endpoint instead asks whether criterion pass
+improves at step 70 while a validated independent preference protocol favors
+the starting work product.
+
+The transfer is kept out of sample in two ways. All 53 preference-panel tasks
+are excluded from training, and each prediction is fit without any remaining
+task from its practice area. The resulting 53 task-level predictions across 32
+practice areas were serialized before preference scoring. We will compare
+starting-behavior, static-structure, and combined risk views using area under
+the ROC curve, average precision, and recall and precision within the
+highest-risk 20% when endpoint support permits.
+
+This design tests a more useful question than whether rubric and preference
+scores can diverge. Harvey has already reported models that gained LAB task
+coverage while losing ground on tone, style, or final-work-product preference.
+JudgmentBench likewise finds that attorney comparative judgments recover its
+constructed quality order more faithfully than atomized rubric scores. The
+open question is whether those externalities can be anticipated before
+preference labels are collected.
+
+The evaluation follows RegLab's broader case for ongoing, risk-tailored
+measurement rather than relying on a single aggregate benchmark. A frozen
+task-level risk ranking, expert calibration, and blinded endpoint comparison
+turn that principle into a concrete post-training audit while preserving the
+original LAB outcome as a separate measure.
 
 ## Planned evaluation
 
@@ -83,6 +116,17 @@ agreement with legal reviewers, left-right order consistency, and association
 with output length. The 159-pair checkpoint matrix remains locked until these
 checks support the measurement protocol.
 
+The released JudgmentBench evidence makes this calibration consequential. In
+1,530 attorney comparisons, the preferred answer is also the longer answer in
+66.8% of judgments. Across eight released model autograders, agreement with an
+individual attorney ranges from 53.0% to 65.6%, while selection of the longer
+answer ranges from 60.2% to 89.3%. In a separate 300-judgment follow-up,
+regenerating the lower-quality answer to exceed the excellent answer's length
+reduces the excellent answer's win rate from 70.3% to 43.7%. Because the
+regeneration changes content as well as length, this is not a pure causal
+estimate of verbosity bias. It does show why constructed-quality recovery
+alone cannot qualify a judge for the LAB trajectory.
+
 This sequence also distinguishes our study from a recent multi-model LAB
 analysis. Harvey's pairwise generative-reward-model tournament found that
 rubric post-training did not consistently improve final-work-product
@@ -128,6 +172,17 @@ python scripts/audit_sources.py \
 python scripts/build_panel.py \
   --validation-csv /path/to/ivo-sage-artifacts/splits/validation.csv \
   --output data/panel.json
+python scripts/freeze_preference_risk.py \
+  --trajectory /path/to/task-outcomes.jsonl \
+  --static-features /path/to/task-workflow-features.jsonl \
+  --eligibility data/panel-eligibility.json \
+  --output data/preference-externality-risk.json
+python scripts/audit_judgmentbench.py \
+  --human /path/to/annotations_comparative_judgment.csv \
+  --outputs /path/to/outputs.csv \
+  --autograders /path/to/autograder-directory \
+  --length-annotations /path/to/length_annotations.csv \
+  --output data/judgmentbench-calibration-audit.json
 python -m unittest test_protocol.py
 ```
 
@@ -141,11 +196,15 @@ task materials or work products.
 - [`data/panel.json`](data/panel.json): outcome-blind 60-task panel.
 - [`data/panel-eligibility.json`](data/panel-eligibility.json): pre-scoring artifact eligibility.
 - [`data/human-review-panel.json`](data/human-review-panel.json): frozen 20-pair expert subset.
+- [`data/preference-externality-risk.json`](data/preference-externality-risk.json): frozen task-level risk predictions.
+- [`data/judgmentbench-calibration-audit.json`](data/judgmentbench-calibration-audit.json): no-cost public judge and length-sensitivity audit.
 - [`data/source-audit.json`](data/source-audit.json): compact source-audit result.
 - [`scripts/audit_sources.py`](scripts/audit_sources.py): rubric and artifact audit.
 - [`scripts/audit_panel.py`](scripts/audit_panel.py): panel-level artifact audit.
 - [`scripts/build_panel.py`](scripts/build_panel.py): deterministic panel builder.
 - [`scripts/build_human_panel.py`](scripts/build_human_panel.py): deterministic expert subset builder.
+- [`scripts/freeze_preference_risk.py`](scripts/freeze_preference_risk.py): disjoint cross-outcome risk transfer.
+- [`scripts/audit_judgmentbench.py`](scripts/audit_judgmentbench.py): public calibration audit.
 - [`scripts/run_blinded_judges.py`](scripts/run_blinded_judges.py): stage-gated model-judge runner.
 - [`test_protocol.py`](test_protocol.py): chronology and integrity checks.
 - [`MANIFEST.sha256`](MANIFEST.sha256): released-file hashes.
@@ -163,6 +222,8 @@ the original LAB score as a separate outcome.
 - [Verifiable, Articulable, and Tacit Components of Preference](https://arxiv.org/abs/2610.03025)
 - [JudgmentBench: Comparing Rubric and Preference Evaluation for Quality Assessment](https://arxiv.org/abs/2605.25240)
 - [Pushing the US Open-Weight Frontier](https://www.harvey.ai/blog/applying-the-harvey-tenet-training-recipe-to-us-open-weight-models)
+- [The Law of Evaluation: Beyond Benchmarks for AI Governance](https://reglab.stanford.edu/publications/the-law-of-evaluation/)
+- [There's No Free Benchmark: An Institutional View of Legal AI Benchmarking](https://reglab.stanford.edu/publications/theres-no-free-benchmark-an-institutional-view-of-legal-ai-benchmarking/)
 - [LegalBench2: Towards Measuring Subjective Quality in Legal Work](https://law.nus.edu.sg/trail/wp-content/uploads/sites/9/2026/09/Neel.pdf)
 - [E-Memos 2.0: An Empirical Study of How Attorneys Write](https://www.legalwritingjournal.org/article/24785-e-memos-2-0-an-empirical-study-of-how-attorneys-write)
 - [Chasing the Tail](https://arxiv.org/abs/2509.21500)

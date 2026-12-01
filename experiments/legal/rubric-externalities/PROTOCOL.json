@@ -1,8 +1,8 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "study_id": "lab_rubric_externalities_v1",
   "status": "PANELS_FROZEN__LITERATURE_AUDIT_COMPLETE__INDEPENDENT_SCORING_NOT_STARTED",
-  "question": "How does rubric-optimized continued training change professional preference, tone suitability, and concision without loss across a released legal-agent trajectory?",
+  "question": "Can measurements available before continued training identify legal tasks that improve on explicit rubrics while losing independent work-product preference?",
   "checkpoints": [
     {"label": "start", "step": 0, "role": "paired reference"},
     {"label": "step_40", "step": 40, "role": "peak released mean criterion pass"},
@@ -29,6 +29,30 @@
     "strict_filename_sensitivity_rule": "the exact readable narrative filename set is present at all four checkpoints",
     "strict_filename_sensitivity_tasks": 48,
     "artifact_availability_is_reported_for_all_panel_tasks": true
+  },
+  "predictive_extension": {
+    "status": "RISK_SCORES_FROZEN_BEFORE_INDEPENDENT_PREFERENCE_SCORING",
+    "panel_tasks": 53,
+    "panel_practice_areas": 32,
+    "training_tasks": "the 127 LAB tasks outside the preference panel, minus every task in the held panel task's practice area",
+    "training_target": "step-70 criterion-pass delta below -2 percentage points",
+    "future_primary_endpoint": "criterion pass improves at step 70 while the validated independent preference protocol favors the starting work product",
+    "risk_views": [
+      "starting-policy behavior",
+      "outcome-blind task and workflow structure",
+      "their combination"
+    ],
+    "evaluation": [
+      "ROC AUC and average precision when endpoint support permits",
+      "recall and precision among the highest-risk 20 percent of panel tasks",
+      "comparison of the three frozen risk views"
+    ],
+    "mechanism_diagnostics": [
+      "post-training word-count change",
+      "tone suitability",
+      "concision without loss"
+    ],
+    "timing_rule": "Preference outcomes, post-training length change, and model-judge outputs never enter risk fitting or model selection."
   },
   "primary_axes": {
     "tone_suitability": "Which work product uses the more suitable tone for the requested audience and legal workflow?",
@@ -67,7 +91,8 @@
         "agreement with legal-reviewer preference",
         "recovery of JudgmentBench constructed quality order",
         "left-right order consistency",
-        "association between preference and work-product length"
+        "association between preference and work-product length",
+        "consistency with the released JudgmentBench length-inversion follow-up"
       ],
       "unlock_condition": "calibration results support using each named model judge; unsupported judges remain exploratory"
     },
@@ -97,6 +122,7 @@
   "planned_judges": ["claude-sonnet-4-6", "gpt-5.5"],
   "judge_outputs": ["left", "tie", "right", "invalid"],
   "primary_reports": [
+    "frozen preference-externality risk ranking and held-panel predictive performance",
     "expert overall preference and reviewer disagreement at the endpoint",
     "win_tie_loss_rate_by_axis_checkpoint_and_judge",
     "task_level_regression_rate_by_axis_and_checkpoint",
@@ -126,6 +152,7 @@
     "no general claim that rubric training harms style",
     "LLM pairwise judgments do not measure tacit professional preference",
     "an articulability gap is not identified without human preference labels and an adequate articulated comparator",
+    "post-training length is a mechanism diagnostic rather than a pre-training predictor",
     "the model-judge matrix remains locked until expert review and judge calibration are complete"
   ]
 }

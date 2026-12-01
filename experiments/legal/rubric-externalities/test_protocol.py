@@ -30,9 +30,22 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.eligibility = json.loads((ROOT / "data" / "panel-eligibility.json").read_text())
         self.human_panel = json.loads((ROOT / "data" / "human-review-panel.json").read_text())
         self.audit = json.loads((ROOT / "data" / "source-audit.json").read_text())
+        self.risk = json.loads(
+            (ROOT / "data" / "preference-externality-risk.json").read_text()
+        )
+        self.calibration = json.loads(
+            (ROOT / "data" / "judgmentbench-calibration-audit.json").read_text()
+        )
 
     def test_scoring_has_not_started(self) -> None:
         self.assertIn("SCORING_NOT_STARTED", self.protocol["status"])
+
+    def test_predictive_endpoint_is_frozen_before_preference_scoring(self) -> None:
+        extension = self.protocol["predictive_extension"]
+        self.assertIn("FROZEN", extension["status"])
+        self.assertEqual(extension["panel_tasks"], 53)
+        self.assertEqual(extension["panel_practice_areas"], 32)
+        self.assertIn("never enter", extension["timing_rule"])
 
     def test_panel_is_outcome_blind_and_balanced(self) -> None:
         self.assertEqual(len(self.panel["tasks"]), 60)
@@ -78,6 +91,33 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.assertIn("do not measure tacit professional preference", boundary)
         self.assertIn("articulability gap is not identified", boundary)
         self.assertIn("model-judge matrix remains locked", boundary)
+
+    def test_preference_risk_uses_disjoint_training_data(self) -> None:
+        self.assertEqual(self.risk["panel_tasks"], 53)
+        self.assertEqual(self.risk["panel_practice_areas"], 32)
+        self.assertEqual(len(self.risk["predictions"]), 53)
+        self.assertEqual(
+            len({row["task_id"] for row in self.risk["predictions"]}), 53
+        )
+        for fold in self.risk["folds"].values():
+            self.assertEqual(fold["training_panel_tasks"], 0)
+            self.assertEqual(fold["training_held_area_tasks"], 0)
+            self.assertEqual(len(fold["training_task_ids_sha256"]), 64)
+            self.assertEqual(len(fold["test_task_ids_sha256"]), 64)
+        for row in self.risk["predictions"]:
+            self.assertFalse(row["preference_outcome_seen"])
+            self.assertEqual(set(row["risk"]), {"behavior", "static", "combined"})
+            for value in row["risk"].values():
+                self.assertGreaterEqual(value, 0)
+                self.assertLessEqual(value, 1)
+
+    def test_judgmentbench_calibration_is_public_and_caveated(self) -> None:
+        self.assertEqual(self.calibration["human"]["comparisons"], 1530)
+        self.assertEqual(self.calibration["length_inversion"]["all"]["comparisons"], 300)
+        self.assertEqual(len(self.calibration["released_autograders"]), 8)
+        interpretation = " ".join(self.calibration["interpretation"]).lower()
+        self.assertIn("does not identify a pure causal length effect", interpretation)
+        self.assertIn("qualified legal reviewers", interpretation)
 
     def test_scoring_is_staged_and_raw_matters_are_excluded(self) -> None:
         stages = [row["name"] for row in self.protocol["staged_scoring"]]
