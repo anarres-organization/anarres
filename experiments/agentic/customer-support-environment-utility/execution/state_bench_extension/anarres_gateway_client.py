@@ -8,7 +8,7 @@ import threading
 from pathlib import Path
 from typing import Any
 
-from clients.anarres_gateway_context import get_job_context
+from clients.anarres_gateway_context import get_job_context, resolve_response_cost
 from clients.anarres_gateway_messages import build_messages, build_tools
 from openai import OpenAI
 from state_bench.client import BaseLLMClient
@@ -69,16 +69,25 @@ class AnarresChatCompletionsClient(BaseLLMClient):
         global _PROCESS_COST_UNRESOLVED, _PROCESS_COST_USD
         ledger_value = os.environ.get("ANARRES_GATEWAY_USAGE_LEDGER", "").strip()
         usage = getattr(response, "usage", None)
+        reported_cost = _optional_float(headers.get("x-litellm-response-cost"))
+        response_model = getattr(response, "model", None) or self.model
+        effective_cost, cost_basis = resolve_response_cost(
+            model=response_model,
+            reported_cost=reported_cost,
+            zero_cost_models_json=_required_env("ANARRES_GATEWAY_ZERO_COST_MODELS_JSON"),
+        )
         record = {
             **get_job_context(),
             "request_id": getattr(response, "id", None),
             "role": self.role,
             "purpose": purpose,
-            "model": getattr(response, "model", None) or self.model,
+            "model": response_model,
             "input_tokens": int(getattr(usage, "prompt_tokens", 0) or 0),
             "output_tokens": int(getattr(usage, "completion_tokens", 0) or 0),
             "total_tokens": int(getattr(usage, "total_tokens", 0) or 0),
-            "response_cost_usd": _optional_float(headers.get("x-litellm-response-cost")),
+            "response_cost_usd": effective_cost,
+            "response_cost_reported_usd": reported_cost,
+            "response_cost_basis": cost_basis,
             "key_spend_usd": _optional_float(headers.get("x-litellm-key-spend")),
             "key_max_budget_usd": _optional_float(headers.get("x-litellm-key-max-budget")),
         }

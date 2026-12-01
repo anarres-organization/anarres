@@ -24,9 +24,40 @@ def load_script(name):
 
 PREPARE = load_script("prepare_state_bench_extension")
 PREFLIGHT = load_script("preflight_execution")
+CONTEXT_PATH = ROOT / "execution/state_bench_extension/anarres_gateway_context.py"
+CONTEXT_SPEC = importlib.util.spec_from_file_location("anarres_gateway_context", CONTEXT_PATH)
+CONTEXT = importlib.util.module_from_spec(CONTEXT_SPEC)
+assert CONTEXT_SPEC.loader is not None
+CONTEXT_SPEC.loader.exec_module(CONTEXT)
 
 
 class StagedMeasurementTest(unittest.TestCase):
+    def test_zero_cost_accounting_requires_an_exact_locked_model(self):
+        self.assertEqual(
+            CONTEXT.resolve_response_cost(
+                model="free-agent",
+                reported_cost=None,
+                zero_cost_models_json='["free-agent"]',
+            ),
+            (0.0, "configured_zero_cost_model"),
+        )
+        self.assertEqual(
+            CONTEXT.resolve_response_cost(
+                model="paid-simulator",
+                reported_cost=None,
+                zero_cost_models_json='["free-agent"]',
+            ),
+            (None, "missing"),
+        )
+        self.assertEqual(
+            CONTEXT.resolve_response_cost(
+                model="free-agent",
+                reported_cost=0.125,
+                zero_cost_models_json='["free-agent"]',
+            ),
+            (0.125, "gateway_header"),
+        )
+
     def test_gateway_preflight_requires_separate_role_contracts(self):
         with tempfile.TemporaryDirectory() as directory:
             checkout = Path(directory) / "state-bench"
@@ -44,6 +75,7 @@ class StagedMeasurementTest(unittest.TestCase):
                     "ANARRES_GATEWAY_BASE_URL": "https://gateway.invalid/v1",
                     "ANARRES_GATEWAY_API_KEY": "configured",
                     "ANARRES_GATEWAY_AGENT_MODEL": "agent",
+                    "ANARRES_GATEWAY_ZERO_COST_MODELS_JSON": '["agent"]',
                     "ANARRES_GATEWAY_SIMULATOR_MODEL": "simulator",
                     "ANARRES_GATEWAY_SIMULATOR_GUARDRAILS_FILE": str(guardrails),
                     "ANARRES_GATEWAY_EVALUATOR_MODEL": "judge",
@@ -75,6 +107,7 @@ class StagedMeasurementTest(unittest.TestCase):
             simulator_control_sha256="b" * 64,
             judge_model_name="judge",
             judge_reasoning_effort="low",
+            zero_cost_models=["model"],
             batch_cost_cap_usd=3.0,
         )
         second = MODULE.build_plan(
@@ -86,6 +119,7 @@ class StagedMeasurementTest(unittest.TestCase):
             simulator_control_sha256="b" * 64,
             judge_model_name="judge",
             judge_reasoning_effort="low",
+            zero_cost_models=["model"],
             batch_cost_cap_usd=3.0,
         )
         self.assertEqual(first, second)
