@@ -58,6 +58,7 @@ def build_plan(
     simulator_control_sha256: str,
     judge_model_name: str,
     judge_reasoning_effort: str | None,
+    zero_cost_models: list[str],
     batch_cost_cap_usd: float,
 ) -> dict[str, Any]:
     ordered = sorted(
@@ -105,6 +106,7 @@ def build_plan(
             "trajectories_per_batch": TASKS_PER_BATCH * RUNS_PER_TASK,
             "batch_response_cost_cap_usd": batch_cost_cap_usd,
             "response_cache": "disabled",
+            "configured_zero_cost_models": zero_cost_models,
             "inline_scoring": "task/state and UX",
             "judge_consistency_gate": "structural_and_explicit_text_consistency_v1",
         },
@@ -207,6 +209,17 @@ def main() -> None:
     judge_reasoning_effort = (
         os.environ.get("ANARRES_GATEWAY_JUDGE_REASONING_EFFORT", "").strip() or None
     )
+    try:
+        zero_cost_models = json.loads(os.environ.get("ANARRES_GATEWAY_ZERO_COST_MODELS_JSON", ""))
+    except json.JSONDecodeError as error:
+        raise ValueError("zero-cost model declaration must be valid JSON") from error
+    if not isinstance(zero_cost_models, list) or any(
+        not isinstance(model, str) or not model.strip() for model in zero_cost_models
+    ):
+        raise ValueError("zero-cost model declaration must be a JSON string array")
+    zero_cost_models = sorted({model.strip() for model in zero_cost_models})
+    if arguments.agent_model_name not in zero_cost_models:
+        raise ValueError("the selected starting agent must be declared in the zero-cost model set")
     plan = build_plan(
         source_revision=source["revision"],
         task_ids=task_ids,
@@ -216,6 +229,7 @@ def main() -> None:
         simulator_control_sha256=simulator_control_sha256,
         judge_model_name=judge_model_name,
         judge_reasoning_effort=judge_reasoning_effort,
+        zero_cost_models=zero_cost_models,
         batch_cost_cap_usd=arguments.batch_cost_cap_usd,
     )
     if not 1 <= arguments.batch_index <= len(plan["batches"]):
