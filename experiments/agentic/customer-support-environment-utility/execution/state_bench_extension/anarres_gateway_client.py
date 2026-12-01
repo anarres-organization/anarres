@@ -70,8 +70,9 @@ class AnarresChatCompletionsClient(BaseLLMClient):
         ledger_value = os.environ.get("ANARRES_GATEWAY_USAGE_LEDGER", "").strip()
         usage = getattr(response, "usage", None)
         reported_cost = _optional_float(headers.get("x-litellm-response-cost"))
+        response_model = getattr(response, "model", None) or self.model
         effective_cost, cost_basis = resolve_response_cost(
-            model=self.model,
+            model=response_model,
             reported_cost=reported_cost,
             zero_cost_models_json=_required_env("ANARRES_GATEWAY_ZERO_COST_MODELS_JSON"),
         )
@@ -80,7 +81,7 @@ class AnarresChatCompletionsClient(BaseLLMClient):
             "request_id": getattr(response, "id", None),
             "role": self.role,
             "purpose": purpose,
-            "model": getattr(response, "model", None) or self.model,
+            "model": response_model,
             "input_tokens": int(getattr(usage, "prompt_tokens", 0) or 0),
             "output_tokens": int(getattr(usage, "completion_tokens", 0) or 0),
             "total_tokens": int(getattr(usage, "total_tokens", 0) or 0),
