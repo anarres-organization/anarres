@@ -173,6 +173,7 @@ following variables in the process that launches the run:
 export ANARRES_GATEWAY_BASE_URL=https://gateway.example/v1
 export ANARRES_GATEWAY_API_KEY=<secret>
 export ANARRES_GATEWAY_AGENT_MODEL=<starting-agent-model>
+export ANARRES_GATEWAY_ZERO_COST_MODELS_JSON='["<starting-agent-model>"]'
 export ANARRES_GATEWAY_SIMULATOR_MODEL=<qualified-simulator-model>
 export ANARRES_GATEWAY_SIMULATOR_GUARDRAILS_FILE=/path/to/frozen-control.md
 export ANARRES_GATEWAY_EVALUATOR_MODEL=<qualified-development-judge>
@@ -195,7 +196,9 @@ still be reconciled against the gateway's own usage report because provider
 rates are not interchangeable. The repository does not infer cost from public
 list prices. The incremental cap stops later requests after the current process
 reaches its declared response-cost limit and fails closed if a completed
-response has no cost header. Every request is attributed to its task and run.
+response has no cost header. The only exception is an exact model identity
+listed in `ANARRES_GATEWAY_ZERO_COST_MODELS_JSON`; that declaration is stored
+in the frozen measurement plan. Every request is attributed to its task and run.
 A failed job also writes a structured `.failure.json` record, keeping policy
 execution limits separate from provider or runtime failures without replacing
 the failed run.
