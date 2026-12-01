@@ -24,6 +24,7 @@ ADAPTERS = (
     "materials",
     "molecular",
     "robotics",
+    "surrogate",
     "vulnerability",
 )
 PROFILE_ADAPTERS = ("finance", "formal", "legal", "materials", "molecular", "robotics")
