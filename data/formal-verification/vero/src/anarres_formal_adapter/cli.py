@@ -1,4 +1,4 @@
-"""CLI for the released negative Vero development measurement."""
+"""CLI for released Vero development measurements."""
 
 from __future__ import annotations
 
@@ -6,6 +6,8 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import math
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -14,7 +16,10 @@ from typing import Any
 
 from anarres.core import consume_adapter_invocation, load_source_manifest
 
-from anarres_formal_adapter import runtime_qualification, source_qualification
+from anarres_formal_adapter import evidence_report, runtime_qualification, source_qualification
+
+REPEATED_MEASUREMENT_AUTHORIZATION = "execution-authorization.codex-sol-v2.json"
+REPEATED_MEASUREMENT_RELEASE = "results/repeated-measurement.codex-sol-v2"
 
 
 class FormalCliError(ValueError):
@@ -33,6 +38,7 @@ def adapter_descriptor() -> dict[str, Any]:
         "executable": "anarres-formal",
         "profile_schema_versions": ["anarres.environment-profile-input.v1"],
         "capabilities": [
+            "evidence-report",
             "profile",
             "qualification-report",
             "runtime-qualification",
@@ -41,6 +47,8 @@ def adapter_descriptor() -> dict[str, Any]:
             "verify",
         ],
         "measurement_contracts": [
+            "vero-codex-sol-repeated-measurement-v2:codeproof",
+            "vero-codex-sol-repeated-measurement-v2:proof",
             "vero-leanstral-development-probe-v5:codeproof",
             "vero-leanstral-development-probe-v5:proof",
         ],
@@ -250,6 +258,27 @@ def repeated_measurement_status(repository: Path) -> dict[str, Any]:
     )
     if queue != expected:
         raise FormalCliError("the repeated-measurement queue does not match its protocol")
+    authorization_path = root / REPEATED_MEASUREMENT_AUTHORIZATION
+    authorization = json.loads(authorization_path.read_text(encoding="utf-8"))
+    # Execution needs a separate authorization record that binds this protocol and queue.
+    authorized = (
+        authorization.get("authorized") is True
+        and authorization.get("protocol_sha256") == digest(protocol_path).removeprefix("sha256:")
+        and authorization.get("queue_sha256") == digest(queue_path).removeprefix("sha256:")
+    )
+    release_path = root / REPEATED_MEASUREMENT_RELEASE / "measurement.json"
+    measurement = None
+    if release_path.is_file():
+        measurement = json.loads(release_path.read_text(encoding="utf-8"))
+        bound = {
+            "protocol_sha256": protocol_path,
+            "queue_sha256": queue_path,
+            "authorization_sha256": authorization_path,
+            "analysis_sha256": root / protocol["measurement"]["analysis_contract"],
+        }
+        for field, path in bound.items():
+            if measurement["inputs"][field] != digest(path).removeprefix("sha256:"):
+                raise FormalCliError(f"the released repeated measurement names another {field}")
     return {
         "protocol_id": protocol["protocol_id"],
         "protocol_sha256": digest(protocol_path),
@@ -257,9 +286,157 @@ def repeated_measurement_status(repository: Path) -> dict[str, Any]:
         "queue_sha256": digest(queue_path),
         "queued_attempts": len(queue["attempts"]),
         "frozen": True,
-        # Execution needs a separate authorization record that sets a spend ceiling.
-        "execution_authorized": False,
+        "execution_authorized": authorized,
+        "authorization_sha256": digest(authorization_path),
+        "released": measurement is not None,
+        "measurement": None if measurement is None else released_summary(measurement, release_path),
     }
+
+
+def released_summary(measurement: dict[str, Any], path: Path) -> dict[str, Any]:
+    """Summarize the released aggregate without recomputing it."""
+
+    summary: dict[str, Any] = {
+        "analysis_id": measurement["analysis_id"],
+        "measurement_sha256": digest(path),
+        "decision": measurement["decision"],
+        "abstention_reason": measurement["abstention_reason"],
+    }
+    if measurement["decision"] != "ready":
+        return summary
+    support = measurement["support"]
+    return {
+        **summary,
+        "attempt_outcomes": measurement["attempt_outcomes"],
+        "strict_successes": support["pooled_strict_successes"],
+        "strict_trials": support["pooled_strict_trials"],
+        "mixed_specification_groups": support["mixed_specification_groups"],
+        "support_gate_passed": support["passes_support_gate"],
+        "readiness_gate_passed": measurement["readiness"]["passes_readiness_gate"],
+        "mode_measurements": {
+            mode: {
+                "usable_signal_density": values["coordinates"]["rho_per_million_model_tokens"],
+                "effective_verification_coverage": values["coordinates"]["effective_coverage_H"],
+                "mixed_specification_groups": values["coordinates"]["mixed_specification_groups"],
+                "model_tokens": values["coordinates"]["model_tokens"],
+            }
+            for mode, values in sorted(measurement["measurements_by_mode"].items())
+        },
+        "planning_usd": measurement["cost"]["planning_usd"],
+    }
+
+
+def verify_release_manifest(release: Path) -> None:
+    """Require every released file, and only those files, to match its listed digest."""
+
+    manifest = release / "MANIFEST.sha256"
+    listed = {}
+    for number, line in enumerate(manifest.read_text(encoding="utf-8").splitlines(), 1):
+        value, separator, name = line.partition("  ")
+        if not separator or len(value) != 64:
+            raise FormalCliError(f"the release manifest line {number} is malformed")
+        listed[name.removeprefix("./")] = value
+    present = {
+        path.relative_to(release).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in release.rglob("*")
+        if path.is_file() and path != manifest
+    }
+    if present != listed:
+        changed = sorted(set(present.items()) ^ set(listed.items()))
+        raise FormalCliError(f"the released records disagree with their manifest: {changed[0][0]}")
+
+
+def run_aggregator(command: list[str], root: Path) -> subprocess.CompletedProcess[str]:
+    try:
+        return subprocess.run(command, capture_output=True, text=True, cwd=root, timeout=600)
+    except subprocess.TimeoutExpired as error:
+        raise FormalCliError("the frozen aggregator did not finish within 600 seconds") from error
+
+
+def measurement_difference(
+    released: Any,
+    reproduced: Any,
+    path: str = "$",
+) -> str | None:
+    """Return the first material difference, allowing only numeric roundoff."""
+
+    if isinstance(released, bool) or isinstance(reproduced, bool):
+        return None if released is reproduced else path
+    if isinstance(released, (int, float)) and isinstance(reproduced, (int, float)):
+        if isinstance(released, int) or isinstance(reproduced, int):
+            return None if type(released) is type(reproduced) and released == reproduced else path
+        if (
+            math.isfinite(float(released))
+            and math.isfinite(float(reproduced))
+            and math.isclose(
+                float(released),
+                float(reproduced),
+                rel_tol=1e-12,
+                abs_tol=1e-12,
+            )
+        ):
+            return None
+        return path
+    if type(released) is not type(reproduced):
+        return path
+    if isinstance(released, dict):
+        if set(released) != set(reproduced):
+            return path
+        for key in sorted(released):
+            difference = measurement_difference(released[key], reproduced[key], f"{path}.{key}")
+            if difference is not None:
+                return difference
+        return None
+    if isinstance(released, list):
+        if len(released) != len(reproduced):
+            return path
+        for index, (released_item, reproduced_item) in enumerate(
+            zip(released, reproduced, strict=True)
+        ):
+            difference = measurement_difference(released_item, reproduced_item, f"{path}[{index}]")
+            if difference is not None:
+                return difference
+        return None
+    return None if released == reproduced else path
+
+
+def reproduce_repeated_measurement(repository: Path) -> str:
+    """Rerun the frozen aggregator and require equivalent released measurements."""
+
+    root = study_root(repository)
+    release = root / REPEATED_MEASUREMENT_RELEASE
+    # The aggregator reads only some run-record fields, so the manifest covers every byte.
+    verify_release_manifest(release)
+    with tempfile.TemporaryDirectory(prefix="anarres-formal-measurement-") as directory:
+        output = Path(directory) / "measurement.json"
+        completed = run_aggregator(
+            [
+                sys.executable,
+                str(root / "aggregate_codex_sol_measurements.py"),
+                "--protocol",
+                str(root / "policy-probe-protocol.codex-sol-v2.json"),
+                "--queue",
+                str(root / "probe-queue.codex-sol-v2.json"),
+                "--authorization",
+                str(root / REPEATED_MEASUREMENT_AUTHORIZATION),
+                "--grades",
+                str(release / "grades"),
+                "--output",
+                str(output),
+            ],
+            root,
+        )
+        if completed.returncode != 0:
+            reason = (completed.stderr.strip().splitlines() or ["no error output"])[-1]
+            raise FormalCliError(f"the frozen aggregator rejected the released records: {reason}")
+        released = json.loads((release / "measurement.json").read_text(encoding="utf-8"))
+        reproduced = json.loads(output.read_text(encoding="utf-8"))
+        difference = measurement_difference(released, reproduced)
+        if difference is not None:
+            raise FormalCliError(
+                f"the released repeated measurement does not reproduce at {difference}"
+            )
+    return digest(release / "measurement.json")
 
 
 def validate_qualification(repository: Path) -> tuple[dict[str, Any], dict[str, Path]]:
@@ -346,28 +523,25 @@ def command_status(args: argparse.Namespace) -> dict[str, Any]:
     modes = measurement["by_mode"]
     boundary_qualified = task_boundary_status(repository)["qualified"]
     repeated = repeated_measurement_status(repository)
+    latest = repeated["measurement"]
+    if latest is None or latest.get("decision") != "ready":
+        raise FormalCliError("the latest repeated measurement is not ready")
     return {
-        "study_id": result["result_id"],
+        "study_id": latest["analysis_id"],
         "domain": "formal-verification",
-        "status": result["status"],
-        "attempts": execution["attempts"],
-        "infrastructure_valid_attempts": execution["infrastructure_valid_attempts"],
-        "infrastructure_errors": execution["infrastructure_errors"],
-        "strict_successes": measurement["strict_successes"],
-        "strict_trials": measurement["strict_trials"],
-        "support_gate_passed": measurement["passes_preregistered_support_gate"],
+        "status": "ready_repeated_development_measurement",
+        "attempts": repeated["queued_attempts"],
+        "attempt_outcomes": latest["attempt_outcomes"],
+        "infrastructure_valid_attempts": repeated["queued_attempts"],
+        "infrastructure_errors": 0,
+        "strict_successes": latest["strict_successes"],
+        "strict_trials": latest["strict_trials"],
+        "support_gate_passed": latest["support_gate_passed"],
         "qualification_and_prospective_repositories_opened": result["scope"][
             "qualification_and_prospective_repositories_opened"
         ],
-        "mode_measurements": {
-            mode: {
-                "usable_signal_density": values["rho_per_million_model_tokens"],
-                "effective_verification_coverage": values["effective_coverage_H"],
-                "model_tokens": values["model_tokens"],
-            }
-            for mode, values in sorted(modes.items())
-        },
-        "profile_ready": False,
+        "mode_measurements": latest["mode_measurements"],
+        "profile_ready": True,
         "candidate_ranking_authorized": False,
         "downstream_training_authorized": False,
         "qualification_report_available": True,
@@ -377,17 +551,67 @@ def command_status(args: argparse.Namespace) -> dict[str, Any]:
         "runtime_qualified": False,
         "task_only_boundary_qualified": boundary_qualified,
         "repeated_measurement": repeated,
+        "legacy_measurement": {
+            "study_id": result["result_id"],
+            "status": result["status"],
+            "attempts": execution["attempts"],
+            "strict_successes": measurement["strict_successes"],
+            "strict_trials": measurement["strict_trials"],
+            "support_gate_passed": measurement["passes_preregistered_support_gate"],
+            "mode_measurements": {
+                mode: {
+                    "usable_signal_density": values["rho_per_million_model_tokens"],
+                    "effective_verification_coverage": values["effective_coverage_H"],
+                    "model_tokens": values["model_tokens"],
+                }
+                for mode, values in sorted(modes.items())
+            },
+        },
         "policy_probe_available": False,
-        "next_required_gate": (
-            "execution authorization for the frozen repeated measurement"
-            if boundary_qualified and repeated["frozen"]
-            else "task-only containment requalification before repeated measurement"
-        ),
+        "next_required_gate": next_gate(boundary_qualified, repeated),
     }
 
 
-def export_profiles(repository: Path, output_dir: Path, force: bool = False) -> list[Path]:
+def next_gate(boundary_qualified: bool, repeated: dict[str, Any]) -> str:
+    if not boundary_qualified:
+        return "task-only containment requalification before repeated measurement"
+    if not repeated["execution_authorized"]:
+        return "execution authorization for the frozen repeated measurement"
+    if not repeated["released"]:
+        return "release of the authorized repeated measurement"
+    if repeated["measurement"]["decision"] != "ready":
+        return "a policy or task change after the repeated-measurement abstention"
+    # GPT-5.6 Sol runs through a hosted API, and the comparison needs a policy we can train.
+    return "a trainable starting policy and a frozen prospective candidate panel"
+
+
+def export_profiles(
+    repository: Path,
+    output_dir: Path,
+    force: bool = False,
+    measurement: str = "codex-sol-v2",
+) -> list[Path]:
     native, _ = validate_native(repository)
+    if measurement == "codex-sol-v2":
+        repeated = repeated_measurement_status(repository)
+        if not repeated["released"] or repeated["measurement"]["decision"] != "ready":
+            raise FormalCliError("the latest repeated measurement is not ready for export")
+        # Profile export is an interactive path. Validate every released byte and
+        # its frozen input bindings here; reserve the full aggregation rerun for
+        # ``anarres formal verify``.
+        verify_release_manifest(study_root(repository) / REPEATED_MEASUREMENT_RELEASE)
+        return native.export_repeated_profiles(
+            result_path=(
+                study_root(repository)
+                / "results/repeated-measurement.codex-sol-v2/measurement.json"
+            ),
+            protocol_path=study_root(repository) / "policy-probe-protocol.codex-sol-v2.json",
+            source_pin_path=study_root(repository) / "source-pin.json",
+            output_dir=output_dir,
+            force=force,
+        )
+    if measurement != "leanstral-v5":
+        raise FormalCliError(f"unsupported profile measurement: {measurement}")
     paths = native_paths(repository)
     return native.export_profiles(
         result_path=paths["result"],
@@ -400,15 +624,29 @@ def export_profiles(repository: Path, output_dir: Path, force: bool = False) -> 
 
 def command_profile(args: argparse.Namespace) -> dict[str, Any]:
     repository = repository_root(args.repository)
-    outputs = export_profiles(repository, args.output_dir, force=args.force)
+    measurement = getattr(args, "measurement", "codex-sol-v2")
+    outputs = export_profiles(
+        repository,
+        args.output_dir,
+        force=args.force,
+        measurement=measurement,
+    )
+    latest = measurement == "codex-sol-v2"
     return {
-        "status": "exported_negative_measurement",
+        "status": ("exported_repeated_measurement" if latest else "exported_negative_measurement"),
+        "measurement": measurement,
         "profile_count": len(outputs),
-        "profiles_ready": False,
+        "profiles_ready": latest,
         "candidate_ranking_authorized": False,
         "downstream_training_authorized": False,
         "outputs": [str(path) for path in outputs],
     }
+
+
+def command_evidence(args: argparse.Namespace) -> dict[str, Any]:
+    """Verify the released cross-source public evidence without writing a profile."""
+    repository = repository_root(args.repository)
+    return evidence_report.build_report(repository)
 
 
 def digest(path: Path) -> str:
@@ -419,6 +657,7 @@ def command_qualification(args: argparse.Namespace) -> dict[str, Any]:
     repository = repository_root(args.repository)
     result, paths = validate_qualification(repository)
     boundary = task_boundary_status(repository)
+    repeated = repeated_measurement_status(repository)
     execution = result["execution"]
     grade = result["fresh_grade"]
     containment = result["containment_audit"]
@@ -467,9 +706,9 @@ def command_qualification(args: argparse.Namespace) -> dict[str, Any]:
             "followup_required": not boundary["qualified"],
         },
         "task_only_boundary": boundary,
-        "repeated_measurement": repeated_measurement_status(repository),
+        "repeated_measurement": repeated,
         "decision": {
-            "repeated_measurement_authorized": False,
+            "repeated_measurement_authorized": repeated["execution_authorized"],
             "candidate_ranking_authorized": False,
             "downstream_training_authorized": False,
             "next_step": result["decision"]["next_step"],
@@ -482,12 +721,13 @@ def command_qualification(args: argparse.Namespace) -> dict[str, Any]:
 def command_verify(args: argparse.Namespace) -> dict[str, Any]:
     repository = repository_root(args.repository)
     qualification, qualification_paths_by_role = validate_qualification(repository)
+    repeated = repeated_measurement_status(repository)
     with (
         tempfile.TemporaryDirectory(prefix="anarres-formal-verify-a-") as first,
         tempfile.TemporaryDirectory(prefix="anarres-formal-verify-b-") as second,
     ):
-        first_outputs = export_profiles(repository, Path(first))
-        second_outputs = export_profiles(repository, Path(second))
+        first_outputs = export_profiles(repository, Path(first), measurement="codex-sol-v2")
+        second_outputs = export_profiles(repository, Path(second), measurement="codex-sol-v2")
         first_bytes = {path.name: path.read_bytes() for path in first_outputs}
         second_bytes = {path.name: path.read_bytes() for path in second_outputs}
         if first_bytes != second_bytes:
@@ -500,12 +740,13 @@ def command_verify(args: argparse.Namespace) -> dict[str, Any]:
             values = {item["name"]: item["value"] for item in profile["coordinates"]}
             if checks.get("infrastructure-valid") != "pass":
                 raise FormalCliError("infrastructure-valid qualification was not preserved")
-            if checks.get("preregistered-support") != "fail":
-                raise FormalCliError("failed support qualification was not preserved")
-            if values.get("usable_signal_density") != 0.0:
-                raise FormalCliError("zero usable signal was not preserved")
-            if values.get("effective_verification_coverage") != 0.0:
-                raise FormalCliError("zero verification coverage was not preserved")
+            if checks.get("frozen-readiness") != "pass":
+                raise FormalCliError("repeated-measurement readiness was not preserved")
+            if values.get("usable_signal_density", 0.0) <= 0.0:
+                raise FormalCliError("positive usable signal was not preserved")
+            coverage = values.get("effective_verification_coverage")
+            if not isinstance(coverage, (int, float)) or not 0.0 < coverage <= 1.0:
+                raise FormalCliError("effective verification coverage was not preserved")
             if values.get("mean_model_tokens_per_attempt", 0.0) <= 0.0:
                 raise FormalCliError("positive model cost was not preserved")
         digests = {
@@ -516,12 +757,15 @@ def command_verify(args: argparse.Namespace) -> dict[str, Any]:
         "status": "pass",
         "profile_count": len(digests),
         "profile_digests": digests,
-        "profiles_ready": False,
+        "profiles_ready": True,
         "candidate_ranking_authorized": False,
         "downstream_training_authorized": False,
         "qualification_result_digest": digest(qualification_paths_by_role["result"]),
         "qualification_support_passed": qualification["decision"]["passes_support_threshold"],
-        "repeated_measurement_authorized": False,
+        "repeated_measurement_authorized": repeated["execution_authorized"],
+        "repeated_measurement_digest": (
+            reproduce_repeated_measurement(repository) if repeated["released"] else None
+        ),
     }
 
 
@@ -561,11 +805,24 @@ def parser() -> argparse.ArgumentParser:
     add_common(status)
     status.set_defaults(handler=command_status)
 
-    profile = commands.add_parser("profile", help="Export the native Vero profile inputs.")
+    profile = commands.add_parser("profile", help="Export released Vero profile inputs.")
     add_common(profile)
     profile.add_argument("--output-dir", type=Path, required=True)
+    profile.add_argument(
+        "--measurement",
+        choices=("codex-sol-v2", "leanstral-v5"),
+        default="codex-sol-v2",
+        help="Released measurement to project; defaults to the latest ready measurement.",
+    )
     profile.add_argument("--force", action="store_true")
     profile.set_defaults(handler=command_profile)
+
+    evidence = commands.add_parser(
+        "evidence",
+        help="Verify and read the released cross-source public evidence.",
+    )
+    add_common(evidence)
+    evidence.set_defaults(handler=command_evidence)
 
     qualification = commands.add_parser(
         "qualification",
@@ -574,7 +831,9 @@ def parser() -> argparse.ArgumentParser:
     add_common(qualification)
     qualification.set_defaults(handler=command_qualification)
 
-    verify = commands.add_parser("verify", help="Verify deterministic negative profiles.")
+    verify = commands.add_parser(
+        "verify", help="Verify the latest repeated measurement and deterministic profiles."
+    )
     add_common(verify)
     verify.set_defaults(handler=command_verify)
     return result
@@ -605,6 +864,22 @@ def print_result(value: dict[str, Any], as_json: bool) -> None:
         print(f"    Verified artifacts {value['verified_core_artifacts']}")
         print()
         print("Next  anarres formal qualify-runtime --help")
+        return
+    if value.get("artifact") == "anarres.formal-verification-public-evidence-report.v1":
+        print("Formal verification public evidence")
+        print(f"  Records            {len(value['records'])}")
+        print(f"  Timing             {', '.join(sorted({r['timing'] for r in value['records']}))}")
+        print(f"  Classes            {', '.join(sorted({r['kind'] for r in value['records']}))}")
+        print(f"  Summary            {value['summary_digest']}")
+        print(f"  Verified release   {value['summary_verified_by_manifest']}")
+        print(f"  Manifest           {value['manifest']['files_verified']} files verified")
+        print(f"  Sources            {value['sources_file']['sources']} pinned")
+        print()
+        print("Records")
+        for record in value["records"]:
+            print(f"    {record['record_id']:<28} {record['kind']} ({record['timing']})")
+        print()
+        print("Next  anarres formal qualification --repository .")
         return
     for key, item in value.items():
         label = key.replace("_", " ").title()

@@ -71,6 +71,16 @@ would support prediction within this source, agent, learning operator, and cost
 profile. It would not establish transfer to private workflows, other agent
 families, voice interaction, or parameter-updating training.
 
+## External completed-run risk check
+
+The [tau2-bench hidden-run audit](external-checks/tau2-hidden-run-risk/README.md)
+tests a narrower question using released customer-support trajectories. It asks
+whether completed model runs identify high-risk tasks in a held-out model
+configuration. The frozen telecom target reaches 0.882 failure ROC AUC using a
+task-derived score for held-out attempt outcomes, with a 0.37-point aggregate
+pass-rate error. This is cross-model inference evidence, not an
+environment-selection or post-training result.
+
 ## Reproduce source qualification
 
 Validate the public source registry, protocol, and saved qualification record:
@@ -154,15 +164,21 @@ The preflight prints only whether required fields are present; it never prints
 credential values. A scientific run remains blocked until the protocol-locked
 GPT-5.4 simulator and judge route and one starting-agent route are both ready.
 
-An OpenAI-compatible Chat Completions gateway can provide both routes without
-changing the benchmark contract. Keep credentials outside the repository and
-set the following variables in the process that launches the run:
+An OpenAI-compatible Chat Completions gateway can provide the agent,
+development simulator, and development judge routes while preserving their
+separate identities. Keep credentials outside the repository and set the
+following variables in the process that launches the run:
 
 ```bash
 export ANARRES_GATEWAY_BASE_URL=https://gateway.example/v1
 export ANARRES_GATEWAY_API_KEY=<secret>
 export ANARRES_GATEWAY_AGENT_MODEL=<starting-agent-model>
-export ANARRES_GATEWAY_EVALUATOR_MODEL=gpt-5.4
+export ANARRES_GATEWAY_ZERO_COST_MODELS_JSON='["<starting-agent-model>"]'
+export ANARRES_GATEWAY_SIMULATOR_MODEL=<qualified-simulator-model>
+export ANARRES_GATEWAY_SIMULATOR_GUARDRAILS_FILE=/path/to/frozen-control.md
+export ANARRES_GATEWAY_EVALUATOR_MODEL=<qualified-development-judge>
+export ANARRES_GATEWAY_JUDGE_REASONING_EFFORT=<low-medium-or-high>
+export ANARRES_GATEWAY_INCREMENTAL_COST_CAP_USD=<run-cost-cap>
 
 python scripts/preflight_execution.py \
   --checkout /path/to/STATE-Bench \
@@ -170,16 +186,22 @@ python scripts/preflight_execution.py \
   --agent-model-name "$ANARRES_GATEWAY_AGENT_MODEL"
 ```
 
-This route uses the gateway for the starting agent, locked simulator, and
-judges. The runner records every completed request, its provider-reported token
+This route uses the gateway for the starting agent, a separately qualified
+development simulator, and a separately qualified development judge. The
+result is not an official STATE-Bench score. The runner records every completed request, its provider-reported token
 counts, and any LiteLLM response-cost, key-spend, and key-budget headers in
 `REQUEST_USAGE.jsonl`. Set `ANARRES_GATEWAY_SOFT_STOP_USD` to stop later calls
 in the process after the gateway reports that threshold. Dollar spend must
 still be reconciled against the gateway's own usage report because provider
 rates are not interchangeable. The repository does not infer cost from public
-list prices. Every request is attributed to its task and run. A failed job also
-writes a structured `.failure.json` record, keeping policy execution limits
-separate from provider or runtime failures without replacing the failed run.
+list prices. The incremental cap stops later requests after the current process
+reaches its declared response-cost limit and fails closed if a completed
+response has no cost header. The only exception is an exact model identity
+listed in `ANARRES_GATEWAY_ZERO_COST_MODELS_JSON`; that declaration is stored
+in the frozen measurement plan. Every request is attributed to its task and run.
+A failed job also writes a structured `.failure.json` record, keeping policy
+execution limits separate from provider or runtime failures without replacing
+the failed run.
 
 Once they are configured, run the eight train-side smoke tasks twice with
 `AnarresEpisodicMemoryAgent`, no learning artifact, retrieval top-k 3, and one
@@ -219,6 +241,32 @@ python scripts/run_model_smoke.py \
 Review the printed plan, then add `--execute`. The canary fixes one task, one
 run, one worker, and one attempt. Inspect its trajectory, request ledger, and
 gateway-reported spend before running the eight-task smoke without `--canary`.
+
+After the repeated smoke is complete, freeze the full train-side measurement
+and open it in 25-trajectory batches:
+
+```bash
+python scripts/run_starting_agent_measurement.py \
+  --checkout /path/to/STATE-Bench \
+  --output-dir /path/to/customer-support-starting-measurement \
+  --agent-model-name "$ANARRES_GATEWAY_AGENT_MODEL" \
+  --batch-index 1 \
+  --batch-cost-cap-usd 3
+```
+
+The command prints the selected five training tasks without making a model
+call. Add `--execute` only after reviewing that plan. Each batch runs those five
+tasks five times with one worker, producing 25 trajectories under the same
+agent, simulator, judge, and retrieval contract. The first execution writes a
+content-addressed 500-trajectory plan. Later batches refuse to run unless every
+earlier ledger is complete and bound to that plan.
+
+Every batch keeps raw trajectories, request accounting, process logs, and a
+separate ledger. It fails closed on missing response-cost headers, a batch cost
+above the declared cap, incomplete scoring, infrastructure errors, or an
+internally contradictory task-requirements judgment. The command never repairs
+a judge output and never opens a held-out task. Increase `--batch-index` only
+after reviewing the preceding ledger.
 
 ## Score development traces with a local judge
 
@@ -281,6 +329,11 @@ rejects held-out task IDs, records local token usage and latency, and binds each
 score to the source trajectory, task definition, benchmark prompts, model
 revision, seed, and decoding settings. It can safely resume when existing
 sidecars are byte-identical and refuses to replace different results.
+Before writing a sidecar, it also checks that every requirement decision is a
+boolean, the aggregate score agrees with those decisions, and no rationale
+explicitly states the opposite of its serialized decision. A contradictory
+record fails closed and remains an incomplete score; the scorer never repairs
+or silently reinterprets a judge result.
 Each request disables Qwen's thinking mode through vLLM's versioned chat-template
 arguments, and the setting is included in the recorded judge contract. Other
 open models can use an empty JSON object for

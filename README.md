@@ -20,6 +20,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="docs/cli.md">Documentation</a> ·
   <a href="#research-program">Research</a> ·
+  <a href="WORKSTREAMS.md">Workstreams</a> ·
   <a href="https://github.com/anarres-organization/anarres/releases">Releases</a> ·
   <a href="https://github.com/anarres-organization/anarres/issues">Issues</a>
 </p>
@@ -106,9 +107,10 @@ domain-defined form of training experience.
 
 Keep each source in its native format. Homebrew and the standalone installer
 provide the core CLI; `uv` installs only the domain adapter you need from a
-tagged Anarres release. The maintained adapter names are `formal`, `robotics`,
-`legal`, `materials`, `molecular`, `finance`, and `vulnerability`. Follow the
-[adapter installation guide](docs/adapters.md) before connecting a source:
+tagged Anarres release. The available adapter names are `formal`, `robotics`,
+`legal`, `materials`, `molecular`, `finance`, `coding`, and `vulnerability`.
+Follow the [adapter installation guide](docs/adapters.md) before connecting a
+source:
 
 ```bash
 anarres init ./candidate-a \
@@ -117,9 +119,11 @@ anarres init ./candidate-a \
   --license <SPDX-identifier>
 ```
 
-`inspect` reports what the installed adapter can do with that format. Every
-maintained adapter can qualify its native source. Adapters that can execute a
-starting policy also expose `probe`:
+`inspect` reports what the installed adapter can do with that format. Adapters
+that accept raw environments can qualify their declared native source. The
+coding evidence adapter instead exports released profiles and audits public
+Marin validation records without claiming a native runtime. Adapters that can
+execute a starting policy also expose `probe`:
 
 ```bash
 anarres inspect ./candidate-a
@@ -254,7 +258,7 @@ Anarres takes its name from the moon in Ursula K. Le Guin's [*The Dispossessed*]
 
 ## Contributing
 
-Contributions to source adapters, qualification checks, shared measurements, evaluation, documentation, and scientific experiments are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Consequential changes to shared schemas or maintained interfaces begin with an RFC. Ordinary fixes and experiment-local improvements can proceed through a pull request.
+Contributions to source adapters, qualification checks, shared measurements, evaluation, documentation, and scientific experiments are welcome. Use the [workstream registry](WORKSTREAMS.md) to find the relevant repository path, issue queue, and discussion channel, then read [CONTRIBUTING.md](CONTRIBUTING.md). Consequential changes to shared schemas or maintained interfaces begin with an RFC. Ordinary fixes and experiment-local improvements can proceed through a pull request.
 
 ## Citation
 

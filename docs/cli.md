@@ -394,12 +394,14 @@ released, what remains sealed, and which operations are supported.
 
 | Domain | First useful commands | What they reveal |
 | --- | --- | --- |
-| Formal verification | `anarres formal status --repository .`<br>`anarres formal qualification --repository .` | Local Vero support and the separate development qualification |
+| Formal verification | `anarres formal status --repository .`<br>`anarres formal evidence --repository .`<br>`anarres formal qualification --repository .` | Local Vero support, the released cross-source public evidence, and the separate development qualification |
 | Robotics | `anarres robotics status --repository .`<br>`anarres robotics can-results --repository .`<br>`anarres robotics square-results --repository .` | Workflow stage and the released prospective Can and Square results |
 | Legal reasoning | `anarres legal status --repository .`<br>`anarres legal regressions --repository .` | SylloGym selection evidence and the separate LAB regression audit |
 | Materials science | `anarres materials status --repository .`<br>`anarres materials qualify-source --manifest <anarres.toml>`<br>`anarres materials results --repository .` | Native atomistic-bank qualification, the frozen protocol boundary, and the scored prospective MLIP test |
 | Molecular design | `anarres molecular status --repository .`<br>`anarres molecular acquisition-results --repository .` | Qualified reaction-bank measurements and separate released antibody and protein acquisition panels |
 | Agentic finance | `anarres finance status --repository .`<br>`anarres finance decide <panel.json>` | Released evidence and a calibrated selection or abstention decision |
+| Agentic coding | `anarres coding status --repository .`<br>`anarres coding regressions --repository .`<br>`anarres coding profile --repository . --output <directory>` | Released selection evidence, task-level regression risk, and outcome-free candidate profiles |
+| Cross-domain surrogate | `anarres surrogate status --repository .`<br>`anarres surrogate mochi-replay --repository .` | Released development accuracy, support boundaries, and the retrospective Mochi abstention replay |
 | Vulnerability exploitation | `anarres vulnerability status`<br>`anarres vulnerability qualify-source --help` | Sanitized CyberGym source qualification and the current execution boundary |
 
 Use `anarres <domain> --help` to see every operation for that adapter. Commands
