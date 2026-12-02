@@ -33,9 +33,16 @@
     {
       "name": "JudgmentBench: Comparing Rubric and Preference Evaluation for Quality Assessment",
       "authors": "Russell Yang, Ruishi Chen, Pierce Kelaita, Riya Ranjan, Sibo Ma, Charles Dickens, Matthew Guillod, Megan Ma, and Julian Nyarko",
-      "uri": "https://arxiv.org/abs/2605.25240v1",
-      "version": "arXiv:2605.25240v1",
+      "uri": "https://arxiv.org/abs/2605.25240",
+      "version": "arXiv:2605.25240v5 and dataset revision e4ae23e37c50065d4740b35bf7643616b709e436, reviewed 2026-12-02",
       "role": "paired rubric and practicing-attorney preference evidence on the same legal tasks"
+    },
+    {
+      "name": "CoCoBench Sample",
+      "authors": "Thomson Reuters Labs",
+      "uri": "https://github.com/thomsonreuters/cocobench-sample",
+      "version": "repository revision c6e00f6401b6f1b1724cc99241807d9d03e3c9fd, reviewed 2026-12-02",
+      "role": "licensed practitioner-style tasks with source documents, attorney-authored ideal responses, and severity-aware rubrics"
     },
     {
       "name": "LegalBench2: Towards Measuring Subjective Quality in Legal Work",
@@ -80,6 +87,13 @@
       "role": "testing whether measures assigned to the same concept agree and whether different concepts remain distinguishable"
     },
     {
+      "name": "AI Measurement Science",
+      "authors": "Sang T. Truong and Sanmi Koyejo",
+      "uri": "https://aimsbook.org/",
+      "version": "online book updated November 22, 2026",
+      "role": "variance decomposition and prospective sizing of matters, runs, and reviewers to a target reliability"
+    },
+    {
       "name": "Verifiable, Articulable, and Tacit Components of Preference",
       "authors": "Alexander Spangher, Sheldon S. Huang, Andreas Haupt, Noah D. Goodman, Diyi Yang, Daniel E. Ho, and Sanmi Koyejo",
       "uri": "https://arxiv.org/abs/2610.03025v2",
@@ -92,6 +106,20 @@
       "uri": "https://www.harvey.ai/blog/legal-agent-benchmark-initial-results",
       "version": "public results, May 26, 2026",
       "role": "long-horizon legal-agent actions, rubric outcomes, cost, and practice-area variation"
+    },
+    {
+      "name": "API Benchmark Scores Do Not Reliably Transfer to Chatbot Interfaces",
+      "authors": "Jennifer Wang, Joachim Baumann, Daniel E. Ho, and Sanmi Koyejo",
+      "uri": "https://reglab.stanford.edu/publications/api-benchmark-scores-do-not-reliably-transfer-to-chatbot-interfaces/",
+      "version": "arXiv, September 2026",
+      "role": "context-validity evidence that evaluation results can change across access surfaces"
+    },
+    {
+      "name": "LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models",
+      "authors": "Neel Guha, Julian Nyarko, Daniel E. Ho, Chris Ré, et al.",
+      "uri": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/89e44582fd28ddfea1ea4dcb0ebbf4b0-Abstract-Datasets_and_Benchmarks.html",
+      "version": "NeurIPS 2023 Datasets and Benchmarks",
+      "role": "a broad legal reasoning taxonomy whose stated limits motivate linked matters and professionally subjective outcomes"
     }
   ],
   "matter_sources": [],

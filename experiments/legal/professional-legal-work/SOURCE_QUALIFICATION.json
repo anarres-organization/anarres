@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "audit_date": "2026-12-02",
-  "status": "SOURCE_AUDIT_COMPLETE__NO_MATTER_SOURCE_QUALIFIED",
-  "conclusion": "The RegLab SPEC release is a strong methodological reference for controlled information sufficiency, but it is not yet a qualified Anarres matter source. The benchmark repository does not state a license, and the agency adjudication guides used by the original study are not public.",
+  "status": "DEVELOPMENT_SOURCES_QUALIFIED__NO_PROTECTED_MATTER_SOURCE_QUALIFIED",
+  "conclusion": "JudgmentBench and the CoCoBench sample are licensed development resources for calibrating professional evaluation and validating the matter interface. Their public tasks cannot serve as a protected claim-bearing set. RegLab SPEC remains a methodological reference because its repository does not state a data license and the agency adjudication guides used by the original study are not public.",
   "audits": [
     {
       "source_name": "RegLab SPEC benchmark",
@@ -50,10 +50,91 @@
         "recover or independently define matter-family membership",
         "complete legal review of realism, materiality, and acceptable actions"
       ]
+    },
+    {
+      "source_name": "JudgmentBench",
+      "repository": "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "observed_components": {
+        "tasks": 30,
+        "supporting_documents": 27,
+        "model_outputs": 2274,
+        "annotator_metadata_rows": 53,
+        "human_rubric_annotations": 1539,
+        "human_comparative_judgments": 1530,
+        "transactional_tasks": 16,
+        "litigation_tasks": 14
+      },
+      "artifact_sha256": {
+        "base/tasks.csv": "96d32a709796b476d8b493f6e2448bc22bce670a0949188e78aceb1f2e9a5903",
+        "base/documents.csv": "e804a735cdfd34c535fd14451cd175dadd8bfd0453c584b1fddc05867b8c5214",
+        "base/rubric_items.csv": "9afb9e3e82e536e30a9021aacd1ae0167ad2c6c5fd71693df11cf4da0a03ba18",
+        "human/annotators.csv": "fbcf80d9fbbb2cdcdee5714594c49c9f0137df89dfd9d71d1bfe7779c263c763",
+        "human/annotations_rubric.csv": "b87224e83df69e75ea3e00952a4ed2d740dfec68cd61f02d26bcb60a30225e3c",
+        "human/annotations_comparative_judgment.csv": "9dd45a24911e233299cb8de6984d565ff6f71ee6e08fa44fd370d4fb2b57e392"
+      },
+      "license_finding": "The dataset card states that the released dataset is MIT licensed and that tasks drawn from BigLaw Bench are included with permission from the original rights holder.",
+      "scientific_value": [
+        "rubric and comparative judgments from practicing attorneys on the same tasks and outputs",
+        "task-specific rubric items and anonymized reviewer metadata",
+        "transactional and litigation work products with supporting documents",
+        "a direct calibration resource for measuring disagreement between explicit criteria and holistic preference"
+      ],
+      "limitations_for_this_study": [
+        "quality levels were constructed through generation instructions rather than produced by distinct training environments",
+        "the public outputs and tasks cannot remain hidden from evaluated model developers",
+        "the dataset measures completed work products rather than adaptive multi-step matter handling",
+        "public familiarity prevents use as the protected test of the study's primary claim"
+      ],
+      "disposition": "QUALIFIED_FOR_CALIBRATION_AND_DEVELOPMENT__PROTECTED_SET_INELIGIBLE",
+      "permitted_uses": [
+        "validate rubric and pairwise-preference analysis code",
+        "estimate reviewer disagreement and annotation time for pilot planning",
+        "test whether direct checks and rubric scores recover attorney preferences",
+        "validate the professional-outcome schema before new protected matters are collected"
+      ]
+    },
+    {
+      "source_name": "CoCoBench public sample",
+      "repository": "https://github.com/thomsonreuters/cocobench-sample",
+      "revision": "c6e00f6401b6f1b1724cc99241807d9d03e3c9fd",
+      "observed_components": {
+        "tasks": 5,
+        "tasks_with_supporting_documents": 4,
+        "supporting_documents": 15,
+        "represented_top_level_categories": 3
+      },
+      "task_sha256": {
+        "tests/2-005/test.json": "7167dfbe17039c54419f5f493658cf050282f1b8e2fa2359e9e8e17bdbab9b48",
+        "tests/2-059/test.json": "ef1d1c60ca8196a43a255d990156b81e957483f762b0f7441d754db45ed80794",
+        "tests/2-099/test.json": "d2b42f52f5fd8b36a8c6c9115dd3eb50fd03e629da728ac38f2d493a462c617e",
+        "tests/4-050/test.json": "3b0dadce7c4ec6eb16f493fc066148d3a67e8a0993e79dfa5553767bd12d7638",
+        "tests/PLHO20260120-3-032/test.json": "672034f10163abaaff332558c1510779b7ca10a74fcf1e62a7fb5b8be830d729"
+      },
+      "license_finding": "The repository explicitly releases its five sample tasks, source documents, rubrics, ideal answers, and code under the MIT License. The full benchmark is proprietary and is not covered by this grant.",
+      "scientific_value": [
+        "self-contained practitioner-style tasks with source documents",
+        "attorney-authored and peer-reviewed ideal responses",
+        "rubrics separating essential requirements, prohibited behavior, and optional improvements",
+        "severity-aware scoring and realistic output formats"
+      ],
+      "limitations_for_this_study": [
+        "the five tasks are described by the publisher as a deliberate spread rather than a representative sample",
+        "only three of the benchmark's five top-level categories appear",
+        "public tasks cannot serve as a protected evaluation set",
+        "ideal-response scoring does not replace blinded lawyer preference, usability, or revision-effort outcomes"
+      ],
+      "disposition": "QUALIFIED_FOR_SCHEMA_AND_HARNESS_DEVELOPMENT__PROTECTED_SET_INELIGIBLE",
+      "permitted_uses": [
+        "validate ingestion of prompts, documents, rubrics, and ideal answers",
+        "test direct citation and source-support checks",
+        "exercise the matter-family schema on realistic legal artifacts",
+        "compare ideal-response scoring with separate professional outcome measures"
+      ]
     }
   ],
   "next_source_path": {
-    "preferred": "Ask the RegLab authors whether the benchmark may be reused and whether a collaboration can provide the required adjudication guidance and legal review.",
+    "preferred": "Build the reliability pilot with new collaboration-approved matter families, using JudgmentBench to calibrate professional judgments and the CoCoBench sample to validate the task interface. Ask the RegLab authors whether SPEC may be reused and whether a collaboration can provide adjudication guidance and legal review.",
     "independent_fallback": "Construct original matter families from pinned public statutes, regulations, agency materials, and decisions, then obtain qualified legal review before any agent evaluation.",
     "candidate_public_authorities": [
       {

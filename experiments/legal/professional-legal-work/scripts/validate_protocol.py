@@ -40,7 +40,9 @@ def validate() -> None:
         assert source["version"]
         assert source["role"]
 
-    assert qualification["status"] == "SOURCE_AUDIT_COMPLETE__NO_MATTER_SOURCE_QUALIFIED"
+    assert qualification["status"] == (
+        "DEVELOPMENT_SOURCES_QUALIFIED__NO_PROTECTED_MATTER_SOURCE_QUALIFIED"
+    )
     assert qualification["execution_authorized"] is False
     assert len(qualification["audits"]) >= 1
     spec = qualification["audits"][0]
@@ -49,6 +51,18 @@ def validate() -> None:
     assert spec["observed_rows"] == sum(spec["observed_answer_counts"].values())
     assert "DO_NOT_COPY_OR_REDISTRIBUTE" in spec["disposition"]
     assert "No LICENSE" in spec["license_finding"]
+    judgmentbench = qualification["audits"][1]
+    assert judgmentbench["observed_components"]["tasks"] == 30
+    assert judgmentbench["observed_components"]["human_comparative_judgments"] == 1530
+    assert len(judgmentbench["revision"]) == 40
+    assert all(len(value) == 64 for value in judgmentbench["artifact_sha256"].values())
+    assert "PROTECTED_SET_INELIGIBLE" in judgmentbench["disposition"]
+    cocobench = qualification["audits"][2]
+    assert cocobench["observed_components"]["tasks"] == 5
+    assert cocobench["observed_components"]["supporting_documents"] == 15
+    assert len(cocobench["revision"]) == 40
+    assert all(len(value) == 64 for value in cocobench["task_sha256"].values())
+    assert "PROTECTED_SET_INELIGIBLE" in cocobench["disposition"]
     assert len(qualification["next_source_path"]["candidate_public_authorities"]) >= 3
 
     assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
