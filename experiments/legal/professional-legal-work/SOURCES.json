@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "status": "PUBLIC_RESEARCH_SOURCES_REVIEWED__MATTER_SOURCES_NOT_YET_QUALIFIED",
+  "sources": [
+    {
+      "name": "There's No Free Benchmark: An Institutional View of Legal AI Benchmarking",
+      "authors": "Neel Guha, Andy Zhang, Christine Tsang, Christopher Manning, Julian Nyarko, and Daniel E. Ho",
+      "uri": "https://reglab.stanford.edu/publications/theres-no-free-benchmark-an-institutional-view-of-legal-ai-benchmarking/",
+      "version": "PNAS, January 2026",
+      "role": "institutional purpose, expertise, resource, and governance choices in legal benchmark design"
+    },
+    {
+      "name": "The Law of Evaluation: Beyond Benchmarks for AI Governance",
+      "authors": "Daniel E. Ho, Olivia Martin, and Joyce Tagal",
+      "uri": "https://reglab.stanford.edu/publications/the-law-of-evaluation/",
+      "version": "Journal of Law and Innovation, September 2026",
+      "role": "ongoing and risk-tailored evaluation connected to real decisions"
+    },
+    {
+      "name": "Benchmarking Legal RAG: The Promise and Limits of AI Statutory Surveys",
+      "authors": "Mohamed Afane, Emaan Hariri, Derek Ouyang, and Daniel E. Ho",
+      "uri": "https://reglab.stanford.edu/publications/benchmarking-legal-rag-the-promise-and-limits-of-ai-statutory-surveys/",
+      "version": "CSLAW 2026",
+      "role": "source-grounded error analysis and correction of defects in the reference survey"
+    },
+    {
+      "name": "Learning When Not to Decide: A Framework for Overcoming Factual Presumptuousness in AI Adjudication",
+      "authors": "Mohamed Afane, Emily Robitschek, Derek Ouyang, and Daniel E. Ho",
+      "uri": "https://reglab.stanford.edu/publications/learning-when-not-to-decide/",
+      "version": "public RegLab publication page, reviewed 2026-12-02",
+      "role": "evidence sufficiency and deferral under incomplete records"
+    },
+    {
+      "name": "JudgmentBench: Comparing Rubric and Preference Evaluation for Quality Assessment",
+      "authors": "Russell Yang, Ruishi Chen, Pierce Kelaita, Riya Ranjan, Sibo Ma, Charles Dickens, Matthew Guillod, Megan Ma, and Julian Nyarko",
+      "uri": "https://arxiv.org/abs/2605.25240v1",
+      "version": "arXiv:2605.25240v1",
+      "role": "paired rubric and practicing-attorney preference evidence on the same legal tasks"
+    },
+    {
+      "name": "LegalBench2: Towards Measuring Subjective Quality in Legal Work",
+      "authors": "Neel Guha",
+      "uri": "https://law.nus.edu.sg/trail/wp-content/uploads/sites/9/2026/09/Neel.pdf",
+      "version": "TRAIL AI and Governance conference manuscript, 2026",
+      "role": "expert pairwise judgment across diverse legal work and preservation of reasonable disagreement"
+    },
+    {
+      "name": "LawFlow: Collecting and Simulating Lawyers' Thought Processes",
+      "authors": "Debarati Das, Khanh Chi Le, Ritik Sachin Parkar, Karin De Langis, Brendan Madson, Chad M. Berryman, Robin M. Willis, Daniel H. Moses, Brett McDonnell, Daniel Schwarcz, and Dongyeop Kang",
+      "uri": "https://arxiv.org/abs/2504.18942",
+      "version": "COLM 2025",
+      "role": "adaptive and iterative legal workflows rather than isolated input-output tasks"
+    },
+    {
+      "name": "InsufficiencyBench: Evaluating LLM Legal Advice on Underspecified User Queries",
+      "authors": "Samuel J. Vincent, Daniel Calloway, Fangyi Yu, Andrew M. Bean, and Nabeel Seedat",
+      "uri": "https://arxiv.org/abs/2608.20220v1",
+      "version": "arXiv:2608.20220v1",
+      "role": "controlled missing-information variants and premature-conclusion behavior"
+    },
+    {
+      "name": "JurisBench: A Deep Benchmark for Assessing Large Language Models in Professional Legal Practice",
+      "authors": "Ziang Chen, Guannan Li, Fanlin Ji, Yipeng Kang, Jiaqi Li, Muhan Zhang, Yangtao Zhang, Li Tianjiao, Jiannan Wang, Xin Guo, Song-Chun Zhu, and Bin Ling",
+      "uri": "https://aclanthology.org/2026.acl-long.1666/",
+      "version": "ACL 2026, doi:10.18653/v1/2026.acl-long.1666",
+      "role": "connected legal workflow stages and propagation of upstream errors"
+    },
+    {
+      "name": "Measurement to Meaning: A Validity-Centered Framework for AI Evaluation",
+      "authors": "Olawale Salaudeen, Anka Reuel, Ahmed Ahmed, Suhana Bedi, Zachary Robertson, Sudharsan Sundar, Ben Domingue, Angelina Wang, and Sanmi Koyejo",
+      "uri": "https://arxiv.org/abs/2505.10573v4",
+      "version": "arXiv:2505.10573v4",
+      "role": "linking evaluation evidence to the claim and decision it is used to support"
+    },
+    {
+      "name": "What AI Benchmarks Actually Measure: Adapting Convergent and Discriminant Validity to Interrogate Fifty-Six AI Benchmarks",
+      "authors": "Meera Desai, Sang T. Truong, Hanna Wallach, Alex Chouldechova, A. Feder Cooper, Jean Garcia-Gathright, Daniel E. Ho, Abigail Z. Jacobs, Sanmi Koyejo, Nicholas Pangakis, and Angelina Wang",
+      "uri": "https://arxiv.org/abs/2609.08812v1",
+      "version": "COLM 2026 oral, arXiv:2609.08812v1",
+      "role": "testing whether measures assigned to the same concept agree and whether different concepts remain distinguishable"
+    },
+    {
+      "name": "Verifiable, Articulable, and Tacit Components of Preference",
+      "authors": "Alexander Spangher, Sheldon S. Huang, Andreas Haupt, Noah D. Goodman, Diyi Yang, Daniel E. Ho, and Sanmi Koyejo",
+      "uri": "https://arxiv.org/abs/2610.03025v2",
+      "version": "arXiv:2610.03025v2",
+      "role": "separating direct checks, explicit criteria, and preference information that is difficult to articulate"
+    },
+    {
+      "name": "Initial Results on Legal Agent Benchmark",
+      "authors": "Niko Grupen, Gabe Pereyra, and Julio Pereyra",
+      "uri": "https://www.harvey.ai/blog/legal-agent-benchmark-initial-results",
+      "version": "public results, May 26, 2026",
+      "role": "long-horizon legal-agent actions, rubric outcomes, cost, and practice-area variation"
+    }
+  ],
+  "matter_sources": [],
+  "matter_source_rule": "Every matter source must be reviewed for legal suitability, license, revision, and immutable content identity before a matter family is committed."
+}
