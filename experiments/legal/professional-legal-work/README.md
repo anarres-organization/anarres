@@ -16,6 +16,14 @@ sequence, protected evaluation boundary, and advancement gates. Candidate legal
 sources and individual matters remain unqualified. No computation is authorized
 by this record.
 
+The first source audit examined RegLab's public SPEC release at a pinned commit.
+Its 250-question benchmark provides a useful model for controlled information
+sufficiency, but the repository has no explicit data license and omits the
+agency adjudication guides used by the original study. We therefore retain SPEC
+as a methodological reference and do not copy its questions into this project.
+The exact finding and independent public-source path appear in
+[`SOURCE_QUALIFICATION.json`](SOURCE_QUALIFICATION.json).
+
 ## Research question
 
 > When a legal agent improves on a benchmark or explicit rubric, does its work
@@ -185,6 +193,8 @@ matter families.
 - [`matter-family.schema.json`](matter-family.schema.json): experiment-local
   contract for base matters and controlled variants
 - [`SOURCES.json`](SOURCES.json): public research sources that shape the protocol
+- [`SOURCE_QUALIFICATION.json`](SOURCE_QUALIFICATION.json): pinned source audits,
+  reuse findings, and unresolved qualification gates
 - [`scripts/validate_protocol.py`](scripts/validate_protocol.py): protocol and
   source validation
 - [`test_protocol.py`](test_protocol.py): integrity tests for the initial design
