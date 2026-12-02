@@ -14,8 +14,7 @@ has yet qualified for the live Mochi decision.
 
 ## Start here
 
-- [Collaboration proposal](../marin-collaboration/) gives the short joint experiment,
-  division of work, and decisions needed from Marin.
+- [Mochi environment-prediction proposal](../../../docs/research/marin-mochi-environment-prediction/) gives the experiment and the inputs needed to run it.
 - [Development evidence](DEVELOPMENT_EVIDENCE.md) explains the reconstructed
   Marin studies, retrospective surrogate results, regression audits, and
   transfer limits.
