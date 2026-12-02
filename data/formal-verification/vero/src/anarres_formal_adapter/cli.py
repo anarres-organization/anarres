@@ -16,7 +16,10 @@ from typing import Any
 
 from anarres.core import consume_adapter_invocation, load_source_manifest
 
-from anarres_formal_adapter import evidence_report, runtime_qualification, source_qualification
+from anarres_formal_adapter import evidence_report
+from anarres_formal_adapter import runtime_qualification as runtime_qualification
+from anarres_formal_adapter import source_qualification as source_qualification
+from anarres_formal_adapter.vero_drivers import VeroSourceDriver, VeroVerifierDriver
 
 REPEATED_MEASUREMENT_AUTHORIZATION = "execution-authorization.codex-sol-v2.json"
 REPEATED_MEASUREMENT_RELEASE = "results/repeated-measurement.codex-sol-v2"
@@ -66,17 +69,7 @@ def qualified_source(manifest: Path) -> tuple[Any, dict[str, Any]]:
         expected_domain=descriptor["domain"],
         accepted_formats=tuple(descriptor["source_formats"]),
     )
-    pin = source_qualification.load_source_pin()
-    expected_revision = f"git:{pin['commit']}"
-    if source.revision != expected_revision:
-        raise FormalCliError(
-            f"manifest revision must identify the released Vero commit {expected_revision}"
-        )
-    if source.license != pin["license"]:
-        raise FormalCliError(
-            "manifest license must preserve Vero's benchmark-specific upstream licenses"
-        )
-    return source, source_qualification.qualify(source.source)
+    return source, VeroSourceDriver().qualify(source)
 
 
 def command_qualify_source(args: argparse.Namespace) -> dict[str, Any]:
@@ -112,7 +105,7 @@ def command_qualify_runtime(args: argparse.Namespace) -> dict[str, Any]:
     """Validate a source-bound execution contract without contacting a model."""
 
     source, source_report = qualified_source(args.manifest)
-    report = runtime_qualification.qualify(
+    report = VeroVerifierDriver().preflight(
         contract_path=args.runtime,
         source=source.source,
         source_report=source_report,
@@ -781,6 +774,18 @@ def parser() -> argparse.ArgumentParser:
     )
     commands = result.add_subparsers(dest="command", required=True)
 
+    contracts = commands.add_parser("contracts", help="Describe the portable Vero drivers.")
+    contracts.add_argument("--json", action="store_true")
+    contracts.set_defaults(
+        handler=lambda args: {
+            "source_driver": VeroSourceDriver().descriptor(),
+            "verifier_driver": VeroVerifierDriver().descriptor(),
+            "policy_probe": False,
+            "decision": False,
+        },
+        printer=print_contracts,
+    )
+
     qualify_source = commands.add_parser(
         "qualify-source", help="Validate the exact pinned Vero source checkout."
     )
@@ -837,6 +842,18 @@ def parser() -> argparse.ArgumentParser:
     add_common(verify)
     verify.set_defaults(handler=command_verify)
     return result
+
+
+def print_contracts(value: dict[str, Any], as_json: bool) -> None:
+    if as_json:
+        print(json.dumps(value, indent=2, sort_keys=True))
+        return
+    for key in ("source_driver", "verifier_driver"):
+        print(key.replace("_", " ").title())
+        print(json.dumps(value[key], indent=2, sort_keys=True))
+        print()
+    print(f"Policy probe  {json.dumps(value['policy_probe'])}")
+    print(f"Decision      {json.dumps(value['decision'])}")
 
 
 def print_result(value: dict[str, Any], as_json: bool) -> None:
@@ -896,7 +913,7 @@ def main() -> None:
         raw_arguments = consume_adapter_invocation(raw_arguments, expected_name="formal")
         arguments = parser().parse_args(raw_arguments)
         output = arguments.handler(arguments)
-        print_result(output, arguments.json)
+        getattr(arguments, "printer", print_result)(output, arguments.json)
     except FileExistsError as error:
         path = error.filename or (error.args[0] if error.args else "output")
         print(f"error: output already exists: {path}", file=sys.stderr)
