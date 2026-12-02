@@ -1,76 +1,63 @@
 # Predicting Mochi environment outcomes before training
 
-Anarres proposes a prospective test on Marin's Mochi training program: use
-measurements from the starting policy to predict which candidate training
-environment will produce the greatest improvement at fixed compute and where
+Anarres proposes a prospective experiment with the team running Mochi
+post-training: use measurements from the starting model to predict which task
+mixture will produce the greatest improvement at fixed compute and where
 performance may regress.
 
-Marin already develops the model, training recipe, data mixtures, optimizer,
-loop detector, and evaluation suite. Anarres adds a pre-training decision
-layer. It measures how the starting model interacts with each candidate,
-publishes its predictions before training, and tests them against the completed
-runs.
-
-## What Anarres will test
-
-With the starting model, training budget, and evaluation procedure held fixed,
-Anarres will:
-
-1. measure candidate task mixtures without updating the model
-2. predict capability gains, target-level regressions, and looping risk
-3. report uncertainty and abstain when the evidence is too weak
-4. publish the predictions and artifact hashes before training
-5. compare those predictions with matched Marin runs.
+The Mochi team already develops the model, training recipe, task mixtures,
+loop detector, and evaluation suite. Anarres adds a test of whether the outcome
+of a training choice can be predicted before the full run. It measures how the
+starting model interacts with each candidate mixture, publishes its predictions
+before training, and compares them with the completed runs.
 
 This directly tests a decision that must otherwise be made before the full
 training cost is known:
 
-> Which candidate environment should Mochi train on?
+> Which task mixture should be used for the next Mochi run?
 
-## Experiment
+## How the experiment works
 
-One **candidate environment** is one task-mixture distribution. The model,
-optimizer, sampler, stopping rules, loop handling, token and accelerator
-budget, checkpoint selection, and evaluation procedure remain fixed across
-candidates.
+Suppose the Mochi post-training team is choosing among four task mixtures for
+the same training run. Anarres would:
 
-| Stage | Work | Result |
-| --- | --- | --- |
-| Setup | Confirm the starting checkpoint, four candidate environments, fixed training configuration, and evaluation targets. | A comparison in which only the environment changes. |
-| Canary | Run 64 generation-only attempts with the starting model. | A validated measurement path and complete failure telemetry. |
-| Measure | Measure completed development mixtures and the four candidates without optimizer updates. | Starting-policy evidence for prediction. |
-| Predict | Fit the declared predictor and publish forecasts before the matched runs. | Frozen rankings, expected gains, regression risks, looping risks, uncertainty, and the option not to train. |
-| Test | Run the candidates with matched compute and seeds, then score the forecasts. | Prospective ordering, calibration, interval coverage, regression detection, cost, and allocation regret. |
+1. run the starting checkpoint on a sample of tasks from each mixture, without
+   updating the model
+2. measure the learning signal, task coverage, failure modes, looping, and cost
+   provided by each mixture
+3. use those measurements and completed public experiments to predict the
+   capability gains and regressions from training on each mixture
+4. publish the ranking, expected changes, uncertainty, and the option not to
+   train before the new training results are available
+5. compare the predictions with training runs that use the same recipe,
+   compute budget, seeds, and evaluations, changing only the task mixture.
 
-The proposed measurement budget is 64 canary attempts, 6,912 development
-attempts, and 2,048 prospective attempts across four candidates. These are
-generation-only measurements and do not update the model.
+Running all four mixtures provides the strongest test. If that is not
+practical, the minimum useful comparison is the mixture selected by Anarres
+against the team's unchanged control.
 
-Training all four candidates provides the strongest test. If that is not
-practical, the minimum comparison is the environment selected by Anarres
-against Marin's unchanged control under matched compute and seeds.
+The exact sampling and scoring plan is recorded in the linked technical
+protocol rather than repeated here.
 
-## What is needed from Marin
+## What is needed from the Mochi post-training team
 
-Anarres will handle the measurement contract, predictor, frozen forecasts,
-scoring, and public reproduction. To run the experiment on Mochi, we need Marin
-to confirm:
+Anarres will run the measurements, produce and publish the predictions, and
+score the results. We need the team running the Mochi experiments to confirm:
 
-- the current starting checkpoint and generation route
-- four candidate task mixtures that match a live environment decision
-- the fixed training and evaluation configuration
-- the capability, regression, and looping outcomes that matter for the run.
+- the starting checkpoint and four task mixtures under consideration
+- the training setup that will remain fixed across mixtures
+- the capability, regression, and looping evaluations that matter for the run
+- the matched training results once those runs complete.
 
-Marin can execute the matched training runs through its existing
-infrastructure. The experiment uses Marin's existing loop detector as an
-outcome rather than rebuilding it.
+The experiment uses the team's existing training and evaluation infrastructure,
+including its loop detector, rather than building a parallel pipeline.
 
 ## Current status
 
 Anarres has reconstructed the relevant public Snowball and Mochi evidence,
 implemented the measurement and scoring contracts, and tested retrospective
 ordering, regression warnings, transfer limits, and abstention. The next step
-is to confirm the live comparison and run the 64-attempt canary.
+is to confirm the live task mixtures and begin the starting-model measurements.
 
 ## Technical record
 
