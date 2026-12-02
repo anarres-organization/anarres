@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-02",
+  "status": "SOURCE_AUDIT_COMPLETE__NO_MATTER_SOURCE_QUALIFIED",
+  "conclusion": "The RegLab SPEC release is a strong methodological reference for controlled information sufficiency, but it is not yet a qualified Anarres matter source. The benchmark repository does not state a license, and the agency adjudication guides used by the original study are not public.",
+  "audits": [
+    {
+      "source_name": "RegLab SPEC benchmark",
+      "repository": "https://github.com/reglab/spec",
+      "revision": "642b5f145f7944fcc468eeaa723f93ce743b95a6",
+      "artifact": "data/benchmark.xlsx",
+      "artifact_sha256": "6f2d4904a229e8e63f57118133ec25ac1f1ccef689387bf06731cbf41d4209bd",
+      "observed_schema": ["No", "Question", "Answer", "Long Answer"],
+      "observed_rows": 250,
+      "observed_answer_counts": {
+        "Inconclusive": 140,
+        "Eligible": 54,
+        "Not Eligible": 49,
+        "Yes": 5,
+        "No": 2
+      },
+      "duplicate_question_count": 0,
+      "missing_value_count": {"Long Answer": 1},
+      "public_components": [
+        "benchmark questions",
+        "benchmark labels",
+        "SPEC pipeline code",
+        "prompt templates"
+      ],
+      "unavailable_components": [
+        "Colorado Department of Labor and Employment internal adjudication guides used by the study"
+      ],
+      "license_finding": "No LICENSE, COPYING, NOTICE, or repository-level reuse statement is present at the audited revision. The paper's CC BY 4.0 license does not by itself establish a license for the repository or benchmark spreadsheet.",
+      "scientific_value": [
+        "controlled complete and insufficient-information cases",
+        "explicit eligible, ineligible, and inconclusive outcomes",
+        "a real administrative-law setting",
+        "a direct test of premature legal conclusions"
+      ],
+      "limitations_for_this_study": [
+        "the released rows do not include the complete authority and guidance packet used by the original system",
+        "the spreadsheet does not identify base matter families or controlled-variant membership",
+        "the released labels do not establish professional usability or lawyer preference",
+        "reuse and redistribution rights are not explicit"
+      ],
+      "disposition": "METHODOLOGICAL_REFERENCE_ONLY__DO_NOT_COPY_OR_REDISTRIBUTE",
+      "unlock_conditions": [
+        "obtain an explicit license or written reuse permission for the benchmark data",
+        "obtain a reproducible authority packet or construct an independently sourced public packet",
+        "recover or independently define matter-family membership",
+        "complete legal review of realism, materiality, and acceptable actions"
+      ]
+    }
+  ],
+  "next_source_path": {
+    "preferred": "Ask the RegLab authors whether the benchmark may be reused and whether a collaboration can provide the required adjudication guidance and legal review.",
+    "independent_fallback": "Construct original matter families from pinned public statutes, regulations, agency materials, and decisions, then obtain qualified legal review before any agent evaluation.",
+    "candidate_public_authorities": [
+      {
+        "name": "2026 Colorado Revised Statutes, Title 8",
+        "index_uri": "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download",
+        "status": "CANDIDATE__EXACT_ARTIFACT_AND_REUSE_TERMS_NOT_YET_QUALIFIED"
+      },
+      {
+        "name": "Colorado unemployment insurance regulations, 7 CCR 1101-2",
+        "index_uri": "https://www.sos.state.co.us/CCR/Welcome.do",
+        "status": "CANDIDATE__EXACT_RULE_VERSION_NOT_YET_PINNED"
+      },
+      {
+        "name": "Colorado Industrial Claim Appeals Office law library",
+        "index_uri": "https://cdle.colorado.gov/industrial-claim-appeals-office",
+        "status": "CANDIDATE__COVERAGE_AND_REVISION_NOT_YET_QUALIFIED"
+      }
+    ]
+  },
+  "execution_authorized": false
+}

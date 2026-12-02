@@ -16,6 +16,7 @@ def load(name: str) -> dict:
 def validate() -> None:
     protocol = load("PROTOCOL.json")
     sources = load("SOURCES.json")
+    qualification = load("SOURCE_QUALIFICATION.json")
     schema = load("matter-family.schema.json")
 
     assert protocol["status"] == "DESIGN_ONLY__NO_MATTERS_QUALIFIED__NO_OUTCOMES_COLLECTED"
@@ -38,6 +39,17 @@ def validate() -> None:
         assert source["uri"].startswith("https://")
         assert source["version"]
         assert source["role"]
+
+    assert qualification["status"] == "SOURCE_AUDIT_COMPLETE__NO_MATTER_SOURCE_QUALIFIED"
+    assert qualification["execution_authorized"] is False
+    assert len(qualification["audits"]) >= 1
+    spec = qualification["audits"][0]
+    assert len(spec["revision"]) == 40
+    assert len(spec["artifact_sha256"]) == 64
+    assert spec["observed_rows"] == sum(spec["observed_answer_counts"].values())
+    assert "DO_NOT_COPY_OR_REDISTRIBUTE" in spec["disposition"]
+    assert "No LICENSE" in spec["license_finding"]
+    assert len(qualification["next_source_path"]["candidate_public_authorities"]) >= 3
 
     assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
     assert schema["additionalProperties"] is False

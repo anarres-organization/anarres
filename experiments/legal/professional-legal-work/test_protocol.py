@@ -21,6 +21,7 @@ class ProfessionalLegalWorkProtocolTest(unittest.TestCase):
     def setUp(self) -> None:
         self.protocol = json.loads((ROOT / "PROTOCOL.json").read_text())
         self.sources = json.loads((ROOT / "SOURCES.json").read_text())
+        self.qualification = json.loads((ROOT / "SOURCE_QUALIFICATION.json").read_text())
         self.schema = json.loads((ROOT / "matter-family.schema.json").read_text())
 
     def test_protocol_validator(self) -> None:
@@ -71,6 +72,13 @@ class ProfessionalLegalWorkProtocolTest(unittest.TestCase):
         self.assertIn("revision", required)
         self.assertIn("license", required)
         self.assertIn("sha256", required)
+
+    def test_unlicensed_source_is_not_treated_as_qualified(self) -> None:
+        audit = self.qualification["audits"][0]
+        self.assertIn("DO_NOT_COPY_OR_REDISTRIBUTE", audit["disposition"])
+        self.assertEqual(audit["observed_rows"], 250)
+        self.assertEqual(audit["observed_rows"], sum(audit["observed_answer_counts"].values()))
+        self.assertFalse(self.qualification["execution_authorized"])
 
     def test_release_manifest(self) -> None:
         repository = ROOT.parents[2]
