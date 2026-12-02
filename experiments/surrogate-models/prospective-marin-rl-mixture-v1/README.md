@@ -14,6 +14,8 @@ has yet qualified for the live Mochi decision.
 
 ## Start here
 
+- [Collaboration proposal](collaboration/) gives the short joint experiment,
+  division of work, and decisions needed from Marin.
 - [Development evidence](DEVELOPMENT_EVIDENCE.md) explains the reconstructed
   Marin studies, retrospective surrogate results, regression audits, and
   transfer limits.
