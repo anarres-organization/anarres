@@ -16,12 +16,19 @@ sequence, protected evaluation boundary, and advancement gates. Candidate legal
 sources and individual matters remain unqualified. No computation is authorized
 by this record.
 
-The first source audit examined RegLab's public SPEC release at a pinned commit.
-Its 250-question benchmark provides a useful model for controlled information
-sufficiency, but the repository has no explicit data license and omits the
-agency adjudication guides used by the original study. We therefore retain SPEC
-as a methodological reference and do not copy its questions into this project.
-The exact finding and independent public-source path appear in
+The source audit now distinguishes development resources from claim-bearing
+evaluation matters. JudgmentBench is qualified for calibrating rubric and
+lawyer-preference measurements. The five-task CoCoBench sample is qualified for
+validating the document, rubric, and ideal-response interface. Both are public,
+so neither can serve as the protected test of transfer to new professional
+work.
+
+RegLab's 250-question SPEC release provides a useful model for controlled
+information sufficiency, but the repository has no explicit data license and
+omits the agency adjudication guides used by the original study. We therefore
+retain SPEC as a methodological reference and do not copy its questions into
+this project. Exact revisions, artifact hashes, reuse findings, and permitted
+development uses appear in
 [`SOURCE_QUALIFICATION.json`](SOURCE_QUALIFICATION.json).
 
 ## Research question
@@ -135,8 +142,11 @@ Inexpensive agent runs may test the interface only after those checks pass.
 
 Run several meaningfully different agent configurations and obtain overlapping
 blinded lawyer comparisons. Measure how much results vary across matters, agent
-runs, and reviewers. Use those estimates to determine the number of matters,
-runs, and reviewers needed for the intended comparison.
+runs, and reviewers. Use a generalizability analysis to attribute uncertainty to
+each source and determine how many matters, runs, and reviewers are needed for
+the intended comparison. The study will not choose a universal task count in
+advance: adding matters cannot correct disagreement caused primarily by
+reviewers, and adding reviewers cannot repair a narrow matter sample.
 
 ### 3. Development and protected sets
 

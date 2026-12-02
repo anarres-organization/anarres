@@ -80,6 +80,16 @@ class ProfessionalLegalWorkProtocolTest(unittest.TestCase):
         self.assertEqual(audit["observed_rows"], sum(audit["observed_answer_counts"].values()))
         self.assertFalse(self.qualification["execution_authorized"])
 
+    def test_public_development_sources_cannot_become_the_protected_test(self) -> None:
+        development_audits = self.qualification["audits"][1:]
+        self.assertEqual({audit["source_name"] for audit in development_audits}, {
+            "JudgmentBench",
+            "CoCoBench public sample",
+        })
+        for audit in development_audits:
+            self.assertIn("PROTECTED_SET_INELIGIBLE", audit["disposition"])
+            self.assertTrue(audit["permitted_uses"])
+
     def test_release_manifest(self) -> None:
         repository = ROOT.parents[2]
         for line in (ROOT / "MANIFEST.sha256").read_text().splitlines():
