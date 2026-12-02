@@ -325,9 +325,19 @@ def check_cli():
         lambda r: "duplicate" in r.stderr,
     )
 
-    adapters = ("finance", "formal", "legal", "materials", "molecular", "robotics", "vulnerability")
+    adapters = (
+        "coding",
+        "finance",
+        "formal",
+        "legal",
+        "materials",
+        "molecular",
+        "robotics",
+        "surrogate",
+        "vulnerability",
+    )
     case(
-        "all-seven-adapters-discovered",
+        "all-adapters-discovered",
         ["adapter", "list", "--json"],
         check=lambda r: tuple(item["name"] for item in payload(r)["adapters"]) == adapters,
     )
@@ -636,12 +646,14 @@ if __name__ == "__main__":
     if args.output_dir.exists():
         parser.error("--output-dir must be new; existing evidence is never overwritten")
     for adapter in (
+        "coding",
         "finance",
         "formal",
         "legal",
         "materials",
         "molecular",
         "robotics",
+        "surrogate",
         "vulnerability",
     ):
         if shutil.which(f"anarres-{adapter}") is None:
