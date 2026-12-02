@@ -14,8 +14,8 @@ semantics.
 
 This proposal establishes those interfaces, an additive Vero integration, and
 a deterministic fixture. Lean is the only real proof assistant integrated in
-this pull request. The [source qualification](../../experiments/cyber/formal-verification/source-qualification/README.md)
-keeps all five audited sources in reserve, with Vero leading. The fixture
+this pull request. The source qualification in
+`experiments/cyber/formal-verification/source-qualification/README.md` keeps all five audited sources in reserve, with Vero leading. The fixture
 exercises software portability and supplies no evidence for selecting a
 scientific source. Dafny, Verus, and Rocq drivers remain follow-ups.
 
@@ -27,7 +27,7 @@ shared aggregation, identity, comparison, and freeze records. Installed Python
 drivers retain source processing, proof-assistant interaction, and execution.
 
 The interfaces in
-[`contracts.py`](../../data/formal-verification/vero/src/anarres_formal_adapter/contracts.py)
+`data/formal-verification/vero/src/anarres_formal_adapter/contracts.py`
 are structural Python protocols:
 
 | Interface | Operations | Responsibility |
@@ -217,7 +217,7 @@ are outside this pull request.
 
 ## Vero migration and released evidence
 
-[`vero_drivers.py`](../../data/formal-verification/vero/src/anarres_formal_adapter/vero_drivers.py)
+`data/formal-verification/vero/src/anarres_formal_adapter/vero_drivers.py`
 wraps the existing source qualification and runtime preflight. The source
 driver preserves the released source pin, license exceptions, Lean toolchain,
 and mapping from `proof-only` and `code-and-proof` to Vero's native `proof`
