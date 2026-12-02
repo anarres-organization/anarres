@@ -95,10 +95,10 @@ step is technical alignment, followed by the 64-attempt canary.
 
 ## Technical record
 
-- [Prospective protocol](../PROSPECTIVE_PROTOCOL.md)
-- [Development evidence](../DEVELOPMENT_EVIDENCE.md)
-- [Machine-readable protocol](../PROTOCOL.json)
-- [Decision readiness](../MOCHI_DECISION_READINESS.json)
-- [Starting-policy probe plan](../MOCHI_STARTING_POLICY_PROBE_PLAN.json)
+- [Prospective protocol](../prospective-marin-rl-mixture-v1/PROSPECTIVE_PROTOCOL.md)
+- [Development evidence](../prospective-marin-rl-mixture-v1/DEVELOPMENT_EVIDENCE.md)
+- [Machine-readable protocol](../prospective-marin-rl-mixture-v1/PROTOCOL.json)
+- [Decision readiness](../prospective-marin-rl-mixture-v1/MOCHI_DECISION_READINESS.json)
+- [Starting-policy probe plan](../prospective-marin-rl-mixture-v1/MOCHI_STARTING_POLICY_PROBE_PLAN.json)
 
 The proposal uses public Marin records and does not imply Marin endorsement.
