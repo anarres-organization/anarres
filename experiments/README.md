@@ -14,3 +14,8 @@ experimental records and pre-training evidence can forecast environment
 utility, regressions, and cost under a fixed research budget. Its current
 artifacts specify a replay benchmark and learned multimodal model program; they
 do not release a validated general predictor.
+
+The [healthcare program](healthcare/) begins with clinical-documentation
+environment selection on public synthetic and mock encounters. It currently
+releases source qualification and a prospective protocol, not trained-model
+outcomes or evidence of clinical effectiveness.
