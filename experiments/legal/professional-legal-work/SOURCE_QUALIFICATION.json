@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "audit_date": "2026-12-02",
-  "status": "DEVELOPMENT_SOURCES_QUALIFIED__NO_PROTECTED_MATTER_SOURCE_QUALIFIED",
-  "conclusion": "JudgmentBench and the CoCoBench sample are licensed development resources for calibrating professional evaluation and validating the matter interface. Their public tasks cannot serve as a protected claim-bearing set. RegLab SPEC remains a methodological reference because its repository does not state a data license and the agency adjudication guides used by the original study are not public.",
+  "status": "WORKFLOW_AND_DEVELOPMENT_SOURCES_QUALIFIED__NO_PROTECTED_MATTER_SOURCE_QUALIFIED",
+  "conclusion": "Two official US Department of Labor documents support a draft map of unemployment-insurance fact finding and its quality criteria. JudgmentBench and the CoCoBench sample remain licensed development resources. None can serve as the protected matter set. RegLab SPEC remains a methodological reference because its repository does not state a data license and omits the agency adjudication guides used by the original study.",
   "audits": [
     {
       "source_name": "RegLab SPEC benchmark",
@@ -131,11 +131,112 @@
         "exercise the matter-family schema on realistic legal artifacts",
         "compare ideal-response scoring with separate professional outcome measures"
       ]
+    },
+    {
+      "source_name": "US Department of Labor UI benefits-administration process map",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/publications/ETAOP_2013_23.pdf",
+      "artifact_title": "Implementation of the American Recovery and Reinvestment Act: Workforce Development and Unemployment Insurance Provisions",
+      "artifact_location": "Figure 8.1, Core Business Processes for UI Benefits Administration",
+      "revision": "ETA Occasional Paper 2013-23; final report dated October 2012",
+      "artifact_sha256": "fa8f704e791ef5ca555197724dfb68fc06d0bc3f4ff7b74afb6f3cad7616a60a",
+      "observed_components": {
+        "core_lanes": 4,
+        "adjudication_steps": 6,
+        "adjudication_step_labels": [
+          "assignment of issues to staff",
+          "employer protest processing",
+          "fact finding or issue investigation",
+          "BTQ documentation",
+          "adjudication determination or decision",
+          "redetermination"
+        ]
+      },
+      "provenance_finding": "The report was prepared under a US Department of Labor grant. Figure 8.1 credits the NASWA UI Performance and Accountability Project for an intermediate product dated March 2011.",
+      "reuse_finding": "The artifact is publicly accessible from the Department of Labor. This project records its structure and citation but does not redistribute the PDF or assume broader rights in contractor-authored material.",
+      "scientific_value": [
+        "bounds the adjudication workflow within the full benefits process",
+        "identifies the sequence from issue assignment through determination and redetermination",
+        "makes handoffs to intake, continuing claims, and appeals visible"
+      ],
+      "limitations_for_this_study": [
+        "the report describes a general process and does not establish current practice in one state",
+        "the map does not supply state substantive law",
+        "the map alone does not identify all rare or high-severity failure modes"
+      ],
+      "disposition": "QUALIFIED_AS_PUBLIC_WORKFLOW_METHOD_SOURCE__NOT_MATTER_DATA",
+      "permitted_uses": [
+        "bound the first workflow",
+        "name process nodes and handoffs",
+        "design practitioner-review questions"
+      ]
+    },
+    {
+      "source_name": "US Department of Labor ET Handbook No. 301",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/advisories/UIPL/2012/UIPL_1-13_Att.pdf",
+      "artifact_title": "UI Performs Benefits Timeliness and Quality Nonmonetary Determinations Quality Review",
+      "revision": "sixth edition, revised March 2012",
+      "artifact_sha256": "acc24e3c88778efc7e0fe8aadc1c6b1f9b83aafdb8062bb5439c6e97addabf35",
+      "observed_components": {
+        "claimant_employer_and_other_information_elements": 3,
+        "law_and_written_determination_elements": 2,
+        "issue_guide_sheets": 15,
+        "first_issue_guide": "voluntary leaving"
+      },
+      "provenance_finding": "The handbook is an official Employment and Training Administration attachment to UIPL No. 1-13.",
+      "reuse_finding": "The artifact is publicly accessible from the Department of Labor. This project records derived process and quality concepts but does not package the PDF as matter data.",
+      "scientific_value": [
+        "defines federal quality elements for fact finding, law and policy, and written determinations",
+        "separates information obtained from the claimant, employer, and other sources",
+        "provides issue-specific basic factors for constructing controlled matter families"
+      ],
+      "limitations_for_this_study": [
+        "the handbook does not replace current state law or policy",
+        "quality-review elements require practitioner interpretation before becoming model scores",
+        "the document does not provide a protected set of matters"
+      ],
+      "disposition": "QUALIFIED_AS_PUBLIC_QUALITY_METHOD_SOURCE__NOT_MATTER_DATA",
+      "permitted_uses": [
+        "define workflow failure modes",
+        "derive candidate quality checks",
+        "scope the first voluntary-leaving matter family",
+        "design practitioner-review questions"
+      ]
+    },
+    {
+      "source_name": "US Department of Labor UI claimant journey",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/advisories/UIPL/2024/UIPL%2001-24/Attachment%20I%20%28Accessible%20PDF%29.pdf",
+      "artifact_title": "General Application of Equitable Access to the UI Program and Graphical Representation of the Claimant Journey",
+      "revision": "Attachment I to UIPL No. 01-24, November 2023",
+      "artifact_sha256": "3aad2eb2b016300195a2c73d490f33b62ce2cca3008ea145107d5f458c5cc38f",
+      "observed_components": {
+        "claimant_journey_stages": 8,
+        "fact_finding_stage_present": true,
+        "correspondence_and_adjudication_stage_present": true,
+        "appeals_stage_present": true
+      },
+      "provenance_finding": "The document is an official Employment and Training Administration attachment to UIPL No. 01-24.",
+      "reuse_finding": "The artifact is publicly accessible from the Department of Labor. This project records derived process and quality concepts but does not package the PDF as matter data.",
+      "scientific_value": [
+        "confirms fact finding, adjudication, and appeals in a recent claimant journey",
+        "identifies forced choices and confusing or restrictive fact-finding methods as current barriers",
+        "recommends free-form responses, correction of misunderstandings, and use of appeal reversals to improve fact finding"
+      ],
+      "limitations_for_this_study": [
+        "the claimant journey is not a detailed adjudicator task analysis",
+        "the document does not supply state substantive law",
+        "the artifact identifies barriers and actions rather than protected evaluation matters"
+      ],
+      "disposition": "QUALIFIED_AS_PUBLIC_CURRENT_CONTEXT_SOURCE__NOT_MATTER_DATA",
+      "permitted_uses": [
+        "check that the older process map still reflects current high-level stages",
+        "define candidate information-collection failure modes",
+        "design practitioner-review questions"
+      ]
     }
   ],
   "next_source_path": {
-    "preferred": "Build the reliability pilot with new collaboration-approved matter families, using JudgmentBench to calibrate professional judgments and the CoCoBench sample to validate the task interface. Ask the RegLab authors whether SPEC may be reused and whether a collaboration can provide adjudication guidance and legal review.",
-    "independent_fallback": "Construct original matter families from pinned public statutes, regulations, agency materials, and decisions, then obtain qualified legal review before any agent evaluation.",
+    "preferred": "Obtain practitioner review of the source-grounded workflow map, choose one state, and pin its current statutes, regulations, public guidance, and permissible case materials before constructing any matter family.",
+    "independent_fallback": "Construct original development matter families from pinned public authorities, then obtain qualified review of realism, materiality, and permissible next actions. Keep complete original families protected from panel selection.",
     "candidate_public_authorities": [
       {
         "name": "2026 Colorado Revised Statutes, Title 8",

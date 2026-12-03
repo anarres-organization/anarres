@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anarres.org/schemas/experiments/legal/professional-legal-work/workflow-map.v1.json",
+  "title": "Source-grounded legal workflow map",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "workflow_id",
+    "status",
+    "scope",
+    "source_refs",
+    "nodes",
+    "issue_families",
+    "review"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "workflow_id": {"type": "string", "minLength": 1},
+    "status": {
+      "enum": [
+        "SOURCE_GROUNDED_DRAFT",
+        "PRACTITIONER_REVIEWED",
+        "JURISDICTION_QUALIFIED"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workflow", "jurisdiction", "start", "end", "excluded"],
+      "properties": {
+        "workflow": {"type": "string", "minLength": 1},
+        "jurisdiction": {"type": "string", "minLength": 1},
+        "start": {"type": "string", "minLength": 1},
+        "end": {"type": "string", "minLength": 1},
+        "excluded": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/source_ref"}
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"$ref": "#/$defs/node"}
+    },
+    "issue_families": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/issue_family"}
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["completed", "required_checks", "unresolved"],
+      "properties": {
+        "completed": {"type": "boolean"},
+        "required_checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "uri", "revision", "sha256", "role"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "uri": {"type": "string", "format": "uri"},
+        "revision": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "role": {"type": "string", "minLength": 1}
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "name",
+        "inputs",
+        "decision_or_action",
+        "outputs",
+        "next_nodes",
+        "failure_modes",
+        "source_refs"
+      ],
+      "properties": {
+        "node_id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "decision_or_action": {"type": "string", "minLength": 1},
+        "outputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "next_nodes": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "failure_modes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "issue_family": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issue_id",
+        "name",
+        "status",
+        "required_fact_categories",
+        "controlled_changes",
+        "source_refs"
+      ],
+      "properties": {
+        "issue_id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "status": {"type": "string", "minLength": 1},
+        "required_fact_categories": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "controlled_changes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

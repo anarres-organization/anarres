@@ -1,220 +1,149 @@
-# Does benchmark progress mean better legal work?
+# How small can a legal benchmark be without losing what matters?
 
-Legal AI systems are often compared through question accuracy or detailed
-rubrics. These measurements can reveal important capabilities, but they do not
-fully establish whether a lawyer would trust, revise, or use the resulting work.
-This study asks when improvement on an explicit legal benchmark transfers to
-better professional work on new matters.
+Legal AI benchmarks often sample completed answers. Real legal work also
+requires deciding what information is missing, which source controls, what to
+do next, and when the record is not ready for a conclusion. A small custom
+benchmark is useful only if it preserves those decisions and continues to
+predict performance on new matters.
+
+This project asks:
+
+> What is the smallest benchmark that preserves the important decisions in a
+> real legal workflow and predicts performance on untouched matters?
 
 ## Current status
 
-**Study design. No agent runs, lawyer judgments, or claim-bearing outcomes have
-been collected.**
+**Source-grounded study design. No model evaluation, lawyer judgment, or
+claim-bearing outcome has been collected.**
 
-The committed protocol defines the intended claim, matter structure, review
-sequence, protected evaluation boundary, and advancement gates. Candidate legal
-sources and individual matters remain unqualified. No computation is authorized
-by this record.
+The first candidate workflow is unemployment-insurance nonmonetary fact
+finding. It was selected because public federal documents define the workflow,
+its quality checks, and the information required for common issue types.
+RegLab's field study and SPEC benchmark also provide independent evidence that
+this setting exposes consequential differences between plausible systems.
+A 2023 Department of Labor claimant journey confirms the current importance of
+fact finding, adjudication, and correcting incomplete or restrictive inquiries.
 
-The source audit now distinguishes development resources from claim-bearing
-evaluation matters. JudgmentBench is qualified for calibrating rubric and
-lawyer-preference measurements. The five-task CoCoBench sample is qualified for
-validating the document, rubric, and ideal-response interface. Both are public,
-so neither can serve as the protected test of transfer to new professional
-work.
+The map is a research draft. It must be checked by practitioners and completed
+with the governing law for the chosen jurisdiction before it can generate
+evaluation matters.
 
-RegLab's 250-question SPEC release provides a useful model for controlled
-information sufficiency, but the repository has no explicit data license and
-omits the agency adjudication guides used by the original study. We therefore
-retain SPEC as a methodological reference and do not copy its questions into
-this project. Exact revisions, artifact hashes, reuse findings, and permitted
-development uses appear in
-[`SOURCE_QUALIFICATION.json`](SOURCE_QUALIFICATION.json).
+## First workflow
 
-## Research question
+The initial map follows five stages documented by the US Department of Labor:
 
-> When a legal agent improves on a benchmark or explicit rubric, does its work
-> also become more reliable and useful to lawyers?
+1. identify and assign the nonmonetary issue
+2. gather relevant facts from the claimant, employer, and other sources
+3. decide whether the record is sufficient or further inquiry is required
+4. apply the governing law and policy
+5. document the facts, reasoning, and determination
 
-The first study will address a bounded version of this question within selected
-United States administrative-law workflows. It will not assign one score to
-general legal ability.
+```mermaid
+flowchart LR
+    A[Identify and assign the issue] --> B[Gather relevant facts]
+    B --> C{Is the record sufficient?}
+    C -- No --> B
+    C -- Yes --> D[Apply current law and policy]
+    D --> E[Document the determination]
+```
 
-## Why the study uses matter families
+The first issue family is voluntary leaving. Federal quality guidance identifies
+the facts that commonly matter, including who initiated the separation, why the
+claimant left, what alternatives were available, and what efforts were made to
+preserve the employment relationship. These are starting points for matter
+construction, not a substitute for jurisdiction-specific law or legal review.
 
-An isolated question can hide the behavior that legal work requires. A system
-may need to identify a missing fact, retrieve an omitted authority, compare
-plausible interpretations, adapt to the client's purpose, or withhold a
-conclusion until the record is sufficient.
+[`WORKFLOW_MAP.json`](WORKFLOW_MAP.json) records the current nodes, decisions,
+inputs, outputs, failure modes, and source support.
 
-A **matter family** begins with one legal problem and contains controlled
-versions that change one legally important feature. Planned changes include:
+## Study design
 
-- complete facts and complete authority
-- one decisive fact omitted
-- one controlling authority omitted
-- competing or unsettled authority introduced
-- the same law and facts under a different professional objective
-- irrelevant material added without changing the legal issue
+### 1. Map the work
 
-Each change must be reviewed for legal realism before it can enter a development
-or protected evaluation set.
+Start with official process documents and quality standards. Practitioners then
+check whether the map reflects how the work is actually performed. Every node
+must identify its input, decision, output, and important failure modes.
 
-## What agents may do
+### 2. Build a broad matter bank
 
-The proposed environment permits an agent to inspect the record, search supplied
-documents, retrieve pinned legal sources, request missing information, compare
-authorities, draft, validate, revise, qualify a conclusion, or escalate the
-matter for review.
+Create related matter families rather than isolated questions. Each family
+changes one legally important feature while holding the rest of the matter
+fixed. Planned changes include a missing decisive fact, conflicting accounts,
+an omitted authority, and a different professional objective.
 
-The study will not require one canonical action sequence. For every matter state,
-legal reviewers will instead identify:
+Each matter can test five forms of evidence:
 
-- information required before a reliable conclusion
-- authority categories that must be considered
-- a set of reasonable next actions
-- actions that would be premature or unsafe
-- conditions that justify qualification, deferral, or escalation
+- whether the system reaches a supportable result
+- whether it notices missing or conflicting information
+- whether it uses the relevant law and record
+- whether it chooses an appropriate next action
+- whether a qualified reviewer would use the work after review
 
-This structure allows different valid legal workflows while preserving direct
-tests of whether the agent responds to the information available.
+These outcomes remain separate. The study does not define one score for general
+legal ability.
 
-## Separate outcomes
+### 3. Reduce the benchmark
 
-The study keeps four forms of evidence separate.
+The broad bank is the reference evaluation. Candidate smaller panels must
+preserve workflow decisions, rare but important failure modes, and pairwise
+system conclusions on development matters. Statistical item-selection methods
+are comparison baselines, not permission to remove a legally important branch.
 
-### Direct checks
+The smallest benchmark is therefore the smallest panel that meets all frozen
+coverage and predictive criteria. It is not simply the panel with the fewest
+questions or the highest correlation on the development set.
 
-- factual accuracy against the record
-- existence and validity of cited authority
-- support between a source and the claim attached to it
-- coverage of required jurisdictions or documents
-- compliance with explicit procedural requirements
+### 4. Test on untouched matters
 
-### Legal reasoning
+Complete matter families enter either development or protected evaluation,
+never both. The workflow map, full bank, reduction rule, candidate panel, system
+choices, and analysis code are frozen before protected outcomes are inspected.
+The final test asks whether the smaller panel preserves conclusions from the
+full evaluation on new matters.
 
-- recognition of missing facts or law
-- treatment of exceptions and conflicting authority
-- quality of the arguments supporting plausible positions
-- strength of the conclusion relative to the available evidence
-- appropriateness of the next action
+### 5. Measure how much evidence is enough
 
-### Professional use
-
-- blinded lawyer preference between work products
-- whether either work product is suitable for use after review
-- critical legal or factual omissions
-- expected revision effort
-- clarity, tone, concision, and suitability for the intended audience
-
-### Process and cost
-
-- sources and matter documents inspected
-- clarification, retrieval, validation, and revision actions
-- inference cost, latency, and failed attempts
-
-No composite score is defined at this stage. The study will first test where
-these measurements agree and where they support different conclusions.
-
-## Review order
-
-To limit anchoring on named criteria, a qualified reviewer will:
-
-1. read the matter and intended use
-2. compare blinded work products and record an overall preference
-3. state whether either, both, or neither is professionally usable
-4. estimate revision effort and identify any critical failure
-5. provide a short explanation
-6. complete named diagnostic questions
-
-Reviewers will not see the system identity, benchmark score, training condition,
-or any prediction about the matter.
-
-## Study stages
-
-### 1. Feasibility bank
-
-Build six to eight public or collaboration-approved matter families. Legal
-reviewers check source completeness, realism, and the acceptable action set.
-Inexpensive agent runs may test the interface only after those checks pass.
-
-### 2. Reliability pilot
-
-Run several meaningfully different agent configurations and obtain overlapping
-blinded lawyer comparisons. Measure how much results vary across matters, agent
-runs, and reviewers. Use a generalizability analysis to attribute uncertainty to
-each source and determine how many matters, runs, and reviewers are needed for
-the intended comparison. The study will not choose a universal task count in
-advance: adding matters cannot correct disagreement caused primarily by
-reviewers, and adding reviewers cannot repair a narrow matter sample.
-
-### 3. Development and protected sets
-
-Construct a broader bank across several legal workflows. Complete matter
-families, rather than neighboring items from the same family, enter the protected
-set. Task rules, scoring code, model choices, and predictions are frozen before
-protected professional outcomes are inspected.
-
-### 4. Professional outcome test
-
-Test whether benchmark scores, direct checks, and process measurements predict
-lawyer preference, usability, and revision effort on protected matters. Report
-ranking changes, disagreements, and unresolved comparisons.
-
-### 5. Training-environment decision
-
-Only after the evaluation is qualified, construct candidate training
-environments around the observed failure modes. Compare them under the same
-starting model, algorithm, and compute budget. Evaluate whether the selected
-environment improves professional outcomes without weakening qualities omitted
-from the training target.
-
-## Initial scope
-
-The preferred first setting is public administrative-law work, including
-statutory research, evidence sufficiency, and adjudication support. This setting
-contains missing facts, statutory dependencies, exceptions, institutional
-duties, and decisions that may require investigation or deferral.
-
-The exact workflow remains a design decision. Candidate sources must pass legal,
-license, provenance, and task-construction review before any matter bank is
-committed.
+Repeated model runs and overlapping blinded reviews separate variation due to
+matters, systems, runs, and reviewers. The pilot then estimates how many of each
+are needed for the intended decision. It does not assume that one task count is
+adequate for every legal workflow.
 
 ## Evidence boundary
 
-This directory currently defines a research protocol. It does not contain:
+Public documents currently support the workflow map and development harness.
+They do not yet provide a qualified matter bank or protected evaluation set.
+The repository therefore contains no system ranking, professional-use claim, or
+evidence that a reduced benchmark transfers to new matters.
 
-- a qualified legal matter bank
-- a protected evaluation set
-- a system ranking
-- lawyer preference outcomes
-- evidence that one benchmark transfers to professional work
-- evidence that one training environment is better
-
-The existing [LAB rubric-externalities study](../rubric-externalities/README.md)
-remains a separate test within one released continued-training trajectory. The
-current project addresses a broader measurement question across controlled legal
-matter families.
+RegLab SPEC remains a methodological reference because the released repository
+does not state a data license and does not include the agency guidance used to
+construct the benchmark. JudgmentBench and the CoCoBench sample are licensed
+development resources, but their public tasks cannot serve as the protected
+test. Exact revisions and reuse findings appear in
+[`SOURCE_QUALIFICATION.json`](SOURCE_QUALIFICATION.json).
 
 ## Files
 
-- [`PROTOCOL.json`](PROTOCOL.json): study stages, outcomes, protection rules, and
+- [`PROTOCOL.json`](PROTOCOL.json): frozen design rules, stages, outcomes, and
   advancement gates
-- [`matter-family.schema.json`](matter-family.schema.json): experiment-local
-  contract for base matters and controlled variants
-- [`SOURCES.json`](SOURCES.json): public research sources that shape the protocol
-- [`SOURCE_QUALIFICATION.json`](SOURCE_QUALIFICATION.json): pinned source audits,
-  reuse findings, and unresolved qualification gates
-- [`scripts/validate_protocol.py`](scripts/validate_protocol.py): protocol and
+- [`WORKFLOW_MAP.json`](WORKFLOW_MAP.json): source-grounded draft of the first
+  workflow
+- [`workflow-map.schema.json`](workflow-map.schema.json): contract for process
+  nodes and decisions
+- [`matter-family.schema.json`](matter-family.schema.json): contract for related
+  matters and controlled changes
+- [`SOURCES.json`](SOURCES.json): research sources and their roles
+- [`SOURCE_QUALIFICATION.json`](SOURCE_QUALIFICATION.json): source audits, reuse
+  findings, and unresolved gates
+- [`scripts/validate_protocol.py`](scripts/validate_protocol.py): design and
   source validation
-- [`test_protocol.py`](test_protocol.py): integrity tests for the initial design
-- [`MANIFEST.sha256`](MANIFEST.sha256): byte-exact hashes for the design record
+- [`test_protocol.py`](test_protocol.py): integrity tests
+- [`MANIFEST.sha256`](MANIFEST.sha256): byte-exact hashes for the public record
 
-## Related public research
+## Related work
 
-The protocol builds on public RegLab work on legal benchmark design, statutory
-research, abstention under insufficient evidence, and ongoing evaluation. It
-also draws on legal comparative judgment, adaptive legal workflows, controlled
-tests of missing information, and recent work on whether AI benchmarks measure
-the concepts assigned to them. Exact source roles and versions appear in
-[`SOURCES.json`](SOURCES.json).
+The protocol builds on official US Department of Labor process and quality
+documents, RegLab's unemployment-insurance studies, legal workflow mapping,
+comparative professional judgment, validity-centered evaluation, and benchmark
+reduction. Each source has a limited role. None establishes that the current
+map is complete or that a reduced benchmark is valid before the protected test.
