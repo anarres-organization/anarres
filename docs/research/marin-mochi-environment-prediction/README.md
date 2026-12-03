@@ -59,6 +59,15 @@ implemented the measurement and scoring contracts, and tested retrospective
 ordering, regression warnings, transfer limits, and abstention. The next step
 is to confirm the live task mixtures and begin the starting-model measurements.
 
+## Evidence so far
+
+In a retrospective replay, results from one matching Mochi run implied 11
+looping cases and 67 correct answers for the following 128-task evaluation. The
+observed result was 11 looping cases and 66 correct answers. The replay was
+constructed after both runs were public, so it is development evidence rather
+than prospective validation. The experiment tests the approach prospectively
+by publishing predictions before training.
+
 ## Technical record
 
 - [Prospective protocol](https://github.com/anarres-organization/anarres/blob/main/experiments/surrogate-models/prospective-marin-rl-mixture-v1/PROSPECTIVE_PROTOCOL.md)
