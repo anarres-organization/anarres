@@ -11,9 +11,20 @@ This project asks:
 > What is the smallest benchmark that preserves the important decisions in a
 > real legal workflow and predicts performance on untouched matters?
 
-The goal is not to find one task count for every area of law. It is to develop
-a practical way to build a smaller benchmark for a specific workflow without
-removing the decisions and failure modes that make the work meaningful.
+## Why this matters
+
+Legal benchmarks become expensive quickly. [LegalBench](https://hazyresearch.stanford.edu/legalbench/)
+brings together 162 tasks from 40 contributors. [Harvey's Legal Agent
+Benchmark](https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark)
+contains more than 1,200 agent tasks and 75,000 expert-written criteria.
+Extending that level of coverage to each new workflow requires realistic cases,
+detailed scoring criteria, repeated model runs, and qualified review.
+
+The eventual goal is a repeatable method for building custom, holistic
+benchmarks across legal workflows. Each benchmark would cover the decisions,
+actions, and failure modes that matter while using the fewest cases and expert
+reviews needed to support a trustworthy conclusion. This first study tests that
+method in one workflow before extending it further.
 
 ## First workflow
 
@@ -97,12 +108,12 @@ analysis are fixed before final results are inspected. We then test whether the
 smaller benchmark reaches the same conclusion as the broad evaluation on new
 matters.
 
-### 5. Determine how much evidence is enough
+### 5. Determine how much testing and expert review is enough
 
 Repeated model runs and overlapping blinded reviews show how much results vary
 across matters, systems, runs, and reviewers. The pilot uses that variation to
-estimate how many matters, runs, and reviews are needed for the intended
-comparison.
+estimate the fewest matters, runs, and expert reviews needed for the intended
+comparison without weakening the conclusion.
 
 ## Current status
 
