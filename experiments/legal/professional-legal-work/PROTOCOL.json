@@ -3,6 +3,7 @@
   "study_id": "minimum_sufficient_legal_benchmark_v1",
   "status": "SOURCE_GROUNDED_DESIGN__WORKFLOW_MAP_REQUIRES_PRACTITIONER_REVIEW__NO_OUTCOMES_COLLECTED",
   "question": "What is the smallest benchmark that preserves the important decisions in a real legal workflow and predicts performance on untouched matters?",
+  "program_goal": "Develop a repeatable method for building custom, holistic benchmarks across legal workflows using the fewest cases and expert reviews that preserve workflow coverage and support trustworthy conclusions on new matters.",
   "candidate_scope": {
     "jurisdiction": "United States, with governing law to be fixed before matter construction",
     "workflow": "unemployment-insurance nonmonetary fact finding and adjudication",
