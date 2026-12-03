@@ -63,10 +63,9 @@ is to confirm the live task mixtures and begin the starting-model measurements.
 
 In a retrospective replay, results from one matching Mochi run implied 11
 looping cases and 67 correct answers for the following 128-task evaluation. The
-observed result was 11 looping cases and 66 correct answers. The replay was
-constructed after both runs were public, so it is development evidence rather
-than prospective validation. The experiment tests the approach prospectively
-by publishing predictions before training.
+observed result was 11 looping cases and 66 correct answers. Motivated by this
+result, the proposed experiment will publish predictions before training and
+test whether the approach holds prospectively.
 
 ## Technical record
 
