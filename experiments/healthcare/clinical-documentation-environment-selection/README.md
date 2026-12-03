@@ -1,7 +1,9 @@
 # Clinical-documentation environment selection
 
-**Status:** source qualification and prospective protocol implemented. No
-candidate training outcomes have been opened.
+**Status:** source qualification, deterministic rendering, exact-token
+materialization, starting-model measurement, and prospective scoring paths are
+implemented. Evaluator calibration and model preflight remain. No candidate
+training outcomes have been opened.
 
 This study asks whether starting-model measurements can select a
 clinical-documentation training environment before matched post-training. It
@@ -54,8 +56,18 @@ improves.
 [`PROTOCOL.json`](PROTOCOL.json) fixes the scientific question and boundaries.
 [`SCORING_CONTRACT.json`](SCORING_CONTRACT.json) defines the required outcome
 record. [`CANDIDATE_RULES.json`](CANDIDATE_RULES.json) defines the initial
-candidate-construction rules. These records remain draft inputs until the
-starting model, tokenizer, evaluator calibration, budget, and seeds are fixed.
+candidate-construction rules. [`MEASUREMENT_CONTRACT.json`](MEASUREMENT_CONTRACT.json)
+defines repeated starting-model measurements, while
+[`CONTAMINATION_PROTOCOL.json`](CONTAMINATION_PROTOCOL.json) records the limits
+of using public benchmarks with modern models.
+[`STARTING_MODEL_CONTRACT.json`](STARTING_MODEL_CONTRACT.json) proposes the
+first reproducible starting policy but does not freeze it before preflight and
+contamination checks pass. [`EVALUATION_REFERENCES.json`](EVALUATION_REFERENCES.json)
+records the public sources behind the evaluation design.
+[`HOLISTIC_REVIEW_CONTRACT.json`](HOLISTIC_REVIEW_CONTRACT.json) keeps overall
+note quality and correction time separate from benchmark scores. These records
+remain draft inputs until the starting model, tokenizer, evaluator calibration,
+budget, and seeds are fixed.
 
 ## Source audit
 
@@ -76,6 +88,63 @@ removes the two declared MTS-Dialog training records that duplicate held-out
 content. Any undeclared overlap blocks qualification. The audit does not copy
 source text into Anarres.
 
+## Starting-model inputs
+
+Render candidate or development tasks without changing the upstream text:
+
+```bash
+python scripts/render_tasks.py \
+  --mts-dialog /path/to/MTS-Dialog \
+  --aci-bench /path/to/aci-bench \
+  --partition development \
+  --output /tmp/clinical-documentation-development.jsonl
+```
+
+Each record contains the source identity, prompt messages, reference, and
+content digests. The renderer is model-agnostic. Exact token counts must come
+from the frozen model tokenizer after its immutable revision is selected.
+
+Count the exact rendered training tokens with that tokenizer:
+
+```bash
+uv run --with 'transformers>=4.51,<5' --with 'jinja2>=3.1,<4' \
+  python scripts/count_rendered_tokens.py \
+  --rendered /tmp/clinical-documentation-candidate.jsonl \
+  --tokenizer Qwen/Qwen3-4B \
+  --revision 1cfa9a7208912126459214e8b04321603b3df60c \
+  --output /tmp/clinical-documentation-token-counts.jsonl
+```
+
+After repeated generations and evaluation, validate the complete attempt
+ledger and export one outcome-free measurement per task:
+
+```bash
+python scripts/summarize_starting_measurements.py \
+  --rendered /tmp/clinical-documentation-development.jsonl \
+  --attempts /path/to/starting-attempts.jsonl \
+  --minimum-valid-runs 3 \
+  --output /tmp/clinical-documentation-starting-measurements.jsonl
+```
+
+The summarizer keeps infrastructure and evaluator failures separate. It rejects
+mixed model, engine, evaluator, prompt, or generation identities.
+
+Before an automatic fact evaluator can shape candidate construction, compare
+it with all 400 released MTS-Dialog human-scored summaries:
+
+```bash
+python scripts/calibrate_evaluator.py \
+  --manual-scores /path/to/MTS-Dialog/Correlation-Study/MTS-Dialog-Manual-Scores4CorrelationStudy.csv \
+  --automatic-scores /path/to/automatic-scores.jsonl \
+  --minimum-correlation 0.3 \
+  --output /tmp/clinical-documentation-evaluator-calibration.json
+```
+
+The threshold is an example, not a frozen study value. It must be registered
+before running calibration. The gate uses the lower bootstrap bound for both
+hallucination and omission correlation; calibration does not establish
+clinical validity.
+
 ## Candidate construction
 
 After starting-model measurements exist, create a draft membership plan:
@@ -85,13 +154,16 @@ python scripts/build_candidate_panel.py \
   --mts-dialog /path/to/MTS-Dialog \
   --aci-bench /path/to/aci-bench \
   --measurements /path/to/starting-measurements.jsonl \
-  --target-approx-tokens 200000 \
+  --exact-token-counts /tmp/clinical-documentation-token-counts.jsonl \
+  --target-tokens 200000 \
   --output /tmp/clinical-documentation-candidates.json
 ```
 
 The output contains task identities and repetitions, not clinical text. The
 approximate token budget is only a design check. A prospective freeze requires
-exact counts from the frozen tokenizer and training renderer.
+exact counts from the frozen tokenizer and training renderer. With exact
+counts, each candidate binds the same packed-token cutoff and separately
+reports the complete materialized stream.
 
 After every frozen candidate and seed passes the completeness gate, score the
 result matrix with:

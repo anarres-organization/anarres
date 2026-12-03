@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "study_id": "clinical_documentation_environment_selection_v1",
-  "status": "DRAFT__EXACT_TOKENIZATION_PENDING",
+  "status": "DRAFT__STARTING_MEASUREMENTS_AND_FREEZE_PENDING",
   "rules": {
     "mts_uniform": {
       "description": "Uniform deterministic replay of MTS-Dialog training tasks.",
@@ -33,6 +33,7 @@
   "cost_matching": {
     "draft": "approximate whitespace-delimited input and output tokens",
     "required_for_freeze": "exact rendered tokens under the frozen tokenizer",
-    "training_budget_control": "identical optimizer token budget and update contract for every candidate"
+    "training_budget_control": "identical optimizer token budget and update contract for every candidate",
+    "final_record_rule": "consume the deterministic packed stream only through the exact frozen token cutoff; report the complete materialized stream separately"
   }
 }

@@ -59,6 +59,56 @@ class CandidatePanelTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "invalid infrastructure"):
                 MODULE.load_measurements(path)
 
+    def test_exact_token_counts_replace_draft_approximation(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "tokens.jsonl"
+            identity = {"repository": "model", "revision": "1"}
+            task_ids = (
+                "mts_dialog:train:1",
+                "mts_dialog:train:2",
+                "mts_dialog:train:3",
+                "aci_bench:train:A1",
+                "aci_bench:train:A2",
+            )
+            path.write_text(
+                "".join(
+                    json.dumps(
+                        {
+                            "task_id": task_id,
+                            "training_tokens": 7,
+                            "tokenizer_identity": identity,
+                        }
+                    )
+                    + "\n"
+                    for task_id in task_ids
+                ),
+                encoding="utf-8",
+            )
+            panel = MODULE.build_panel(FIXTURES / "mts", FIXTURES / "aci", 20, None, path)
+            self.assertEqual(panel["status"], "DRAFT__FREEZE_PENDING")
+            self.assertEqual(panel["tokenizer_identity"], identity)
+            self.assertTrue(
+                all(
+                    candidate["token_count_kind"] == "exact"
+                    for candidate in panel["candidates"].values()
+                )
+            )
+            self.assertTrue(
+                all(
+                    candidate["exact_training_tokens"] == 20
+                    for candidate in panel["candidates"].values()
+                )
+            )
+            self.assertTrue(
+                all(
+                    all(
+                        0 < source["final_record_tokens_used"] <= 7
+                        for source in candidate["source_token_cutoffs"].values()
+                    )
+                    for candidate in panel["candidates"].values()
+                )
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
