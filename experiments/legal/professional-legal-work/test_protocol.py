@@ -1,4 +1,4 @@
-"""Integrity tests for the professional legal work study design."""
+"""Integrity tests for the minimum sufficient legal benchmark design."""
 
 from __future__ import annotations
 
@@ -17,9 +17,10 @@ VALIDATOR = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(VALIDATOR)
 
 
-class ProfessionalLegalWorkProtocolTest(unittest.TestCase):
+class MinimumSufficientLegalBenchmarkTest(unittest.TestCase):
     def setUp(self) -> None:
         self.protocol = json.loads((ROOT / "PROTOCOL.json").read_text())
+        self.workflow = json.loads((ROOT / "WORKFLOW_MAP.json").read_text())
         self.sources = json.loads((ROOT / "SOURCES.json").read_text())
         self.qualification = json.loads((ROOT / "SOURCE_QUALIFICATION.json").read_text())
         self.schema = json.loads((ROOT / "matter-family.schema.json").read_text())
@@ -32,63 +33,81 @@ class ProfessionalLegalWorkProtocolTest(unittest.TestCase):
         self.assertFalse(self.protocol["protected_outcomes_present"])
         self.assertIn("NO_OUTCOMES_COLLECTED", self.protocol["status"])
 
-    def test_matter_family_is_the_primary_unit(self) -> None:
-        self.assertEqual(self.protocol["matter_family"]["primary_unit"], "base legal matter")
-        self.assertIn("matter family", self.protocol["analysis_rules"][0])
-        self.assertIn("near-duplicate", self.protocol["partitions"]["forbidden_split"])
+    def test_one_candidate_workflow_is_selected_but_not_claimed_as_complete(self) -> None:
+        scope = self.protocol["candidate_scope"]
+        self.assertIn("unemployment-insurance", scope["workflow"])
+        self.assertEqual(scope["first_issue_family"], "voluntary leaving")
+        self.assertIn("PRACTITIONER", scope["qualification_status"])
+        self.assertEqual(self.workflow["status"], "SOURCE_GROUNDED_DRAFT")
+        self.assertFalse(self.workflow["review"]["completed"])
 
-    def test_professional_outcomes_remain_separate(self) -> None:
+    def test_map_covers_the_full_initial_decision_sequence(self) -> None:
+        node_ids = [node["node_id"] for node in self.workflow["nodes"]]
+        self.assertEqual(
+            node_ids,
+            [
+                "issue_assignment",
+                "fact_finding",
+                "sufficiency_check",
+                "apply_law_and_policy",
+                "document_determination",
+            ],
+        )
+        failures = " ".join(
+            failure for node in self.workflow["nodes"] for failure in node["failure_modes"]
+        )
+        self.assertIn("premature determination", failures)
+        self.assertIn("wrong or outdated rule", failures)
+
+    def test_reduction_cannot_drop_required_legal_coverage(self) -> None:
+        reduction = self.protocol["benchmark_reduction"]
+        self.assertIn("workflow decisions", " ".join(reduction["coverage_requirements"]))
+        self.assertIn("high-severity", reduction["forbidden_shortcut"])
+        self.assertIn("uniform random panels", " ".join(reduction["comparison_baselines"]))
+        self.assertIn("item-response", " ".join(reduction["comparison_baselines"]))
+
+    def test_matter_family_is_the_primary_unit_and_is_never_split(self) -> None:
+        self.assertEqual(
+            self.protocol["matter_family"]["primary_unit"],
+            "base legal matter family",
+        )
+        self.assertIn("same base matter family", self.protocol["partitions"]["forbidden_split"])
+        self.assertIn("untouched matter families", self.protocol["analysis_rules"][2])
+
+    def test_outcome_families_remain_separate(self) -> None:
         outcomes = self.protocol["outcomes"]
         self.assertIsNone(outcomes["composite_score"])
+        self.assertIn("missing_information_recognized", outcomes["information_sufficiency"])
+        self.assertIn("appropriate_next_action", outcomes["next_action"])
         self.assertIn("blinded_pairwise_preference", outcomes["professional_use"])
-        self.assertIn("estimated_revision_effort", outcomes["professional_use"])
-        self.assertIn("source_support_for_claim", outcomes["direct_checks"])
-
-    def test_no_canonical_trace_is_required(self) -> None:
-        self.assertFalse(self.protocol["review"]["canonical_trace_required"])
-        self.assertIn(
-            "acceptable actions", " ".join(self.protocol["matter_family"]["required_legal_review"])
-        )
 
     def test_protected_outcomes_remain_unseen(self) -> None:
         rule = self.protocol["partitions"]["inspection_rule"].lower()
         self.assertIn("remain unread", rule)
         self.assertIn("frozen", rule)
 
-    def test_training_requires_a_qualified_measurement(self) -> None:
-        training = self.protocol["stages"][-1]
-        self.assertEqual(training["name"], "training-environment decision")
-        self.assertIn("qualified measurement", training["unlock_condition"])
-
-    def test_sources_have_roles_and_no_matter_source_is_claimed(self) -> None:
+    def test_public_method_sources_are_not_matter_data(self) -> None:
         self.assertEqual(self.sources["matter_sources"], [])
-        roles = " ".join(source["role"] for source in self.sources["sources"]).lower()
-        self.assertIn("ongoing", roles)
-        self.assertIn("pairwise", roles)
-        self.assertIn("missing-information", roles)
+        audits = {audit["source_name"]: audit for audit in self.qualification["audits"]}
+        for name in [
+            "US Department of Labor UI benefits-administration process map",
+            "US Department of Labor ET Handbook No. 301",
+            "US Department of Labor UI claimant journey",
+        ]:
+            self.assertIn("NOT_MATTER_DATA", audits[name]["disposition"])
 
-    def test_schema_requires_immutable_source_identity(self) -> None:
-        required = self.schema["$defs"]["source_record"]["required"]
-        self.assertIn("revision", required)
-        self.assertIn("license", required)
-        self.assertIn("sha256", required)
-
-    def test_unlicensed_source_is_not_treated_as_qualified(self) -> None:
+    def test_unlicensed_source_is_not_copied(self) -> None:
         audit = self.qualification["audits"][0]
         self.assertIn("DO_NOT_COPY_OR_REDISTRIBUTE", audit["disposition"])
         self.assertEqual(audit["observed_rows"], 250)
-        self.assertEqual(audit["observed_rows"], sum(audit["observed_answer_counts"].values()))
         self.assertFalse(self.qualification["execution_authorized"])
 
-    def test_public_development_sources_cannot_become_the_protected_test(self) -> None:
-        development_audits = self.qualification["audits"][1:]
-        self.assertEqual({audit["source_name"] for audit in development_audits}, {
-            "JudgmentBench",
-            "CoCoBench public sample",
-        })
-        for audit in development_audits:
-            self.assertIn("PROTECTED_SET_INELIGIBLE", audit["disposition"])
-            self.assertTrue(audit["permitted_uses"])
+    def test_schema_records_workflow_and_failure_coverage(self) -> None:
+        self.assertEqual(self.schema["properties"]["schema_version"]["const"], 2)
+        self.assertIn("workflow_node_ids", self.schema["required"])
+        self.assertIn("failure_mode_ids", self.schema["required"])
+        variants = self.schema["$defs"]["variant"]["properties"]["variant_type"]["enum"]
+        self.assertIn("conflicting_party_accounts", variants)
 
     def test_release_manifest(self) -> None:
         repository = ROOT.parents[2]

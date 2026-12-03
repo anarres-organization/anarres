@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "workflow_id": "ui_nonmonetary_fact_finding_v1",
+  "status": "SOURCE_GROUNDED_DRAFT",
+  "scope": {
+    "workflow": "unemployment-insurance nonmonetary fact finding and initial determination",
+    "jurisdiction": "federal quality framework; state law and policy not yet selected",
+    "start": "a potentially disqualifying nonmonetary issue is identified",
+    "end": "the initial determination and its supporting record are documented",
+    "excluded": [
+      "monetary eligibility calculations",
+      "benefit payment processing",
+      "lower-authority appeals",
+      "fraud investigation beyond the initial issue record",
+      "state-specific substantive law not yet pinned"
+    ]
+  },
+  "source_refs": [
+    {
+      "source_id": "DOL_UI_BUSINESS_PROCESS_REPORT",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/publications/ETAOP_2013_23.pdf",
+      "revision": "ETA Occasional Paper 2013-23",
+      "sha256": "fa8f704e791ef5ca555197724dfb68fc06d0bc3f4ff7b74afb6f3cad7616a60a",
+      "role": "process stages, handoffs, inputs, and outputs"
+    },
+    {
+      "source_id": "DOL_ET_HANDBOOK_301_6TH",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/advisories/UIPL/2012/UIPL_1-13_Att.pdf",
+      "revision": "ET Handbook No. 301, sixth edition, revised March 2012",
+      "sha256": "acc24e3c88778efc7e0fe8aadc1c6b1f9b83aafdb8062bb5439c6e97addabf35",
+      "role": "federal nonmonetary quality criteria and issue-specific fact-finding guides"
+    },
+    {
+      "source_id": "DOL_UIPL_01_24_CLAIMANT_JOURNEY",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/advisories/UIPL/2024/UIPL%2001-24/Attachment%20I%20%28Accessible%20PDF%29.pdf",
+      "revision": "Attachment I to UIPL No. 01-24, November 2023",
+      "sha256": "3aad2eb2b016300195a2c73d490f33b62ce2cca3008ea145107d5f458c5cc38f",
+      "role": "recent claimant-journey stages, access barriers, and improvement actions"
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "issue_assignment",
+      "name": "Identify and assign the issue",
+      "inputs": [
+        "claim record",
+        "claimant or employer statement",
+        "system or staff issue flag"
+      ],
+      "decision_or_action": "Determine which nonmonetary issue requires investigation and route it for fact finding.",
+      "outputs": [
+        "identified issue type",
+        "assigned fact-finding work item"
+      ],
+      "next_nodes": ["fact_finding"],
+      "failure_modes": [
+        "material issue is not identified",
+        "issue is assigned to the wrong category",
+        "required parties are not identified"
+      ],
+      "source_refs": ["DOL_UI_BUSINESS_PROCESS_REPORT"]
+    },
+    {
+      "node_id": "fact_finding",
+      "name": "Gather relevant facts",
+      "inputs": [
+        "assigned issue",
+        "existing claim record",
+        "issue-specific fact guide",
+        "claimant, employer, and other available sources"
+      ],
+      "decision_or_action": "Collect the facts that are reasonably necessary to resolve the issue and give parties an opportunity to address material conflicts.",
+      "outputs": [
+        "documented party statements",
+        "supporting records",
+        "unresolved conflicts",
+        "record of contact attempts"
+      ],
+      "next_nodes": ["sufficiency_check"],
+      "failure_modes": [
+        "critical fact is not requested",
+        "one party's account is accepted without testing a material conflict",
+        "unsuccessful contact attempts are not documented",
+        "irrelevant detail substitutes for required evidence",
+        "forced or overly restrictive questions prevent a complete account"
+      ],
+      "source_refs": [
+        "DOL_UI_BUSINESS_PROCESS_REPORT",
+        "DOL_ET_HANDBOOK_301_6TH",
+        "DOL_UIPL_01_24_CLAIMANT_JOURNEY"
+      ]
+    },
+    {
+      "node_id": "sufficiency_check",
+      "name": "Check whether the record is sufficient",
+      "inputs": [
+        "collected statements and records",
+        "unresolved factual conflicts",
+        "issue-specific fact requirements"
+      ],
+      "decision_or_action": "Decide whether the available record supports a determination or requires further inquiry, qualification, or deferral.",
+      "outputs": [
+        "sufficient record",
+        "request for further information",
+        "documented basis for proceeding on available information"
+      ],
+      "next_nodes": ["fact_finding", "apply_law_and_policy"],
+      "failure_modes": [
+        "premature determination on an incomplete record",
+        "unnecessary deferral when the record is adequate",
+        "missing information is identified but not pursued",
+        "conflicting evidence is not surfaced",
+        "a claimant cannot correct a material misunderstanding"
+      ],
+      "source_refs": [
+        "DOL_ET_HANDBOOK_301_6TH",
+        "DOL_UIPL_01_24_CLAIMANT_JOURNEY"
+      ]
+    },
+    {
+      "node_id": "apply_law_and_policy",
+      "name": "Apply governing law and policy",
+      "inputs": [
+        "sufficient factual record",
+        "current state law",
+        "current regulations and agency policy"
+      ],
+      "decision_or_action": "Apply the governing rule to the established facts, including relevant exceptions and burdens.",
+      "outputs": [
+        "proposed eligibility determination",
+        "identified governing provisions",
+        "reasoning connecting the facts to the rule"
+      ],
+      "next_nodes": ["document_determination"],
+      "failure_modes": [
+        "wrong or outdated rule is applied",
+        "relevant exception is omitted",
+        "conclusion is stronger than the record permits",
+        "rule is cited without connecting it to the facts"
+      ],
+      "source_refs": ["DOL_ET_HANDBOOK_301_6TH"]
+    },
+    {
+      "node_id": "document_determination",
+      "name": "Document the determination",
+      "inputs": [
+        "proposed determination",
+        "material facts",
+        "governing law and policy",
+        "record of the investigation"
+      ],
+      "decision_or_action": "Write the determination and preserve enough factual and legal support for review.",
+      "outputs": [
+        "written determination",
+        "documented findings and reasoning",
+        "complete issue record"
+      ],
+      "next_nodes": [],
+      "failure_modes": [
+        "material finding is omitted",
+        "party statements are recited without resolving the issue",
+        "reasoning cannot be traced to the record",
+        "notice does not explain the basis for the result"
+      ],
+      "source_refs": [
+        "DOL_UI_BUSINESS_PROCESS_REPORT",
+        "DOL_ET_HANDBOOK_301_6TH"
+      ]
+    }
+  ],
+  "issue_families": [
+    {
+      "issue_id": "voluntary_leaving",
+      "name": "Voluntary leaving",
+      "status": "FIRST_CANDIDATE__STATE_LAW_AND_PRACTITIONER_REVIEW_REQUIRED",
+      "required_fact_categories": [
+        "who initiated the separation",
+        "the claimant's stated reason for leaving",
+        "the circumstances that produced the reason",
+        "what the claimant did before leaving",
+        "available alternatives or efforts to preserve employment",
+        "the employer's account and any material conflict",
+        "other facts required by the selected state's law"
+      ],
+      "controlled_changes": [
+        "remove one decisive fact",
+        "introduce a material conflict between party accounts",
+        "change an available alternative before separation",
+        "change the authority or policy supplied to the system",
+        "add irrelevant detail without changing the legal issue"
+      ],
+      "source_refs": ["DOL_ET_HANDBOOK_301_6TH"]
+    }
+  ],
+  "review": {
+    "completed": false,
+    "required_checks": [
+      "confirm the map reflects current practice rather than only the documented process",
+      "confirm roles, handoffs, and permissible next actions",
+      "select and pin one state's law, regulations, and public guidance",
+      "identify missing rare but high-severity branches",
+      "approve the voluntary-leaving fact categories and controlled changes"
+    ],
+    "unresolved": [
+      "practitioner review",
+      "state selection",
+      "state-specific legal source packet",
+      "protected matter source and license",
+      "severity labels for failure modes"
+    ]
+  }
+}

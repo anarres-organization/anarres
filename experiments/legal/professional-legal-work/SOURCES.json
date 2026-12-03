@@ -120,6 +120,55 @@
       "uri": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/89e44582fd28ddfea1ea4dcb0ebbf4b0-Abstract-Datasets_and_Benchmarks.html",
       "version": "NeurIPS 2023 Datasets and Benchmarks",
       "role": "a broad legal reasoning taxonomy whose stated limits motivate linked matters and professionally subjective outcomes"
+    },
+    {
+      "name": "Implementation of the American Recovery and Reinvestment Act: Workforce Development and Unemployment Insurance Provisions",
+      "authors": "Burt S. Barnow, Jing Cai, Yvette Chocolaad, Randall Eberts, Richard A. Hobbie, Joyce Kaiser, Tara Smith, John Trutko, Wayne Vroman, and Stephen Wandner",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/publications/ETAOP_2013_23.pdf",
+      "version": "US Department of Labor ETA Occasional Paper 2013-23, final report dated October 2012",
+      "role": "federal report containing the UI benefits-administration process map used to bound adjudication and fact finding"
+    },
+    {
+      "name": "ET Handbook No. 301: UI Performs Benefits Timeliness and Quality Nonmonetary Determinations Quality Review",
+      "authors": "US Department of Labor, Employment and Training Administration",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/advisories/UIPL/2012/UIPL_1-13_Att.pdf",
+      "version": "sixth edition, revised March 2012",
+      "role": "federal quality elements and issue-specific fact-finding guides for nonmonetary determinations"
+    },
+    {
+      "name": "Evaluating Generative AI in Benefits Administration: A Demonstration Project",
+      "authors": "Olivia Martin, Varun Magesh, Faiz Surani, Kit Rodolfa, Daniel E. Ho, and Amy Perez",
+      "uri": "https://reglab.stanford.edu/publications/evaluating-generative-ai-in-benefits-administration-a-demonstration-project/",
+      "version": "CSLAW 2026",
+      "role": "context-situated field evaluation, expert quality elicitation, repeated adjudicator work, and blinded outcome comparison in UI fact finding"
+    },
+    {
+      "name": "tinyBenchmarks: evaluating LLMs with fewer examples",
+      "authors": "Felipe Maia Polo, Lucas Weber, Leshem Choshen, Yuekai Sun, Gongjun Xu, and Mikhail Yurochkin",
+      "uri": "https://proceedings.mlr.press/v235/maia-polo24a.html",
+      "version": "ICML 2024, PMLR 235",
+      "role": "statistical benchmark-reduction baseline whose retained panel must still satisfy workflow and failure-mode coverage"
+    },
+    {
+      "name": "Testing Task Force Phase 2 Report: 2019 Practice Analysis",
+      "authors": "National Conference of Bar Examiners Testing Task Force",
+      "uri": "https://nextgenbarexam.ncbex.org/reports/phase-2-report/",
+      "version": "March 2020",
+      "role": "practice-analysis precedent for deriving an assessment blueprint from work activities and practitioner evidence"
+    },
+    {
+      "name": "Lawmaps: Enabling Legal AI Development through Visualisation of the Implicit Structure of Legislation and Lawyerly Process",
+      "authors": "Scott McLachlan, Evangelia Kyrimi, Kudakwashe Dube, Norman Fenton, and Lisa Webley",
+      "uri": "https://arxiv.org/abs/2011.00586",
+      "version": "arXiv:2011.00586v1",
+      "role": "legal process-mapping precedent for representing legal rules, decisions, and workflow structure"
+    },
+    {
+      "name": "General Application of Equitable Access to the UI Program and Graphical Representation of the Claimant Journey",
+      "authors": "US Department of Labor, Employment and Training Administration",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/advisories/UIPL/2024/UIPL%2001-24/Attachment%20I%20%28Accessible%20PDF%29.pdf",
+      "version": "Attachment I to UIPL No. 01-24, November 2023",
+      "role": "recent claimant-journey evidence for fact-finding barriers, free-form responses, correction of misunderstandings, and appeal-feedback loops"
     }
   ],
   "matter_sources": [],
