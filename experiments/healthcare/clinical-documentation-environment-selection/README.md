@@ -60,9 +60,11 @@ candidate-construction rules. [`MEASUREMENT_CONTRACT.json`](MEASUREMENT_CONTRACT
 defines repeated starting-model measurements, while
 [`CONTAMINATION_PROTOCOL.json`](CONTAMINATION_PROTOCOL.json) records the limits
 of using public benchmarks with modern models.
-[`STARTING_MODEL_CONTRACT.json`](STARTING_MODEL_CONTRACT.json) proposes the
-first reproducible starting policy but does not freeze it before preflight and
-contamination checks pass. [`EVALUATION_REFERENCES.json`](EVALUATION_REFERENCES.json)
+[`STARTING_MODEL_CONTRACT.json`](STARTING_MODEL_CONTRACT.json) proposes a
+frontier-facing 27B starting policy but does not freeze it before feasibility,
+non-degeneracy, contamination, and evaluator-validity checks pass. Qwen3-4B is
+reserved for engineering smoke tests and cannot carry the scientific claim.
+[`EVALUATION_REFERENCES.json`](EVALUATION_REFERENCES.json)
 records the public sources behind the evaluation design.
 [`HOLISTIC_REVIEW_CONTRACT.json`](HOLISTIC_REVIEW_CONTRACT.json) keeps overall
 note quality and correction time separate from benchmark scores. These records
@@ -110,8 +112,8 @@ Count the exact rendered training tokens with that tokenizer:
 uv run --with 'transformers>=4.51,<5' --with 'jinja2>=3.1,<4' \
   python scripts/count_rendered_tokens.py \
   --rendered /tmp/clinical-documentation-candidate.jsonl \
-  --tokenizer Qwen/Qwen3-4B \
-  --revision 1cfa9a7208912126459214e8b04321603b3df60c \
+  --tokenizer Qwen/Qwen3.8-27B \
+  --revision 37561816e66b5b9153b1b64c10968c18c1e6f4a0 \
   --output /tmp/clinical-documentation-token-counts.jsonl
 ```
 

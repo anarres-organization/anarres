@@ -27,10 +27,16 @@
       "study_boundary": "surface similarity does not capture clinical error severity"
     },
     {
+      "id": "qwen3_8_27b_model_card",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "use": "claim-bearing starting-model identity, license, non-thinking mode, sampling parameters, and tokenizer contract",
+      "study_boundary": "model-card guidance does not establish clinical capability or benchmark decontamination"
+    },
+    {
       "id": "qwen3_4b_model_card",
       "url": "https://huggingface.co/Qwen/Qwen3-4B",
-      "use": "starting-model identity, license, non-thinking mode, sampling parameters, and tokenizer contract",
-      "study_boundary": "model-card guidance does not establish clinical capability or benchmark decontamination"
+      "use": "development-only renderer, evaluator, and execution smoke tests",
+      "study_boundary": "development-model results cannot support the claim-bearing prospective conclusion"
     }
   ]
 }
