@@ -1,0 +1,5 @@
+# Fixed-budget selection audit
+
+Independent homogeneous Bernoulli arms, one leader q>p, known rates, equal fixed n, uniform ties. The .035 baseline remains hypothetical, not a Level-2 measurement. Given leader count x and follower probabilities B=P(X<x), f=P(X=x), C=B+f, integration of (B+ft)^(K-1) gives (C^K-B^K)/(Kf), with the continuous limit B^(K-1) at f=0. Stable evaluation uses log1p/expm1. Complexity O(n) instead of O(nK) arithmetic terms. Under uniform prior, max count is Bayes optimal and symmetric; ignoring one additional sample per arm proves monotonicity and enables binary search. Fano uses reference Bernoulli r=p+(q-p)/K: I(J;data)<=n[D(q||r)+(K-1)D(p||r)]. Both Fano and swap bounds are necessary only in this stated model. This is not an interval certificate or a novelty claim.
+
+Run `python test_selection.py`. Local Python checks: 237 passed; at p=.035, K=10, error=.05, ratios 1.2,1.5,2.3,3 yield numerical minimum budgets 8763,1563,289,142 per arm. One synthetic timing: n=1000,K=200, old 0.150399 s, new 0.000616861 s; absolute difference 3.33e-16. No Level-2 run or agent training result is claimed.
