@@ -54,15 +54,21 @@ flowchart LR
 ```
 
 The first set of cases concerns voluntary leaving, where a claimant chose to
-leave a job. Federal quality guidance identifies facts that commonly matter,
-including who initiated the separation, why the claimant left, which
+leave a job. We selected California for the first source-development pass.
+California publishes the guide used by department personnel, issue-specific
+fact-finding questions, determination language, and binding appeal precedent.
+Together with federal quality guidance, these sources identify facts that
+commonly matter: who initiated the separation, why the claimant left, which
 alternatives were available, and what efforts were made to preserve the
-employment relationship. People who handle these claims will review the map,
-and we will add the governing law for the selected state before constructing
-the evaluation cases.
+employment relationship. People who handle these claims will review the map
+before the first evaluation cases are finalized.
 
 [`WORKFLOW_MAP.json`](study/WORKFLOW_MAP.json) records the current decisions,
 inputs, outputs, failure modes, and supporting sources.
+[`JURISDICTION_SELECTION.json`](study/JURISDICTION_SELECTION.json) records why
+California was selected over the other public candidates we reviewed.
+[`CASE_FAMILY_PLAN.json`](study/CASE_FAMILY_PLAN.json) defines the coverage and
+controlled changes required before case writing begins.
 
 ## How the study works
 
@@ -117,11 +123,11 @@ comparison without weakening the conclusion.
 
 ## Current status
 
-We have completed the initial study design and mapped the first workflow using
-public process and quality documents. We are now selecting the first state and
-working with people who handle these claims to refine the map and build related
-case families. These cases will form the broad benchmark and a separate final
-evaluation on new matters.
+We have completed the initial study design, mapped the first workflow, selected
+California for the first source-development pass, and defined the case-family
+plan. The next step is to review the map with people who handle these claims
+and choose the first narrow reason-for-leaving branch. We will then build the
+broad benchmark and a separate final evaluation from new case families.
 
 ## Technical files
 

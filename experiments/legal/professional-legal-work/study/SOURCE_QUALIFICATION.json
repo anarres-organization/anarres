@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "audit_date": "2026-12-02",
+  "audit_date": "2026-12-04",
   "status": "WORKFLOW_AND_DEVELOPMENT_SOURCES_QUALIFIED__NO_PROTECTED_MATTER_SOURCE_QUALIFIED",
-  "conclusion": "Two official US Department of Labor documents support a draft map of unemployment-insurance fact finding and its quality criteria. JudgmentBench and the CoCoBench sample remain licensed development resources. None can serve as the protected matter set. RegLab SPEC remains a methodological reference because its repository does not state a data license and omits the agency adjudication guides used by the original study.",
+  "conclusion": "Official federal sources support the workflow and quality criteria. California was selected for source development because its public materials connect first-instance guidance, fact-finding questions, determination language, and binding precedent. JudgmentBench and the CoCoBench sample remain licensed development resources. None of these sources can serve as the protected matter set. RegLab SPEC remains a methodological reference because its repository does not state a data license and omits the agency adjudication guides used by the original study.",
   "audits": [
     {
       "source_name": "RegLab SPEC benchmark",
@@ -232,26 +232,66 @@
         "define candidate information-collection failure modes",
         "design practitioner-review questions"
       ]
+    },
+    {
+      "source_name": "California voluntary-leaving public authority base",
+      "uris": [
+        "https://edd.ca.gov/en/uibdg",
+        "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_-_Table_of_Contents",
+        "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_5",
+        "https://cuiab.ca.gov/legal-resources/",
+        "https://cuiab.ca.gov/precedent-decisions-t-z/"
+      ],
+      "revision": "public pages reviewed 2026-12-04",
+      "provenance_finding": "The Employment Development Department states that department personnel use the Benefit Determination Guide to make eligibility decisions. The California Unemployment Insurance Appeals Board states that its precedent decisions are binding on EDD and the Board's administrative law judges, subject to judicial review.",
+      "observed_components": [
+        "first-instance eligibility guide",
+        "voluntary-leaving issue map",
+        "issue-specific fact-finding guides",
+        "determination language",
+        "official source hierarchy",
+        "binding precedent index"
+      ],
+      "scientific_value": [
+        "supports a trace from a planned factual change to the governing rule and expected process response",
+        "separates the moving-party question from good cause and preservation of employment",
+        "supports direct checks of fact gathering, legal application, and written determination quality",
+        "permits original case construction without copying the unlicensed SPEC rows"
+      ],
+      "limitations_for_this_study": [
+        "public guidance does not establish that every documented step matches current day-to-day practice",
+        "web pages may change and each case family still requires a pinned authority packet",
+        "official examples and precedents are development sources rather than protected matters",
+        "the public source base does not replace practitioner review of realism and acceptable next actions"
+      ],
+      "reuse_finding": "The pages are public official sources. The study records citations and derived workflow concepts but does not assume permission to redistribute the source pages or copy claimant records.",
+      "disposition": "QUALIFIED_FOR_SOURCE_DEVELOPMENT__NOT_MATTER_DATA__PRACTITIONER_CONFIRMATION_REQUIRED",
+      "permitted_uses": [
+        "complete the California source-development workflow map",
+        "define coverage blocks and controlled changes",
+        "construct original development cases after authority pinning and review",
+        "design direct legal and process checks"
+      ]
     }
   ],
   "next_source_path": {
-    "preferred": "Obtain practitioner review of the source-grounded workflow map, choose one state, and pin its current statutes, regulations, public guidance, and permissible case materials before constructing any matter family.",
+    "preferred": "Review the California source-development map with people who handle these claims, choose one narrow reason-for-leaving branch, and pin the exact statutes, regulations, guidance, and precedents used by each original case family.",
     "independent_fallback": "Construct original development matter families from pinned public authorities, then obtain qualified review of realism, materiality, and permissible next actions. Keep complete original families protected from panel selection.",
-    "candidate_public_authorities": [
+    "selected_public_authorities": [
       {
-        "name": "2026 Colorado Revised Statutes, Title 8",
-        "index_uri": "https://content.leg.colorado.gov/agencies/office-legislative-legal-services/2026-crs-titles-download",
-        "status": "CANDIDATE__EXACT_ARTIFACT_AND_REUSE_TERMS_NOT_YET_QUALIFIED"
+        "name": "California Employment Development Department Benefit Determination Guide",
+        "index_uri": "https://edd.ca.gov/en/uibdg",
+        "status": "QUALIFIED_FOR_SOURCE_DEVELOPMENT__CASE_SPECIFIC_PAGES_MUST_BE_PINNED"
       },
       {
-        "name": "Colorado unemployment insurance regulations, 7 CCR 1101-2",
-        "index_uri": "https://www.sos.state.co.us/CCR/Welcome.do",
-        "status": "CANDIDATE__EXACT_RULE_VERSION_NOT_YET_PINNED"
+        "name": "California Unemployment Insurance Code and EDD regulations",
+        "index_uri": "https://cuiab.ca.gov/legal-resources/",
+        "status": "OFFICIAL_INDEX_SELECTED__EXACT_PROVISIONS_MUST_BE_PINNED"
       },
       {
-        "name": "Colorado Industrial Claim Appeals Office law library",
-        "index_uri": "https://cdle.colorado.gov/industrial-claim-appeals-office",
-        "status": "CANDIDATE__COVERAGE_AND_REVISION_NOT_YET_QUALIFIED"
+        "name": "California Unemployment Insurance Appeals Board precedent decisions",
+        "index_uri": "https://cuiab.ca.gov/precedent-decisions-t-z/",
+        "status": "OFFICIAL_INDEX_SELECTED__CASE_SPECIFIC_PRECEDENTS_MUST_BE_PINNED"
       }
     ]
   },

@@ -23,6 +23,8 @@ class MinimumSufficientLegalBenchmarkTest(unittest.TestCase):
         self.workflow = json.loads((ROOT / "WORKFLOW_MAP.json").read_text())
         self.sources = json.loads((ROOT / "SOURCES.json").read_text())
         self.qualification = json.loads((ROOT / "SOURCE_QUALIFICATION.json").read_text())
+        self.jurisdiction = json.loads((ROOT / "JURISDICTION_SELECTION.json").read_text())
+        self.family_plan = json.loads((ROOT / "CASE_FAMILY_PLAN.json").read_text())
         self.schema = json.loads((ROOT / "matter-family.schema.json").read_text())
 
     def test_protocol_validator(self) -> None:
@@ -40,6 +42,32 @@ class MinimumSufficientLegalBenchmarkTest(unittest.TestCase):
         self.assertIn("PRACTITIONER", scope["qualification_status"])
         self.assertEqual(self.workflow["status"], "SOURCE_GROUNDED_DRAFT")
         self.assertFalse(self.workflow["review"]["completed"])
+
+    def test_california_is_selected_for_sources_but_not_claimed_as_validated(self) -> None:
+        self.assertEqual(self.jurisdiction["decision"]["jurisdiction"], "California")
+        self.assertIn("PRACTITIONER_CONFIRMATION_REQUIRED", self.jurisdiction["status"])
+        self.assertIn("current practice", " ".join(self.jurisdiction["decision"]["still_required"]))
+
+    def test_case_family_plan_is_design_only_and_covers_the_workflow(self) -> None:
+        self.assertFalse(self.family_plan["execution_authorized"])
+        self.assertIn("NO_EVALUATION_CASES_OR_OUTCOMES", self.family_plan["status"])
+        block_ids = {block["block_id"] for block in self.family_plan["coverage_blocks"]}
+        self.assertEqual(
+            block_ids,
+            {
+                "separation_classification",
+                "reason_and_causation",
+                "preservation_of_employment",
+                "record_sufficiency",
+                "determination_record",
+            },
+        )
+        variants = {
+            variant["variant_type"]
+            for variant in self.family_plan["required_variants_per_base_family"]
+        }
+        self.assertIn("missing_decisive_fact", variants)
+        self.assertIn("irrelevant_material_control", variants)
 
     def test_map_covers_the_full_initial_decision_sequence(self) -> None:
         node_ids = [node["node_id"] for node in self.workflow["nodes"]]
