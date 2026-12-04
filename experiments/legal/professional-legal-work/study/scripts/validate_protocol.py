@@ -18,6 +18,8 @@ def validate() -> None:
     workflow = load("WORKFLOW_MAP.json")
     sources = load("SOURCES.json")
     qualification = load("SOURCE_QUALIFICATION.json")
+    jurisdiction = load("JURISDICTION_SELECTION.json")
+    family_plan = load("CASE_FAMILY_PLAN.json")
     matter_schema = load("matter-family.schema.json")
     workflow_schema = load("workflow-map.schema.json")
 
@@ -29,6 +31,9 @@ def validate() -> None:
     assert protocol["outcomes"]["composite_score"] is None
     assert protocol["review"]["canonical_trace_required"] is False
     assert protocol["candidate_scope"]["first_issue_family"] == "voluntary leaving"
+    assert protocol["jurisdiction_selection"]["selected"] == "California"
+    assert protocol["jurisdiction_selection"]["artifact"] == "JURISDICTION_SELECTION.json"
+    assert protocol["case_family_plan"]["artifact"] == "CASE_FAMILY_PLAN.json"
     assert len(protocol["stages"]) == 5
     assert protocol["stages"][0]["name"] == "workflow map"
     assert protocol["stages"][3]["name"] == "protected transfer test"
@@ -39,7 +44,7 @@ def validate() -> None:
 
     assert workflow["status"] == "SOURCE_GROUNDED_DRAFT"
     assert workflow["review"]["completed"] is False
-    assert workflow["scope"]["jurisdiction"].startswith("federal quality framework")
+    assert workflow["scope"]["jurisdiction"].startswith("California source-development draft")
     assert len(workflow["nodes"]) == 5
     node_ids = [node["node_id"] for node in workflow["nodes"]]
     assert len(node_ids) == len(set(node_ids))
@@ -54,6 +59,22 @@ def validate() -> None:
         assert set(node["next_nodes"]) <= set(node_ids)
     assert workflow["issue_families"][0]["issue_id"] == "voluntary_leaving"
     assert set(workflow["issue_families"][0]["source_refs"]) <= source_ids
+
+    assert jurisdiction["decision"]["jurisdiction"] == "California"
+    assert jurisdiction["decision"]["first_issue_family"] == "voluntary leaving"
+    assert len(jurisdiction["candidates"]) == 3
+    selected = [
+        candidate
+        for candidate in jurisdiction["candidates"]
+        if candidate["disposition"] == "SELECTED_FOR_SOURCE_DEVELOPMENT"
+    ]
+    assert len(selected) == 1
+    assert selected[0]["jurisdiction"] == "California"
+    assert family_plan["jurisdiction"] == "California"
+    assert family_plan["execution_authorized"] is False
+    assert len(family_plan["coverage_blocks"]) == 5
+    assert len(family_plan["required_variants_per_base_family"]) == 5
+    assert "complete base families" in family_plan["partition_rule"]
 
     assert sources["matter_sources"] == []
     assert "MATTER_SOURCES_NOT_YET_QUALIFIED" in sources["status"]
@@ -88,6 +109,7 @@ def validate() -> None:
     process = audits["US Department of Labor UI benefits-administration process map"]
     quality = audits["US Department of Labor ET Handbook No. 301"]
     current = audits["US Department of Labor UI claimant journey"]
+    california = audits["California voluntary-leaving public authority base"]
     assert process["artifact_sha256"] == workflow["source_refs"][0]["sha256"]
     assert quality["artifact_sha256"] == workflow["source_refs"][1]["sha256"]
     assert current["artifact_sha256"] == workflow["source_refs"][2]["sha256"]
@@ -97,6 +119,8 @@ def validate() -> None:
     assert "NOT_MATTER_DATA" in process["disposition"]
     assert "NOT_MATTER_DATA" in quality["disposition"]
     assert "NOT_MATTER_DATA" in current["disposition"]
+    assert "NOT_MATTER_DATA" in california["disposition"]
+    assert "PRACTITIONER_CONFIRMATION_REQUIRED" in california["disposition"]
 
     assert matter_schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
     assert matter_schema["additionalProperties"] is False

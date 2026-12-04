@@ -5,11 +5,11 @@
   "question": "What is the smallest benchmark that preserves the important decisions in a real legal workflow and predicts performance on untouched matters?",
   "program_goal": "Develop a repeatable method for building custom, holistic benchmarks across legal workflows using the fewest cases and expert reviews that preserve workflow coverage and support trustworthy conclusions on new matters.",
   "candidate_scope": {
-    "jurisdiction": "United States, with governing law to be fixed before matter construction",
+    "jurisdiction": "California, selected for source development and pending practitioner confirmation before matter construction",
     "workflow": "unemployment-insurance nonmonetary fact finding and adjudication",
     "first_issue_family": "voluntary leaving",
     "selection_reason": "Public federal sources define the process, quality criteria, and issue-specific fact-finding requirements, while independent field research shows that the workflow exposes consequential evaluation failures.",
-    "qualification_status": "CANDIDATE_SELECTED__PRACTITIONER_AND_JURISDICTION_REVIEW_REQUIRED"
+    "qualification_status": "CALIFORNIA_SOURCE_BASE_SELECTED__PRACTITIONER_CONFIRMATION_REQUIRED"
   },
   "claim": {
     "bounded_claim": "A reduced panel can preserve a specified evaluation conclusion from a broader workflow-grounded benchmark on untouched matter families.",
@@ -38,6 +38,17 @@
       "jurisdiction-specific law is complete",
       "protected matter construction does not copy restricted records"
     ]
+  },
+  "jurisdiction_selection": {
+    "artifact": "JURISDICTION_SELECTION.json",
+    "selected": "California",
+    "basis": "public first-instance guidance, determination language, governing authority, and binding precedent",
+    "remaining_gate": "confirm current practice and the first narrow reason-for-leaving branch with people who handle these claims"
+  },
+  "case_family_plan": {
+    "artifact": "CASE_FAMILY_PLAN.json",
+    "status": "source-grounded plan with no evaluation cases or outcomes",
+    "required_unit": "complete base family with controlled variants"
   },
   "matter_family": {
     "primary_unit": "base legal matter family",

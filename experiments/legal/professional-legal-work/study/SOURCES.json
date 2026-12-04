@@ -176,6 +176,34 @@
       "uri": "https://www.dol.gov/sites/dolgov/files/ETA/advisories/UIPL/2024/UIPL%2001-24/Attachment%20I%20%28Accessible%20PDF%29.pdf",
       "version": "Attachment I to UIPL No. 01-24, November 2023",
       "role": "recent claimant-journey evidence for fact-finding barriers, free-form responses, correction of misunderstandings, and appeal-feedback loops"
+    },
+    {
+      "name": "Obtaining Information Necessary to Determine Eligibility for Unemployment Compensation",
+      "authors": "US Department of Labor, Employment and Training Administration",
+      "uri": "https://oui.doleta.gov/dmstree/uipl/uipl2k1/uipl_1501.htm",
+      "version": "UIPL No. 15-01, January 12, 2001; continuing",
+      "role": "federal duty to obtain sufficient facts, pursue material conflicts, and stop when the information supports a fair determination"
+    },
+    {
+      "name": "California Benefit Determination Guide",
+      "authors": "California Employment Development Department",
+      "uri": "https://edd.ca.gov/en/uibdg",
+      "version": "public guide reviewed December 4, 2026",
+      "role": "official first-instance eligibility guidance used by department personnel"
+    },
+    {
+      "name": "California Benefit Determination Guide: Voluntary Quit",
+      "authors": "California Employment Development Department",
+      "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_5",
+      "version": "public guide reviewed December 4, 2026",
+      "role": "moving-party, good-cause, reasonable-person, and employment-preservation rules for the first issue family"
+    },
+    {
+      "name": "California Unemployment Insurance Appeals Board Legal Resources",
+      "authors": "California Unemployment Insurance Appeals Board",
+      "uri": "https://cuiab.ca.gov/legal-resources/",
+      "version": "public resource index reviewed December 4, 2026",
+      "role": "official source hierarchy connecting California statutes, regulations, department guidance, and binding precedent decisions"
     }
   ],
   "matter_sources": [],

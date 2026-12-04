@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-04",
+  "status": "CALIFORNIA_SELECTED_FOR_SOURCE_DEVELOPMENT__PRACTITIONER_CONFIRMATION_REQUIRED",
+  "decision": {
+    "jurisdiction": "California",
+    "workflow": "initial unemployment-insurance fact finding and determination",
+    "first_issue_family": "voluntary leaving",
+    "reason": "California provides a public, official path from first-instance fact finding through the governing rule, determination language, and binding appeal precedent. This makes it possible to trace each planned case feature to an authoritative source before any model is evaluated.",
+    "still_required": [
+      "confirm that the public workflow reflects current practice",
+      "review the case-family plan with people who handle these claims",
+      "pin the exact authority packet used for each case family",
+      "review every original case and controlled change for legal realism",
+      "construct and protect new matter families before inspecting model outcomes"
+    ]
+  },
+  "selection_criteria": [
+    "official guidance for first-instance fact finding",
+    "current state law and regulations",
+    "public examples connecting facts to legal conclusions",
+    "public determination language or equivalent work product",
+    "precedent that can resolve disputed branches",
+    "enough source coverage to construct original related cases without copying restricted records",
+    "clear separation between development sources and a future protected test"
+  ],
+  "candidates": [
+    {
+      "jurisdiction": "California",
+      "evidence": [
+        "The Employment Development Department publishes the Benefit Determination Guide used by department personnel.",
+        "The voluntary-leaving guide separates the moving-party question, good cause, and efforts to preserve employment.",
+        "Issue-specific pages provide fact-finding questions and determination language.",
+        "The California Unemployment Insurance Appeals Board publishes binding precedent decisions and identifies the governing statutes and regulations."
+      ],
+      "limitation": "Public documents do not establish that every documented step matches current day-to-day practice.",
+      "disposition": "SELECTED_FOR_SOURCE_DEVELOPMENT"
+    },
+    {
+      "jurisdiction": "Colorado",
+      "evidence": [
+        "The RegLab benefits-administration field study and SPEC benchmark provide unusually direct continuity with this workflow.",
+        "Colorado publishes the governing statute, regulations, and appellate decisions."
+      ],
+      "limitation": "The internal adjudication guides used by SPEC are not included in its public release, and the released benchmark has no repository-level reuse license.",
+      "disposition": "RETAIN_FOR_COLLABORATIVE_REPLICATION_IF_AUTHORITY_AND_REUSE_GAPS_ARE_RESOLVED"
+    },
+    {
+      "jurisdiction": "New York",
+      "evidence": [
+        "The Unemployment Insurance Appeal Board publishes a detailed voluntary-separation bench manual and appeal decisions.",
+        "The manual gives concrete guidance on developing the factual record."
+      ],
+      "limitation": "The strongest public material is organized around hearings and appeals rather than the first-instance fact-finding workflow selected for the pilot.",
+      "disposition": "RETAIN_AS_AN_INDEPENDENT_COMPARISON_JURISDICTION"
+    }
+  ],
+  "selected_public_sources": [
+    {
+      "source_id": "CA_EDD_BENEFIT_DETERMINATION_GUIDE",
+      "uri": "https://edd.ca.gov/en/uibdg",
+      "role": "official index and statement that department personnel use the guide for eligibility decisions"
+    },
+    {
+      "source_id": "CA_EDD_VQ_TABLE_OF_CONTENTS",
+      "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_-_Table_of_Contents",
+      "role": "official map of voluntary-leaving issues, fact-finding guides, and determination language"
+    },
+    {
+      "source_id": "CA_EDD_VQ_GENERAL_RULE",
+      "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_5",
+      "role": "moving party, good cause, reasonable-person analysis, and preservation of employment"
+    },
+    {
+      "source_id": "CA_CUIAB_LEGAL_RESOURCES",
+      "uri": "https://cuiab.ca.gov/legal-resources/",
+      "role": "official relationship among the statute, regulations, EDD guide, and binding precedent decisions"
+    },
+    {
+      "source_id": "CA_CUIAB_PRECEDENT_INDEX",
+      "uri": "https://cuiab.ca.gov/precedent-decisions-t-z/",
+      "role": "official index of voluntary-leaving precedent decisions"
+    },
+    {
+      "source_id": "US_DOL_UIPL_15_01",
+      "uri": "https://oui.doleta.gov/dmstree/uipl/uipl2k1/uipl_1501.htm",
+      "role": "federal duty to obtain enough information, address conflicts, and avoid unnecessary investigation"
+    }
+  ],
+  "boundary": {
+    "selection_establishes": "A suitable public authority base for building and reviewing original development cases.",
+    "selection_does_not_establish": [
+      "that the workflow map is complete",
+      "that an original case is legally realistic",
+      "that any source text may be redistributed",
+      "that development cases form a protected test",
+      "that a reduced benchmark predicts performance on new matters"
+    ]
+  }
+}
