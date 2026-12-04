@@ -3,7 +3,9 @@
   "human": {
     "comparisons": 1530,
     "constructed_higher_quality_selected": 0.6686274509803921,
-    "longer_output_selected": 0.6679738562091503
+    "longer_output_selected": 0.6679738562091503,
+    "output_pairs_with_repeated_attorney_judgments": 3,
+    "unique_output_pairs": 1527
   },
   "input_sha256": {
     "human": "9dd45a24911e233299cb8de6984d565ff6f71ee6e08fa44fd370d4fb2b57e392",

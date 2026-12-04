@@ -120,17 +120,23 @@ and length sensitivity before model judgments are scaled to the full matrix.
 
 Independent scoring is staged. Expert endpoint review comes first. The two
 planned model judges are then calibrated against those legal judgments and a
-frozen sample of JudgmentBench, which releases attorney pairwise preferences
-on real-world legal work. Calibration measures constructed-quality recovery,
-agreement with legal reviewers, left-right order consistency, and association
-with output length. The 159-pair checkpoint matrix remains locked until these
-checks support the measurement protocol.
+frozen 90-comparison panel from JudgmentBench, which releases attorney
+pairwise preferences on real-world legal work. The panel includes one
+intermediate--good, intermediate--excellent, and good--excellent comparison
+for every task. Eighteen tasks are available for prompt development and twelve
+entire tasks remain held out for final qualification. Calibration measures
+constructed-quality recovery, agreement with individual attorney judgments,
+left-right order consistency, and association with output length. The 159-pair
+checkpoint matrix remains locked until these checks support the measurement
+protocol.
 
-The released JudgmentBench evidence makes this calibration consequential. In
-1,530 attorney comparisons, the preferred answer is also the longer answer in
-66.8% of judgments. Across eight released model autograders, agreement with an
-individual attorney ranges from 53.0% to 65.6%, while selection of the longer
-answer ranges from 60.2% to 89.3%. In a separate 300-judgment follow-up,
+The released JudgmentBench evidence makes this calibration consequential. Its
+1,530 judgments cover 1,527 distinct output pairs, so they provide broad
+attorney supervision rather than a repeated-vote gold standard. The preferred
+answer is also the longer answer in 66.8% of judgments. Across eight released
+model autograders, agreement with an individual attorney ranges from 53.0% to
+65.6%, while selection of the longer answer ranges from 60.2% to 89.3%. In a
+separate 300-judgment follow-up,
 regenerating the lower-quality answer to exceed the excellent answer's length
 reduces the excellent answer's win rate from 70.3% to 43.7%. Because the
 regeneration changes content as well as length, this is not a pure causal
@@ -143,6 +149,14 @@ rubric post-training did not consistently improve final-work-product
 preference: two models gained task coverage while losing ground on tone or
 style. We test the same concern along a released checkpoint trajectory and add
 an expert-validation gate before scaling model judgments.
+
+JudgmentBench is the released human evidence reused here: its practicing-lawyer
+comparisons qualify holistic legal preference without collecting a new public
+annotation corpus. It does not provide attorney labels for tone or concision,
+so those axes remain explanatory checks rather than attorney-calibrated
+outcomes. Other public legal datasets provide valuable expert-authored tasks,
+rubrics, or reasoning labels, but we did not find another released source that
+pairs the same legal work products with comparable attorney preferences.
 
 Model judges receive task instructions and the two work products. They do not
 receive raw matter documents, checkpoint identities, original criterion
@@ -193,6 +207,10 @@ python scripts/audit_judgmentbench.py \
   --autograders /path/to/autograder-directory \
   --length-annotations /path/to/length_annotations.csv \
   --output data/judgmentbench-calibration-audit.json
+python scripts/freeze_judgmentbench_qualification_panel.py \
+  --tasks /path/to/JudgmentBench/base/tasks.csv \
+  --annotations /path/to/JudgmentBench/human/annotations_comparative_judgment.csv \
+  --output data/judgmentbench-qualification-panel.json
 python scripts/build_human_review_packet.py \
   --harvey-root /path/to/harvey-labs \
   --ivo-root /path/to/unpacked/ivo-sage-artifacts \
@@ -214,6 +232,7 @@ task materials or work products.
 - [`data/human-calibration-panel.json`](data/human-calibration-panel.json): frozen eight-pair length-stratified calibration subset.
 - [`data/preference-externality-risk.json`](data/preference-externality-risk.json): frozen task-level risk predictions.
 - [`data/judgmentbench-calibration-audit.json`](data/judgmentbench-calibration-audit.json): no-cost public judge and length-sensitivity audit.
+- [`data/judgmentbench-qualification-panel.json`](data/judgmentbench-qualification-panel.json): task-held-out attorney-preference qualification panel.
 - [`data/source-audit.json`](data/source-audit.json): compact source-audit result.
 - [`scripts/audit_sources.py`](scripts/audit_sources.py): rubric and artifact audit.
 - [`scripts/audit_panel.py`](scripts/audit_panel.py): panel-level artifact audit.
@@ -223,6 +242,7 @@ task materials or work products.
 - [`scripts/freeze_preference_risk.py`](scripts/freeze_preference_risk.py): disjoint cross-outcome risk transfer.
 - [`scripts/freeze_human_calibration_panel.py`](scripts/freeze_human_calibration_panel.py): outcome-blind calibration subset builder.
 - [`scripts/audit_judgmentbench.py`](scripts/audit_judgmentbench.py): public calibration audit.
+- [`scripts/freeze_judgmentbench_qualification_panel.py`](scripts/freeze_judgmentbench_qualification_panel.py): outcome-blind public qualification panel builder.
 - [`scripts/run_blinded_judges.py`](scripts/run_blinded_judges.py): stage-gated model-judge runner.
 - [`test_protocol.py`](test_protocol.py): chronology and integrity checks.
 - [`test_review_packet.py`](test_review_packet.py): blinding and review-order checks.

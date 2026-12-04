@@ -97,9 +97,9 @@
     {
       "stage": 2,
       "name": "judge calibration",
-      "scope": "the expert endpoint panel plus a frozen public JudgmentBench calibration sample",
+      "scope": "the expert endpoint panel plus a frozen 90-comparison JudgmentBench panel with 18 development tasks and 12 task-held-out qualification tasks",
       "required_checks": [
-        "agreement with legal-reviewer preference",
+        "agreement with legal-reviewer preference and individual released attorney judgments",
         "recovery of JudgmentBench constructed quality order",
         "left-right order consistency",
         "association between preference and work-product length",
