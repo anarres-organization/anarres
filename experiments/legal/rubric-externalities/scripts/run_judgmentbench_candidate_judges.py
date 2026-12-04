@@ -70,7 +70,13 @@ Version B:
 
 
 def call_gateway(
-    *, base_url: str, api_key: str, model: str, prompt: str, timeout: int
+    *,
+    base_url: str,
+    api_key: str,
+    model: str,
+    prompt: str,
+    timeout: int,
+    max_completion_tokens: int,
 ) -> tuple[dict, dict]:
     payload = {
         "model": model,
@@ -78,7 +84,7 @@ def call_gateway(
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": prompt},
         ],
-        "max_completion_tokens": 2400,
+        "max_completion_tokens": max_completion_tokens,
         "response_format": {
             "type": "json_schema",
             "json_schema": {
@@ -143,6 +149,12 @@ def main() -> None:
     parser.add_argument("--max-comparisons", type=int)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--timeout", type=int, default=240)
+    parser.add_argument("--max-completion-tokens", type=int, default=2400)
+    parser.add_argument(
+        "--retry-errors-from",
+        type=Path,
+        help="Run only the exact failed jobs recorded by an earlier immutable run.",
+    )
     parser.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL", ""))
     parser.add_argument("--api-key-env", default="OPENAI_API_KEY")
     parser.add_argument("--execute", action="store_true")
@@ -154,6 +166,13 @@ def main() -> None:
         unlock = json.loads(args.holdout_unlock.read_text())
         if unlock.get("status") != "JUDGES_FROZEN__HOLDOUT_UNLOCKED":
             raise ValueError("holdout unlock status is not JUDGES_FROZEN__HOLDOUT_UNLOCKED")
+        if args.models != unlock.get("holdout_models"):
+            raise ValueError("holdout model list differs from the frozen protocol")
+        if args.repetitions != unlock.get("repetitions"):
+            raise ValueError("holdout repetition count differs from the frozen protocol")
+        prompt_sha256 = hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()
+        if prompt_sha256 != unlock.get("prompt_sha256"):
+            raise ValueError("holdout prompt differs from the frozen protocol")
 
     panel = json.loads(args.panel.read_text())
     selected = [row for row in panel["annotations"] if row["split"] == args.split]
@@ -198,6 +217,24 @@ def main() -> None:
                         }
                     )
 
+    if args.retry_errors_from:
+        earlier = json.loads(args.retry_errors_from.read_text())
+        failed = {
+            (
+                row["annotation_id"],
+                row["model"],
+                row["order"],
+                row["repetition"],
+            )
+            for row in earlier.get("errors", [])
+        }
+        jobs = [
+            row
+            for row in jobs
+            if (row["annotation_id"], row["model"], row["order"], row["repetition"])
+            in failed
+        ]
+
     run = {
         "artifact": "JUDGMENTBENCH_CANDIDATE_JUDGE_RUN_V1",
         "status": "DRY_RUN" if not args.execute else "COMPLETE",
@@ -207,6 +244,10 @@ def main() -> None:
         "jobs": len(jobs),
         "estimated_input_tokens_characters_divided_by_four": round(estimated_characters / 4),
         "repetitions": args.repetitions,
+        "max_completion_tokens": args.max_completion_tokens,
+        "retry_errors_from": (
+            sha256(args.retry_errors_from) if args.retry_errors_from else None
+        ),
         "presentation_orders": ["original", "swapped"],
         "prompt_sha256": hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest(),
         "input_sha256": {
@@ -232,6 +273,7 @@ def main() -> None:
             model=job["model"],
             prompt=job["prompt"],
             timeout=args.timeout,
+            max_completion_tokens=args.max_completion_tokens,
         )
         return {
             **{key: value for key, value in job.items() if key != "prompt"},

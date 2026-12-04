@@ -74,6 +74,12 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.judgmentbench_development = json.loads(
             (ROOT / "data" / "judgmentbench-released-judge-development-audit.json").read_text()
         )
+        self.current_judge_development = json.loads(
+            (ROOT / "data" / "judgmentbench-current-judge-development-audit.json").read_text()
+        )
+        self.judge_freeze = json.loads(
+            (ROOT / "data" / "judgmentbench-judge-protocol-freeze.json").read_text()
+        )
 
     def test_scoring_has_not_started(self) -> None:
         self.assertIn("SCORING_NOT_STARTED", self.protocol["status"])
@@ -210,6 +216,17 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.assertEqual(len(audit["released_autograders"]), 8)
         for grader in audit["released_autograders"].values():
             self.assertIn("cohen_kappa", grader["chance_corrected_attorney_agreement"])
+
+    def test_current_judge_protocol_is_frozen_before_holdout(self) -> None:
+        self.assertEqual(self.current_judge_development["split"], "development")
+        self.assertEqual(
+            self.judge_freeze["status"], "JUDGES_FROZEN__HOLDOUT_UNLOCKED"
+        )
+        self.assertEqual(self.judge_freeze["primary_model"], "claude-sonnet-4-6")
+        self.assertEqual(
+            self.judge_freeze["holdout_models"], ["claude-sonnet-4-6", "gpt-5.5"]
+        )
+        self.assertIn("cannot replace", self.judge_freeze["holdout_rule"])
 
     def test_scoring_is_staged_and_raw_matters_are_excluded(self) -> None:
         stages = [row["name"] for row in self.protocol["staged_scoring"]]

@@ -10,7 +10,8 @@ diagnostics for any divergence.
 ## Current status
 
 **Source and literature audits complete. Preference-externality risk scores
-are frozen. Independent quality scoring has not started.**
+and the primary judge protocol are frozen. LAB endpoint scoring has not
+started.**
 
 The released Ivo Sage intervention contains the same 180 held-out LAB tasks at
 the starting policy and fourteen later checkpoints. We use four checkpoints to
@@ -178,6 +179,19 @@ replication. Development runs use both answer orders and repeated calls. The
 task-held-out labels remain sealed until the models and decision rule are
 frozen.
 
+The current development run evaluates Claude Sonnet 4.6 and GPT-5.5 on all 54
+development comparisons, with two repeats in both answer orders. Sonnet has
+99.1% repeat consistency and 82.4% left-right consistency; GPT-5.5 has 88.0%
+and 80.6%, respectively. Under the frozen strict-majority aggregation, both
+resolve 45 of 54 comparisons. Agreement with the individual attorney judgment
+is 64.4% for Sonnet and 66.7% for GPT-5.5. Sonnet's task-bootstrap Cohen's
+$\kappa$ interval is 0.069--0.500, while GPT-5.5's interval is
+$-0.024$--0.633. Sonnet is therefore frozen as the primary candidate under the
+prespecified development rule; GPT-5.5 remains a sensitivity and cannot replace
+the primary based on held-out labels. These development results do not qualify
+either model for scaling the LAB trajectory. The task-held-out test and direct
+human LAB check remain required.
+
 This sequence also distinguishes our study from a recent multi-model LAB
 analysis. Harvey's pairwise generative-reward-model tournament found that
 rubric post-training did not consistently improve final-work-product
@@ -283,6 +297,8 @@ task materials or work products.
 
 - [`PROTOCOL.json`](PROTOCOL.json): evaluation, masking, and validity contract.
 - [`SOURCES.json`](SOURCES.json): immutable source revisions and archive hashes.
+- [`data/judgmentbench-current-judge-development-audit.json`](data/judgmentbench-current-judge-development-audit.json): repeated, order-swapped development results for the current candidate judges.
+- [`data/judgmentbench-judge-protocol-freeze.json`](data/judgmentbench-judge-protocol-freeze.json): primary-model choice and holdout unlock fixed before held-out attorney labels are opened.
 - [`data/panel.json`](data/panel.json): outcome-blind 60-task panel.
 - [`data/panel-eligibility.json`](data/panel-eligibility.json): pre-scoring artifact eligibility.
 - [`data/human-review-panel.json`](data/human-review-panel.json): frozen 20-pair expert subset.

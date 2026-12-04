@@ -182,7 +182,9 @@ def main() -> None:
             "Each released comparison has one individual attorney judgment, not a consensus label.",
             "The aggregate requires a strict majority across repeated calls and both answer orders.",
             "Length association is a bias diagnostic and is not treated as legal quality.",
+            "Reported response cost covers successful responses; failed attempts may incur additional cost.",
         ],
+        "failed_attempts_before_success": run.get("failed_attempts_before_success", 0),
         "models": model_scores,
     }
     args.output.write_text(json.dumps(artifact, indent=2, sort_keys=True) + "\n")
@@ -205,7 +207,7 @@ def _usage(results: list[dict]) -> dict:
         raw_cost = result["metadata"].get("response_cost")
         if raw_cost not in (None, ""):
             cost += float(raw_cost)
-    return {**dict(usage), "reported_response_cost": cost}
+    return {**dict(usage), "reported_successful_response_cost": cost}
 
 
 if __name__ == "__main__":
