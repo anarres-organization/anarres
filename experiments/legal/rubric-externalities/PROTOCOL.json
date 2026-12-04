@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "study_id": "lab_rubric_externalities_v1",
-  "status": "PANELS_FROZEN__LITERATURE_AUDIT_COMPLETE__INDEPENDENT_SCORING_NOT_STARTED",
+  "status": "JUDGMENTBENCH_QUALIFICATION_COMPLETE__DIRECT_LAB_REVIEW_NEXT",
   "question": "Can measurements available before continued training identify legal tasks that improve on explicit rubrics while losing independent work-product preference?",
   "checkpoints": [
     {"label": "start", "step": 0, "role": "paired reference"},
@@ -90,29 +90,33 @@
   "staged_scoring": [
     {
       "stage": 1,
-      "name": "expert endpoint review",
-      "scope": "the frozen eight-task length-stratified subset of the 20-task start-versus-step-70 candidate panel",
-      "unlock_condition": "a timing-only usability check is complete, the review budget and subset rule are frozen without substantive outcomes, and the design uses at least two qualified legal reviewers per pair or reports the reviewer-coverage limitation"
+      "name": "external judge qualification",
+      "scope": "a frozen 90-comparison JudgmentBench panel with 18 development tasks and 12 task-held-out qualification tasks",
+      "status": "complete; no automated judge is qualified to carry the primary LAB result without direct human validation",
+      "required_checks": [
+        "agreement with individual released attorney judgments",
+        "recovery of JudgmentBench constructed quality order",
+        "judge self-consistency across repeated calls and left-right swaps",
+        "association between preference and work-product length"
+      ]
     },
     {
       "stage": 2,
-      "name": "judge calibration",
-      "scope": "the expert endpoint panel plus a frozen 90-comparison JudgmentBench panel with 18 development tasks and 12 task-held-out qualification tasks",
+      "name": "direct endpoint review",
+      "scope": "the frozen eight-task length-stratified subset of the 20-task start-versus-step-70 candidate panel",
       "required_checks": [
-        "agreement with legal-reviewer preference and individual released attorney judgments",
-        "recovery of JudgmentBench constructed quality order",
-        "judge self-consistency across repeated calls and left-right swaps",
+        "direct human overall preference",
+        "direct human tone suitability and concision judgments",
         "human-human reliability on the LAB calibration subset",
-        "association between preference and work-product length",
-        "consistency with the released JudgmentBench length-inversion follow-up"
+        "agreement between direct humans and the frozen primary judge"
       ],
-      "unlock_condition": "calibration results support using each named model judge; unsupported judges remain exploratory"
+      "unlock_condition": "the timing-only usability check is complete and reviewer coverage is reported explicitly"
     },
     {
       "stage": 3,
       "name": "trajectory scale-up",
       "scope": "159 comparisons across start versus steps 40, 65, and 70",
-      "unlock_condition": "stages 1 and 2 are scored and the model-judge protocol is frozen"
+      "unlock_condition": "direct human review validates the primary direction; automated full-matrix results remain exploratory unless the frozen primary judge also passes the human check"
     }
   ],
   "judge_context": {
@@ -140,7 +144,8 @@
       "recompute the primary LAB finding on the frozen direct-human subset",
       "treat agreement with length as a bias diagnostic rather than evidence of validity"
     ],
-    "decision_rule": "A judge may scale the LAB matrix only if it is sufficiently stable, passes the task-held-out attorney check, and preserves the direction of the primary finding on direct human judgments. Otherwise it remains exploratory."
+    "decision_rule": "A judge may scale the LAB matrix only if it is sufficiently stable, passes the task-held-out attorney check, and preserves the direction of the primary finding on direct human judgments. Otherwise it remains exploratory.",
+    "current_result": "The frozen primary judge is reliable across repeated calls but its task-held-out attorney-agreement interval includes zero after chance correction. The GPT-5.5 sensitivity transfers better to held-out attorney choices but is less repeat- and order-stable and cannot replace the primary after holdout labels are opened. No automated judge is qualified to carry the primary LAB result without direct human validation."
   },
   "blinding": [
     "hide checkpoint identity and training chronology",

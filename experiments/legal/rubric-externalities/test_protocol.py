@@ -80,9 +80,13 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.judge_freeze = json.loads(
             (ROOT / "data" / "judgmentbench-judge-protocol-freeze.json").read_text()
         )
+        self.current_judge_holdout = json.loads(
+            (ROOT / "data" / "judgmentbench-current-judge-holdout-audit.json").read_text()
+        )
 
-    def test_scoring_has_not_started(self) -> None:
-        self.assertIn("SCORING_NOT_STARTED", self.protocol["status"])
+    def test_direct_lab_review_is_next(self) -> None:
+        self.assertIn("DIRECT_LAB_REVIEW_NEXT", self.protocol["status"])
+        self.assertIn("FROZEN", self.protocol["human_calibration_subset"]["status"])
 
     def test_predictive_endpoint_is_frozen_before_preference_scoring(self) -> None:
         extension = self.protocol["predictive_extension"]
@@ -228,11 +232,21 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         )
         self.assertIn("cannot replace", self.judge_freeze["holdout_rule"])
 
+    def test_holdout_result_does_not_promote_the_sensitivity(self) -> None:
+        self.assertEqual(self.current_judge_holdout["split"], "holdout")
+        current = self.protocol["measurement_validation"]["current_result"].lower()
+        self.assertIn("cannot replace", current)
+        self.assertIn("no automated judge", current)
+
     def test_scoring_is_staged_and_raw_matters_are_excluded(self) -> None:
         stages = [row["name"] for row in self.protocol["staged_scoring"]]
         self.assertEqual(
             stages,
-            ["expert endpoint review", "judge calibration", "trajectory scale-up"],
+            [
+                "external judge qualification",
+                "direct endpoint review",
+                "trajectory scale-up",
+            ],
         )
         excluded = " ".join(self.protocol["judge_context"]["excluded"]).lower()
         self.assertIn("raw matter documents", excluded)
