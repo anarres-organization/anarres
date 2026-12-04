@@ -20,6 +20,7 @@ def validate() -> None:
     qualification = load("SOURCE_QUALIFICATION.json")
     jurisdiction = load("JURISDICTION_SELECTION.json")
     family_plan = load("CASE_FAMILY_PLAN.json")
+    decision_sources = load("DECISION_SOURCE_MAP.json")
     matter_schema = load("matter-family.schema.json")
     workflow_schema = load("workflow-map.schema.json")
 
@@ -82,6 +83,20 @@ def validate() -> None:
     assert len(family_plan["required_variants_per_base_family"]) == 5
     assert len(family_plan["first_family_archetypes"]) == 4
     assert "complete base families" in family_plan["partition_rule"]
+    assert decision_sources["execution_authorized"] is False
+    assert "NO_PROTECTED_CASES_OR_OUTCOMES" in decision_sources["status"]
+    precedents = decision_sources["california_precedent_packet"]["decisions"]
+    assert len(precedents) == 6
+    assert len({decision["source_id"] for decision in precedents}) == 6
+    assert all(len(decision["sha256"]) == 64 for decision in precedents)
+    precedent_ids = {decision["source_id"] for decision in precedents}
+    for archetype in family_plan["first_family_archetypes"]:
+        assert set(archetype["precedent_refs"]) <= precedent_ids
+    assert len(decision_sources["released_decision_corpora"]) == 4
+    assert all(
+        "Do not" in source["not_permitted"]
+        for source in decision_sources["released_decision_corpora"]
+    )
 
     assert sources["matter_sources"] == []
     assert "MATTER_SOURCES_NOT_YET_QUALIFIED" in sources["status"]
@@ -117,6 +132,9 @@ def validate() -> None:
     quality = audits["US Department of Labor ET Handbook No. 301"]
     current = audits["US Department of Labor UI claimant journey"]
     california = audits["California voluntary-leaving public authority base"]
+    cross_jurisdiction = audits[
+        "Cross-jurisdiction public unemployment decision collections"
+    ]
     assert process["artifact_sha256"] == workflow["source_refs"][0]["sha256"]
     assert quality["artifact_sha256"] == workflow["source_refs"][1]["sha256"]
     assert current["artifact_sha256"] == workflow["source_refs"][2]["sha256"]
@@ -128,6 +146,8 @@ def validate() -> None:
     assert "NOT_MATTER_DATA" in current["disposition"]
     assert "NOT_MATTER_DATA" in california["disposition"]
     assert "PRACTITIONER_CONFIRMATION_REQUIRED" in california["disposition"]
+    assert len(california["precedent_packet"]["decision_ids"]) == 6
+    assert "STRUCTURE_DISCOVERY_ONLY" in cross_jurisdiction["disposition"]
 
     assert matter_schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
     assert matter_schema["additionalProperties"] is False

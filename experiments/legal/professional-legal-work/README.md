@@ -71,12 +71,22 @@ circumstances. A related case can change one of those features while preserving
 the rest. The branch also tests whether a system asks for a missing start date
 or job term instead of reaching a premature result.
 
+The first case families are grounded in six published California precedent
+decisions. Together, they distinguish a firm offer from a possibility, show how
+the analysis changes when an offer is withdrawn, and compare pay, location,
+hours, permanence, and temporary work. We use these decisions to identify the
+legal boundaries that cases must cover. The protected evaluation will use new
+fact patterns rather than copies of the published decisions.
+
 [`WORKFLOW_MAP.json`](study/WORKFLOW_MAP.json) records the current decisions,
 inputs, outputs, failure modes, and supporting sources.
 [`JURISDICTION_SELECTION.json`](study/JURISDICTION_SELECTION.json) records why
 California was selected over the other public candidates we reviewed.
 [`CASE_FAMILY_PLAN.json`](study/CASE_FAMILY_PLAN.json) defines the coverage and
 controlled changes required before case writing begins.
+[`DECISION_SOURCE_MAP.json`](study/DECISION_SOURCE_MAP.json) records the
+published decisions behind those changes and the limited role of public
+decision collections from other states.
 [`REVIEW_GUIDE.md`](study/REVIEW_GUIDE.md) provides the questions used to check
 the workflow and first case families with people who handle these claims.
 
@@ -134,11 +144,12 @@ comparison without weakening the conclusion.
 ## Current status
 
 We have completed the initial study design, mapped the first workflow, selected
-California for the first source-development pass, selected leaving for other
-work as the first narrow branch, and defined the case-family plan. The next
-step is to review this scope with people who handle these claims and draft the
-first original case families. Those cases will form the broad benchmark and a
-separate final evaluation on new matters.
+California for the first source-development pass, and selected leaving for
+other work as the first narrow branch. Six published California precedents now
+anchor the first case-family plan. The next step is to check the scope against
+additional public decisions, review it with people who handle these claims,
+and draft the first original case families. Those cases will form the broad
+benchmark and a separate final evaluation on new matters.
 
 ## Technical files
 

@@ -218,6 +218,41 @@
       "uri": "https://cuiab.ca.gov/legal-resources/",
       "version": "public resource index reviewed December 4, 2026",
       "role": "official source hierarchy connecting California statutes, regulations, department guidance, and binding precedent decisions"
+    },
+    {
+      "name": "California Unemployment Insurance Appeals Board Precedent Decisions",
+      "authors": "California Unemployment Insurance Appeals Board",
+      "uri": "https://cuiab.ca.gov/precedent-decisions-n-s/",
+      "version": "official precedent index and six linked opinions reviewed December 4, 2026",
+      "role": "adjudicated factual distinctions for definiteness, betterment, permanence, changed offers, and contextual reasonableness"
+    },
+    {
+      "name": "New Jersey Appeals Research Tool",
+      "authors": "New Jersey Department of Labor and Workforce Development",
+      "uri": "https://uistatus.dol.state.nj.us/appeals/",
+      "version": "public Appeal Tribunal and Board of Review decision search reviewed December 4, 2026",
+      "role": "cross-jurisdiction discovery of recurring case structures and process failures"
+    },
+    {
+      "name": "Michigan Unemployment Insurance Appeals Commission Decision Search",
+      "authors": "Michigan Unemployment Insurance Appeals Commission",
+      "uri": "https://adms.apps.lara.state.mi.us/uiac/decisionsearch",
+      "version": "public redacted decision search reviewed December 4, 2026",
+      "role": "cross-jurisdiction discovery using public decisions that the Commission states have been redacted"
+    },
+    {
+      "name": "New York Unemployment Insurance Appeal Board Searchable Decisions",
+      "authors": "New York Unemployment Insurance Appeal Board",
+      "uri": "https://uiappeals.ny.gov/searchdecisions",
+      "version": "public decision collection reviewed December 4, 2026",
+      "role": "cross-jurisdiction comparison of issue structures and decision records"
+    },
+    {
+      "name": "Maryland Unemployment Decisions Digest",
+      "authors": "Maryland Department of Labor",
+      "uri": "https://www.dllr.state.md.us/uiappeals/decisions/",
+      "version": "public topic-organized digest reviewed December 4, 2026",
+      "role": "comparison of recurring issue structures and factual distinctions across another state system"
     }
   ],
   "matter_sources": [],

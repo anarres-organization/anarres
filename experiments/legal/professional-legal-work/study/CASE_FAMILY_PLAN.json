@@ -29,6 +29,11 @@
         "source_id": "CA_EDD_VQ_365_DETERMINATION",
         "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365_-_Reason_for_Decision",
         "role": "official determination language for supported and unsupported reasons"
+      },
+      {
+        "source_id": "CA_CUIAB_VQ_365_PRECEDENT_PACKET",
+        "uri": "DECISION_SOURCE_MAP.json",
+        "role": "pinned California precedents that establish factual boundaries for the first case families"
       }
     ]
   },
@@ -148,6 +153,7 @@
   "first_family_archetypes": [
     {
       "archetype_id": "definite_offer_and_start_date",
+      "precedent_refs": ["CA_CUIAB_P_B_277", "CA_CUIAB_P_B_366"],
       "controlled_features": [
         "whether an offer was final or conditional",
         "whether the starting date was definite",
@@ -157,6 +163,7 @@
     },
     {
       "archetype_id": "substantial_betterment",
+      "precedent_refs": ["CA_CUIAB_P_R_136", "CA_CUIAB_P_R_278"],
       "controlled_features": [
         "relative pay",
         "benefits and working conditions",
@@ -167,6 +174,7 @@
     },
     {
       "archetype_id": "permanence_and_hours",
+      "precedent_refs": ["CA_CUIAB_P_R_380", "CA_CUIAB_P_R_278"],
       "controlled_features": [
         "permanent or temporary status",
         "full-time or part-time hours",
@@ -176,6 +184,7 @@
     },
     {
       "archetype_id": "changed_offer_before_departure",
+      "precedent_refs": ["CA_CUIAB_P_B_123", "CA_CUIAB_P_B_277"],
       "controlled_features": [
         "when the claimant learned the offer had changed",
         "whether the prior job remained available",
@@ -185,7 +194,7 @@
     }
   ],
   "construction_rules": [
-    "Write original cases from pinned public authorities rather than copying a released benchmark or claimant record.",
+    "Use released decisions to identify legal distinctions, then write original cases from pinned public authorities rather than copying a benchmark, opinion, or claimant record.",
     "Change one legally important feature at a time and record the expected effect before model evaluation.",
     "Keep every variant from the same base family in the same data partition.",
     "Separate the appropriate next action from the final eligibility result.",

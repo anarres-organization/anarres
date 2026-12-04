@@ -252,8 +252,28 @@
         "official source hierarchy",
         "binding precedent index",
         "VQ 365 rule and public examples",
-        "VQ 365 fact-finding questions"
+        "VQ 365 fact-finding questions",
+        "six case-specific precedent decisions with pinned content hashes"
       ],
+      "precedent_packet": {
+        "artifact": "DECISION_SOURCE_MAP.json",
+        "decision_ids": [
+          "P-B-277",
+          "P-B-366",
+          "P-B-123",
+          "P-R-380",
+          "P-R-136",
+          "P-R-278"
+        ],
+        "covered_distinctions": [
+          "firm offer versus speculative possibility",
+          "offer withdrawn before the actual leaving date",
+          "whole-job comparison across pay, location, and working conditions",
+          "full-time permanent work versus part-time work with no steady prospect",
+          "short gap before a definite new job",
+          "temporary work evaluated in the context of a prior commitment and stop-gap employment"
+        ]
+      },
       "scientific_value": [
         "supports a trace from a planned factual change to the governing rule and expected process response",
         "separates the moving-party question from good cause and preservation of employment",
@@ -275,10 +295,37 @@
         "construct original development cases after authority pinning and review",
         "design direct legal and process checks"
       ]
+    },
+    {
+      "source_name": "Cross-jurisdiction public unemployment decision collections",
+      "artifact": "DECISION_SOURCE_MAP.json",
+      "reviewed_collections": [
+        "New Jersey Appeals Research Tool",
+        "Michigan Unemployment Insurance Appeals Commission Decision Search",
+        "New York Unemployment Insurance Appeal Board Searchable Decisions",
+        "Maryland Unemployment Decisions Digest"
+      ],
+      "scientific_value": [
+        "reveals factual structures that recur across state systems",
+        "supports a check for omissions in the California development map",
+        "provides public decisions that can inform failure-mode discovery without inventing every case structure"
+      ],
+      "limitations_for_this_study": [
+        "state law and legal labels differ across jurisdictions",
+        "no collection identified here provides protected California outcomes",
+        "the sites do not provide a common dataset license or uniform bulk-release terms",
+        "privacy and redaction practices differ by source"
+      ],
+      "disposition": "QUALIFIED_FOR_STRUCTURE_DISCOVERY_ONLY__NOT_CALIFORNIA_LABELS__NO_BULK_REDISTRIBUTION",
+      "permitted_uses": [
+        "identify recurring factual distinctions",
+        "check coverage of process failures and record-sufficiency issues",
+        "inform practitioner-review questions"
+      ]
     }
   ],
   "next_source_path": {
-    "preferred": "Review the California source-development map with people who handle these claims, choose one narrow reason-for-leaving branch, and pin the exact statutes, regulations, guidance, and precedents used by each original case family.",
+    "preferred": "Check the selected leaving-for-other-work families against public decisions from other states, then review the California map and pinned precedent packet with people who handle these claims before writing original cases.",
     "independent_fallback": "Construct original development matter families from pinned public authorities, then obtain qualified review of realism, materiality, and permissible next actions. Keep complete original families protected from panel selection.",
     "selected_public_authorities": [
       {
