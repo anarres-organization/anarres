@@ -117,13 +117,11 @@ comparison without weakening the conclusion.
 
 ## Current status
 
-The current release defines the study and provides a first workflow map based
-on public process and quality documents. Those documents do not provide the
-final set of cases or the untouched evaluation set. No model ranking or result
-from a smaller benchmark has been reported.
-
-The next step is to select one state, review the workflow with people who
-handle these claims, and construct the first families of related cases.
+We have completed the initial study design and mapped the first workflow using
+public process and quality documents. We are now selecting the first state and
+working with people who handle these claims to refine the map and build related
+case families. These cases will form the broad benchmark and a separate final
+evaluation on new matters.
 
 ## Technical files
 
