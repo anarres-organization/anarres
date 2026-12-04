@@ -130,6 +130,21 @@ left-right order consistency, and association with output length. The 159-pair
 checkpoint matrix remains locked until these checks support the measurement
 protocol.
 
+Qualification separates reliability from validity. Repeated calls and
+left-right swaps test whether each judge is stable, while repeated legal
+reviewers measure human-human reliability on the LAB subset. The task-held-out
+JudgmentBench split then tests agreement with individual attorney judgments.
+Raw agreement is reported but is not treated as a consensus gold standard.
+Finally, the primary LAB finding is recomputed on direct human judgments. A
+judge can scale the trajectory only if it is stable, transfers to held-out
+legal tasks, and preserves the finding on the direct-human subset.
+
+Overall preference is elicited separately from the named axes. Human reviewers
+lock the holistic choice before seeing tone and concision questions, and model
+judges use a separate call whose prompt does not name either axis. This prevents
+the explanatory criteria from defining the overall preference they are meant
+to help interpret.
+
 The released JudgmentBench evidence makes this calibration consequential. Its
 1,530 judgments cover 1,527 distinct output pairs, so they provide broad
 attorney supervision rather than a repeated-vote gold standard. The preferred
@@ -146,11 +161,12 @@ alone cannot qualify a judge for the LAB trajectory.
 The released-judge development split provides a no-cost first check. On 54
 comparisons across 18 tasks, Claude Opus 4.8 has the highest observed agreement
 with the individual attorney judgment at 64.8%, with a task-bootstrap 95%
-interval of 53.7--75.9%. It also selects the longer answer in 98.1% of these
-comparisons. Intervals overlap across the released judges, and none is
-qualified by this development result. The twelve task-held-out qualification
-tasks remain unscored until the judge models, prompts, and decision rule are
-frozen.
+interval of 53.7--75.9%. Chance correction reduces this agreement to Cohen's
+$\kappa=0.287$, with a task-bootstrap interval of 0.047--0.522. The judge also
+selects the longer answer in 98.1% of these comparisons. Intervals overlap
+across the released judges, and none is qualified by this development result.
+The twelve task-held-out qualification tasks remain unscored until the judge
+models, prompts, and decision rule are frozen.
 
 This sequence also distinguishes our study from a recent multi-model LAB
 analysis. Harvey's pairwise generative-reward-model tournament found that

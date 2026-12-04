@@ -69,6 +69,13 @@
           ]
         }
       },
+      "chance_corrected_attorney_agreement": {
+        "cohen_kappa": 0.2865090403337969,
+        "task_bootstrap_95_interval": [
+          0.04748982360922642,
+          0.5224489795918368
+        ]
+      },
       "constructed_higher_quality_selected": {
         "comparisons": 54,
         "rate": 0.9629629629629629,
@@ -121,6 +128,13 @@
             0.7777777777777778
           ]
         }
+      },
+      "chance_corrected_attorney_agreement": {
+        "cohen_kappa": -0.008298755186721954,
+        "task_bootstrap_95_interval": [
+          -0.2662068965517245,
+          0.28381962864721494
+        ]
       },
       "constructed_higher_quality_selected": {
         "comparisons": 54,
@@ -175,6 +189,13 @@
           ]
         }
       },
+      "chance_corrected_attorney_agreement": {
+        "cohen_kappa": 0.176144244105409,
+        "task_bootstrap_95_interval": [
+          -0.1095890410958904,
+          0.4444444444444444
+        ]
+      },
       "constructed_higher_quality_selected": {
         "comparisons": 54,
         "rate": 0.8333333333333334,
@@ -227,6 +248,13 @@
             0.8888888888888888
           ]
         }
+      },
+      "chance_corrected_attorney_agreement": {
+        "cohen_kappa": 0.15047879616963067,
+        "task_bootstrap_95_interval": [
+          -0.03703703703703709,
+          0.3268698060941828
+        ]
       },
       "constructed_higher_quality_selected": {
         "comparisons": 54,
@@ -281,6 +309,13 @@
           ]
         }
       },
+      "chance_corrected_attorney_agreement": {
+        "cohen_kappa": 0.07152682255845962,
+        "task_bootstrap_95_interval": [
+          -0.16736401673640158,
+          0.3183730715287517
+        ]
+      },
       "constructed_higher_quality_selected": {
         "comparisons": 54,
         "rate": 0.8518518518518519,
@@ -333,6 +368,13 @@
             0.8333333333333334
           ]
         }
+      },
+      "chance_corrected_attorney_agreement": {
+        "cohen_kappa": 0.08163265306122457,
+        "task_bootstrap_95_interval": [
+          -0.14406779661016952,
+          0.3059125964010283
+        ]
       },
       "constructed_higher_quality_selected": {
         "comparisons": 54,
@@ -387,6 +429,13 @@
           ]
         }
       },
+      "chance_corrected_attorney_agreement": {
+        "cohen_kappa": -0.025316455696202646,
+        "task_bootstrap_95_interval": [
+          -0.29545454545454547,
+          0.26807228915662656
+        ]
+      },
       "constructed_higher_quality_selected": {
         "comparisons": 54,
         "rate": 0.7777777777777778,
@@ -439,6 +488,13 @@
             0.7777777777777778
           ]
         }
+      },
+      "chance_corrected_attorney_agreement": {
+        "cohen_kappa": 0.04748982360922642,
+        "task_bootstrap_95_interval": [
+          -0.18032786885245897,
+          0.28286852589641437
+        ]
       },
       "constructed_higher_quality_selected": {
         "comparisons": 54,

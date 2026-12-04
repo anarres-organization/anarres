@@ -101,7 +101,8 @@
       "required_checks": [
         "agreement with legal-reviewer preference and individual released attorney judgments",
         "recovery of JudgmentBench constructed quality order",
-        "left-right order consistency",
+        "judge self-consistency across repeated calls and left-right swaps",
+        "human-human reliability on the LAB calibration subset",
         "association between preference and work-product length",
         "consistency with the released JudgmentBench length-inversion follow-up"
       ],
@@ -124,6 +125,23 @@
     "rationale": "The named outcomes concern communication and workflow fit. Original LAB criterion pass remains the separate source-grounded outcome. A full-matter sensitivity may be added only if separately frozen and reported."
   },
   "rubric_external_mask": "Analyze an axis as rubric-external only when no original criterion explicitly evaluates that output-quality axis.",
+  "measurement_validation": {
+    "principle": "Reliability asks whether a measurement is consistent; validity asks whether it measures the professional preference used by the study. Neither substitutes for the other.",
+    "holistic_before_axes": "Model and human reviewers record overall first-draft preference before tone suitability or concision is introduced. Model scoring uses a separate call whose prompt does not name the explanatory axes.",
+    "reliability_checks": [
+      "repeat each calibration judgment under both left-right orders",
+      "estimate judge self-consistency across repeated calls and order swaps",
+      "estimate human-human agreement on the LAB calibration subset",
+      "report chance-corrected agreement when sample support permits, alongside raw agreement"
+    ],
+    "validity_checks": [
+      "agreement with individual attorney judgments on task-held-out JudgmentBench comparisons",
+      "separate constructed-quality recovery from attorney agreement",
+      "recompute the primary LAB finding on the frozen direct-human subset",
+      "treat agreement with length as a bias diagnostic rather than evidence of validity"
+    ],
+    "decision_rule": "A judge may scale the LAB matrix only if it is sufficiently stable, passes the task-held-out attorney check, and preserves the direction of the primary finding on direct human judgments. Otherwise it remains exploratory."
+  },
   "blinding": [
     "hide checkpoint identity and training chronology",
     "hide original criterion verdicts and rewards",
@@ -131,13 +149,18 @@
     "preserve the same side assignment across judge retries"
   ],
   "planned_judges": ["claude-sonnet-4-6", "gpt-5.5"],
-  "judge_outputs": ["left", "tie", "right", "invalid"],
+  "judge_outputs": {
+    "overall_preference": ["left", "tie", "right", "invalid"],
+    "named_axes": ["tone_suitability", "concision"],
+    "call_order": "overall preference is completed in a separate call before the named axes"
+  },
   "primary_reports": [
     "frozen preference-externality risk ranking and held-panel predictive performance",
     "expert overall preference and reviewer disagreement at the endpoint",
     "win_tie_loss_rate_by_axis_checkpoint_and_judge",
     "task_level_regression_rate_by_axis_and_checkpoint",
     "model_human_agreement_and_order_consistency",
+    "judge_self_consistency_and_human_human_reliability",
     "preference_association_with_work_product_length",
     "cross_judge_agreement",
     "criterion_pass_and_independent_quality_trajectory"
