@@ -21,6 +21,7 @@ def attempt(index, *, infrastructure=True, evaluator=True):
         "infrastructure_valid": infrastructure,
         "evaluator_valid": evaluator,
         "generation_sha256": "b" * 64,
+        "truncated": False,
         "all_pass": index % 2,
         "supported_fact_precision": 0.8,
         "critical_fact_recall": 0.7,

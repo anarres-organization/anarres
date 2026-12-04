@@ -131,6 +131,21 @@ python scripts/summarize_starting_measurements.py \
 The summarizer keeps infrastructure and evaluator failures separate. It rejects
 mixed model, engine, evaluator, prompt, or generation identities.
 
+Apply the frozen reliability and non-degeneracy gate before candidate training:
+
+```bash
+python scripts/qualify_starting_model.py \
+  --model-contract STARTING_MODEL_CONTRACT.json \
+  --protocol STARTING_MODEL_QUALIFICATION_PROTOCOL.json \
+  --measurements /tmp/clinical-documentation-starting-measurements.jsonl \
+  --output /tmp/clinical-documentation-starting-model-qualification.json
+```
+
+The gate requires the pinned 27B model, reliable execution and evaluation,
+negligible truncation, and enough passing and failing development tasks to
+measure improvement and regression. A saturated or degenerate model does not
+silently fall back to the 4B development model.
+
 Before an automatic fact evaluator can shape candidate construction, compare
 it with all 400 released MTS-Dialog human-scored summaries:
 

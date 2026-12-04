@@ -105,6 +105,8 @@ def summarize(rendered: list[dict], attempts: list[dict], minimum_valid_runs: in
                 f"{task_id} has {len(valid)} valid runs; {minimum_valid_runs} are required"
             )
         for row in valid:
+            if not isinstance(row.get("truncated"), bool):
+                raise ValueError("truncated must be boolean")
             if row.get("all_pass") not in (0, 1, False, True):
                 raise ValueError("all_pass must be binary")
             generation = row.get("generation_sha256")
@@ -128,6 +130,7 @@ def summarize(rendered: list[dict], attempts: list[dict], minimum_valid_runs: in
                 "valid_runs": len(valid),
                 "invalid_infrastructure_attempts": infrastructure_invalid,
                 "invalid_evaluator_attempts": evaluator_invalid,
+                "truncated_attempts": sum(bool(row["truncated"]) for row in valid),
                 "all_pass_probability": all_pass_probability,
                 "predictive_uncertainty": math.sqrt(
                     all_pass_probability * (1 - all_pass_probability)
