@@ -46,6 +46,13 @@ assert JUDGE_SPEC and JUDGE_SPEC.loader
 BLINDED_JUDGE_RUNNER = importlib.util.module_from_spec(JUDGE_SPEC)
 JUDGE_SPEC.loader.exec_module(BLINDED_JUDGE_RUNNER)
 
+CANDIDATE_SPEC = importlib.util.spec_from_file_location(
+    "candidate_judge_runner", ROOT / "scripts" / "run_judgmentbench_candidate_judges.py"
+)
+assert CANDIDATE_SPEC and CANDIDATE_SPEC.loader
+CANDIDATE_JUDGE_RUNNER = importlib.util.module_from_spec(CANDIDATE_SPEC)
+CANDIDATE_SPEC.loader.exec_module(CANDIDATE_JUDGE_RUNNER)
+
 
 class RubricExternalitiesProtocolTest(unittest.TestCase):
     def setUp(self) -> None:
@@ -217,6 +224,20 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.assertIn("validity", validation["principle"].lower())
         self.assertIn("task-held-out", " ".join(validation["validity_checks"]))
         self.assertIn("direct human", validation["decision_rule"])
+
+    def test_judgmentbench_candidate_prompt_is_holistic_and_label_blind(self) -> None:
+        prompt = CANDIDATE_JUDGE_RUNNER.build_prompt(
+            {"prompt": "Prepare the requested legal analysis."},
+            "Relevant source material.",
+            "Candidate one.",
+            "Candidate two.",
+        )
+        combined = (CANDIDATE_JUDGE_RUNNER.SYSTEM_PROMPT + prompt).lower()
+        self.assertIn("better satisfies the task", combined)
+        self.assertIn("relevant source material", combined)
+        self.assertNotIn("quality_level", combined)
+        self.assertNotIn("preferred_output", combined)
+        self.assertNotIn("study rubric", combined)
 
     def test_model_overall_preference_precedes_named_axes(self) -> None:
         overall = BLINDED_JUDGE_RUNNER.OVERALL_SYSTEM_PROMPT.lower()

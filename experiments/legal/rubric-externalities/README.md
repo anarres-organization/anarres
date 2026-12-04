@@ -168,6 +168,16 @@ across the released judges, and none is qualified by this development result.
 The twelve task-held-out qualification tasks remain unscored until the judge
 models, prompts, and decision rule are frozen.
 
+Candidate judges are tested with the published JudgmentBench comparative-
+judgment prompt and the same retrieval structure used in that study. Supporting
+documents are split into overlapping token windows, embedded with a pinned
+Qwen3 model, and the ten chunks nearest the task prompt are supplied to the
+judge. The paper does not report its chunk size or overlap, so this
+implementation pins those choices rather than presenting them as an exact
+replication. Development runs use both answer orders and repeated calls. The
+task-held-out labels remain sealed until the models and decision rule are
+frozen.
+
 This sequence also distinguishes our study from a recent multi-model LAB
 analysis. Harvey's pairwise generative-reward-model tournament found that
 rubric post-training did not consistently improve final-work-product
@@ -243,6 +253,22 @@ python scripts/score_judgmentbench_qualification_panel.py \
   --autograders /path/to/JudgmentBench/autograders \
   --split development \
   --output data/judgmentbench-released-judge-development-audit.json
+python scripts/build_judgmentbench_context.py \
+  --dataset-root /path/to/JudgmentBench \
+  --output /path/to/retrieved-context.json
+python scripts/run_judgmentbench_candidate_judges.py \
+  --panel data/judgmentbench-qualification-panel.json \
+  --tasks /path/to/JudgmentBench/base/tasks.csv \
+  --annotations /path/to/JudgmentBench/human/annotations_comparative_judgment.csv \
+  --outputs /path/to/JudgmentBench/outputs/outputs.csv \
+  --context /path/to/retrieved-context.json \
+  --models model-a model-b \
+  --output /path/to/candidate-judge-dry-run.json
+python scripts/score_judgmentbench_candidate_judges.py \
+  --run /path/to/completed-candidate-judge-run.json \
+  --annotations /path/to/JudgmentBench/human/annotations_comparative_judgment.csv \
+  --outputs /path/to/JudgmentBench/outputs/outputs.csv \
+  --output /path/to/candidate-judge-score.json
 python scripts/build_human_review_packet.py \
   --harvey-root /path/to/harvey-labs \
   --ivo-root /path/to/unpacked/ivo-sage-artifacts \
