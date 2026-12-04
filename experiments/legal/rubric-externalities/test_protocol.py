@@ -57,6 +57,9 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.judgmentbench_panel = json.loads(
             (ROOT / "data" / "judgmentbench-qualification-panel.json").read_text()
         )
+        self.judgmentbench_development = json.loads(
+            (ROOT / "data" / "judgmentbench-released-judge-development-audit.json").read_text()
+        )
 
     def test_scoring_has_not_started(self) -> None:
         self.assertIn("SCORING_NOT_STARTED", self.protocol["status"])
@@ -182,6 +185,13 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.assertTrue(all(len(splits) == 1 for splits in splits_by_task.values()))
         excluded = " ".join(panel["outcome_fields_excluded_from_selection"]).lower()
         self.assertIn("preferred_output", excluded)
+
+    def test_judgmentbench_development_does_not_open_holdout(self) -> None:
+        audit = self.judgmentbench_development
+        self.assertEqual(audit["split"], "development")
+        self.assertIn("HELD_OUT_QUALIFICATION_UNOPENED", audit["status"])
+        self.assertEqual(audit["counts"], {"comparisons": 54, "tasks": 18})
+        self.assertEqual(len(audit["released_autograders"]), 8)
 
     def test_scoring_is_staged_and_raw_matters_are_excluded(self) -> None:
         stages = [row["name"] for row in self.protocol["staged_scoring"]]

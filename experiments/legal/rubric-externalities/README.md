@@ -143,6 +143,15 @@ regeneration changes content as well as length, this is not a pure causal
 estimate of verbosity bias. It does show why constructed-quality recovery
 alone cannot qualify a judge for the LAB trajectory.
 
+The released-judge development split provides a no-cost first check. On 54
+comparisons across 18 tasks, Claude Opus 4.8 has the highest observed agreement
+with the individual attorney judgment at 64.8%, with a task-bootstrap 95%
+interval of 53.7--75.9%. It also selects the longer answer in 98.1% of these
+comparisons. Intervals overlap across the released judges, and none is
+qualified by this development result. The twelve task-held-out qualification
+tasks remain unscored until the judge models, prompts, and decision rule are
+frozen.
+
 This sequence also distinguishes our study from a recent multi-model LAB
 analysis. Harvey's pairwise generative-reward-model tournament found that
 rubric post-training did not consistently improve final-work-product
@@ -211,6 +220,13 @@ python scripts/freeze_judgmentbench_qualification_panel.py \
   --tasks /path/to/JudgmentBench/base/tasks.csv \
   --annotations /path/to/JudgmentBench/human/annotations_comparative_judgment.csv \
   --output data/judgmentbench-qualification-panel.json
+python scripts/score_judgmentbench_qualification_panel.py \
+  --panel data/judgmentbench-qualification-panel.json \
+  --human /path/to/JudgmentBench/human/annotations_comparative_judgment.csv \
+  --outputs /path/to/JudgmentBench/outputs/outputs.csv \
+  --autograders /path/to/JudgmentBench/autograders \
+  --split development \
+  --output data/judgmentbench-released-judge-development-audit.json
 python scripts/build_human_review_packet.py \
   --harvey-root /path/to/harvey-labs \
   --ivo-root /path/to/unpacked/ivo-sage-artifacts \
@@ -233,6 +249,7 @@ task materials or work products.
 - [`data/preference-externality-risk.json`](data/preference-externality-risk.json): frozen task-level risk predictions.
 - [`data/judgmentbench-calibration-audit.json`](data/judgmentbench-calibration-audit.json): no-cost public judge and length-sensitivity audit.
 - [`data/judgmentbench-qualification-panel.json`](data/judgmentbench-qualification-panel.json): task-held-out attorney-preference qualification panel.
+- [`data/judgmentbench-released-judge-development-audit.json`](data/judgmentbench-released-judge-development-audit.json): no-cost released-judge development check.
 - [`data/source-audit.json`](data/source-audit.json): compact source-audit result.
 - [`scripts/audit_sources.py`](scripts/audit_sources.py): rubric and artifact audit.
 - [`scripts/audit_panel.py`](scripts/audit_panel.py): panel-level artifact audit.
@@ -243,6 +260,7 @@ task materials or work products.
 - [`scripts/freeze_human_calibration_panel.py`](scripts/freeze_human_calibration_panel.py): outcome-blind calibration subset builder.
 - [`scripts/audit_judgmentbench.py`](scripts/audit_judgmentbench.py): public calibration audit.
 - [`scripts/freeze_judgmentbench_qualification_panel.py`](scripts/freeze_judgmentbench_qualification_panel.py): outcome-blind public qualification panel builder.
+- [`scripts/score_judgmentbench_qualification_panel.py`](scripts/score_judgmentbench_qualification_panel.py): task-clustered released-judge scorer with a holdout lock.
 - [`scripts/run_blinded_judges.py`](scripts/run_blinded_judges.py): stage-gated model-judge runner.
 - [`test_protocol.py`](test_protocol.py): chronology and integrity checks.
 - [`test_review_packet.py`](test_review_packet.py): blinding and review-order checks.
