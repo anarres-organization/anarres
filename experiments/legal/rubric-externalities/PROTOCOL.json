@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "study_id": "lab_rubric_externalities_v1",
-  "status": "JUDGMENTBENCH_QUALIFICATION_COMPLETE__DIRECT_LAB_REVIEW_NEXT",
+  "status": "RELEASED_HUMAN_EVIDENCE_COMPLETE__DIRECT_LAB_REVIEW_NEXT",
   "question": "Can measurements available before continued training identify legal tasks that improve on explicit rubrics while losing independent work-product preference?",
   "checkpoints": [
     {"label": "start", "step": 0, "role": "paired reference"},
@@ -88,6 +88,13 @@
     "purpose": "cover the observed work-product length range while preserving the source panel's lane proportions for human agreement and judge length-sensitivity checks"
   },
   "staged_scoring": [
+    {
+      "stage": 0,
+      "name": "released human evidence",
+      "scope": "1,530 original attorney preferences, 1,539 attorney rubric judgments, and 300 matched length-inversion follow-up judgments from JudgmentBench",
+      "status": "complete; directly relevant released attorney evidence is used before requesting new review",
+      "purpose": "establish where rubric totals, holistic preference, and changed work-product presentation diverge without spending new expert attention"
+    },
     {
       "stage": 1,
       "name": "external judge qualification",

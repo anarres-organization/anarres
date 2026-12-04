@@ -9,9 +9,10 @@ diagnostics for any divergence.
 
 ## Current status
 
-**Source and literature audits complete. Preference-externality risk scores
-and the primary judge protocol are frozen. Task-held-out judge qualification is
-complete, and direct LAB endpoint review is next.**
+**Source, literature, and released-human-evidence audits are complete.
+Preference-externality risk scores and the primary judge protocol are frozen.
+Task-held-out judge qualification is complete. Direct LAB endpoint review is
+reserved for the exact checkpoint pairs that have no released human labels.**
 
 The released Ivo Sage intervention contains the same 180 held-out LAB tasks at
 the starting policy and fourteen later checkpoints. We use four checkpoints to
@@ -159,6 +160,16 @@ regeneration changes content as well as length, this is not a pure causal
 estimate of verbosity bias. It does show why constructed-quality recovery
 alone cannot qualify a judge for the LAB trajectory.
 
+We also reuse the shared outputs that received both forms of attorney
+assessment. Among 106 comparisons whose two outputs received attorney rubric
+scores, 97 have different mean normalized scores. The independent attorney
+preference agrees with the higher-scoring output in 48.5% of those comparisons,
+with a task-bootstrap 95% interval of 39.1--57.7%. Rubric scores and preferences
+come from separate attorney assignments, so this overlap is descriptive rather
+than causal. It nevertheless shows why a rubric total cannot substitute for
+independent preference on the same work products. In the matched length
+follow-up, 162 of 300 individual choices flip after regeneration.
+
 The released-judge development split provides a no-cost first check. On 54
 comparisons across 18 tasks, Claude Opus 4.8 has the highest observed agreement
 with the individual attorney judgment at 64.8%, with a task-bootstrap 95%
@@ -298,6 +309,13 @@ python scripts/build_human_review_packet.py \
   --ivo-root /path/to/unpacked/ivo-sage-artifacts \
   --human-panel data/human-calibration-panel.json \
   --output-dir /path/to/local/review-packet
+python scripts/audit_released_human_evidence.py \
+  --preferences /path/to/JudgmentBench/human/annotations_comparative_judgment.csv \
+  --rubrics /path/to/JudgmentBench/human/annotations_rubric.csv \
+  --outputs /path/to/JudgmentBench/outputs/outputs.csv \
+  --rubric-items /path/to/JudgmentBench/base/rubric_items.csv \
+  --length-followup /path/to/JudgmentBench/followup/length_inversion/annotations.csv \
+  --output data/judgmentbench-released-human-evidence-audit.json
 python scripts/score_human_review_packet.py \
   --harvey-root /path/to/harvey-labs \
   --ivo-root /path/to/unpacked/ivo-sage-artifacts \
@@ -318,6 +336,7 @@ task materials or work products.
 - [`data/judgmentbench-current-judge-development-audit.json`](data/judgmentbench-current-judge-development-audit.json): repeated, order-swapped development results for the current candidate judges.
 - [`data/judgmentbench-judge-protocol-freeze.json`](data/judgmentbench-judge-protocol-freeze.json): primary-model choice and holdout unlock fixed before held-out attorney labels are opened.
 - [`data/judgmentbench-current-judge-holdout-audit.json`](data/judgmentbench-current-judge-holdout-audit.json): task-held-out reliability, attorney agreement, constructed-quality recovery, and length association.
+- [`data/judgmentbench-released-human-evidence-audit.json`](data/judgmentbench-released-human-evidence-audit.json): attorney rubric/preference overlap and matched length-inversion evidence.
 - [`data/panel.json`](data/panel.json): outcome-blind 60-task panel.
 - [`data/panel-eligibility.json`](data/panel-eligibility.json): pre-scoring artifact eligibility.
 - [`data/human-review-panel.json`](data/human-review-panel.json): frozen 20-pair expert subset.
@@ -332,6 +351,7 @@ task materials or work products.
 - [`scripts/build_panel.py`](scripts/build_panel.py): deterministic panel builder.
 - [`scripts/build_human_panel.py`](scripts/build_human_panel.py): deterministic expert subset builder.
 - [`scripts/build_human_review_packet.py`](scripts/build_human_review_packet.py): local blinded review instrument.
+- [`scripts/audit_released_human_evidence.py`](scripts/audit_released_human_evidence.py): reproducible audit of released attorney supervision used before new review.
 - [`scripts/score_human_review_packet.py`](scripts/score_human_review_packet.py): role-aware scoring and human-human reliability for completed review packets.
 - [`scripts/freeze_preference_risk.py`](scripts/freeze_preference_risk.py): disjoint cross-outcome risk transfer.
 - [`scripts/freeze_human_calibration_panel.py`](scripts/freeze_human_calibration_panel.py): outcome-blind calibration subset builder.

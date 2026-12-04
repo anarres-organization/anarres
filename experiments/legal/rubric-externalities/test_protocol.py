@@ -83,10 +83,27 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.current_judge_holdout = json.loads(
             (ROOT / "data" / "judgmentbench-current-judge-holdout-audit.json").read_text()
         )
+        self.released_human_evidence = json.loads(
+            (ROOT / "data" / "judgmentbench-released-human-evidence-audit.json").read_text()
+        )
 
     def test_direct_lab_review_is_next(self) -> None:
         self.assertIn("DIRECT_LAB_REVIEW_NEXT", self.protocol["status"])
         self.assertIn("FROZEN", self.protocol["human_calibration_subset"]["status"])
+
+    def test_released_human_evidence_precedes_new_review(self) -> None:
+        self.assertEqual(self.protocol["staged_scoring"][0]["stage"], 0)
+        self.assertEqual(
+            self.released_human_evidence["status"],
+            "RELEASED_HUMAN_EVIDENCE_AUDITED",
+        )
+        original = self.released_human_evidence["original_attorney_study"]
+        self.assertEqual(original["preference_judgments"], 1530)
+        self.assertEqual(original["rubric_judgments"], 1539)
+        followup = self.released_human_evidence["length_inversion_followup"]
+        self.assertEqual(followup["matched_judgments"], 300)
+        self.assertEqual(followup["individual_choices_flipped"], 162)
+        self.assertIn("cannot score", self.released_human_evidence["claim_boundary"])
 
     def test_predictive_endpoint_is_frozen_before_preference_scoring(self) -> None:
         extension = self.protocol["predictive_extension"]
@@ -243,6 +260,7 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.assertEqual(
             stages,
             [
+                "released human evidence",
                 "external judge qualification",
                 "direct endpoint review",
                 "trajectory scale-up",
