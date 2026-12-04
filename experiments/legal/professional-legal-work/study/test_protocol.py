@@ -124,6 +124,10 @@ class MinimumSufficientLegalBenchmarkTest(unittest.TestCase):
         self.assertIn("before any evaluation case", review["timing"])
         guide = (ROOT / review["artifact"]).read_text()
         self.assertIn("Which mistakes in this workflow are most consequential?", guide)
+        self.assertIn("## Decision boundary checklist", guide)
+        self.assertIn("### 4. Changed circumstances before departure", guide)
+        self.assertIn("These decisions do not\nsupply California outcomes", guide)
+        self.assertIn("approved for case construction", guide)
         self.assertIn("Only after these items are complete", guide)
 
     def test_map_covers_the_full_initial_decision_sequence(self) -> None:

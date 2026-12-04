@@ -88,7 +88,9 @@ controlled changes required before case writing begins.
 published decisions behind those changes and the limited role of public
 decision collections from other states.
 [`REVIEW_GUIDE.md`](study/REVIEW_GUIDE.md) provides the questions used to check
-the workflow and first case families with people who handle these claims.
+the workflow and first case families with people who handle these claims. It
+also gives a decision-boundary checklist for reviewing the evidence and
+expected process in each planned family.
 
 ## How the study works
 
@@ -146,10 +148,11 @@ comparison without weakening the conclusion.
 We have completed the initial study design, mapped the first workflow, selected
 California for the first source-development pass, and selected leaving for
 other work as the first narrow branch. Six published California precedents now
-anchor the first case-family plan. The next step is to check the scope against
-additional public decisions, review it with people who handle these claims,
-and draft the first original case families. Those cases will form the broad
-benchmark and a separate final evaluation on new matters.
+anchor the first case-family plan, and the review packet records the evidence
+and expected process for each boundary. The next step is to review it with
+people who handle these claims and draft the first original case families.
+Those cases will form the broad benchmark and a separate final evaluation on
+new matters.
 
 ## Technical files
 
