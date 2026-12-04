@@ -67,7 +67,7 @@
     "selection_pool": "primary-axis-eligible tasks only",
     "selection_rule": "maximize area coverage within each suite, then fill by sha256(lab-rubric-externalities-human-v1|suite|area|task_id)",
     "presentation_order": [
-      "record a blinded overall preference before showing named axes",
+      "record and lock a blinded overall preference before showing named axes",
       "record confidence and an optional free-text rationale",
       "then record tone suitability and concision without loss"
     ],

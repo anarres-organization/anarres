@@ -45,7 +45,9 @@ class ReviewPacketTest(unittest.TestCase):
             self.rendered.index('data-axis="concision"'),
         )
         self.assertIn('class="named-axes" data-named-axes="0" hidden', self.rendered)
-        self.assertIn("onchange=\"reveal(0)\"", self.rendered)
+        self.assertNotIn("onchange=\"reveal(0)\"", self.rendered)
+        self.assertIn("Lock overall preference and continue", self.rendered)
+        self.assertIn("function lockOverall", self.rendered)
 
     def test_packet_records_reviewer_role(self) -> None:
         self.assertIn("legal_professional", self.rendered)
@@ -54,6 +56,7 @@ class ReviewPacketTest(unittest.TestCase):
     def test_packet_can_resume_saved_progress(self) -> None:
         self.assertIn('id="resume" type="file"', self.rendered)
         self.assertIn("different packet", self.rendered)
+        self.assertIn("overall_locked", self.rendered)
 
 
 if __name__ == "__main__":
