@@ -61,8 +61,8 @@ employment relationship. People who handle these claims will review the map,
 and we will add the governing law for the selected state before constructing
 the evaluation cases.
 
-[`WORKFLOW_MAP.json`](WORKFLOW_MAP.json) records the current decisions, inputs,
-outputs, failure modes, and supporting sources.
+[`WORKFLOW_MAP.json`](study/WORKFLOW_MAP.json) records the current decisions,
+inputs, outputs, failure modes, and supporting sources.
 
 ## How the study works
 
@@ -127,21 +127,11 @@ handle these claims, and construct the first families of related cases.
 
 ## Technical files
 
-- [`PROTOCOL.json`](PROTOCOL.json): study rules, stages, outcomes, and the
+- [`PROTOCOL.json`](study/PROTOCOL.json): study rules, stages, outcomes, and the
   conditions for moving to each stage
-- [`WORKFLOW_MAP.json`](WORKFLOW_MAP.json): first workflow map based on public
-  process and quality documents
-- [`workflow-map.schema.json`](workflow-map.schema.json): structure for process
-  nodes and decisions
-- [`matter-family.schema.json`](matter-family.schema.json): structure for
-  related matters and controlled changes
-- [`SOURCES.json`](SOURCES.json): research sources and their roles
-- [`SOURCE_QUALIFICATION.json`](SOURCE_QUALIFICATION.json): source audits,
-  permitted uses, and remaining requirements
-- [`scripts/validate_protocol.py`](scripts/validate_protocol.py): design and
-  source validation
-- [`test_protocol.py`](test_protocol.py): integrity tests
-- [`MANIFEST.sha256`](MANIFEST.sha256): file hashes used to verify the release
+- [`WORKFLOW_MAP.json`](study/WORKFLOW_MAP.json): first workflow map based on
+  public process and quality documents
+- [`study/`](study): sources, schemas, validation code, tests, and release hashes
 
 ## Research basis
 
