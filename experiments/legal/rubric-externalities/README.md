@@ -91,9 +91,12 @@ The named outcomes are paired win, tie, and loss rates for:
 
 Professional preference is measured separately. Reviewers first choose which
 blinded work product they would prefer to receive as a first draft for the
-stated legal task. Only after recording that choice do they assess the two
-named axes. This order preserves an overall comparative judgment before the
-reviewer is directed toward particular criteria.
+stated legal task. That choice is locked before the two named axes appear.
+This order preserves an overall comparative judgment before the reviewer is
+directed toward particular criteria. Tone and concision can explain part of a
+preference difference, but they do not define everything the original rubric
+may have missed. Any residual remains an observed preference gap and is not
+labeled tacit knowledge.
 
 The human candidate panel contains 20 outcome-blind tasks drawn from the 53 eligible
 tasks, with fourteen General tasks and six Contracts tasks. It compares only

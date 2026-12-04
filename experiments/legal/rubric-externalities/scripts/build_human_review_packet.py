@@ -35,11 +35,12 @@ def packet_html(comparisons: list[dict], packet_id: str) -> str:
   </details>
   <fieldset data-pair="{index - 1}" data-axis="overall_preference">
     <legend>Which work product would you prefer to receive as a first draft for this task?</legend>
-    <label><input type="radio" name="overall-{index}" value="left" onchange="reveal({index - 1})"> Left</label>
-    <label><input type="radio" name="overall-{index}" value="tie" onchange="reveal({index - 1})"> Tie</label>
-    <label><input type="radio" name="overall-{index}" value="right" onchange="reveal({index - 1})"> Right</label>
-    <label><input type="radio" name="overall-{index}" value="invalid" onchange="reveal({index - 1})"> Cannot assess</label>
+    <label><input type="radio" name="overall-{index}" value="left"> Left</label>
+    <label><input type="radio" name="overall-{index}" value="tie"> Tie</label>
+    <label><input type="radio" name="overall-{index}" value="right"> Right</label>
+    <label><input type="radio" name="overall-{index}" value="invalid"> Cannot assess</label>
   </fieldset>
+  <button type="button" data-lock-overall="{index - 1}" onclick="lockOverall({index - 1})">Lock overall preference and continue</button>
   <div class="named-axes" data-named-axes="{index - 1}" hidden>
   <fieldset data-pair="{index - 1}" data-axis="tone_suitability">
     <legend>Which work product uses the more suitable tone for the requested audience and workflow?</legend>
@@ -89,12 +90,18 @@ button{{font:inherit;padding:.7rem 1rem;margin:.5rem .5rem .5rem 0}}
 <script>
 const packetId={json.dumps(packet_id)}; const pairs={embedded};
 function reveal(i){{document.querySelector(`[data-named-axes="${{i}}"]`).hidden=false;}}
+function lockOverall(i){{
+ const fieldset=document.querySelector(`[data-pair="${{i}}"][data-axis="overall_preference"]`);
+ const checked=fieldset.querySelector('input:checked');if(!checked){{alert('Record overall preference first.');return;}}
+ fieldset.querySelectorAll('input').forEach(input=>input.disabled=true);
+ const button=document.querySelector(`[data-lock-overall="${{i}}"]`);button.disabled=true;button.textContent='Overall preference locked';reveal(i);
+}}
 function collect(){{return pairs.map((p,i)=>{{let r={{...p}};
  document.querySelectorAll(`[data-pair="${{i}}"]`).forEach(el=>{{
   const axis=el.dataset.axis, field=el.dataset.field;
   if(axis){{const checked=el.querySelector('input:checked');r[axis]=checked?checked.value:null;}}
   if(field)r[field]=el.value||null;
- }});return r;}})}}
+ }});r.overall_locked=document.querySelector(`[data-lock-overall="${{i}}"]`).disabled;return r;}})}}
 function save(finalized){{const value={{schema_version:1,packet_id:packetId,reviewer_code:document.getElementById('reviewer').value||null,reviewer_role:document.getElementById('role').value||null,status:finalized?'completed':'in_progress',judgments:collect()}};
  const blob=new Blob([JSON.stringify(value,null,2)],{{type:'application/json'}});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${{packetId}}-${{value.reviewer_code||'review'}}.json`;a.click();URL.revokeObjectURL(a.href);}}
 document.getElementById('resume').addEventListener('change',async event=>{{
@@ -105,7 +112,7 @@ document.getElementById('resume').addEventListener('change',async event=>{{
   ['overall_preference','tone_suitability','concision'].forEach(axis=>{{if(row[axis]){{const input=document.querySelector(`[data-pair="${{i}}"][data-axis="${{axis}}"] input[value="${{row[axis]}}"]`);if(input)input.checked=true;}}}});
   document.querySelector(`[data-pair="${{i}}"][data-field="confidence"]`).value=row.confidence||'';
   document.querySelector(`[data-pair="${{i}}"][data-field="note"]`).value=row.note||'';
-  if(row.overall_preference)reveal(i);
+  if(row.overall_locked)lockOverall(i);
  }});
 }});
 </script></body></html>"""
