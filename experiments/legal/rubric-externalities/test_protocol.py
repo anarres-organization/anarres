@@ -5,11 +5,13 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import sys
 import unittest
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "scripts"))
 SPEC = importlib.util.spec_from_file_location("panel_builder", ROOT / "scripts" / "build_panel.py")
 assert SPEC and SPEC.loader
 PANEL_BUILDER = importlib.util.module_from_spec(SPEC)
@@ -22,6 +24,13 @@ assert HUMAN_SPEC and HUMAN_SPEC.loader
 HUMAN_PANEL_BUILDER = importlib.util.module_from_spec(HUMAN_SPEC)
 HUMAN_SPEC.loader.exec_module(HUMAN_PANEL_BUILDER)
 
+CALIBRATION_SPEC = importlib.util.spec_from_file_location(
+    "calibration_panel_builder", ROOT / "scripts" / "freeze_human_calibration_panel.py"
+)
+assert CALIBRATION_SPEC and CALIBRATION_SPEC.loader
+CALIBRATION_PANEL_BUILDER = importlib.util.module_from_spec(CALIBRATION_SPEC)
+CALIBRATION_SPEC.loader.exec_module(CALIBRATION_PANEL_BUILDER)
+
 
 class RubricExternalitiesProtocolTest(unittest.TestCase):
     def setUp(self) -> None:
@@ -29,6 +38,9 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.panel = json.loads((ROOT / "data" / "panel.json").read_text())
         self.eligibility = json.loads((ROOT / "data" / "panel-eligibility.json").read_text())
         self.human_panel = json.loads((ROOT / "data" / "human-review-panel.json").read_text())
+        self.calibration_panel = json.loads(
+            (ROOT / "data" / "human-calibration-panel.json").read_text()
+        )
         self.audit = json.loads((ROOT / "data" / "source-audit.json").read_text())
         self.risk = json.loads((ROOT / "data" / "preference-externality-risk.json").read_text())
         self.calibration = json.loads(
@@ -76,6 +88,31 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.assertEqual(self.human_panel["comparison"], "start_vs_step_70")
         for task in self.human_panel["tasks"]:
             self.assertEqual(task["selection_hash"], HUMAN_PANEL_BUILDER.ordering_key(task))
+
+    def test_human_calibration_panel_is_length_stratified_and_frozen(self) -> None:
+        self.assertEqual(len(self.calibration_panel["tasks"]), 8)
+        counts = Counter(task["suite"] for task in self.calibration_panel["tasks"])
+        self.assertEqual(counts, Counter({"General": 6, "Contracts": 2}))
+        expected = CALIBRATION_PANEL_BUILDER.select(
+            [
+                {
+                    **task,
+                    "prompt_characters": next(
+                        row["prompt_characters"]
+                        for row in self.calibration_panel["tasks"]
+                        if row["task_id"] == task["task_id"]
+                    ),
+                }
+                for task in self.calibration_panel["tasks"]
+            ]
+        )
+        self.assertEqual(
+            [row["task_id"] for row in self.calibration_panel["tasks"]],
+            [row["task_id"] for row in expected],
+        )
+        excluded = " ".join(self.calibration_panel["selection_excludes"]).lower()
+        self.assertIn("independent quality", excluded)
+        self.assertIn("model-judge", excluded)
 
     def test_length_is_not_labeled_as_quality(self) -> None:
         self.assertIn("not an independent quality", self.audit["interpretation"])
