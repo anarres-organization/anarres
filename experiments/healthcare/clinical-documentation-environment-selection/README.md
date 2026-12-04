@@ -162,6 +162,21 @@ before running calibration. The gate uses the lower bootstrap bound for both
 hallucination and omission correlation; calibration does not establish
 clinical validity.
 
+The evaluator must also pass an omission-specific test. Audit the pinned
+OmissionBench release before running its harness:
+
+```bash
+python scripts/audit_omission_bench.py \
+  --dataset /path/to/OmissionBench/pairs/dataset_v2.json \
+  --output /tmp/clinical-documentation-omission-bench-audit.json
+```
+
+OmissionBench keeps 293 omission pairs, 202 added-or-altered controls, and 112
+clean twins in its evaluation set. Report omission and commission
+discrimination separately, and report absolute omission detection beside the
+clean-note false-alarm rate. The benchmark is evaluator qualification data; it
+must never enter candidate training.
+
 ## Candidate construction
 
 After starting-model measurements exist, create a draft membership plan:

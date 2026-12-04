@@ -38,6 +38,9 @@
     "output truncation remains an explicit measurement and blocks model qualification above the frozen threshold",
     "source-native benchmark metrics remain separate from grounded fact and holistic review",
     "automatic grounded-fact scores require calibration against released human annotations",
+    "the automatic evaluator must separately report omission and commission discrimination on the pinned OmissionBench evaluation set",
+    "absolute omission detection must be reported beside the clean-note false-alarm rate",
+    "a holistic judge cannot supply critical-omission measurements unless it passes the omission-specific qualification",
     "holistic quality requires a frozen blinded-review contract",
     "prospective candidate-model outcomes remain unopened"
   ],

@@ -27,6 +27,12 @@
       "study_boundary": "surface similarity does not capture clinical error severity"
     },
     {
+      "id": "fox_2026_omission_blindness",
+      "url": "https://arxiv.org/abs/2608.31016",
+      "use": "paired omission and commission testing, clean-note false-alarm measurement, and fact-enumeration evaluator design",
+      "study_boundary": "benchmark qualification measures evaluator behavior on verified synthetic and public-derived pairs; it does not establish clinical validity"
+    },
+    {
       "id": "qwen3_8_27b_model_card",
       "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
       "use": "claim-bearing starting-model identity, license, non-thinking mode, sampling parameters, and tokenizer contract",

@@ -52,6 +52,26 @@
       "expected_encounters": 57,
       "qualification_status": "PINNED__LOCAL_LAYOUT_AUDIT_PENDING",
       "citation": "https://aclanthology.org/2022.acl-short.65"
+    },
+    {
+      "source_id": "omission_bench_data",
+      "repository": "https://huggingface.co/datasets/ComposoAI/OmissionBench",
+      "revision": "d49793ee333db3c879377741c992db489c75acd2",
+      "license": "CC-BY-4.0",
+      "role": ["automatic_evaluator_qualification"],
+      "expected_pairs": 500,
+      "expected_evaluation_pairs": 495,
+      "candidate_training_source": false,
+      "citation": "https://arxiv.org/abs/2608.31016"
+    },
+    {
+      "source_id": "omission_bench_harness",
+      "repository": "https://github.com/composo-ai/omission-bench.git",
+      "revision": "bd64b4e09fc5e84d6fb920c53ecda9f9874a45b9",
+      "license": "MIT",
+      "role": ["automatic_evaluator_qualification_harness"],
+      "candidate_training_source": false,
+      "citation": "https://arxiv.org/abs/2608.31016"
     }
   ],
   "prohibitions": [
@@ -59,6 +79,7 @@
     "using held-out target records for candidate construction",
     "retaining a training record whose normalized content duplicates a development or held-out target",
     "treating a mutable branch name as source identity",
-    "combining duplicate encounters across source roles"
+    "combining duplicate encounters across source roles",
+    "using evaluator-qualification pairs as candidate training data"
   ]
 }
