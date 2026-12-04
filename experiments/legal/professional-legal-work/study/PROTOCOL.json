@@ -51,6 +51,18 @@
     "status": "source-grounded plan with no evaluation cases or outcomes",
     "required_unit": "complete base family with controlled variants"
   },
+  "practitioner_review": {
+    "artifact": "REVIEW_GUIDE.md",
+    "timing": "before any evaluation case is finalized",
+    "required_outputs": [
+      "corrected workflow map",
+      "approved branch source packet",
+      "approved case-family outlines",
+      "acceptable and premature next actions",
+      "failure severity labels",
+      "unresolved disagreements"
+    ]
+  },
   "matter_family": {
     "primary_unit": "base legal matter family",
     "variant_unit": "one controlled change to a legally important feature",
