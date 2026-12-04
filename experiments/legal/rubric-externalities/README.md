@@ -10,8 +10,8 @@ diagnostics for any divergence.
 ## Current status
 
 **Source and literature audits complete. Preference-externality risk scores
-and the primary judge protocol are frozen. LAB endpoint scoring has not
-started.**
+and the primary judge protocol are frozen. Task-held-out judge qualification is
+complete, and direct LAB endpoint review is next.**
 
 The released Ivo Sage intervention contains the same 180 held-out LAB tasks at
 the starting policy and fourteen later checkpoints. We use four checkpoints to
@@ -192,6 +192,17 @@ the primary based on held-out labels. These development results do not qualify
 either model for scaling the LAB trajectory. The task-held-out test and direct
 human LAB check remain required.
 
+On the twelve task-held-out qualification tasks, the frozen Sonnet primary is
+perfectly repeat-consistent and 88.9% left-right consistent. It resolves 32 of
+36 comparisons, agrees with the individual attorney judgment on 62.5%, and has
+$\kappa=0.226$ with a task-bootstrap interval of $-0.142$--$0.545$. It selects
+the longer answer in every resolved comparison. The GPT-5.5 sensitivity agrees
+with the attorney on 71.9% and has $\kappa=0.429$ with an interval of
+$0.076$--$0.739$, but is less repeat-consistent (86.1%) and less order-consistent
+(77.8%). Because GPT-5.5 was frozen as a sensitivity, it cannot replace the
+primary after the held-out labels are opened. No automated judge is therefore
+qualified to carry the main LAB result without the direct-human check.
+
 This sequence also distinguishes our study from a recent multi-model LAB
 analysis. Harvey's pairwise generative-reward-model tournament found that
 rubric post-training did not consistently improve final-work-product
@@ -299,6 +310,7 @@ task materials or work products.
 - [`SOURCES.json`](SOURCES.json): immutable source revisions and archive hashes.
 - [`data/judgmentbench-current-judge-development-audit.json`](data/judgmentbench-current-judge-development-audit.json): repeated, order-swapped development results for the current candidate judges.
 - [`data/judgmentbench-judge-protocol-freeze.json`](data/judgmentbench-judge-protocol-freeze.json): primary-model choice and holdout unlock fixed before held-out attorney labels are opened.
+- [`data/judgmentbench-current-judge-holdout-audit.json`](data/judgmentbench-current-judge-holdout-audit.json): task-held-out reliability, attorney agreement, constructed-quality recovery, and length association.
 - [`data/panel.json`](data/panel.json): outcome-blind 60-task panel.
 - [`data/panel-eligibility.json`](data/panel-eligibility.json): pre-scoring artifact eligibility.
 - [`data/human-review-panel.json`](data/human-review-panel.json): frozen 20-pair expert subset.

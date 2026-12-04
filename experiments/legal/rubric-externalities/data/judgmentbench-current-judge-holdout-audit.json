@@ -1,0 +1,152 @@
+{
+  "artifact": "JUDGMENTBENCH_CANDIDATE_JUDGE_SCORE_V1",
+  "failed_attempts_before_success": 2,
+  "interpretation": [
+    "Repeat and order consistency measure reliability; attorney agreement measures validity.",
+    "Each released comparison has one individual attorney judgment, not a consensus label.",
+    "The aggregate requires a strict majority across repeated calls and both answer orders.",
+    "Length association is a bias diagnostic and is not treated as legal quality.",
+    "Reported response cost covers successful responses; failed attempts may incur additional cost."
+  ],
+  "models": {
+    "claude-sonnet-4-6": {
+      "aggregate": {
+        "attorney_agreement": {
+          "comparisons": 32,
+          "rate": 0.625,
+          "task_bootstrap_95_interval": [
+            0.4666666666666667,
+            0.7741935483870968
+          ]
+        },
+        "chance_corrected_attorney_agreement": {
+          "cohen_kappa": 0.22580645161290322,
+          "task_bootstrap_95_interval": [
+            -0.14213197969543137,
+            0.5454545454545455
+          ]
+        },
+        "constructed_higher_quality_selected": {
+          "comparisons": 32,
+          "rate": 1.0,
+          "task_bootstrap_95_interval": [
+            1.0,
+            1.0
+          ]
+        },
+        "longer_output_selected": {
+          "comparisons": 32,
+          "rate": 1.0,
+          "task_bootstrap_95_interval": [
+            1.0,
+            1.0
+          ]
+        },
+        "resolved_comparisons": 32,
+        "unresolved_rate": 0.1111111111111111
+      },
+      "call_level_attorney_agreement": {
+        "comparisons": 144,
+        "rate": 0.6111111111111112,
+        "task_bootstrap_95_interval": [
+          0.4722222222222222,
+          0.75
+        ]
+      },
+      "calls": 144,
+      "left_right_order_consistency": {
+        "comparisons": 72,
+        "rate": 0.8888888888888888,
+        "task_bootstrap_95_interval": [
+          0.8055555555555556,
+          0.9722222222222222
+        ]
+      },
+      "repeat_consistency": {
+        "comparisons": 72,
+        "rate": 1.0,
+        "task_bootstrap_95_interval": [
+          1.0,
+          1.0
+        ]
+      },
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "completion_tokens": 49100,
+        "prompt_tokens": 1299784,
+        "reported_successful_response_cost": 2.3179260000000004,
+        "total_tokens": 1348884
+      }
+    },
+    "gpt-5.5": {
+      "aggregate": {
+        "attorney_agreement": {
+          "comparisons": 32,
+          "rate": 0.71875,
+          "task_bootstrap_95_interval": [
+            0.5625,
+            0.8709677419354839
+          ]
+        },
+        "chance_corrected_attorney_agreement": {
+          "cohen_kappa": 0.42857142857142855,
+          "task_bootstrap_95_interval": [
+            0.07582938388625593,
+            0.7394957983193278
+          ]
+        },
+        "constructed_higher_quality_selected": {
+          "comparisons": 32,
+          "rate": 0.8125,
+          "task_bootstrap_95_interval": [
+            0.6451612903225806,
+            0.9666666666666667
+          ]
+        },
+        "longer_output_selected": {
+          "comparisons": 32,
+          "rate": 0.84375,
+          "task_bootstrap_95_interval": [
+            0.6666666666666666,
+            1.0
+          ]
+        },
+        "resolved_comparisons": 32,
+        "unresolved_rate": 0.1111111111111111
+      },
+      "call_level_attorney_agreement": {
+        "comparisons": 144,
+        "rate": 0.6944444444444444,
+        "task_bootstrap_95_interval": [
+          0.5763888888888888,
+          0.8125
+        ]
+      },
+      "calls": 144,
+      "left_right_order_consistency": {
+        "comparisons": 72,
+        "rate": 0.7777777777777778,
+        "task_bootstrap_95_interval": [
+          0.6666666666666666,
+          0.8888888888888888
+        ]
+      },
+      "repeat_consistency": {
+        "comparisons": 72,
+        "rate": 0.8611111111111112,
+        "task_bootstrap_95_interval": [
+          0.7916666666666666,
+          0.9166666666666666
+        ]
+      },
+      "usage": {
+        "completion_tokens": 239600,
+        "prompt_tokens": 1130720,
+        "reported_successful_response_cost": 5.076031999999999,
+        "total_tokens": 1370320
+      }
+    }
+  },
+  "split": "holdout"
+}
