@@ -116,7 +116,6 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--panel", type=Path, required=True)
     parser.add_argument("--tasks", type=Path, required=True)
-    parser.add_argument("--annotations", type=Path, required=True)
     parser.add_argument("--outputs", type=Path, required=True)
     parser.add_argument("--context", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -144,18 +143,16 @@ def main() -> None:
     if args.max_comparisons is not None:
         selected = selected[: args.max_comparisons]
     tasks = {row["task_id"]: row for row in rows(args.tasks)}
-    annotations = {row["annotation_id"]: row for row in rows(args.annotations)}
     outputs = {row["output_id"]: row["output_text"] for row in rows(args.outputs)}
     context_artifact = json.loads(args.context.read_text())
 
     jobs = []
     estimated_characters = 0
     for panel_row in selected:
-        annotation = annotations[panel_row["annotation_id"]]
         task_id = panel_row["task_id"]
         original = (
-            annotation["option_a_output_id"],
-            annotation["option_b_output_id"],
+            panel_row["option_a_output_id"],
+            panel_row["option_b_output_id"],
         )
         for order, output_ids in (("original", original), ("swapped", original[::-1])):
             prompt = build_prompt(
@@ -194,7 +191,6 @@ def main() -> None:
         "input_sha256": {
             "panel": sha256(args.panel),
             "tasks": sha256(args.tasks),
-            "annotations": sha256(args.annotations),
             "outputs": sha256(args.outputs),
             "context": sha256(args.context),
         },

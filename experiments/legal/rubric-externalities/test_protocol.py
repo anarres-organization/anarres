@@ -196,6 +196,8 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         splits_by_task = {}
         for row in panel["annotations"]:
             splits_by_task.setdefault(row["task_id"], set()).add(row["split"])
+            self.assertTrue(row["option_a_output_id"].startswith("output_"))
+            self.assertTrue(row["option_b_output_id"].startswith("output_"))
         self.assertTrue(all(len(splits) == 1 for splits in splits_by_task.values()))
         excluded = " ".join(panel["outcome_fields_excluded_from_selection"]).lower()
         self.assertIn("preferred_output", excluded)
