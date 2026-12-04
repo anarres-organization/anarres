@@ -58,6 +58,42 @@ def summarize(values: list[tuple[str, bool]]) -> dict[str, float | int | list[fl
     }
 
 
+def cohen_kappa(labels: list[tuple[str, str]]) -> float:
+    if not labels:
+        raise ValueError("cannot compute kappa without labels")
+    observed = sum(left == right for left, right in labels) / len(labels)
+    categories = sorted({value for pair in labels for value in pair})
+    expected = sum(
+        (sum(left == category for left, _ in labels) / len(labels))
+        * (sum(right == category for _, right in labels) / len(labels))
+        for category in categories
+    )
+    return 1.0 if expected == 1.0 and observed == 1.0 else (observed - expected) / (1 - expected)
+
+
+def task_bootstrap_kappa(
+    values: list[tuple[str, str, str]], *, samples: int = 10_000
+) -> dict[str, float | list[float]]:
+    by_task: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for task_id, human_label, judge_label in values:
+        by_task[task_id].append((human_label, judge_label))
+    tasks = sorted(by_task)
+    rng = random.Random(BOOTSTRAP_SEED)
+    estimates = []
+    for _ in range(samples):
+        sampled = [rng.choice(tasks) for _ in tasks]
+        labels = [pair for task_id in sampled for pair in by_task[task_id]]
+        estimates.append(cohen_kappa(labels))
+    labels = [(human_label, judge_label) for _, human_label, judge_label in values]
+    return {
+        "cohen_kappa": cohen_kappa(labels),
+        "task_bootstrap_95_interval": [
+            percentile(estimates, 0.025),
+            percentile(estimates, 0.975),
+        ],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--panel", type=Path, required=True)
@@ -111,6 +147,7 @@ def main() -> None:
     for path in sorted(args.autograders.glob("*/annotations_comparative_judgment.csv")):
         grader_rows = {human_id(row["annotation_id"]): row for row in rows(path)}
         agreement = []
+        choice_labels = []
         quality = []
         longer = []
         by_pair_type: dict[str, list[tuple[str, bool]]] = defaultdict(list)
@@ -131,6 +168,13 @@ def main() -> None:
             )
             agreement_value = choice == attorney["preferred_output_id"]
             agreement.append((panel_row["task_id"], agreement_value))
+            choice_labels.append(
+                (
+                    panel_row["task_id"],
+                    attorney["preferred_option"],
+                    grader["preferred_option"],
+                )
+            )
             quality.append((panel_row["task_id"], choice == higher))
             longer.append((panel_row["task_id"], lengths[choice] > lengths[other]))
             by_pair_type[panel_row["pair_type"]].append(
@@ -138,6 +182,7 @@ def main() -> None:
             )
         graders[path.parent.name] = {
             "agreement_with_individual_attorney": summarize(agreement),
+            "chance_corrected_attorney_agreement": task_bootstrap_kappa(choice_labels),
             "constructed_higher_quality_selected": summarize(quality),
             "longer_output_selected": summarize(longer),
             "attorney_agreement_by_pair_type": {
@@ -160,6 +205,7 @@ def main() -> None:
         ),
         "interpretation": [
             "Attorney agreement compares each released judge with one individual attorney judgment; it is not agreement with a consensus label.",
+            "Cohen's kappa adjusts attorney agreement for each rater's observed option-selection rate; task-clustered bootstrap intervals preserve task dependence.",
             "Constructed-quality recovery and attorney agreement are separate outcomes.",
             "Length association is reported because constructed quality and output length are confounded in the released comparisons.",
             "Task-clustered bootstrap intervals describe uncertainty across the selected tasks.",

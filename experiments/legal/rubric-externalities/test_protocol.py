@@ -39,6 +39,13 @@ assert JUDGMENTBENCH_SPEC and JUDGMENTBENCH_SPEC.loader
 JUDGMENTBENCH_PANEL_BUILDER = importlib.util.module_from_spec(JUDGMENTBENCH_SPEC)
 JUDGMENTBENCH_SPEC.loader.exec_module(JUDGMENTBENCH_PANEL_BUILDER)
 
+JUDGE_SPEC = importlib.util.spec_from_file_location(
+    "blinded_judge_runner", ROOT / "scripts" / "run_blinded_judges.py"
+)
+assert JUDGE_SPEC and JUDGE_SPEC.loader
+BLINDED_JUDGE_RUNNER = importlib.util.module_from_spec(JUDGE_SPEC)
+JUDGE_SPEC.loader.exec_module(BLINDED_JUDGE_RUNNER)
+
 
 class RubricExternalitiesProtocolTest(unittest.TestCase):
     def setUp(self) -> None:
@@ -192,6 +199,8 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.assertIn("HELD_OUT_QUALIFICATION_UNOPENED", audit["status"])
         self.assertEqual(audit["counts"], {"comparisons": 54, "tasks": 18})
         self.assertEqual(len(audit["released_autograders"]), 8)
+        for grader in audit["released_autograders"].values():
+            self.assertIn("cohen_kappa", grader["chance_corrected_attorney_agreement"])
 
     def test_scoring_is_staged_and_raw_matters_are_excluded(self) -> None:
         stages = [row["name"] for row in self.protocol["staged_scoring"]]
@@ -201,6 +210,25 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         )
         excluded = " ".join(self.protocol["judge_context"]["excluded"]).lower()
         self.assertIn("raw matter documents", excluded)
+
+    def test_measurement_validation_separates_reliability_and_validity(self) -> None:
+        validation = self.protocol["measurement_validation"]
+        self.assertIn("reliability", validation["principle"].lower())
+        self.assertIn("validity", validation["principle"].lower())
+        self.assertIn("task-held-out", " ".join(validation["validity_checks"]))
+        self.assertIn("direct human", validation["decision_rule"])
+
+    def test_model_overall_preference_precedes_named_axes(self) -> None:
+        overall = BLINDED_JUDGE_RUNNER.OVERALL_SYSTEM_PROMPT.lower()
+        axes = BLINDED_JUDGE_RUNNER.AXIS_SYSTEM_PROMPT.lower()
+        self.assertNotIn("tone", overall)
+        self.assertNotIn("concision", overall)
+        self.assertIn("tone", axes)
+        self.assertIn("concision", axes)
+        self.assertEqual(
+            set(BLINDED_JUDGE_RUNNER.OVERALL_RESPONSE_SCHEMA["properties"]),
+            {"overall_preference", "comparison_valid", "invalid_reason"},
+        )
 
     def test_release_manifest(self) -> None:
         repository = ROOT.parents[2]
