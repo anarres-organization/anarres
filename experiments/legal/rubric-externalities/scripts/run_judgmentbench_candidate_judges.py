@@ -78,7 +78,7 @@ def call_gateway(
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": prompt},
         ],
-        "max_completion_tokens": 1200,
+        "max_completion_tokens": 2400,
         "response_format": {
             "type": "json_schema",
             "json_schema": {
@@ -102,7 +102,19 @@ def call_gateway(
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8", errors="replace")[:2000]
         raise RuntimeError(f"gateway HTTP {error.code}: {detail}") from error
-    result = json.loads(body["choices"][0]["message"]["content"])
+    choice = body["choices"][0]
+    content = choice["message"].get("content")
+    if isinstance(content, list):
+        content = "".join(
+            item.get("text", "") for item in content if isinstance(item, dict)
+        )
+    if not isinstance(content, str) or not content.strip():
+        raise RuntimeError(
+            "judge returned no visible JSON content "
+            f"(finish_reason={choice.get('finish_reason')!r}, "
+            f"message_keys={sorted(choice['message'])})"
+        )
+    result = json.loads(content)
     if result.get("preferred_result") not in {"A", "B"}:
         raise ValueError("judge returned an invalid preferred_result")
     return result, {
@@ -120,6 +132,11 @@ def main() -> None:
     parser.add_argument("--context", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--models", nargs="+", required=True)
+    parser.add_argument(
+        "--task-ids",
+        nargs="*",
+        help="Optional development-only task filter for a format and cost pilot.",
+    )
     parser.add_argument("--split", choices=("development", "holdout"), default="development")
     parser.add_argument("--holdout-unlock", type=Path)
     parser.add_argument("--repetitions", type=int, default=2)
@@ -140,6 +157,10 @@ def main() -> None:
 
     panel = json.loads(args.panel.read_text())
     selected = [row for row in panel["annotations"] if row["split"] == args.split]
+    if args.task_ids:
+        if args.split != "development":
+            raise ValueError("task filtering is limited to development pilots")
+        selected = [row for row in selected if row["task_id"] in set(args.task_ids)]
     if args.max_comparisons is not None:
         selected = selected[: args.max_comparisons]
     tasks = {row["task_id"]: row for row in rows(args.tasks)}
@@ -218,10 +239,21 @@ def main() -> None:
             "metadata": metadata,
         }
 
+    errors = []
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         futures = {executor.submit(execute, job): job for job in jobs}
         for future in as_completed(futures):
-            run["results"].append(future.result())
+            try:
+                run["results"].append(future.result())
+            except Exception as error:  # Preserve other calls and the failed job identity.
+                job = futures[future]
+                errors.append(
+                    {
+                        **{key: value for key, value in job.items() if key != "prompt"},
+                        "error_type": type(error).__name__,
+                        "error": str(error)[:2000],
+                    }
+                )
     run["results"].sort(
         key=lambda row: (
             row["annotation_id"],
@@ -230,6 +262,17 @@ def main() -> None:
             row["repetition"],
         )
     )
+    run["errors"] = sorted(
+        errors,
+        key=lambda row: (
+            row["annotation_id"],
+            row["model"],
+            row["order"],
+            row["repetition"],
+        ),
+    )
+    if errors:
+        run["status"] = "COMPLETE_WITH_ERRORS"
     args.output.write_text(json.dumps(run, indent=2, sort_keys=True) + "\n")
 
 
