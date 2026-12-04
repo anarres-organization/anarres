@@ -259,7 +259,6 @@ python scripts/build_judgmentbench_context.py \
 python scripts/run_judgmentbench_candidate_judges.py \
   --panel data/judgmentbench-qualification-panel.json \
   --tasks /path/to/JudgmentBench/base/tasks.csv \
-  --annotations /path/to/JudgmentBench/human/annotations_comparative_judgment.csv \
   --outputs /path/to/JudgmentBench/outputs/outputs.csv \
   --context /path/to/retrieved-context.json \
   --models model-a model-b \

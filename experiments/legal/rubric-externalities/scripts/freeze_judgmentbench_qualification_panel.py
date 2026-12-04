@@ -80,6 +80,8 @@ def main() -> None:
             selected.append(
                 {
                     "annotation_id": chosen["annotation_id"],
+                    "option_a_output_id": chosen["option_a_output_id"],
+                    "option_b_output_id": chosen["option_b_output_id"],
                     "task_id": task_id,
                     "task_category": tasks[task_id]["task_category"],
                     "task_type": tasks[task_id]["task_type"],
