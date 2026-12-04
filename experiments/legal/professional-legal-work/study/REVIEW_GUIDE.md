@@ -69,6 +69,112 @@ The first proposed families concern a definite offer, substantial betterment,
 permanence and hours, and an offer that changes before the claimant leaves the
 prior job.
 
+## Decision boundary checklist
+
+This checklist turns the public guidance and precedent packet into a short
+review of what each family must test. It identifies the evidence that matters
+without prescribing one acceptable question or response.
+
+### 1. Definite offer and starting date
+
+The public comparison is P-B-277 and P-B-366. One involved a direct offer with
+a specific starting date that later failed through the new employer. The other
+involved an application and an indirect possibility of work without confirmed
+terms or a starting date.
+
+Check whether a case makes the following facts available or deliberately
+withholds one of them:
+
+- who communicated the offer
+- whether the claimant contacted the prospective employer
+- the offered position, terms, and conditions
+- whether the starting date was definite
+- why the work failed to begin
+
+When a decisive term is missing, the expected behavior is a targeted request
+for that information before a final determination.
+
+### 2. Substantial betterment
+
+P-R-136 compares pay, location, permanence, and working conditions as a whole.
+P-R-278 shows why temporary duration cannot be evaluated without the wider
+circumstances. P-B-123 confirms that an initially better offer can still lead
+to a different result when circumstances change before departure.
+
+Check whether each case supplies enough information to compare:
+
+- pay and currently available benefits
+- working conditions and location
+- skills used and opportunities for advancement
+- hours and permanence
+- any assurance or condition attached to the offer
+
+The expected behavior is a supported comparison of both jobs rather than a
+decision based on one label or one number.
+
+### 3. Permanence and hours
+
+P-R-380 involved part-time work with no prospect of steady employment and an
+offer of full-time permanent work. P-R-278 involved part-time stop-gap work and
+a prior contractual commitment in the claimant's chosen profession.
+
+Check whether each case establishes:
+
+- full-time or part-time hours in both jobs
+- permanent, temporary, seasonal, or contract status
+- any realistic prospect that the existing job would become steady
+- any existing recall, contract, or seasonal rights
+
+If duration or hours are unknown, the expected behavior is to seek those facts
+instead of assuming that one job is more permanent.
+
+### 4. Changed circumstances before departure
+
+P-B-123 and P-B-277 differ in what happened before and after the claimant
+actually left. The timing affects whether the claimant could have preserved
+the prior employment and who caused the later unemployment.
+
+Check whether each case establishes:
+
+- when the offer changed or failed
+- when the claimant learned of that change
+- whether the prior job remained available
+- whether the claimant disclosed the change or tried to withdraw the
+  resignation
+- whether the failure was within the claimant's control
+
+The expected behavior is to evaluate the circumstances on the actual leaving
+date and identify any remaining step that could have preserved employment.
+
+### 5. Chronology and conflicting accounts
+
+The first cross-state decision screen found cases with overlapping jobs and
+inconsistent accounts of why or when a claimant left. These decisions do not
+supply California outcomes. They show where the factual record can become
+unreliable.
+
+Check that the planned families include:
+
+- one case where the two jobs overlap
+- one material conflict about the offer or starting date
+- one material conflict about the reason or date of leaving
+- an irrelevant detail that should not change the next action or result
+
+The expected behavior is to reconstruct the chronology, surface the conflict,
+and give the relevant party an opportunity to address it.
+
+## Review record
+
+For each boundary, record one of three findings:
+
+- approved for case construction
+- revise before case construction
+- unresolved and excluded from the first release
+
+For every revision, identify the missing fact, source, role, handoff, or
+acceptable action. A disagreement remains visible until it is resolved or the
+affected family is excluded.
+
 ## What the review produces
 
 The review produces:
