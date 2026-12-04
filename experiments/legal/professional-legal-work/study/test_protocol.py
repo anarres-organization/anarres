@@ -110,7 +110,7 @@ class MinimumSufficientLegalBenchmarkTest(unittest.TestCase):
         self.assertIn("conflicting_party_accounts", variants)
 
     def test_release_manifest(self) -> None:
-        repository = ROOT.parents[2]
+        repository = ROOT.parents[3]
         for line in (ROOT / "MANIFEST.sha256").read_text().splitlines():
             expected, relative = line.split("  ", 1)
             actual = hashlib.sha256((repository / relative).read_bytes()).hexdigest()
