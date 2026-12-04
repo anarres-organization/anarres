@@ -31,6 +31,7 @@ def validate() -> None:
     assert protocol["outcomes"]["composite_score"] is None
     assert protocol["review"]["canonical_trace_required"] is False
     assert protocol["candidate_scope"]["first_issue_family"] == "voluntary leaving"
+    assert protocol["candidate_scope"]["first_narrow_branch"] == "leaving for other work"
     assert protocol["jurisdiction_selection"]["selected"] == "California"
     assert protocol["jurisdiction_selection"]["artifact"] == "JURISDICTION_SELECTION.json"
     assert protocol["case_family_plan"]["artifact"] == "CASE_FAMILY_PLAN.json"
@@ -58,6 +59,7 @@ def validate() -> None:
         assert set(node["source_refs"]) <= source_ids
         assert set(node["next_nodes"]) <= set(node_ids)
     assert workflow["issue_families"][0]["issue_id"] == "voluntary_leaving"
+    assert workflow["issue_families"][0]["selected_branch"]["guide_section"] == "VQ 365"
     assert set(workflow["issue_families"][0]["source_refs"]) <= source_ids
 
     assert jurisdiction["decision"]["jurisdiction"] == "California"
@@ -71,9 +73,11 @@ def validate() -> None:
     assert len(selected) == 1
     assert selected[0]["jurisdiction"] == "California"
     assert family_plan["jurisdiction"] == "California"
+    assert family_plan["first_narrow_branch"]["guide_section"] == "VQ 365"
     assert family_plan["execution_authorized"] is False
     assert len(family_plan["coverage_blocks"]) == 5
     assert len(family_plan["required_variants_per_base_family"]) == 5
+    assert len(family_plan["first_family_archetypes"]) == 4
     assert "complete base families" in family_plan["partition_rule"]
 
     assert sources["matter_sources"] == []

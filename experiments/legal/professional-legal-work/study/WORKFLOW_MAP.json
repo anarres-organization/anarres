@@ -66,6 +66,24 @@
       "uri": "https://cuiab.ca.gov/legal-resources/",
       "revision": "public page reviewed 2026-12-04",
       "role": "relationship among the statute, regulations, EDD guide, and binding precedent decisions"
+    },
+    {
+      "source_id": "CA_EDD_VQ_365_RULE",
+      "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365",
+      "revision": "VQ 365 public guide reviewed 2026-12-04",
+      "role": "definiteness, betterment, permanence, and reasonableness rules for leaving for other work"
+    },
+    {
+      "source_id": "CA_EDD_VQ_365_FACT_FINDING",
+      "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365_-_Fact_Finding_Guide",
+      "revision": "public fact-finding guide reviewed 2026-12-04",
+      "role": "official questions for developing the leaving-for-other-work record"
+    },
+    {
+      "source_id": "CA_EDD_VQ_365_DETERMINATION",
+      "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365_-_Reason_for_Decision",
+      "revision": "public determination guide reviewed 2026-12-04",
+      "role": "official determination language for leaving-for-other-work outcomes"
     }
   ],
   "nodes": [
@@ -210,6 +228,16 @@
       "issue_id": "voluntary_leaving",
       "name": "Voluntary leaving",
       "status": "CALIFORNIA_SOURCE_BASE_SELECTED__PRACTITIONER_CONFIRMATION_REQUIRED",
+      "selected_branch": {
+        "name": "leaving for other work",
+        "guide_section": "VQ 365",
+        "decision_elements": [
+          "definite offer and starting date",
+          "substantial betterment",
+          "equal or greater permanence",
+          "reasonableness under the circumstances"
+        ]
+      },
       "required_fact_categories": [
         "who initiated the separation",
         "the claimant's stated reason for leaving",
@@ -231,7 +259,10 @@
         "US_DOL_UIPL_15_01",
         "CA_EDD_VQ_GENERAL_RULE",
         "CA_EDD_VQ_TABLE_OF_CONTENTS",
-        "CA_CUIAB_LEGAL_RESOURCES"
+        "CA_CUIAB_LEGAL_RESOURCES",
+        "CA_EDD_VQ_365_RULE",
+        "CA_EDD_VQ_365_FACT_FINDING",
+        "CA_EDD_VQ_365_DETERMINATION"
       ]
     }
   ],

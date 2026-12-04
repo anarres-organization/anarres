@@ -250,7 +250,9 @@
         "issue-specific fact-finding guides",
         "determination language",
         "official source hierarchy",
-        "binding precedent index"
+        "binding precedent index",
+        "VQ 365 rule and public examples",
+        "VQ 365 fact-finding questions"
       ],
       "scientific_value": [
         "supports a trace from a planned factual change to the governing rule and expected process response",
@@ -269,6 +271,7 @@
       "permitted_uses": [
         "complete the California source-development workflow map",
         "define coverage blocks and controlled changes",
+        "scope the first leaving-for-other-work case families",
         "construct original development cases after authority pinning and review",
         "design direct legal and process checks"
       ]
