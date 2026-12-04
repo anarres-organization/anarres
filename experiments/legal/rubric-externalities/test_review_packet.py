@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -15,6 +16,13 @@ SPEC = importlib.util.spec_from_file_location(
 assert SPEC and SPEC.loader
 REVIEW_PACKET = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(REVIEW_PACKET)
+
+SCORE_SPEC = importlib.util.spec_from_file_location(
+    "score_review", ROOT / "scripts" / "score_human_review_packet.py"
+)
+assert SCORE_SPEC and SCORE_SPEC.loader
+SCORE_REVIEW = importlib.util.module_from_spec(SCORE_SPEC)
+SCORE_SPEC.loader.exec_module(SCORE_REVIEW)
 
 
 class ReviewPacketTest(unittest.TestCase):
@@ -57,6 +65,40 @@ class ReviewPacketTest(unittest.TestCase):
         self.assertIn('id="resume" type="file"', self.rendered)
         self.assertIn("different packet", self.rendered)
         self.assertIn("overall_locked", self.rendered)
+
+    def test_calibration_panel_records_its_frozen_selection_rule(self) -> None:
+        panel = json.loads((ROOT / "data" / "human-calibration-panel.json").read_text())
+        self.assertIn("evenly spaced order statistics", panel["selection_rule"])
+        self.assertEqual(panel["status"], "FROZEN_BEFORE_HUMAN_REVIEW")
+
+    def test_human_scorer_orients_blinded_sides_and_preserves_roles(self) -> None:
+        comparisons = [
+            {
+                "pair_id": "pair",
+                "comparison_id": "comparison",
+                "side_assignment": "checkpoint_left",
+            }
+        ]
+        base = {
+            "packet_id": "packet",
+            "status": "completed",
+            "judgments": [
+                {
+                    "pair_id": "pair",
+                    "comparison_id": "comparison",
+                    "overall_preference": "left",
+                    "tone_suitability": "right",
+                    "concision": "tie",
+                    "overall_locked": True,
+                }
+            ],
+        }
+        legal = {**base, "reviewer_code": "legal", "reviewer_role": "legal_professional"}
+        general = {**base, "reviewer_code": "general", "reviewer_role": "general_reader"}
+        result = SCORE_REVIEW.score([legal, general], comparisons)
+        self.assertEqual(result["axes"]["overall_preference"]["legal_reviewers"]["counts"], {"checkpoint": 1})
+        self.assertEqual(result["axes"]["tone_suitability"]["all_reviewers"]["counts"], {"start": 2})
+        self.assertEqual(result["pairwise_reviewer_agreement"][0]["raw_agreement"], 1.0)
 
 
 if __name__ == "__main__":

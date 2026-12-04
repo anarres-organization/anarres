@@ -298,6 +298,13 @@ python scripts/build_human_review_packet.py \
   --ivo-root /path/to/unpacked/ivo-sage-artifacts \
   --human-panel data/human-calibration-panel.json \
   --output-dir /path/to/local/review-packet
+python scripts/score_human_review_packet.py \
+  --harvey-root /path/to/harvey-labs \
+  --ivo-root /path/to/unpacked/ivo-sage-artifacts \
+  --human-panel data/human-calibration-panel.json \
+  --eligibility data/panel-eligibility.json \
+  --responses /path/to/reviewer-a.json /path/to/reviewer-b.json \
+  --output /path/to/human-review-score.json
 python -m unittest test_protocol.py test_review_packet.py
 ```
 
@@ -325,6 +332,7 @@ task materials or work products.
 - [`scripts/build_panel.py`](scripts/build_panel.py): deterministic panel builder.
 - [`scripts/build_human_panel.py`](scripts/build_human_panel.py): deterministic expert subset builder.
 - [`scripts/build_human_review_packet.py`](scripts/build_human_review_packet.py): local blinded review instrument.
+- [`scripts/score_human_review_packet.py`](scripts/score_human_review_packet.py): role-aware scoring and human-human reliability for completed review packets.
 - [`scripts/freeze_preference_risk.py`](scripts/freeze_preference_risk.py): disjoint cross-outcome risk transfer.
 - [`scripts/freeze_human_calibration_panel.py`](scripts/freeze_human_calibration_panel.py): outcome-blind calibration subset builder.
 - [`scripts/audit_judgmentbench.py`](scripts/audit_judgmentbench.py): public calibration audit.

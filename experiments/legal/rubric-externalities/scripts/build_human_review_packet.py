@@ -147,7 +147,17 @@ def main() -> None:
         "status": "BLINDED_REVIEW_PACKET",
         "comparison": "start_vs_step_70",
         "tasks": len(comparisons),
-        "selection": "first N tasks in the previously frozen human-panel order",
+        "panel_study_id": panel.get("study_id"),
+        "panel_status": panel.get("status"),
+        "selection_rule": panel.get(
+            "selection_rule",
+            "Use the previously frozen human-panel order.",
+        ),
+        "packet_subset": (
+            f"The first {args.limit} tasks from the frozen panel were included."
+            if args.limit is not None
+            else "Every task in the frozen panel was included."
+        ),
         "prompt_characters": {
             "total": sum(lengths),
             "minimum": min(lengths, default=0),
