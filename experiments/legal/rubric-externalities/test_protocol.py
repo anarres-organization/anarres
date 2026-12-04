@@ -31,6 +31,14 @@ assert CALIBRATION_SPEC and CALIBRATION_SPEC.loader
 CALIBRATION_PANEL_BUILDER = importlib.util.module_from_spec(CALIBRATION_SPEC)
 CALIBRATION_SPEC.loader.exec_module(CALIBRATION_PANEL_BUILDER)
 
+JUDGMENTBENCH_SPEC = importlib.util.spec_from_file_location(
+    "judgmentbench_panel_builder",
+    ROOT / "scripts" / "freeze_judgmentbench_qualification_panel.py",
+)
+assert JUDGMENTBENCH_SPEC and JUDGMENTBENCH_SPEC.loader
+JUDGMENTBENCH_PANEL_BUILDER = importlib.util.module_from_spec(JUDGMENTBENCH_SPEC)
+JUDGMENTBENCH_SPEC.loader.exec_module(JUDGMENTBENCH_PANEL_BUILDER)
+
 
 class RubricExternalitiesProtocolTest(unittest.TestCase):
     def setUp(self) -> None:
@@ -45,6 +53,9 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.risk = json.loads((ROOT / "data" / "preference-externality-risk.json").read_text())
         self.calibration = json.loads(
             (ROOT / "data" / "judgmentbench-calibration-audit.json").read_text()
+        )
+        self.judgmentbench_panel = json.loads(
+            (ROOT / "data" / "judgmentbench-qualification-panel.json").read_text()
         )
 
     def test_scoring_has_not_started(self) -> None:
@@ -146,11 +157,31 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
 
     def test_judgmentbench_calibration_is_public_and_caveated(self) -> None:
         self.assertEqual(self.calibration["human"]["comparisons"], 1530)
+        self.assertEqual(self.calibration["human"]["unique_output_pairs"], 1527)
+        self.assertEqual(
+            self.calibration["human"]["output_pairs_with_repeated_attorney_judgments"], 3
+        )
         self.assertEqual(self.calibration["length_inversion"]["all"]["comparisons"], 300)
         self.assertEqual(len(self.calibration["released_autograders"]), 8)
         interpretation = " ".join(self.calibration["interpretation"]).lower()
         self.assertIn("does not identify a pure causal length effect", interpretation)
         self.assertIn("qualified legal reviewers", interpretation)
+
+    def test_judgmentbench_panel_holds_out_entire_tasks(self) -> None:
+        panel = self.judgmentbench_panel
+        self.assertEqual(panel["counts"]["annotations"], 90)
+        self.assertEqual(panel["counts"]["tasks"], 30)
+        self.assertEqual(panel["counts"]["tasks_by_split"], {"development": 18, "holdout": 12})
+        self.assertEqual(
+            panel["counts"]["by_pair_type"],
+            {"good_excellent": 30, "intermediate_excellent": 30, "intermediate_good": 30},
+        )
+        splits_by_task = {}
+        for row in panel["annotations"]:
+            splits_by_task.setdefault(row["task_id"], set()).add(row["split"])
+        self.assertTrue(all(len(splits) == 1 for splits in splits_by_task.values()))
+        excluded = " ".join(panel["outcome_fields_excluded_from_selection"]).lower()
+        self.assertIn("preferred_output", excluded)
 
     def test_scoring_is_staged_and_raw_matters_are_excluded(self) -> None:
         stages = [row["name"] for row in self.protocol["staged_scoring"]]

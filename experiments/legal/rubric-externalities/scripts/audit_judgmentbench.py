@@ -55,8 +55,11 @@ def main() -> None:
     lengths = {row["output_id"]: len(row["output_text"].split()) for row in output_rows}
     human_by_id = {row["annotation_id"]: row for row in human}
     votes: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
+    pair_counts: Counter[tuple[str, str]] = Counter()
     for row in human:
         votes[pair_key(row)][selected_output(row)] += 1
+        pair_counts[pair_key(row)] += 1
+    repeated_pairs = sum(count > 1 for count in pair_counts.values())
 
     human_selected_longer = []
     for row in human:
@@ -131,6 +134,8 @@ def main() -> None:
         ],
         "human": {
             "comparisons": len(human),
+            "unique_output_pairs": len(votes),
+            "output_pairs_with_repeated_attorney_judgments": repeated_pairs,
             "constructed_higher_quality_selected": fraction([quality_win(row) for row in human]),
             "longer_output_selected": fraction(human_selected_longer),
         },
