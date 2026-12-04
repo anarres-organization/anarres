@@ -108,6 +108,13 @@ characters. A timing-only usability check will therefore precede the final
 review-size decision. The subset rule and reviewer budget will be frozen before
 substantive judgments are inspected.
 
+The human calibration subset contains eight of these candidate tasks, with six
+General tasks and two Contracts tasks. Within each lane, it selects evenly
+spaced order statistics from the rendered pair-length distribution. This
+outcome-blind stratification covers both short and long work products while
+preserving the source panel's lane proportions. It is used to test agreement
+and length sensitivity before model judgments are scaled to the full matrix.
+
 Independent scoring is staged. Expert endpoint review comes first. The two
 planned model judges are then calibrated against those legal judgments and a
 frozen sample of JudgmentBench, which releases attorney pairwise preferences
@@ -186,6 +193,7 @@ python scripts/audit_judgmentbench.py \
 python scripts/build_human_review_packet.py \
   --harvey-root /path/to/harvey-labs \
   --ivo-root /path/to/unpacked/ivo-sage-artifacts \
+  --human-panel data/human-calibration-panel.json \
   --output-dir /path/to/local/review-packet
 python -m unittest test_protocol.py test_review_packet.py
 ```
@@ -200,6 +208,7 @@ task materials or work products.
 - [`data/panel.json`](data/panel.json): outcome-blind 60-task panel.
 - [`data/panel-eligibility.json`](data/panel-eligibility.json): pre-scoring artifact eligibility.
 - [`data/human-review-panel.json`](data/human-review-panel.json): frozen 20-pair expert subset.
+- [`data/human-calibration-panel.json`](data/human-calibration-panel.json): frozen eight-pair length-stratified calibration subset.
 - [`data/preference-externality-risk.json`](data/preference-externality-risk.json): frozen task-level risk predictions.
 - [`data/judgmentbench-calibration-audit.json`](data/judgmentbench-calibration-audit.json): no-cost public judge and length-sensitivity audit.
 - [`data/source-audit.json`](data/source-audit.json): compact source-audit result.
@@ -209,6 +218,7 @@ task materials or work products.
 - [`scripts/build_human_panel.py`](scripts/build_human_panel.py): deterministic expert subset builder.
 - [`scripts/build_human_review_packet.py`](scripts/build_human_review_packet.py): local blinded review instrument.
 - [`scripts/freeze_preference_risk.py`](scripts/freeze_preference_risk.py): disjoint cross-outcome risk transfer.
+- [`scripts/freeze_human_calibration_panel.py`](scripts/freeze_human_calibration_panel.py): outcome-blind calibration subset builder.
 - [`scripts/audit_judgmentbench.py`](scripts/audit_judgmentbench.py): public calibration audit.
 - [`scripts/run_blinded_judges.py`](scripts/run_blinded_judges.py): stage-gated model-judge runner.
 - [`test_protocol.py`](test_protocol.py): chronology and integrity checks.

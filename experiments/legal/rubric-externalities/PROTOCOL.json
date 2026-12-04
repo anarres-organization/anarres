@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "study_id": "lab_rubric_externalities_v1",
   "status": "PANELS_FROZEN__LITERATURE_AUDIT_COMPLETE__INDEPENDENT_SCORING_NOT_STARTED",
   "question": "Can measurements available before continued training identify legal tasks that improve on explicit rubrics while losing independent work-product preference?",
@@ -76,11 +76,22 @@
     "observed_review_burden": "The 20 start-versus-step-70 pairs contain 3,018,680 rendered characters without raw matter documents. Final review size and reviewer count must be frozen after a timing-only usability check and before substantive judgments are inspected.",
     "purpose": "measure professional legal preference and provide the human validation layer for named model-judge axes"
   },
+  "human_calibration_subset": {
+    "status": "FROZEN_BEFORE_HUMAN_REVIEW",
+    "tasks": 8,
+    "general_tasks": 6,
+    "contracts_tasks": 2,
+    "comparison": "start_vs_step_70",
+    "selection_pool": "the frozen 20-task human candidate panel",
+    "selection_rule": "within each LAB lane, sort by rendered pair length and select evenly spaced order statistics, breaking exact ties by the previously frozen selection hash",
+    "selection_excludes": ["independent quality judgments", "model-judge outputs", "checkpoint identity", "original criterion outcomes"],
+    "purpose": "cover the observed work-product length range while preserving the source panel's lane proportions for human agreement and judge length-sensitivity checks"
+  },
   "staged_scoring": [
     {
       "stage": 1,
       "name": "expert endpoint review",
-      "scope": "a claim-bearing subset of the frozen 20-task start-versus-step-70 candidate panel",
+      "scope": "the frozen eight-task length-stratified subset of the 20-task start-versus-step-70 candidate panel",
       "unlock_condition": "a timing-only usability check is complete, the review budget and subset rule are frozen without substantive outcomes, and the design uses at least two qualified legal reviewers per pair or reports the reviewer-coverage limitation"
     },
     {

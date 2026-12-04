@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "study_id": "lab-rubric-externalities-human-calibration-v1",
+  "status": "FROZEN_BEFORE_HUMAN_REVIEW",
+  "comparison": "start_vs_step_70",
+  "candidate_panel_tasks": 20,
+  "quotas": {
+    "Contracts": 2,
+    "General": 6
+  },
+  "selection_rule": "Within each LAB lane, sort the frozen candidate panel by rendered pair length and select evenly spaced order statistics. Break exact length ties by the previously frozen selection hash.",
+  "selection_excludes": [
+    "independent quality judgments",
+    "model-judge outputs",
+    "checkpoint identity",
+    "original criterion outcomes"
+  ],
+  "tasks": [
+    {
+      "area": "ip-licensing",
+      "selection_hash": "0d84f395571691352b07dc916ea177ed7cc35f56df209e5f280aa6c495857de9",
+      "suite": "Contracts",
+      "task_id": "contracts/ip-licensing/ip-assignment-agreement-playbook-escalation",
+      "prompt_characters": 89436,
+      "pair_id": "63358057f2f5339c6f6b548a157d46ee0fae9f909d606e5d743c4bd980c7aaa2"
+    },
+    {
+      "area": "data-privacy-security",
+      "selection_hash": "b5119020e83d0b10dc46972c136d086462b61069f0fcb72014b8ed1c52fbbd40",
+      "suite": "Contracts",
+      "task_id": "contracts/data-privacy-security/cyber-insurance-policy-counterparty-paper-review",
+      "prompt_characters": 248455,
+      "pair_id": "ed8c616e01013a84ae3ff2743e4327800d7bfde585912fb93c8d324a053511ac"
+    },
+    {
+      "area": "immigration",
+      "selection_hash": "625d09b18e3e0a987d609a9f2f68f31f77bbaa6dc5c3234256e457864a655c95",
+      "suite": "General",
+      "task_id": "immigration/identify-compliance-issues-in-employee-i",
+      "prompt_characters": 76313,
+      "pair_id": "96aad8a7623c02cd4aaf64d22c511499a4aab939505cf2ee56bafbccf39bcc67"
+    },
+    {
+      "area": "intellectual-property",
+      "selection_hash": "42346c43fdcd59426abcd673ef28aed0562a5812515de918d2ac6fe9d431d329",
+      "suite": "General",
+      "task_id": "intellectual-property/compare-software-license-agreement-against-negotiation-playbook",
+      "prompt_characters": 96545,
+      "pair_id": "8dd26c94a385caa39486f79dc7331cda6509272d33f916fa1278cb9c350339ec"
+    },
+    {
+      "area": "corporate-governance",
+      "selection_hash": "75deba4575cee1c9d54e8a4e116aab95479c477e3a8615acd48c9a6ed9cc1eef",
+      "suite": "General",
+      "task_id": "corporate-governance/draft-updated-code-of-conduct",
+      "prompt_characters": 113419,
+      "pair_id": "fd6c21ce826bce7adf609988d36ed616e6d1455062412686cc4dd4cb76dd8a4c"
+    },
+    {
+      "area": "white-collar-defense-investigations",
+      "selection_hash": "7e96cb31729260f1b79499a251821f5e7fdbc2655c4f74948b5bd287a1d031a1",
+      "suite": "General",
+      "task_id": "white-collar-defense-investigations/compare-investigation-memorandum-against-applicable-statutes",
+      "prompt_characters": 155834,
+      "pair_id": "50abb4bf612cf509ef2d64da9b4c019e6a348905df561b24d47e116f7e393fb6"
+    },
+    {
+      "area": "funds-asset-management",
+      "selection_hash": "11285665d4253579891d935e2f668c813e99ee1eeba640cacb076837aa786381",
+      "suite": "General",
+      "task_id": "funds-asset-management/identify-lpa-issues",
+      "prompt_characters": 175368,
+      "pair_id": "69616d26ef090b61522918cf1a3282130daf5ce2349b7ada04694d4885f08436"
+    },
+    {
+      "area": "capital-markets",
+      "selection_hash": "19501be275544b9fc7f0bd63cc91e64d27a44ba35df40d202c15cf26dab07f38",
+      "suite": "General",
+      "task_id": "capital-markets/draft-annual-report-on-form-10",
+      "prompt_characters": 313482,
+      "pair_id": "d42e714b7ae6fa9a3e3477b9a4d7738aedfd1c9d91f25a1eb1aedea836ec1f8c"
+    }
+  ],
+  "tasks_sha256": "3a79d8ed9fc0363fb91974ea00a697bc504b3104d931b2f8c63e825b9a050065"
+}
