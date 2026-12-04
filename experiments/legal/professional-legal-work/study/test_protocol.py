@@ -80,6 +80,14 @@ class MinimumSufficientLegalBenchmarkTest(unittest.TestCase):
         self.assertIn("definite_offer_and_start_date", archetypes)
         self.assertIn("changed_offer_before_departure", archetypes)
 
+    def test_review_guide_precedes_case_finalization(self) -> None:
+        review = self.protocol["practitioner_review"]
+        self.assertEqual(review["artifact"], "REVIEW_GUIDE.md")
+        self.assertIn("before any evaluation case", review["timing"])
+        guide = (ROOT / review["artifact"]).read_text()
+        self.assertIn("Which mistakes in this workflow are most consequential?", guide)
+        self.assertIn("Only after these items are complete", guide)
+
     def test_map_covers_the_full_initial_decision_sequence(self) -> None:
         node_ids = [node["node_id"] for node in self.workflow["nodes"]]
         self.assertEqual(

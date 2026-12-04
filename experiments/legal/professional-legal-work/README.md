@@ -77,6 +77,8 @@ inputs, outputs, failure modes, and supporting sources.
 California was selected over the other public candidates we reviewed.
 [`CASE_FAMILY_PLAN.json`](study/CASE_FAMILY_PLAN.json) defines the coverage and
 controlled changes required before case writing begins.
+[`REVIEW_GUIDE.md`](study/REVIEW_GUIDE.md) provides the questions used to check
+the workflow and first case families with people who handle these claims.
 
 ## How the study works
 

@@ -35,6 +35,9 @@ def validate() -> None:
     assert protocol["jurisdiction_selection"]["selected"] == "California"
     assert protocol["jurisdiction_selection"]["artifact"] == "JURISDICTION_SELECTION.json"
     assert protocol["case_family_plan"]["artifact"] == "CASE_FAMILY_PLAN.json"
+    assert protocol["practitioner_review"]["artifact"] == "REVIEW_GUIDE.md"
+    assert (ROOT / protocol["practitioner_review"]["artifact"]).is_file()
+    assert len(protocol["practitioner_review"]["required_outputs"]) == 6
     assert len(protocol["stages"]) == 5
     assert protocol["stages"][0]["name"] == "workflow map"
     assert protocol["stages"][3]["name"] == "protected transfer test"
