@@ -25,6 +25,9 @@ class MinimumSufficientLegalBenchmarkTest(unittest.TestCase):
         self.qualification = json.loads((ROOT / "SOURCE_QUALIFICATION.json").read_text())
         self.jurisdiction = json.loads((ROOT / "JURISDICTION_SELECTION.json").read_text())
         self.family_plan = json.loads((ROOT / "CASE_FAMILY_PLAN.json").read_text())
+        self.decision_sources = json.loads(
+            (ROOT / "DECISION_SOURCE_MAP.json").read_text()
+        )
         self.schema = json.loads((ROOT / "matter-family.schema.json").read_text())
 
     def test_protocol_validator(self) -> None:
@@ -79,6 +82,41 @@ class MinimumSufficientLegalBenchmarkTest(unittest.TestCase):
         }
         self.assertIn("definite_offer_and_start_date", archetypes)
         self.assertIn("changed_offer_before_departure", archetypes)
+
+    def test_released_decisions_anchor_development_without_entering_protected_set(self) -> None:
+        self.assertFalse(self.decision_sources["execution_authorized"])
+        decisions = self.decision_sources["california_precedent_packet"]["decisions"]
+        self.assertEqual(len(decisions), 6)
+        decision_ids = {decision["decision_id"] for decision in decisions}
+        self.assertEqual(
+            decision_ids,
+            {"P-B-277", "P-B-366", "P-B-123", "P-R-380", "P-R-136", "P-R-278"},
+        )
+        rules = " ".join(self.decision_sources["use_rules"])
+        self.assertIn("may not be copied into a protected case", rules)
+        self.assertIn("may not supply California labels", rules)
+
+    def test_each_first_family_is_tied_to_pinned_precedent(self) -> None:
+        source_ids = {
+            decision["source_id"]
+            for decision in self.decision_sources["california_precedent_packet"][
+                "decisions"
+            ]
+        }
+        for archetype in self.family_plan["first_family_archetypes"]:
+            self.assertTrue(archetype["precedent_refs"])
+            self.assertLessEqual(set(archetype["precedent_refs"]), source_ids)
+
+    def test_other_state_decisions_are_discovery_sources_only(self) -> None:
+        corpora = self.decision_sources["released_decision_corpora"]
+        self.assertEqual({source["jurisdiction"] for source in corpora}, {
+            "New Jersey", "Michigan", "New York", "Maryland"
+        })
+        for source in corpora:
+            self.assertIn("Do not", source["not_permitted"])
+        screening = self.decision_sources["cross_jurisdiction_screening"]
+        self.assertEqual(len(screening["examples"]), 3)
+        self.assertIn("did not add a new top-level California element", screening["conclusion"])
 
     def test_review_guide_precedes_case_finalization(self) -> None:
         review = self.protocol["practitioner_review"]

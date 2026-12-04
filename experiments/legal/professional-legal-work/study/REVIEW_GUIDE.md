@@ -15,6 +15,7 @@ Reviewers receive:
 
 - the five-stage workflow map
 - the leaving-for-other-work source packet
+- the six published California precedents behind the planned case families
 - the four planned decision elements
 - the planned related-case structure
 - the proposed process and outcome checks
@@ -43,11 +44,13 @@ Reviewers receive:
    employer, or another source?
 3. Which missing fact would most often prevent a supportable determination?
 4. Which conflicts between the parties require follow-up?
-5. Which facts can change the appropriate next action without changing the
+5. How should the record handle overlapping jobs or conflicting accounts of
+   the offer, starting date, or leaving date?
+6. Which facts can change the appropriate next action without changing the
    final legal issue?
-6. Are there several acceptable questions, actions, or written explanations in
+7. Are there several acceptable questions, actions, or written explanations in
    any planned case?
-7. Which public sources should govern the first cases, and have any relevant
+8. Which public sources should govern the first cases, and have any relevant
    rules or practices changed?
 
 ## Questions about the planned case families
