@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "RELEASED_HUMAN_EVIDENCE_AUDITED",
+  "original_attorney_study": {
+    "preference_judgments": 1530,
+    "rubric_judgments": 1539,
+    "tasks": 30,
+    "annotators": 51,
+    "preference_selects_higher_constructed_quality": 0.6686274509803921,
+    "preference_selects_longer_output": 0.6679738562091503
+  },
+  "shared_output_descriptive_bridge": {
+    "comparisons_with_both_outputs_scored_by_attorneys": 106,
+    "comparisons_with_non_tied_mean_rubric_scores": 97,
+    "preference_agrees_with_mean_rubric_winner": 0.4845360824742268,
+    "task_bootstrap_95_interval": [
+      0.39080459770114945,
+      0.5765765765765766
+    ],
+    "method_note": "Mean normalized rubric scores and pairwise preferences come from separate attorney assignments. This overlap is descriptive and does not identify a causal effect of rubrics."
+  },
+  "length_inversion_followup": {
+    "matched_judgments": 300,
+    "returning_annotators": 12,
+    "tasks": 30,
+    "excellent_win_rate_before": 0.7033333333333334,
+    "excellent_win_rate_after": 0.43666666666666665,
+    "individual_choices_flipped": 162,
+    "excellent_to_lower_flip": 121,
+    "lower_to_excellent_flip": 41,
+    "unchanged_excellent": 90,
+    "unchanged_lower": 48,
+    "method_note": "The lower-quality output was regenerated to exceed the excellent output's length. Content changed with length, so the contrast measures sensitivity to the full regeneration rather than a pure causal effect of verbosity."
+  },
+  "rubric_coverage_literal_audit": {
+    "rubric_items": 457,
+    "tasks": 30,
+    "tone_related_items": 6,
+    "tone_related_tasks": 6,
+    "concision_related_items": 31,
+    "concision_related_tasks": 30,
+    "method_note": "Counts use disclosed literal patterns and are not semantic annotations."
+  },
+  "claim_boundary": "Released attorney data establishes that rubric scores, overall preference, and output presentation can diverge. It does not label the released LAB checkpoint pairs and therefore cannot score the frozen task-level prediction by itself.",
+  "source_files": {
+    "preferences": {
+      "sha256": "9dd45a24911e233299cb8de6984d565ff6f71ee6e08fa44fd370d4fb2b57e392"
+    },
+    "rubrics": {
+      "sha256": "b87224e83df69e75ea3e00952a4ed2d740dfec68cd61f02d26bcb60a30225e3c"
+    },
+    "outputs": {
+      "sha256": "05c6b5219e12790c453b77d95fa86ed01c713323721bab2ff147febc943d49e5"
+    },
+    "rubric_items": {
+      "sha256": "9afb9e3e82e536e30a9021aacd1ae0167ad2c6c5fd71693df11cf4da0a03ba18"
+    },
+    "length_followup": {
+      "sha256": "f9faed652ee20a67b0dd13601fe7550c32e00d49c2d39ea3cac0f66eb55a3840"
+    }
+  }
+}
