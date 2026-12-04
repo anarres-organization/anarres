@@ -69,6 +69,17 @@ class MinimumSufficientLegalBenchmarkTest(unittest.TestCase):
         self.assertIn("missing_decisive_fact", variants)
         self.assertIn("irrelevant_material_control", variants)
 
+    def test_first_narrow_branch_has_separable_decision_elements(self) -> None:
+        branch = self.family_plan["first_narrow_branch"]
+        self.assertEqual(branch["guide_section"], "VQ 365")
+        self.assertEqual(len(branch["decision_elements"]), 4)
+        archetypes = {
+            archetype["archetype_id"]
+            for archetype in self.family_plan["first_family_archetypes"]
+        }
+        self.assertIn("definite_offer_and_start_date", archetypes)
+        self.assertIn("changed_offer_before_departure", archetypes)
+
     def test_map_covers_the_full_initial_decision_sequence(self) -> None:
         node_ids = [node["node_id"] for node in self.workflow["nodes"]]
         self.assertEqual(

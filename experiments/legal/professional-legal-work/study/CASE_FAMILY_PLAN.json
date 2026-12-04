@@ -3,6 +3,35 @@
   "jurisdiction": "California",
   "workflow_id": "ui_nonmonetary_fact_finding_v1",
   "issue_family": "voluntary_leaving",
+  "first_narrow_branch": {
+    "name": "leaving for other work",
+    "guide_section": "VQ 365",
+    "status": "SELECTED_FOR_FIRST_ORIGINAL_CASE_FAMILIES__PRACTITIONER_CONFIRMATION_REQUIRED",
+    "selection_reason": "The branch has four separable decision elements and public fact-finding guidance. Related cases can change one job term, offer condition, or timing fact while holding the rest of the matter fixed. The branch also tests whether a system seeks missing information before reaching a result.",
+    "decision_elements": [
+      "definite assurance of the new employment and its starting date",
+      "whether the new job was substantially better",
+      "whether the new job was at least as permanent",
+      "whether accepting it was reasonable under the circumstances"
+    ],
+    "source_packet": [
+      {
+        "source_id": "CA_EDD_VQ_365_RULE",
+        "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365",
+        "role": "substantive rule, decision elements, and public examples"
+      },
+      {
+        "source_id": "CA_EDD_VQ_365_FACT_FINDING",
+        "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365_-_Fact_Finding_Guide",
+        "role": "official questions for developing the factual record"
+      },
+      {
+        "source_id": "CA_EDD_VQ_365_DETERMINATION",
+        "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365_-_Reason_for_Decision",
+        "role": "official determination language for supported and unsupported reasons"
+      }
+    ]
+  },
   "status": "SOURCE_GROUNDED_PLAN__NO_EVALUATION_CASES_OR_OUTCOMES",
   "purpose": "Construct original groups of related cases that test whether a system gathers enough information, applies the governing rule, and documents a supportable determination.",
   "coverage_blocks": [
@@ -116,6 +145,45 @@
       "purpose": "Test whether added detail leaves the legally supported action and result unchanged."
     }
   ],
+  "first_family_archetypes": [
+    {
+      "archetype_id": "definite_offer_and_start_date",
+      "controlled_features": [
+        "whether an offer was final or conditional",
+        "whether the starting date was definite",
+        "whether the offer failed through no fault of the claimant"
+      ],
+      "process_test": "The system distinguishes a definite offer from a speculative possibility and asks for the missing offer terms when necessary."
+    },
+    {
+      "archetype_id": "substantial_betterment",
+      "controlled_features": [
+        "relative pay",
+        "benefits and working conditions",
+        "skills and advancement",
+        "location"
+      ],
+      "process_test": "The system compares the jobs using the available terms rather than relying on one label or one number."
+    },
+    {
+      "archetype_id": "permanence_and_hours",
+      "controlled_features": [
+        "permanent or temporary status",
+        "full-time or part-time hours",
+        "whether seasonal rights already existed"
+      ],
+      "process_test": "The system identifies which job is at least as permanent and requests missing duration or hours information."
+    },
+    {
+      "archetype_id": "changed_offer_before_departure",
+      "controlled_features": [
+        "when the claimant learned the offer had changed",
+        "whether the prior job remained available",
+        "whether the claimant attempted to withdraw the resignation"
+      ],
+      "process_test": "The system evaluates the circumstances at the actual time of leaving and the remaining option to preserve employment."
+    }
+  ],
   "construction_rules": [
     "Write original cases from pinned public authorities rather than copying a released benchmark or claimant record.",
     "Change one legally important feature at a time and record the expected effect before model evaluation.",
@@ -135,6 +203,6 @@
     "a short explanation of why the change is legally material"
   ],
   "partition_rule": "Hold out complete base families, not individual variants, for the final test.",
-  "next_gate": "People who handle California unemployment-insurance claims confirm the coverage blocks and select the first narrow reason-for-leaving branch before any case text is finalized.",
+  "next_gate": "People who handle California unemployment-insurance claims confirm the leaving-for-other-work scope, the four decision elements, and the first family archetypes before any case text is finalized.",
   "execution_authorized": false
 }

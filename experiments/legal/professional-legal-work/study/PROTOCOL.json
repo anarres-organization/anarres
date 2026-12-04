@@ -8,6 +8,7 @@
     "jurisdiction": "California, selected for source development and pending practitioner confirmation before matter construction",
     "workflow": "unemployment-insurance nonmonetary fact finding and adjudication",
     "first_issue_family": "voluntary leaving",
+    "first_narrow_branch": "leaving for other work",
     "selection_reason": "Public federal sources define the process, quality criteria, and issue-specific fact-finding requirements, while independent field research shows that the workflow exposes consequential evaluation failures.",
     "qualification_status": "CALIFORNIA_SOURCE_BASE_SELECTED__PRACTITIONER_CONFIRMATION_REQUIRED"
   },
@@ -43,7 +44,7 @@
     "artifact": "JURISDICTION_SELECTION.json",
     "selected": "California",
     "basis": "public first-instance guidance, determination language, governing authority, and binding precedent",
-    "remaining_gate": "confirm current practice and the first narrow reason-for-leaving branch with people who handle these claims"
+    "remaining_gate": "confirm current practice and the selected leaving-for-other-work branch with people who handle these claims"
   },
   "case_family_plan": {
     "artifact": "CASE_FAMILY_PLAN.json",

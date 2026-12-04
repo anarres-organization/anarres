@@ -199,6 +199,20 @@
       "role": "moving-party, good-cause, reasonable-person, and employment-preservation rules for the first issue family"
     },
     {
+      "name": "California Benefit Determination Guide: Leaving for Other Work",
+      "authors": "California Employment Development Department",
+      "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365",
+      "version": "VQ 365 public guide reviewed December 4, 2026",
+      "role": "definiteness, betterment, permanence, and reasonableness rules for the first narrow branch"
+    },
+    {
+      "name": "California VQ 365 Fact Finding Guide",
+      "authors": "California Employment Development Department",
+      "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365_-_Fact_Finding_Guide",
+      "version": "public fact-finding guide reviewed December 4, 2026",
+      "role": "official questions for constructing and reviewing the first related case families"
+    },
+    {
       "name": "California Unemployment Insurance Appeals Board Legal Resources",
       "authors": "California Unemployment Insurance Appeals Board",
       "uri": "https://cuiab.ca.gov/legal-resources/",

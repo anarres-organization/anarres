@@ -63,6 +63,14 @@ alternatives were available, and what efforts were made to preserve the
 employment relationship. People who handle these claims will review the map
 before the first evaluation cases are finalized.
 
+Within voluntary leaving, the first narrow branch is leaving one job for
+another. It provides a controlled starting point because the public guide names
+four distinct questions: whether the new job was definite, substantially
+better, at least as permanent, and reasonable to accept under the
+circumstances. A related case can change one of those features while preserving
+the rest. The branch also tests whether a system asks for a missing start date
+or job term instead of reaching a premature result.
+
 [`WORKFLOW_MAP.json`](study/WORKFLOW_MAP.json) records the current decisions,
 inputs, outputs, failure modes, and supporting sources.
 [`JURISDICTION_SELECTION.json`](study/JURISDICTION_SELECTION.json) records why
@@ -124,10 +132,11 @@ comparison without weakening the conclusion.
 ## Current status
 
 We have completed the initial study design, mapped the first workflow, selected
-California for the first source-development pass, and defined the case-family
-plan. The next step is to review the map with people who handle these claims
-and choose the first narrow reason-for-leaving branch. We will then build the
-broad benchmark and a separate final evaluation from new case families.
+California for the first source-development pass, selected leaving for other
+work as the first narrow branch, and defined the case-family plan. The next
+step is to review this scope with people who handle these claims and draft the
+first original case families. Those cases will form the broad benchmark and a
+separate final evaluation on new matters.
 
 ## Technical files
 
