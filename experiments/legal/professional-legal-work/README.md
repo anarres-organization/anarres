@@ -102,11 +102,11 @@ important decision or failure mode.
 
 ### 4. Test it on new matters
 
-Entire matter families are assigned either to development or to the final test.
-The workflow map, broad evaluation, reduction rule, smaller panel, systems, and
-analysis are fixed before final results are inspected. We then test whether the
-smaller benchmark reaches the same conclusion as the broad evaluation on new
-matters.
+Entire groups of related cases are assigned either to development or to the
+final test. The workflow map, broad evaluation, reduction rule, smaller panel,
+systems, and analysis are fixed before final results are inspected. We then
+test whether the smaller benchmark reaches the same conclusion as the broad
+evaluation on new matters.
 
 ### 5. Determine how much testing and expert review is enough
 
@@ -119,18 +119,18 @@ comparison without weakening the conclusion.
 
 The current release defines the study and provides a first workflow map based
 on public process and quality documents. Those documents do not provide the
-final set of cases or the untouched evaluation set. No model ranking or
-benchmark-reduction result has been reported.
+final set of cases or the untouched evaluation set. No model ranking or result
+from a smaller benchmark has been reported.
 
 The next step is to select one state, review the workflow with people who
 handle these claims, and construct the first families of related cases.
 
-## Technical record
+## Technical files
 
-- [`PROTOCOL.json`](PROTOCOL.json): study rules, stages, outcomes, and
-  advancement gates
-- [`WORKFLOW_MAP.json`](WORKFLOW_MAP.json): source-grounded map of the first
-  workflow
+- [`PROTOCOL.json`](PROTOCOL.json): study rules, stages, outcomes, and the
+  conditions for moving to each stage
+- [`WORKFLOW_MAP.json`](WORKFLOW_MAP.json): first workflow map based on public
+  process and quality documents
 - [`workflow-map.schema.json`](workflow-map.schema.json): structure for process
   nodes and decisions
 - [`matter-family.schema.json`](matter-family.schema.json): structure for
@@ -141,12 +141,12 @@ handle these claims, and construct the first families of related cases.
 - [`scripts/validate_protocol.py`](scripts/validate_protocol.py): design and
   source validation
 - [`test_protocol.py`](test_protocol.py): integrity tests
-- [`MANIFEST.sha256`](MANIFEST.sha256): byte-exact hashes for the public record
+- [`MANIFEST.sha256`](MANIFEST.sha256): file hashes used to verify the release
 
 ## Research basis
 
 The protocol builds on official US Department of Labor process and quality
 documents, RegLab's unemployment-insurance studies, legal workflow mapping,
-comparative professional judgment, validity-centered evaluation, and benchmark
-reduction. These sources inform the study design. The final test determines
-whether the reduced benchmark actually works on new matters.
+comparative professional judgment, research on reliable evaluation, and methods
+for reducing benchmark size. These sources inform the study design. The final
+test determines whether the smaller benchmark actually works on new matters.
