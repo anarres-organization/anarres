@@ -226,8 +226,11 @@ comparisons qualify holistic legal preference without collecting a new public
 annotation corpus. It does not provide attorney labels for tone or concision,
 so those axes remain explanatory checks rather than attorney-calibrated
 outcomes. Other public legal datasets provide valuable expert-authored tasks,
-rubrics, or reasoning labels, but we did not find another released source that
-pairs the same legal work products with comparable attorney preferences.
+rubrics, or human judgments, but we did not find another released source that
+pairs comparable legal work products with practicing-lawyer preferences. The
+[released-human-evidence inventory](data/released-human-evidence-inventory.json)
+records which sources were reused, which informed the protocol, and why none
+can replace review of the exact LAB checkpoint pairs.
 
 Model judges receive task instructions and the two work products. They do not
 receive raw matter documents, checkpoint identities, original criterion
