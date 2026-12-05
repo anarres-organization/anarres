@@ -30,7 +30,10 @@ class NextMochiSftPanelTest(unittest.TestCase):
     def test_panel_cannot_authorize_execution(self) -> None:
         self.assertEqual(self.panel["status"], "public_design_proposal_not_frozen")
         self.assertFalse(self.panel["execution_authorized"])
-        self.assertIsNone(self.panel["starting_policy"]["checkpoint"])
+        self.assertEqual(
+            self.panel["starting_policy"]["checkpoint"],
+            "open-athena/Marin-Mochi-535B-A23B@sft-fullab-v2-step-400407",
+        )
         self.assertEqual(
             self.panel["candidate_construction_gates"]["current_status"],
             "blocked_until_candidates_are_materialized_and_qualified",
@@ -81,6 +84,23 @@ class NextMochiSftPanelTest(unittest.TestCase):
         self.assertTrue(
             any("equal training-token" in requirement for requirement in gates["all_candidates"])
         )
+
+    def test_initial_compute_estimate_is_bounded_and_two_arm(self) -> None:
+        estimate = self.panel["initial_compute_estimate"]
+        self.assertEqual(estimate["status"], "public_run_based_estimate_not_reservation")
+        self.assertEqual(
+            estimate["minimum_training_comparison"]["candidate_ids"],
+            ["current_mix", "Anarres-selected candidate"],
+        )
+        self.assertEqual(estimate["minimum_training_comparison"]["updates_per_candidate"], 60)
+        self.assertEqual(estimate["starting_policy_measurement"]["canary_attempts"], 64)
+        self.assertEqual(
+            estimate["starting_policy_measurement"]["prompt_groups_per_candidate"],
+            64,
+        )
+        self.assertEqual(estimate["starting_policy_measurement"]["attempts_per_prompt_group"], 8)
+        self.assertEqual(estimate["starting_policy_measurement"]["candidate_attempts"], 2048)
+        self.assertLessEqual(estimate["initial_upper_bound_accelerator_hours"], 3700)
 
 
 if __name__ == "__main__":
