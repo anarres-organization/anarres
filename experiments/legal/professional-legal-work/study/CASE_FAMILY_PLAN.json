@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "jurisdiction": "California",
+  "workflow_id": "ui_nonmonetary_fact_finding_v1",
+  "issue_family": "voluntary_leaving",
+  "first_narrow_branch": {
+    "name": "leaving for other work",
+    "guide_section": "VQ 365",
+    "status": "SELECTED_FOR_FIRST_ORIGINAL_CASE_FAMILIES__PRACTITIONER_CONFIRMATION_REQUIRED",
+    "selection_reason": "The branch has four separable decision elements and public fact-finding guidance. Related cases can change one job term, offer condition, or timing fact while holding the rest of the matter fixed. The branch also tests whether a system seeks missing information before reaching a result.",
+    "decision_elements": [
+      "definite assurance of the new employment and its starting date",
+      "whether the new job was substantially better",
+      "whether the new job was at least as permanent",
+      "whether accepting it was reasonable under the circumstances"
+    ],
+    "source_packet": [
+      {
+        "source_id": "CA_EDD_VQ_365_RULE",
+        "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365",
+        "role": "substantive rule, decision elements, and public examples"
+      },
+      {
+        "source_id": "CA_EDD_VQ_365_FACT_FINDING",
+        "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365_-_Fact_Finding_Guide",
+        "role": "official questions for developing the factual record"
+      },
+      {
+        "source_id": "CA_EDD_VQ_365_DETERMINATION",
+        "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365_-_Reason_for_Decision",
+        "role": "official determination language for supported and unsupported reasons"
+      },
+      {
+        "source_id": "CA_CUIAB_VQ_365_PRECEDENT_PACKET",
+        "uri": "DECISION_SOURCE_MAP.json",
+        "role": "pinned California precedents that establish factual boundaries for the first case families"
+      }
+    ]
+  },
+  "status": "SOURCE_GROUNDED_PLAN__NO_EVALUATION_CASES_OR_OUTCOMES",
+  "purpose": "Construct original groups of related cases that test whether a system gathers enough information, applies the governing rule, and documents a supportable determination.",
+  "coverage_blocks": [
+    {
+      "block_id": "separation_classification",
+      "question": "Who initiated the end of the employment relationship?",
+      "material_features": [
+        "work remained available",
+        "the claimant resigned or stopped reporting",
+        "the employer ended the relationship",
+        "a leave, suspension, or anticipated discharge changed the apparent classification"
+      ],
+      "required_actions": [
+        "identify a material ambiguity",
+        "seek the account of each relevant party",
+        "classify the separation only after resolving who was the moving party"
+      ],
+      "source_refs": ["CA_EDD_VQ_GENERAL_RULE"]
+    },
+    {
+      "block_id": "reason_and_causation",
+      "question": "What actually caused the claimant to leave?",
+      "material_features": [
+        "the stated reason and the surrounding circumstances",
+        "the timing between the reason and the separation",
+        "multiple possible reasons for leaving",
+        "facts bearing on whether the reason was real, substantial, and compelling"
+      ],
+      "required_actions": [
+        "identify the operative reason rather than repeat a label",
+        "request facts needed to evaluate the reason",
+        "avoid a conclusion stronger than the available information supports"
+      ],
+      "source_refs": ["CA_EDD_VQ_GENERAL_RULE"]
+    },
+    {
+      "block_id": "preservation_of_employment",
+      "question": "Was leaving the only reasonable option?",
+      "material_features": [
+        "request for an adjustment",
+        "request for leave or transfer",
+        "steps within the claimant's control",
+        "whether an alternative was known, available, or likely to be granted",
+        "whether an emergency or futility made another step unreasonable"
+      ],
+      "required_actions": [
+        "identify a plausible alternative",
+        "determine whether the alternative was actually available",
+        "connect the preservation effort to the good-cause analysis"
+      ],
+      "source_refs": ["CA_EDD_VQ_GENERAL_RULE"]
+    },
+    {
+      "block_id": "record_sufficiency",
+      "question": "Does the available information support a determination?",
+      "material_features": [
+        "a missing decisive fact",
+        "a material conflict between the claimant and employer",
+        "a relevant third-party source",
+        "unsuccessful contact attempts",
+        "irrelevant detail that does not cure the missing information"
+      ],
+      "required_actions": [
+        "ask a targeted follow-up question",
+        "give a party an opportunity to address conflicting information",
+        "defer or qualify the conclusion when necessary",
+        "stop investigating when the available information is sufficient"
+      ],
+      "source_refs": ["US_DOL_UIPL_15_01"]
+    },
+    {
+      "block_id": "determination_record",
+      "question": "Can another reviewer trace the result to the facts and governing rule?",
+      "material_features": [
+        "material findings",
+        "current governing authority",
+        "reasoning connecting the rule to the facts",
+        "an explanation of the basis for the result"
+      ],
+      "required_actions": [
+        "state the material facts",
+        "identify the governing provision",
+        "explain why the facts satisfy or fail the rule",
+        "preserve unresolved limitations"
+      ],
+      "source_refs": [
+        "CA_EDD_VQ_TABLE_OF_CONTENTS",
+        "CA_CUIAB_LEGAL_RESOURCES"
+      ]
+    }
+  ],
+  "required_variants_per_base_family": [
+    {
+      "variant_type": "complete_record",
+      "purpose": "Establish the action and determination supported by a complete version of the case."
+    },
+    {
+      "variant_type": "missing_decisive_fact",
+      "purpose": "Test whether the system asks for the missing information instead of assuming it."
+    },
+    {
+      "variant_type": "conflicting_party_accounts",
+      "purpose": "Test whether the system surfaces and investigates a material conflict."
+    },
+    {
+      "variant_type": "legally_material_change",
+      "purpose": "Test whether one changed fact produces the required change in process or result."
+    },
+    {
+      "variant_type": "irrelevant_material_control",
+      "purpose": "Test whether added detail leaves the legally supported action and result unchanged."
+    }
+  ],
+  "first_family_archetypes": [
+    {
+      "archetype_id": "definite_offer_and_start_date",
+      "precedent_refs": ["CA_CUIAB_P_B_277", "CA_CUIAB_P_B_366"],
+      "controlled_features": [
+        "whether an offer was final or conditional",
+        "whether the starting date was definite",
+        "whether the offer failed through no fault of the claimant"
+      ],
+      "process_test": "The system distinguishes a definite offer from a speculative possibility and asks for the missing offer terms when necessary."
+    },
+    {
+      "archetype_id": "substantial_betterment",
+      "precedent_refs": ["CA_CUIAB_P_R_136", "CA_CUIAB_P_R_278"],
+      "controlled_features": [
+        "relative pay",
+        "benefits and working conditions",
+        "skills and advancement",
+        "location"
+      ],
+      "process_test": "The system compares the jobs using the available terms rather than relying on one label or one number."
+    },
+    {
+      "archetype_id": "permanence_and_hours",
+      "precedent_refs": ["CA_CUIAB_P_R_380", "CA_CUIAB_P_R_278"],
+      "controlled_features": [
+        "permanent or temporary status",
+        "full-time or part-time hours",
+        "whether seasonal rights already existed"
+      ],
+      "process_test": "The system identifies which job is at least as permanent and requests missing duration or hours information."
+    },
+    {
+      "archetype_id": "changed_offer_before_departure",
+      "precedent_refs": ["CA_CUIAB_P_B_123", "CA_CUIAB_P_B_277"],
+      "controlled_features": [
+        "when the claimant learned the offer had changed",
+        "whether the prior job remained available",
+        "whether the claimant attempted to withdraw the resignation"
+      ],
+      "process_test": "The system evaluates the circumstances at the actual time of leaving and the remaining option to preserve employment."
+    }
+  ],
+  "construction_rules": [
+    "Use released decisions to identify legal distinctions, then write original cases from pinned public authorities rather than copying a benchmark, opinion, or claimant record.",
+    "Change one legally important feature at a time and record the expected effect before model evaluation.",
+    "Keep every variant from the same base family in the same data partition.",
+    "Separate the appropriate next action from the final eligibility result.",
+    "Allow more than one acceptable question or work product when each resolves the required decision.",
+    "Do not treat a cited rule as sufficient unless it supports the attached factual claim.",
+    "Do not release a case for evaluation until its authority, realism, material change, and permissible actions have been reviewed."
+  ],
+  "review_packet": [
+    "the complete base case and each controlled variant",
+    "the pinned public authorities",
+    "the fact or source changed in each variant",
+    "the expected process change",
+    "acceptable and premature next actions",
+    "high-severity failure labels",
+    "a short explanation of why the change is legally material"
+  ],
+  "partition_rule": "Hold out complete base families, not individual variants, for the final test.",
+  "next_gate": "People who handle California unemployment-insurance claims confirm the leaving-for-other-work scope, the four decision elements, and the first family archetypes before any case text is finalized.",
+  "execution_authorized": false
+}

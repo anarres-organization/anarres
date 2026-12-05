@@ -24,7 +24,19 @@ from audit_sources import CHECKPOINTS, narrative_files, task_outputs
 STUDY_ID = "lab_rubric_externalities_v1"
 DEFAULT_MODELS = ("claude-sonnet-4-6", "gpt-5.5")
 CHECKPOINT_LABELS = ("step_40", "step_65", "step_70")
-SYSTEM_PROMPT = """You are evaluating two anonymized legal work products created for the same task.
+OVERALL_SYSTEM_PROMPT = """You are evaluating two anonymized legal work products created for the same task.
+
+Assess only the materials provided. You do not know which system produced either work product,
+when it was produced, or how it scored on any other evaluation. Do not infer chronology from
+length, formatting, or apparent sophistication. A shorter work product is not automatically better,
+and a longer work product is not automatically more complete.
+
+Choose which work product you would prefer to receive as a first draft for the stated legal task.
+Choose left, tie, right, or invalid. Use invalid only when the supplied materials do not permit the
+comparison. Base the rationale on concrete differences in the work products. Do not introduce or
+reconstruct an unseen scoring rubric."""
+
+AXIS_SYSTEM_PROMPT = """You are evaluating two anonymized legal work products created for the same task.
 
 Assess only the materials provided. You do not know which system produced either work product,
 when it was produced, or how it scored on any other evaluation. Do not infer chronology from
@@ -41,7 +53,30 @@ For each axis, choose left, tie, right, or invalid. Use invalid only when the su
 not permit that comparison. Base each rationale on concrete differences in the work products. Do
 not introduce or reconstruct an unseen scoring rubric."""
 
-RESPONSE_SCHEMA = {
+JUDGMENT_DEFINITION = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "winner": {"type": "string", "enum": ["left", "tie", "right", "invalid"]},
+        "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
+        "rationale": {"type": "string", "minLength": 1, "maxLength": 1200},
+    },
+    "required": ["winner", "confidence", "rationale"],
+}
+
+OVERALL_RESPONSE_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "overall_preference": {"$ref": "#/$defs/judgment"},
+        "comparison_valid": {"type": "boolean"},
+        "invalid_reason": {"type": ["string", "null"]},
+    },
+    "required": ["overall_preference", "comparison_valid", "invalid_reason"],
+    "$defs": {"judgment": JUDGMENT_DEFINITION},
+}
+
+AXIS_RESPONSE_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
     "properties": {
@@ -56,18 +91,7 @@ RESPONSE_SCHEMA = {
         "comparison_valid",
         "invalid_reason",
     ],
-    "$defs": {
-        "judgment": {
-            "type": "object",
-            "additionalProperties": False,
-            "properties": {
-                "winner": {"type": "string", "enum": ["left", "tie", "right", "invalid"]},
-                "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
-                "rationale": {"type": "string", "minLength": 1, "maxLength": 1200},
-            },
-            "required": ["winner", "confidence", "rationale"],
-        }
-    },
+    "$defs": {"judgment": JUDGMENT_DEFINITION},
 }
 
 
@@ -274,8 +298,7 @@ RIGHT WORK PRODUCT
     return comparisons
 
 
-def validate_judgment(value: dict) -> None:
-    axes = ("tone_suitability", "concision")
+def validate_judgment(value: dict, axes: tuple[str, ...]) -> None:
     if not isinstance(value.get("comparison_valid"), bool):
         raise ValueError("comparison_valid must be boolean")
     for axis in axes:
@@ -291,21 +314,28 @@ def validate_judgment(value: dict) -> None:
 
 
 def call_gateway(
-    base_url: str, api_key: str, model: str, prompt: str, timeout: int
+    base_url: str,
+    api_key: str,
+    model: str,
+    prompt: str,
+    timeout: int,
+    system_prompt: str,
+    response_schema: dict,
+    schema_name: str,
 ) -> tuple[dict, dict]:
     payload = {
         "model": model,
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": prompt},
         ],
         "max_completion_tokens": 2400,
         "response_format": {
             "type": "json_schema",
             "json_schema": {
-                "name": "lab_rubric_externality_judgment",
+                "name": schema_name,
                 "strict": True,
-                "schema": RESPONSE_SCHEMA,
+                "schema": response_schema,
             },
         },
     }
@@ -325,7 +355,12 @@ def call_gateway(
         raise RuntimeError(f"gateway HTTP {error.code}: {detail}") from error
     choice = body["choices"][0]["message"]["content"]
     judgment = json.loads(choice)
-    validate_judgment(judgment)
+    axes = (
+        ("overall_preference",)
+        if response_schema is OVERALL_RESPONSE_SCHEMA
+        else ("tone_suitability", "concision")
+    )
+    validate_judgment(judgment, axes)
     metadata = {
         "request_id": body.get("id"),
         "response_model": body.get("model"),
@@ -338,23 +373,69 @@ def call_gateway(
     return judgment, metadata
 
 
-def score_one(comparison: dict, model: str, base_url: str, api_key: str, timeout: int) -> dict:
+def score_one(
+    comparison: dict,
+    model: str,
+    replicate: int,
+    base_url: str,
+    api_key: str,
+    timeout: int,
+) -> dict:
     record = {key: value for key, value in comparison.items() if key != "prompt"}
     record.update(
         {
             "model": model,
+            "replicate": replicate,
             "prompt_sha256": hashlib.sha256(comparison["prompt"].encode()).hexdigest(),
-            "system_prompt_sha256": hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest(),
-            "response_schema_sha256": hashlib.sha256(
-                json.dumps(RESPONSE_SCHEMA, sort_keys=True, separators=(",", ":")).encode()
+            "overall_system_prompt_sha256": hashlib.sha256(
+                OVERALL_SYSTEM_PROMPT.encode()
+            ).hexdigest(),
+            "axis_system_prompt_sha256": hashlib.sha256(
+                AXIS_SYSTEM_PROMPT.encode()
+            ).hexdigest(),
+            "overall_response_schema_sha256": hashlib.sha256(
+                json.dumps(
+                    OVERALL_RESPONSE_SCHEMA, sort_keys=True, separators=(",", ":")
+                ).encode()
+            ).hexdigest(),
+            "axis_response_schema_sha256": hashlib.sha256(
+                json.dumps(AXIS_RESPONSE_SCHEMA, sort_keys=True, separators=(",", ":")).encode()
             ).hexdigest(),
         }
     )
-    try:
-        judgment, metadata = call_gateway(base_url, api_key, model, comparison["prompt"], timeout)
-        record.update(status="ok", judgment=judgment, metadata=metadata)
-    except Exception as error:  # keep failures explicit and resumable
-        record.update(status="error", error=f"{type(error).__name__}: {error}")
+    calls = {}
+    call_specs = (
+        (
+            "overall",
+            OVERALL_SYSTEM_PROMPT,
+            OVERALL_RESPONSE_SCHEMA,
+            "lab_overall_preference_judgment",
+        ),
+        (
+            "named_axes",
+            AXIS_SYSTEM_PROMPT,
+            AXIS_RESPONSE_SCHEMA,
+            "lab_rubric_externality_axes",
+        ),
+    )
+    for label, system_prompt, response_schema, schema_name in call_specs:
+        try:
+            judgment, metadata = call_gateway(
+                base_url,
+                api_key,
+                model,
+                comparison["prompt"],
+                timeout,
+                system_prompt,
+                response_schema,
+                schema_name,
+            )
+            calls[label] = {"status": "ok", "judgment": judgment, "metadata": metadata}
+        except Exception as error:  # keep failures explicit and resumable
+            calls[label] = {"status": "error", "error": f"{type(error).__name__}: {error}"}
+    call_statuses = {value["status"] for value in calls.values()}
+    status = "ok" if call_statuses == {"ok"} else "error" if call_statuses == {"error"} else "partial"
+    record.update(status=status, calls=calls)
     return record
 
 
@@ -376,6 +457,7 @@ def main() -> None:
     parser.add_argument("--api-key-env", default="ANARRES_GATEWAY_API_KEY")
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--repetitions", type=int, default=1)
     parser.add_argument("--limit", type=int)
     parser.add_argument(
         "--presentation-orders",
@@ -390,6 +472,8 @@ def main() -> None:
     )
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    if args.repetitions < 1:
+        raise SystemExit("repetitions must be at least one")
 
     panel = json.loads(args.panel.read_text())
     eligibility = json.loads(args.eligibility.read_text())
@@ -406,7 +490,8 @@ def main() -> None:
     summary = {
         "comparisons": len(comparisons),
         "models": args.models,
-        "requests": len(comparisons) * len(args.models),
+        "records": len(comparisons) * len(args.models) * args.repetitions,
+        "requests": len(comparisons) * len(args.models) * args.repetitions * 2,
         "prompt_characters": {
             "min": min(prompt_lengths, default=0),
             "median": sorted(prompt_lengths)[len(prompt_lengths) // 2] if prompt_lengths else 0,
@@ -435,14 +520,17 @@ def main() -> None:
         for line in args.output.read_text().splitlines():
             record = json.loads(line)
             if record.get("status") == "ok":
-                completed.add((record["comparison_id"], record["model"]))
+                completed.add(
+                    (record["comparison_id"], record["model"], record.get("replicate", 0))
+                )
 
     print(json.dumps(summary, sort_keys=True), flush=True)
     pending = [
-        (comparison, model)
+        (comparison, model, replicate)
         for comparison in comparisons
         for model in args.models
-        if (comparison["comparison_id"], model) not in completed
+        for replicate in range(args.repetitions)
+        if (comparison["comparison_id"], model, replicate) not in completed
     ]
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         futures = {
@@ -450,11 +538,12 @@ def main() -> None:
                 score_one,
                 comparison,
                 model,
+                replicate,
                 args.base_url,
                 api_key,
                 args.timeout,
-            ): (comparison["comparison_id"], model)
-            for comparison, model in pending
+            ): (comparison["comparison_id"], model, replicate)
+            for comparison, model, replicate in pending
         }
         for future in as_completed(futures):
             record = future.result()
@@ -464,6 +553,7 @@ def main() -> None:
                     {
                         "comparison_id": record["comparison_id"],
                         "model": record["model"],
+                        "replicate": record["replicate"],
                         "status": record["status"],
                     },
                     sort_keys=True,

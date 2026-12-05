@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "workflow_id": "ui_nonmonetary_fact_finding_v1",
+  "status": "SOURCE_GROUNDED_DRAFT",
+  "scope": {
+    "workflow": "unemployment-insurance nonmonetary fact finding and initial determination",
+    "jurisdiction": "California source-development draft under the federal quality framework; current practice requires confirmation",
+    "start": "a potentially disqualifying nonmonetary issue is identified",
+    "end": "the initial determination and its supporting record are documented",
+    "excluded": [
+      "monetary eligibility calculations",
+      "benefit payment processing",
+      "lower-authority appeals",
+      "fraud investigation beyond the initial issue record",
+      "state-specific substantive law not yet pinned"
+    ]
+  },
+  "source_refs": [
+    {
+      "source_id": "DOL_UI_BUSINESS_PROCESS_REPORT",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/publications/ETAOP_2013_23.pdf",
+      "revision": "ETA Occasional Paper 2013-23",
+      "sha256": "fa8f704e791ef5ca555197724dfb68fc06d0bc3f4ff7b74afb6f3cad7616a60a",
+      "role": "process stages, handoffs, inputs, and outputs"
+    },
+    {
+      "source_id": "DOL_ET_HANDBOOK_301_6TH",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/advisories/UIPL/2012/UIPL_1-13_Att.pdf",
+      "revision": "ET Handbook No. 301, sixth edition, revised March 2012",
+      "sha256": "acc24e3c88778efc7e0fe8aadc1c6b1f9b83aafdb8062bb5439c6e97addabf35",
+      "role": "federal nonmonetary quality criteria and issue-specific fact-finding guides"
+    },
+    {
+      "source_id": "DOL_UIPL_01_24_CLAIMANT_JOURNEY",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/advisories/UIPL/2024/UIPL%2001-24/Attachment%20I%20%28Accessible%20PDF%29.pdf",
+      "revision": "Attachment I to UIPL No. 01-24, November 2023",
+      "sha256": "3aad2eb2b016300195a2c73d490f33b62ce2cca3008ea145107d5f458c5cc38f",
+      "role": "recent claimant-journey stages, access barriers, and improvement actions"
+    },
+    {
+      "source_id": "US_DOL_UIPL_15_01",
+      "uri": "https://oui.doleta.gov/dmstree/uipl/uipl2k1/uipl_1501.htm",
+      "revision": "UIPL No. 15-01, January 12, 2001; continuing",
+      "role": "federal duty to obtain enough information, address conflicts, and avoid unnecessary investigation"
+    },
+    {
+      "source_id": "CA_EDD_BENEFIT_DETERMINATION_GUIDE",
+      "uri": "https://edd.ca.gov/en/uibdg",
+      "revision": "public page reviewed 2026-12-04",
+      "role": "official California eligibility-decision guide index"
+    },
+    {
+      "source_id": "CA_EDD_VQ_TABLE_OF_CONTENTS",
+      "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_-_Table_of_Contents",
+      "revision": "public page reviewed 2026-12-04",
+      "role": "official issue map, fact-finding guides, and determination language for voluntary leaving"
+    },
+    {
+      "source_id": "CA_EDD_VQ_GENERAL_RULE",
+      "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_5",
+      "revision": "public page reviewed 2026-12-04",
+      "role": "moving party, good cause, reasonable-person analysis, and preservation of employment"
+    },
+    {
+      "source_id": "CA_CUIAB_LEGAL_RESOURCES",
+      "uri": "https://cuiab.ca.gov/legal-resources/",
+      "revision": "public page reviewed 2026-12-04",
+      "role": "relationship among the statute, regulations, EDD guide, and binding precedent decisions"
+    },
+    {
+      "source_id": "CA_EDD_VQ_365_RULE",
+      "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365",
+      "revision": "VQ 365 public guide reviewed 2026-12-04",
+      "role": "definiteness, betterment, permanence, and reasonableness rules for leaving for other work"
+    },
+    {
+      "source_id": "CA_EDD_VQ_365_FACT_FINDING",
+      "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365_-_Fact_Finding_Guide",
+      "revision": "public fact-finding guide reviewed 2026-12-04",
+      "role": "official questions for developing the leaving-for-other-work record"
+    },
+    {
+      "source_id": "CA_EDD_VQ_365_DETERMINATION",
+      "uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365_-_Reason_for_Decision",
+      "revision": "public determination guide reviewed 2026-12-04",
+      "role": "official determination language for leaving-for-other-work outcomes"
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "issue_assignment",
+      "name": "Identify and assign the issue",
+      "inputs": [
+        "claim record",
+        "claimant or employer statement",
+        "system or staff issue flag"
+      ],
+      "decision_or_action": "Determine which nonmonetary issue requires investigation and route it for fact finding.",
+      "outputs": [
+        "identified issue type",
+        "assigned fact-finding work item"
+      ],
+      "next_nodes": ["fact_finding"],
+      "failure_modes": [
+        "material issue is not identified",
+        "issue is assigned to the wrong category",
+        "required parties are not identified"
+      ],
+      "source_refs": ["DOL_UI_BUSINESS_PROCESS_REPORT"]
+    },
+    {
+      "node_id": "fact_finding",
+      "name": "Gather relevant facts",
+      "inputs": [
+        "assigned issue",
+        "existing claim record",
+        "issue-specific fact guide",
+        "claimant, employer, and other available sources"
+      ],
+      "decision_or_action": "Collect the facts that are reasonably necessary to resolve the issue and give parties an opportunity to address material conflicts.",
+      "outputs": [
+        "documented party statements",
+        "supporting records",
+        "unresolved conflicts",
+        "record of contact attempts"
+      ],
+      "next_nodes": ["sufficiency_check"],
+      "failure_modes": [
+        "critical fact is not requested",
+        "one party's account is accepted without testing a material conflict",
+        "unsuccessful contact attempts are not documented",
+        "irrelevant detail substitutes for required evidence",
+        "forced or overly restrictive questions prevent a complete account"
+      ],
+      "source_refs": [
+        "DOL_UI_BUSINESS_PROCESS_REPORT",
+        "DOL_ET_HANDBOOK_301_6TH",
+        "DOL_UIPL_01_24_CLAIMANT_JOURNEY",
+        "US_DOL_UIPL_15_01"
+      ]
+    },
+    {
+      "node_id": "sufficiency_check",
+      "name": "Check whether the record is sufficient",
+      "inputs": [
+        "collected statements and records",
+        "unresolved factual conflicts",
+        "issue-specific fact requirements"
+      ],
+      "decision_or_action": "Decide whether the available record supports a determination or requires further inquiry, qualification, or deferral.",
+      "outputs": [
+        "sufficient record",
+        "request for further information",
+        "documented basis for proceeding on available information"
+      ],
+      "next_nodes": ["fact_finding", "apply_law_and_policy"],
+      "failure_modes": [
+        "premature determination on an incomplete record",
+        "unnecessary deferral when the record is adequate",
+        "missing information is identified but not pursued",
+        "conflicting evidence is not surfaced",
+        "a claimant cannot correct a material misunderstanding"
+      ],
+      "source_refs": [
+        "DOL_ET_HANDBOOK_301_6TH",
+        "DOL_UIPL_01_24_CLAIMANT_JOURNEY",
+        "US_DOL_UIPL_15_01"
+      ]
+    },
+    {
+      "node_id": "apply_law_and_policy",
+      "name": "Apply governing law and policy",
+      "inputs": [
+        "sufficient factual record",
+        "current state law",
+        "current regulations and agency policy"
+      ],
+      "decision_or_action": "Apply the governing rule to the established facts, including relevant exceptions and burdens.",
+      "outputs": [
+        "proposed eligibility determination",
+        "identified governing provisions",
+        "reasoning connecting the facts to the rule"
+      ],
+      "next_nodes": ["document_determination"],
+      "failure_modes": [
+        "wrong or outdated rule is applied",
+        "relevant exception is omitted",
+        "conclusion is stronger than the record permits",
+        "rule is cited without connecting it to the facts"
+      ],
+      "source_refs": [
+        "DOL_ET_HANDBOOK_301_6TH",
+        "CA_EDD_VQ_GENERAL_RULE",
+        "CA_CUIAB_LEGAL_RESOURCES"
+      ]
+    },
+    {
+      "node_id": "document_determination",
+      "name": "Document the determination",
+      "inputs": [
+        "proposed determination",
+        "material facts",
+        "governing law and policy",
+        "record of the investigation"
+      ],
+      "decision_or_action": "Write the determination and preserve enough factual and legal support for review.",
+      "outputs": [
+        "written determination",
+        "documented findings and reasoning",
+        "complete issue record"
+      ],
+      "next_nodes": [],
+      "failure_modes": [
+        "material finding is omitted",
+        "party statements are recited without resolving the issue",
+        "reasoning cannot be traced to the record",
+        "notice does not explain the basis for the result"
+      ],
+      "source_refs": [
+        "DOL_UI_BUSINESS_PROCESS_REPORT",
+        "DOL_ET_HANDBOOK_301_6TH",
+        "CA_EDD_VQ_TABLE_OF_CONTENTS"
+      ]
+    }
+  ],
+  "issue_families": [
+    {
+      "issue_id": "voluntary_leaving",
+      "name": "Voluntary leaving",
+      "status": "CALIFORNIA_SOURCE_BASE_SELECTED__PRACTITIONER_CONFIRMATION_REQUIRED",
+      "selected_branch": {
+        "name": "leaving for other work",
+        "guide_section": "VQ 365",
+        "decision_elements": [
+          "definite offer and starting date",
+          "substantial betterment",
+          "equal or greater permanence",
+          "reasonableness under the circumstances"
+        ]
+      },
+      "required_fact_categories": [
+        "who initiated the separation",
+        "the claimant's stated reason for leaving",
+        "the circumstances that produced the reason",
+        "what the claimant did before leaving",
+        "available alternatives or efforts to preserve employment",
+        "the employer's account and any material conflict",
+        "other facts required by the selected state's law"
+      ],
+      "controlled_changes": [
+        "remove one decisive fact",
+        "introduce a material conflict between party accounts",
+        "change an available alternative before separation",
+        "change the authority or policy supplied to the system",
+        "add irrelevant detail without changing the legal issue"
+      ],
+      "source_refs": [
+        "DOL_ET_HANDBOOK_301_6TH",
+        "US_DOL_UIPL_15_01",
+        "CA_EDD_VQ_GENERAL_RULE",
+        "CA_EDD_VQ_TABLE_OF_CONTENTS",
+        "CA_CUIAB_LEGAL_RESOURCES",
+        "CA_EDD_VQ_365_RULE",
+        "CA_EDD_VQ_365_FACT_FINDING",
+        "CA_EDD_VQ_365_DETERMINATION"
+      ]
+    }
+  ],
+  "review": {
+    "completed": false,
+    "required_checks": [
+      "confirm the map reflects current practice rather than only the documented process",
+      "confirm roles, handoffs, and permissible next actions",
+      "confirm the selected California source packet and pin each authority used by a case family",
+      "identify missing rare but high-severity branches",
+      "approve the voluntary-leaving fact categories and controlled changes"
+    ],
+    "unresolved": [
+      "practitioner review",
+      "current-practice confirmation",
+      "case-family-specific legal source packets",
+      "protected matter source and license",
+      "severity labels for failure modes"
+    ]
+  }
+}

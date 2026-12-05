@@ -1,0 +1,117 @@
+{
+  "as_of": "2026-12-05",
+  "question": "Which released human judgments can replace new review of the LAB starting-policy and step-70 work products?",
+  "decision_rule": "A source can replace new review only when it releases row-level human judgments on comparable open-ended legal work and measures the outcome required by this study.",
+  "conclusion": "JudgmentBench supplies the only directly reusable practicing-lawyer preference evidence found in this audit. No released source labels the exact LAB checkpoint pairs, so a small direct review remains necessary.",
+  "sources": [
+    {
+      "name": "JudgmentBench",
+      "url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
+      "human_evidence": "Row-level rubric judgments and blinded pairwise preferences from practicing lawyers on open-ended legal work products, plus a matched length follow-up.",
+      "public_row_level_judgments": true,
+      "disposition": "reused",
+      "reason": "This is the closest released evidence for calibrating holistic legal-work preference and auditing rubric, preference, and length divergence."
+    },
+    {
+      "name": "Harvey generative reward model study",
+      "url": "https://www.harvey.ai/blog/augmenting-human-preference-in-complex-domains",
+      "human_evidence": "Lawyer preference comparisons across 24 LAB tasks are reported in aggregate.",
+      "public_row_level_judgments": false,
+      "disposition": "design evidence",
+      "reason": "It directly motivates the question but cannot be rescored or joined to the released Ivo Sage trajectory."
+    },
+    {
+      "name": "Supreme Court oral-argument human annotations",
+      "url": "https://huggingface.co/datasets/ai-law-society-lab/oral-args-data-and-results/tree/main/human_annotations",
+      "human_evidence": "Released human annotations and pairwise preferences for generated judicial remarks.",
+      "public_row_level_judgments": true,
+      "disposition": "not substituted",
+      "reason": "The judged behavior is simulated judicial questioning rather than professional legal work produced before and after rubric-based post-training."
+    },
+    {
+      "name": "FraudBench",
+      "url": "https://huggingface.co/datasets/GOAL-Lab/FraudBench",
+      "human_evidence": "A preregistered human baseline with 2,957 annotations is released for legal-fraud scenarios.",
+      "public_row_level_judgments": true,
+      "disposition": "not substituted",
+      "reason": "It measures behavior in fraud scenarios rather than preference over open-ended legal work products."
+    },
+    {
+      "name": "OpenAI GDPval",
+      "url": "https://huggingface.co/datasets/openai/gdpval",
+      "human_evidence": "Professional tasks, expert reference deliverables, and rubrics are public; the headline evaluation uses blinded expert comparisons.",
+      "public_row_level_judgments": false,
+      "disposition": "design evidence",
+      "reason": "The public release supports realistic task and rubric design but does not release the expert preference labels needed to score the LAB checkpoint pairs."
+    },
+    {
+      "name": "CoCoBench public sample",
+      "url": "https://github.com/thomsonreuters/cocobench-sample",
+      "human_evidence": "Attorney-authored and peer-reviewed tasks, ideal answers, source documents, and rubrics.",
+      "public_row_level_judgments": false,
+      "disposition": "design evidence",
+      "reason": "It informs professional task construction but contains no released human preferences over model outputs."
+    },
+    {
+      "name": "HumanEdge LegalReasoning",
+      "url": "https://huggingface.co/datasets/HumanEdgeAI/LegalReasoning",
+      "human_evidence": "Expert-authored tasks, golden answers, rubrics, and peer review of task quality.",
+      "public_row_level_judgments": false,
+      "disposition": "design evidence",
+      "reason": "Peer review validates tasks rather than comparing model work products."
+    },
+    {
+      "name": "LawVal 2.0",
+      "url": "https://huggingface.co/datasets/percipient-co/LawVal2.0",
+      "human_evidence": "Four attorney-designed legal tasks with source materials and detailed rubrics.",
+      "public_row_level_judgments": false,
+      "disposition": "design evidence",
+      "reason": "The release contains tasks and rubrics but no human-scored model outputs."
+    },
+    {
+      "name": "Bloomberg human evaluation study",
+      "url": "https://ci.acm.org/2026/pdf/CI_2026_and_HCOMP_2026_camera_ready_XXX33.pdf",
+      "human_evidence": "Three attorneys rate human- and model-generated legal question-answering responses on control and quality criteria.",
+      "public_row_level_judgments": false,
+      "disposition": "method evidence",
+      "reason": "The reported agreement results inform evaluation design, but the paper does not release row-level labels that can replace LAB review."
+    },
+    {
+      "name": "LEXam",
+      "url": "https://arxiv.org/abs/2505.12864",
+      "human_evidence": "Legal experts validate automated grading on open-ended law-exam answers.",
+      "public_row_level_judgments": false,
+      "disposition": "method evidence",
+      "reason": "The study informs judge validation but does not release practicing-lawyer preferences on comparable post-training work products."
+    },
+    {
+      "name": "LP-Eval",
+      "url": "https://arxiv.org/abs/2605.19815",
+      "human_evidence": "Two legal experts annotate 100 generated legal propositions for multi-axis evaluation.",
+      "public_row_level_judgments": false,
+      "disposition": "method evidence",
+      "reason": "The reported annotations concern individual legal propositions, and no public row-level release was located for reuse in the LAB comparison."
+    },
+    {
+      "name": "LeMAJ",
+      "url": "https://arxiv.org/abs/2510.07243",
+      "human_evidence": "Expert evaluations are used to validate a legal-data-point scoring method.",
+      "public_row_level_judgments": false,
+      "disposition": "method evidence",
+      "reason": "The public artifact supports structured legal-answer evaluation but does not provide preference labels on the LAB outputs."
+    },
+    {
+      "name": "Legal Research Bench",
+      "url": "https://www.vals.ai/benchmarks/legal_research",
+      "human_evidence": "Attorney-authored research questions and attorney validation of the evaluation method are reported.",
+      "public_row_level_judgments": false,
+      "disposition": "method evidence",
+      "reason": "Only a small public sample is available and the validation labels do not score the LAB work products."
+    }
+  ],
+  "remaining_review": {
+    "scope": "Eight frozen start-versus-step-70 LAB pairs selected without quality outcomes and stratified by rendered length.",
+    "why_it_cannot_be_reused": "No public human dataset contains judgments on these exact released checkpoint outputs.",
+    "minimum_role_boundary": "Any careful reviewer can assess tone and concision. A reviewer with legal-work experience is needed to interpret overall first-draft preference as professional legal judgment."
+  }
+}

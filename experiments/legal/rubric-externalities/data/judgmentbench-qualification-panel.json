@@ -1,0 +1,937 @@
+{
+  "annotations": [
+    {
+      "annotation_id": "annotation_000997",
+      "option_a_output_id": "output_000021",
+      "option_b_output_id": "output_000033",
+      "pair_type": "intermediate_good",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_001",
+      "task_type": "Risk Assessment & Compliance"
+    },
+    {
+      "annotation_id": "annotation_000996",
+      "option_a_output_id": "output_000065",
+      "option_b_output_id": "output_000021",
+      "pair_type": "intermediate_excellent",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_001",
+      "task_type": "Risk Assessment & Compliance"
+    },
+    {
+      "annotation_id": "annotation_002632",
+      "option_a_output_id": "output_000053",
+      "option_b_output_id": "output_000040",
+      "pair_type": "good_excellent",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_001",
+      "task_type": "Risk Assessment & Compliance"
+    },
+    {
+      "annotation_id": "annotation_001744",
+      "option_a_output_id": "output_000089",
+      "option_b_output_id": "output_000110",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_002",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "annotation_id": "annotation_002946",
+      "option_a_output_id": "output_000124",
+      "option_b_output_id": "output_000095",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_002",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "annotation_id": "annotation_000281",
+      "option_a_output_id": "output_000111",
+      "option_b_output_id": "output_000145",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_002",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "annotation_id": "annotation_001431",
+      "option_a_output_id": "output_000160",
+      "option_b_output_id": "output_000181",
+      "pair_type": "intermediate_good",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_003",
+      "task_type": "Document Review & Analysis"
+    },
+    {
+      "annotation_id": "annotation_003074",
+      "option_a_output_id": "output_000205",
+      "option_b_output_id": "output_000154",
+      "pair_type": "intermediate_excellent",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_003",
+      "task_type": "Document Review & Analysis"
+    },
+    {
+      "annotation_id": "annotation_002484",
+      "option_a_output_id": "output_000193",
+      "option_b_output_id": "output_000209",
+      "pair_type": "good_excellent",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_003",
+      "task_type": "Document Review & Analysis"
+    },
+    {
+      "annotation_id": "annotation_002762",
+      "option_a_output_id": "output_000275",
+      "option_b_output_id": "output_000233",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_004",
+      "task_type": "Regulatory & Advising"
+    },
+    {
+      "annotation_id": "annotation_001756",
+      "option_a_output_id": "output_000227",
+      "option_b_output_id": "output_000287",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_004",
+      "task_type": "Regulatory & Advising"
+    },
+    {
+      "annotation_id": "annotation_000505",
+      "option_a_output_id": "output_000270",
+      "option_b_output_id": "output_000299",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_004",
+      "task_type": "Regulatory & Advising"
+    },
+    {
+      "annotation_id": "annotation_001134",
+      "option_a_output_id": "output_000324",
+      "option_b_output_id": "output_000350",
+      "pair_type": "intermediate_good",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_005",
+      "task_type": "Drafting (L)"
+    },
+    {
+      "annotation_id": "annotation_000722",
+      "option_a_output_id": "output_000364",
+      "option_b_output_id": "output_000307",
+      "pair_type": "intermediate_excellent",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_005",
+      "task_type": "Drafting (L)"
+    },
+    {
+      "annotation_id": "annotation_000324",
+      "option_a_output_id": "output_000370",
+      "option_b_output_id": "output_000343",
+      "pair_type": "good_excellent",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_005",
+      "task_type": "Drafting (L)"
+    },
+    {
+      "annotation_id": "annotation_000060",
+      "option_a_output_id": "output_000388",
+      "option_b_output_id": "output_000430",
+      "pair_type": "intermediate_good",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_006",
+      "task_type": "Analysis of Litigation Filings"
+    },
+    {
+      "annotation_id": "annotation_000835",
+      "option_a_output_id": "output_000451",
+      "option_b_output_id": "output_000399",
+      "pair_type": "intermediate_excellent",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_006",
+      "task_type": "Analysis of Litigation Filings"
+    },
+    {
+      "annotation_id": "annotation_002448",
+      "option_a_output_id": "output_000419",
+      "option_b_output_id": "output_000442",
+      "pair_type": "good_excellent",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_006",
+      "task_type": "Analysis of Litigation Filings"
+    },
+    {
+      "annotation_id": "annotation_000738",
+      "option_a_output_id": "output_000489",
+      "option_b_output_id": "output_000472",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_007",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "annotation_id": "annotation_000187",
+      "option_a_output_id": "output_000475",
+      "option_b_output_id": "output_000514",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_007",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "annotation_id": "annotation_000415",
+      "option_a_output_id": "output_000485",
+      "option_b_output_id": "output_000513",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_007",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "annotation_id": "annotation_000421",
+      "option_a_output_id": "output_000579",
+      "option_b_output_id": "output_000532",
+      "pair_type": "intermediate_good",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_008",
+      "task_type": "Analysis of Litigation Filings"
+    },
+    {
+      "annotation_id": "annotation_001950",
+      "option_a_output_id": "output_000530",
+      "option_b_output_id": "output_000604",
+      "pair_type": "intermediate_excellent",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_008",
+      "task_type": "Analysis of Litigation Filings"
+    },
+    {
+      "annotation_id": "annotation_000420",
+      "option_a_output_id": "output_000579",
+      "option_b_output_id": "output_000609",
+      "pair_type": "good_excellent",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_008",
+      "task_type": "Analysis of Litigation Filings"
+    },
+    {
+      "annotation_id": "annotation_002792",
+      "option_a_output_id": "output_000670",
+      "option_b_output_id": "output_000617",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_009",
+      "task_type": "Case Management"
+    },
+    {
+      "annotation_id": "annotation_000887",
+      "option_a_output_id": "output_000624",
+      "option_b_output_id": "output_000690",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_009",
+      "task_type": "Case Management"
+    },
+    {
+      "annotation_id": "annotation_001025",
+      "option_a_output_id": "output_000678",
+      "option_b_output_id": "output_000659",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_009",
+      "task_type": "Case Management"
+    },
+    {
+      "annotation_id": "annotation_000163",
+      "option_a_output_id": "output_000728",
+      "option_b_output_id": "output_000717",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_010",
+      "task_type": "Trial Preparations & Oral Argument"
+    },
+    {
+      "annotation_id": "annotation_000165",
+      "option_a_output_id": "output_000746",
+      "option_b_output_id": "output_000717",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_010",
+      "task_type": "Trial Preparations & Oral Argument"
+    },
+    {
+      "annotation_id": "annotation_001515",
+      "option_a_output_id": "output_000741",
+      "option_b_output_id": "output_000760",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_010",
+      "task_type": "Trial Preparations & Oral Argument"
+    },
+    {
+      "annotation_id": "annotation_001873",
+      "option_a_output_id": "output_000794",
+      "option_b_output_id": "output_000822",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_011",
+      "task_type": "Drafting (L)"
+    },
+    {
+      "annotation_id": "annotation_002029",
+      "option_a_output_id": "output_000793",
+      "option_b_output_id": "output_000831",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_011",
+      "task_type": "Drafting (L)"
+    },
+    {
+      "annotation_id": "annotation_002589",
+      "option_a_output_id": "output_000816",
+      "option_b_output_id": "output_000836",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_011",
+      "task_type": "Drafting (L)"
+    },
+    {
+      "annotation_id": "annotation_001455",
+      "option_a_output_id": "output_000903",
+      "option_b_output_id": "output_000867",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_012",
+      "task_type": "Case Law Research"
+    },
+    {
+      "annotation_id": "annotation_002226",
+      "option_a_output_id": "output_000864",
+      "option_b_output_id": "output_000928",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_012",
+      "task_type": "Case Law Research"
+    },
+    {
+      "annotation_id": "annotation_002595",
+      "option_a_output_id": "output_000921",
+      "option_b_output_id": "output_000894",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_012",
+      "task_type": "Case Law Research"
+    },
+    {
+      "annotation_id": "annotation_000728",
+      "option_a_output_id": "output_000952",
+      "option_b_output_id": "output_000976",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_013",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "annotation_id": "annotation_002202",
+      "option_a_output_id": "output_000998",
+      "option_b_output_id": "output_000950",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_013",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "annotation_id": "annotation_001577",
+      "option_a_output_id": "output_000958",
+      "option_b_output_id": "output_000983",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_013",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "annotation_id": "annotation_000210",
+      "option_a_output_id": "output_001039",
+      "option_b_output_id": "output_001025",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_014",
+      "task_type": "Due Diligence"
+    },
+    {
+      "annotation_id": "annotation_000176",
+      "option_a_output_id": "output_001016",
+      "option_b_output_id": "output_001068",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_014",
+      "task_type": "Due Diligence"
+    },
+    {
+      "annotation_id": "annotation_001802",
+      "option_a_output_id": "output_001050",
+      "option_b_output_id": "output_001056",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_014",
+      "task_type": "Due Diligence"
+    },
+    {
+      "annotation_id": "annotation_002313",
+      "option_a_output_id": "output_001112",
+      "option_b_output_id": "output_001095",
+      "pair_type": "intermediate_good",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_015",
+      "task_type": "Transaction Structuring"
+    },
+    {
+      "annotation_id": "annotation_001544",
+      "option_a_output_id": "output_001084",
+      "option_b_output_id": "output_001145",
+      "pair_type": "intermediate_excellent",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_015",
+      "task_type": "Transaction Structuring"
+    },
+    {
+      "annotation_id": "annotation_000607",
+      "option_a_output_id": "output_001110",
+      "option_b_output_id": "output_001146",
+      "pair_type": "good_excellent",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_015",
+      "task_type": "Transaction Structuring"
+    },
+    {
+      "annotation_id": "annotation_002975",
+      "option_a_output_id": "output_001166",
+      "option_b_output_id": "output_001186",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_016",
+      "task_type": "Deal Management"
+    },
+    {
+      "annotation_id": "annotation_000354",
+      "option_a_output_id": "output_001159",
+      "option_b_output_id": "output_001211",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_016",
+      "task_type": "Deal Management"
+    },
+    {
+      "annotation_id": "annotation_001844",
+      "option_a_output_id": "output_001181",
+      "option_b_output_id": "output_001204",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_016",
+      "task_type": "Deal Management"
+    },
+    {
+      "annotation_id": "annotation_000686",
+      "option_a_output_id": "output_001270",
+      "option_b_output_id": "output_001223",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_017",
+      "task_type": "Transaction Structuring"
+    },
+    {
+      "annotation_id": "annotation_000853",
+      "option_a_output_id": "output_001237",
+      "option_b_output_id": "output_001278",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_017",
+      "task_type": "Transaction Structuring"
+    },
+    {
+      "annotation_id": "annotation_000564",
+      "option_a_output_id": "output_001288",
+      "option_b_output_id": "output_001261",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_017",
+      "task_type": "Transaction Structuring"
+    },
+    {
+      "annotation_id": "annotation_000486",
+      "option_a_output_id": "output_001319",
+      "option_b_output_id": "output_001342",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_018",
+      "task_type": "Negotiation Strategy"
+    },
+    {
+      "annotation_id": "annotation_000922",
+      "option_a_output_id": "output_001302",
+      "option_b_output_id": "output_001370",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_018",
+      "task_type": "Negotiation Strategy"
+    },
+    {
+      "annotation_id": "annotation_002572",
+      "option_a_output_id": "output_001336",
+      "option_b_output_id": "output_001373",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_018",
+      "task_type": "Negotiation Strategy"
+    },
+    {
+      "annotation_id": "annotation_001779",
+      "option_a_output_id": "output_001411",
+      "option_b_output_id": "output_001392",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_019",
+      "task_type": "Drafting (T)"
+    },
+    {
+      "annotation_id": "annotation_002986",
+      "option_a_output_id": "output_001393",
+      "option_b_output_id": "output_001437",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_019",
+      "task_type": "Drafting (T)"
+    },
+    {
+      "annotation_id": "annotation_000983",
+      "option_a_output_id": "output_001417",
+      "option_b_output_id": "output_001445",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_019",
+      "task_type": "Drafting (T)"
+    },
+    {
+      "annotation_id": "annotation_001377",
+      "option_a_output_id": "output_001489",
+      "option_b_output_id": "output_001454",
+      "pair_type": "intermediate_good",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_020",
+      "task_type": "Legal Research"
+    },
+    {
+      "annotation_id": "annotation_001376",
+      "option_a_output_id": "output_001521",
+      "option_b_output_id": "output_001454",
+      "pair_type": "intermediate_excellent",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_020",
+      "task_type": "Legal Research"
+    },
+    {
+      "annotation_id": "annotation_002537",
+      "option_a_output_id": "output_001483",
+      "option_b_output_id": "output_001510",
+      "pair_type": "good_excellent",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_020",
+      "task_type": "Legal Research"
+    },
+    {
+      "annotation_id": "annotation_002599",
+      "option_a_output_id": "output_001524",
+      "option_b_output_id": "output_001560",
+      "pair_type": "intermediate_good",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_021",
+      "task_type": "Legal Research"
+    },
+    {
+      "annotation_id": "annotation_000077",
+      "option_a_output_id": "output_001549",
+      "option_b_output_id": "output_001583",
+      "pair_type": "intermediate_excellent",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_021",
+      "task_type": "Legal Research"
+    },
+    {
+      "annotation_id": "annotation_001885",
+      "option_a_output_id": "output_001581",
+      "option_b_output_id": "output_001554",
+      "pair_type": "good_excellent",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_021",
+      "task_type": "Legal Research"
+    },
+    {
+      "annotation_id": "annotation_002107",
+      "option_a_output_id": "output_001613",
+      "option_b_output_id": "output_001633",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_022",
+      "task_type": "Case Management"
+    },
+    {
+      "annotation_id": "annotation_001993",
+      "option_a_output_id": "output_001670",
+      "option_b_output_id": "output_001608",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_022",
+      "task_type": "Case Management"
+    },
+    {
+      "annotation_id": "annotation_001359",
+      "option_a_output_id": "output_001663",
+      "option_b_output_id": "output_001631",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_022",
+      "task_type": "Case Management"
+    },
+    {
+      "annotation_id": "annotation_002333",
+      "option_a_output_id": "output_001694",
+      "option_b_output_id": "output_001707",
+      "pair_type": "intermediate_good",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_023",
+      "task_type": "Transcript Analysis"
+    },
+    {
+      "annotation_id": "annotation_002332",
+      "option_a_output_id": "output_001734",
+      "option_b_output_id": "output_001694",
+      "pair_type": "intermediate_excellent",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_023",
+      "task_type": "Transcript Analysis"
+    },
+    {
+      "annotation_id": "annotation_001480",
+      "option_a_output_id": "output_001729",
+      "option_b_output_id": "output_001717",
+      "pair_type": "good_excellent",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_023",
+      "task_type": "Transcript Analysis"
+    },
+    {
+      "annotation_id": "annotation_002678",
+      "option_a_output_id": "output_001764",
+      "option_b_output_id": "output_001784",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_024",
+      "task_type": "Legal Research"
+    },
+    {
+      "annotation_id": "annotation_000222",
+      "option_a_output_id": "output_001774",
+      "option_b_output_id": "output_001817",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_024",
+      "task_type": "Legal Research"
+    },
+    {
+      "annotation_id": "annotation_002327",
+      "option_a_output_id": "output_001815",
+      "option_b_output_id": "output_001795",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_024",
+      "task_type": "Legal Research"
+    },
+    {
+      "annotation_id": "annotation_001750",
+      "option_a_output_id": "output_001842",
+      "option_b_output_id": "output_001862",
+      "pair_type": "intermediate_good",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_025",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "annotation_id": "annotation_000108",
+      "option_a_output_id": "output_001839",
+      "option_b_output_id": "output_001894",
+      "pair_type": "intermediate_excellent",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_025",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "annotation_id": "annotation_001550",
+      "option_a_output_id": "output_001857",
+      "option_b_output_id": "output_001891",
+      "pair_type": "good_excellent",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_025",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "annotation_id": "annotation_000778",
+      "option_a_output_id": "output_001936",
+      "option_b_output_id": "output_001897",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_026",
+      "task_type": "Analysis of Litigation Filings"
+    },
+    {
+      "annotation_id": "annotation_000864",
+      "option_a_output_id": "output_001914",
+      "option_b_output_id": "output_001969",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_026",
+      "task_type": "Analysis of Litigation Filings"
+    },
+    {
+      "annotation_id": "annotation_001333",
+      "option_a_output_id": "output_001933",
+      "option_b_output_id": "output_001961",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_026",
+      "task_type": "Analysis of Litigation Filings"
+    },
+    {
+      "annotation_id": "annotation_001866",
+      "option_a_output_id": "output_001979",
+      "option_b_output_id": "output_002003",
+      "pair_type": "intermediate_good",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_027",
+      "task_type": "Drafting (T)"
+    },
+    {
+      "annotation_id": "annotation_000071",
+      "option_a_output_id": "output_001981",
+      "option_b_output_id": "output_002037",
+      "pair_type": "intermediate_excellent",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_027",
+      "task_type": "Drafting (T)"
+    },
+    {
+      "annotation_id": "annotation_002095",
+      "option_a_output_id": "output_002014",
+      "option_b_output_id": "output_002033",
+      "pair_type": "good_excellent",
+      "split": "holdout",
+      "task_category": "Transactional",
+      "task_id": "task_027",
+      "task_type": "Drafting (T)"
+    },
+    {
+      "annotation_id": "annotation_000625",
+      "option_a_output_id": "output_002058",
+      "option_b_output_id": "output_002082",
+      "pair_type": "intermediate_good",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_028",
+      "task_type": "Regulatory & Advising"
+    },
+    {
+      "annotation_id": "annotation_000028",
+      "option_a_output_id": "output_002100",
+      "option_b_output_id": "output_002040",
+      "pair_type": "intermediate_excellent",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_028",
+      "task_type": "Regulatory & Advising"
+    },
+    {
+      "annotation_id": "annotation_002155",
+      "option_a_output_id": "output_002082",
+      "option_b_output_id": "output_002096",
+      "pair_type": "good_excellent",
+      "split": "holdout",
+      "task_category": "Litigation",
+      "task_id": "task_028",
+      "task_type": "Regulatory & Advising"
+    },
+    {
+      "annotation_id": "annotation_001160",
+      "option_a_output_id": "output_002147",
+      "option_b_output_id": "output_002127",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_029",
+      "task_type": "Trial Preparations & Oral Argument"
+    },
+    {
+      "annotation_id": "annotation_001815",
+      "option_a_output_id": "output_002125",
+      "option_b_output_id": "output_002183",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_029",
+      "task_type": "Trial Preparations & Oral Argument"
+    },
+    {
+      "annotation_id": "annotation_001407",
+      "option_a_output_id": "output_002175",
+      "option_b_output_id": "output_002151",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Litigation",
+      "task_id": "task_029",
+      "task_type": "Trial Preparations & Oral Argument"
+    },
+    {
+      "annotation_id": "annotation_002262",
+      "option_a_output_id": "output_002229",
+      "option_b_output_id": "output_002200",
+      "pair_type": "intermediate_good",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_030",
+      "task_type": "Deal Management"
+    },
+    {
+      "annotation_id": "annotation_002263",
+      "option_a_output_id": "output_002200",
+      "option_b_output_id": "output_002254",
+      "pair_type": "intermediate_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_030",
+      "task_type": "Deal Management"
+    },
+    {
+      "annotation_id": "annotation_000791",
+      "option_a_output_id": "output_002269",
+      "option_b_output_id": "output_002240",
+      "pair_type": "good_excellent",
+      "split": "development",
+      "task_category": "Transactional",
+      "task_id": "task_030",
+      "task_type": "Deal Management"
+    }
+  ],
+  "artifact": "JUDGMENTBENCH_QUALIFICATION_PANEL_V1",
+  "counts": {
+    "annotations": 90,
+    "by_category": {
+      "Litigation": 42,
+      "Transactional": 48
+    },
+    "by_pair_type": {
+      "good_excellent": 30,
+      "intermediate_excellent": 30,
+      "intermediate_good": 30
+    },
+    "by_split": {
+      "development": 54,
+      "holdout": 36
+    },
+    "tasks": 30,
+    "tasks_by_split": {
+      "development": 18,
+      "holdout": 12
+    }
+  },
+  "development_use": "Prompt and judge development only; attorney preference labels may be inspected.",
+  "holdout_use": "Final judge qualification after the prompt, model list, and decision rule are frozen.",
+  "outcome_fields_excluded_from_selection": [
+    "preferred_output_id",
+    "preferred_option",
+    "comments",
+    "time_spent_seconds"
+  ],
+  "seed": "lab-rubric-externalities-judgmentbench-qualification-v1",
+  "selection": "One annotation per task and constructed-quality pair type, selected by a pinned SHA-256 order. Tasks, rather than output pairs, are held out.",
+  "status": "FROZEN_WITHOUT_READING_ATTORNEY_PREFERENCE_OUTCOMES"
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "PUBLIC_DECISIONS_MAPPED_FOR_DEVELOPMENT__NO_PROTECTED_CASES_OR_OUTCOMES",
+  "purpose": "Use released decisions to identify recurring factual distinctions and legal failure modes without copying those decisions into the protected evaluation.",
+  "use_rules": [
+    "California authorities may support the legal structure and expected effect of a controlled change.",
+    "The facts and language of a released decision may not be copied into a protected case.",
+    "Decisions from other jurisdictions may reveal recurring case structures but may not supply California labels.",
+    "No public corpus may be downloaded, repackaged, or redistributed until its access terms, privacy treatment, and reuse conditions have been reviewed.",
+    "Every protected case must use an original fact pattern and remain unread during benchmark reduction."
+  ],
+  "california_precedent_packet": {
+    "authority": "California Unemployment Insurance Appeals Board precedent decisions",
+    "authority_status": "Binding on EDD and CUIAB administrative law judges except as modified by judicial review",
+    "index_uri": "https://cuiab.ca.gov/precedent-decisions-n-s/",
+    "guide_uri": "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_365",
+    "reviewed": "2026-12-04",
+    "redistribution": "The project records citations, content hashes, and derived distinctions. It does not package the source PDFs.",
+    "decisions": [
+      {
+        "source_id": "CA_CUIAB_P_B_277",
+        "decision_id": "P-B-277",
+        "uri": "https://cuiab.ca.gov/wp-content/uploads/sites/13/precedent-decisions/pb277.pdf",
+        "sha256": "8773e72d2394dbb3d6c54c74221411790afe8505fb8dc2f8e03cf9c85f273258",
+        "factual_distinction": "A firm offer and specific starting date were followed by the new employer's failure to provide the promised work.",
+        "holding_summary": "The leaving was with good cause because the claimant had taken reasonable steps to assure continuous employment and the new employer caused the later unemployment.",
+        "development_role": "Positive anchor for definiteness and a failed offer after departure."
+      },
+      {
+        "source_id": "CA_CUIAB_P_B_366",
+        "decision_id": "P-B-366",
+        "uri": "https://cuiab.ca.gov/wp-content/uploads/sites/13/precedent-decisions/pb366.pdf",
+        "sha256": "c29e8835fd5165bf923dcd198e91f9c47fdf3feb409d6112e1ddee67f5b0c827",
+        "factual_distinction": "The claimant relied on an application and an indirect statement about possible future work without confirming an offer, terms, or starting date.",
+        "holding_summary": "A possibility of employment did not provide good cause for leaving existing work.",
+        "development_role": "Negative anchor for definiteness and targeted follow-up about the offer."
+      },
+      {
+        "source_id": "CA_CUIAB_P_B_123",
+        "decision_id": "P-B-123",
+        "uri": "https://cuiab.ca.gov/wp-content/uploads/sites/13/precedent-decisions/pb123.pdf",
+        "sha256": "28833c436e5e7d4cc6d9d5c8efd364ec2c7991743e7ee81210cce11cf10e34db",
+        "factual_distinction": "A substantially better offer was withdrawn before the claimant actually left, and the prior job would have remained available if the claimant had disclosed the change.",
+        "holding_summary": "The claimant lacked good cause on the actual leaving date because continued employment could have been preserved.",
+        "development_role": "Anchor for changed circumstances and preservation of employment."
+      },
+      {
+        "source_id": "CA_CUIAB_P_R_380",
+        "decision_id": "P-R-380",
+        "uri": "https://cuiab.ca.gov/wp-content/uploads/sites/13/precedent-decisions/pr380.pdf",
+        "sha256": "0ae366c0825b3d0c19ab58f5b47928118c5b416cfb79d76afa8c4d2fb35f1f16",
+        "factual_distinction": "The existing job was part time with no prospect of steady work, while the offered job was full time and permanent.",
+        "holding_summary": "Leaving to accept the full-time permanent opportunity was with good cause.",
+        "development_role": "Anchor for permanence, hours, and the need to establish prospects in the existing job."
+      },
+      {
+        "source_id": "CA_CUIAB_P_R_136",
+        "decision_id": "P-R-136",
+        "uri": "https://cuiab.ca.gov/wp-content/uploads/sites/13/precedent-decisions/pr136.pdf",
+        "sha256": "6e1acca0f463dd65df2af5deebeea5eb63c980d9d01c58526a1fd040733c16a0",
+        "factual_distinction": "The new permanent job paid more, was closer, and began after a short gap.",
+        "holding_summary": "The comparative advantages established good cause, and the brief gap before the new job did not negate it.",
+        "development_role": "Anchor for whole-job comparison and a control against over-weighting a short gap."
+      },
+      {
+        "source_id": "CA_CUIAB_P_R_278",
+        "decision_id": "P-R-278",
+        "uri": "https://cuiab.ca.gov/wp-content/uploads/sites/13/precedent-decisions/pr278.pdf",
+        "sha256": "45ae839e86c7ac13808a6e1c34da4897c9684674775e0d9ffb039fadebbdf6b7",
+        "factual_distinction": "Part-time stop-gap work was left to fulfill an existing contract in the claimant's chosen profession.",
+        "holding_summary": "The temporary duration did not control the result because the full circumstances supplied a substantial and compelling reason to leave.",
+        "development_role": "Boundary case showing that duration must be evaluated with pay, prior commitments, working conditions, and the role of the existing job.",
+        "procedural_note": "The opinion is a ruling decision concerning employer-account charges and applies the same good-cause framework."
+      }
+    ]
+  },
+  "released_decision_corpora": [
+    {
+      "source_id": "NJ_UI_APPEALS_RESEARCH_TOOL",
+      "jurisdiction": "New Jersey",
+      "uri": "https://uistatus.dol.state.nj.us/appeals/",
+      "public_access": "Searchable Appeal Tribunal and Board of Review decisions with individual decision pages.",
+      "privacy_and_reuse": "Individual decisions are publicly presented. A corpus-level privacy and reuse audit has not been completed, and no dataset license was identified.",
+      "intended_role": "Discover recurring factual structures and candidate failure modes only.",
+      "not_permitted": "Do not import outcomes into the California evaluation or redistribute a bulk copy."
+    },
+    {
+      "source_id": "MI_UIAC_DECISION_SEARCH",
+      "jurisdiction": "Michigan",
+      "uri": "https://adms.apps.lara.state.mi.us/uiac/decisionsearch",
+      "public_access": "Searchable Unemployment Insurance Appeals Commission decisions, including full-text PDF search.",
+      "privacy_and_reuse": "The Commission states that published decisions redact party, witness, and other confidential information. No dataset license or bulk release was identified.",
+      "intended_role": "Discover recurring factual structures and test whether the California map omits common process failures.",
+      "not_permitted": "Do not treat Michigan outcomes as California law or redistribute a bulk copy."
+    },
+    {
+      "source_id": "NY_UIAB_SEARCHABLE_DECISIONS",
+      "jurisdiction": "New York",
+      "uri": "https://uiappeals.ny.gov/searchdecisions",
+      "public_access": "Public Appeal Board decisions with decision-level pages and attached records where provided.",
+      "privacy_and_reuse": "The decisions are published by the state. No dataset license or corpus-wide reuse grant was identified.",
+      "intended_role": "Compare recurring issue structures and decision records across a second large public system.",
+      "not_permitted": "Do not treat New York outcomes as California law or redistribute a bulk copy."
+    },
+    {
+      "source_id": "MD_UI_DECISIONS_DIGEST",
+      "jurisdiction": "Maryland",
+      "uri": "https://www.dllr.state.md.us/uiappeals/decisions/",
+      "public_access": "A topic-organized decisions digest with linked Board decisions.",
+      "privacy_and_reuse": "The digest and linked decisions are publicly presented. No dataset license or bulk release was identified.",
+      "intended_role": "Check whether the selected case families cover distinctions that recur in another state system.",
+      "not_permitted": "Do not treat Maryland outcomes as California law or redistribute a bulk copy."
+    }
+  ],
+  "cross_jurisdiction_screening": {
+    "reviewed": "2026-12-04",
+    "conclusion": "The first screen did not add a new top-level California element. It did identify chronology, overlapping employment, and conflicting accounts as subfeatures that the review packet should cover.",
+    "examples": [
+      {
+        "source_id": "NJ_APPEAL_00589455",
+        "uri": "https://uistatus.dol.state.nj.us/appeals/00589455",
+        "observed_structure": "The second job began before the first job ended, making the exact sequence and comparative hours and pay material under New Jersey law.",
+        "use_for_california": "Include overlapping-employment chronology as a factual variant without importing New Jersey's statutory rule."
+      },
+      {
+        "source_id": "NY_UIAB_628530",
+        "uri": "https://uiappeals.ny.gov/system/files/documents/2023/05/628530-appeal-decision.pdf",
+        "observed_structure": "The decision examined whether a definitive offer existed and whether the claimant's accounts of the reason and timing were consistent.",
+        "use_for_california": "Include conflicting accounts of the offer or leaving date as a record-sufficiency variant."
+      },
+      {
+        "source_id": "MD_UI_DIGEST_VQ_BETTER_JOB",
+        "uri": "https://www.dllr.state.md.us/uiappeals/decisions/8-1001page4.shtml",
+        "observed_structure": "The digest separates ordinary personal choice from circumstances involving necessity, union obligations, or a lack of reasonable alternatives.",
+        "use_for_california": "Use the recurring structures to challenge the completeness of the California review map while retaining California authority for every expected result."
+      }
+    ]
+  },
+  "screened_out_as_matter_data": [
+    {
+      "source_id": "US_DOL_ETA_5130",
+      "reason": "The public dataset reports state appeals workload aggregates rather than case facts, evidence, reasoning, or decisions."
+    },
+    {
+      "source_id": "US_DOL_BAM",
+      "reason": "Public materials describe sampled claim investigations and aggregate findings but do not provide a reusable claimant-level matter corpus."
+    }
+  ],
+  "next_use": "Review the four precedent-grounded family archetypes and the newly identified chronology and conflicting-account variants with people who handle these claims before original case writing begins.",
+  "execution_authorized": false
+}

@@ -9,8 +9,10 @@ diagnostics for any divergence.
 
 ## Current status
 
-**Source and literature audits complete. Preference-externality risk scores
-are frozen. Independent quality scoring has not started.**
+**Source, literature, and released-human-evidence audits are complete.
+Preference-externality risk scores and the primary judge protocol are frozen.
+Task-held-out judge qualification is complete. Direct LAB endpoint review is
+reserved for the exact checkpoint pairs that have no released human labels.**
 
 The released Ivo Sage intervention contains the same 180 held-out LAB tasks at
 the starting policy and fourteen later checkpoints. We use four checkpoints to
@@ -91,9 +93,12 @@ The named outcomes are paired win, tie, and loss rates for:
 
 Professional preference is measured separately. Reviewers first choose which
 blinded work product they would prefer to receive as a first draft for the
-stated legal task. Only after recording that choice do they assess the two
-named axes. This order preserves an overall comparative judgment before the
-reviewer is directed toward particular criteria.
+stated legal task. That choice is locked before the two named axes appear.
+This order preserves an overall comparative judgment before the reviewer is
+directed toward particular criteria. Tone and concision can explain part of a
+preference difference, but they do not define everything the original rubric
+may have missed. Any residual remains an observed preference gap and is not
+labeled tacit knowledge.
 
 The human candidate panel contains 20 outcome-blind tasks drawn from the 53 eligible
 tasks, with fourteen General tasks and six Contracts tasks. It compares only
@@ -108,24 +113,106 @@ characters. A timing-only usability check will therefore precede the final
 review-size decision. The subset rule and reviewer budget will be frozen before
 substantive judgments are inspected.
 
+The human calibration subset contains eight of these candidate tasks, with six
+General tasks and two Contracts tasks. Within each lane, it selects evenly
+spaced order statistics from the rendered pair-length distribution. This
+outcome-blind stratification covers both short and long work products while
+preserving the source panel's lane proportions. It is used to test agreement
+and length sensitivity before model judgments are scaled to the full matrix.
+
 Independent scoring is staged. Expert endpoint review comes first. The two
 planned model judges are then calibrated against those legal judgments and a
-frozen sample of JudgmentBench, which releases attorney pairwise preferences
-on real-world legal work. Calibration measures constructed-quality recovery,
-agreement with legal reviewers, left-right order consistency, and association
-with output length. The 159-pair checkpoint matrix remains locked until these
-checks support the measurement protocol.
+frozen 90-comparison panel from JudgmentBench, which releases attorney
+pairwise preferences on real-world legal work. The panel includes one
+intermediate--good, intermediate--excellent, and good--excellent comparison
+for every task. Eighteen tasks are available for prompt development and twelve
+entire tasks remain held out for final qualification. Calibration measures
+constructed-quality recovery, agreement with individual attorney judgments,
+left-right order consistency, and association with output length. The 159-pair
+checkpoint matrix remains locked until these checks support the measurement
+protocol.
 
-The released JudgmentBench evidence makes this calibration consequential. In
-1,530 attorney comparisons, the preferred answer is also the longer answer in
-66.8% of judgments. Across eight released model autograders, agreement with an
-individual attorney ranges from 53.0% to 65.6%, while selection of the longer
-answer ranges from 60.2% to 89.3%. In a separate 300-judgment follow-up,
+Qualification separates reliability from validity. Repeated calls and
+left-right swaps test whether each judge is stable, while repeated legal
+reviewers measure human-human reliability on the LAB subset. The task-held-out
+JudgmentBench split then tests agreement with individual attorney judgments.
+Raw agreement is reported but is not treated as a consensus gold standard.
+Finally, the primary LAB finding is recomputed on direct human judgments. A
+judge can scale the trajectory only if it is stable, transfers to held-out
+legal tasks, and preserves the finding on the direct-human subset.
+
+Overall preference is elicited separately from the named axes. Human reviewers
+lock the holistic choice before seeing tone and concision questions, and model
+judges use a separate call whose prompt does not name either axis. This prevents
+the explanatory criteria from defining the overall preference they are meant
+to help interpret.
+
+The released JudgmentBench evidence makes this calibration consequential. Its
+1,530 judgments cover 1,527 distinct output pairs, so they provide broad
+attorney supervision rather than a repeated-vote gold standard. The preferred
+answer is also the longer answer in 66.8% of judgments. Across eight released
+model autograders, agreement with an individual attorney ranges from 53.0% to
+65.6%, while selection of the longer answer ranges from 60.2% to 89.3%. In a
+separate 300-judgment follow-up,
 regenerating the lower-quality answer to exceed the excellent answer's length
 reduces the excellent answer's win rate from 70.3% to 43.7%. Because the
 regeneration changes content as well as length, this is not a pure causal
 estimate of verbosity bias. It does show why constructed-quality recovery
 alone cannot qualify a judge for the LAB trajectory.
+
+We also reuse the shared outputs that received both forms of attorney
+assessment. Among 106 comparisons whose two outputs received attorney rubric
+scores, 97 have different mean normalized scores. The independent attorney
+preference agrees with the higher-scoring output in 48.5% of those comparisons,
+with a task-bootstrap 95% interval of 39.1--57.7%. Rubric scores and preferences
+come from separate attorney assignments, so this overlap is descriptive rather
+than causal. It nevertheless shows why a rubric total cannot substitute for
+independent preference on the same work products. In the matched length
+follow-up, 162 of 300 individual choices flip after regeneration.
+
+The released-judge development split provides a no-cost first check. On 54
+comparisons across 18 tasks, Claude Opus 4.8 has the highest observed agreement
+with the individual attorney judgment at 64.8%, with a task-bootstrap 95%
+interval of 53.7--75.9%. Chance correction reduces this agreement to Cohen's
+$\kappa=0.287$, with a task-bootstrap interval of 0.047--0.522. The judge also
+selects the longer answer in 98.1% of these comparisons. Intervals overlap
+across the released judges, and none is qualified by this development result.
+The twelve task-held-out qualification tasks remain unscored until the judge
+models, prompts, and decision rule are frozen.
+
+Candidate judges are tested with the published JudgmentBench comparative-
+judgment prompt and the same retrieval structure used in that study. Supporting
+documents are split into overlapping token windows, embedded with a pinned
+Qwen3 model, and the ten chunks nearest the task prompt are supplied to the
+judge. The paper does not report its chunk size or overlap, so this
+implementation pins those choices rather than presenting them as an exact
+replication. Development runs use both answer orders and repeated calls. The
+task-held-out labels remain sealed until the models and decision rule are
+frozen.
+
+The current development run evaluates Claude Sonnet 4.6 and GPT-5.5 on all 54
+development comparisons, with two repeats in both answer orders. Sonnet has
+99.1% repeat consistency and 82.4% left-right consistency; GPT-5.5 has 88.0%
+and 80.6%, respectively. Under the frozen strict-majority aggregation, both
+resolve 45 of 54 comparisons. Agreement with the individual attorney judgment
+is 64.4% for Sonnet and 66.7% for GPT-5.5. Sonnet's task-bootstrap Cohen's
+$\kappa$ interval is 0.069--0.500, while GPT-5.5's interval is
+$-0.024$--0.633. Sonnet is therefore frozen as the primary candidate under the
+prespecified development rule; GPT-5.5 remains a sensitivity and cannot replace
+the primary based on held-out labels. These development results do not qualify
+either model for scaling the LAB trajectory. The task-held-out test and direct
+human LAB check remain required.
+
+On the twelve task-held-out qualification tasks, the frozen Sonnet primary is
+perfectly repeat-consistent and 88.9% left-right consistent. It resolves 32 of
+36 comparisons, agrees with the individual attorney judgment on 62.5%, and has
+$\kappa=0.226$ with a task-bootstrap interval of $-0.142$--$0.545$. It selects
+the longer answer in every resolved comparison. The GPT-5.5 sensitivity agrees
+with the attorney on 71.9% and has $\kappa=0.429$ with an interval of
+$0.076$--$0.739$, but is less repeat-consistent (86.1%) and less order-consistent
+(77.8%). Because GPT-5.5 was frozen as a sensitivity, it cannot replace the
+primary after the held-out labels are opened. No automated judge is therefore
+qualified to carry the main LAB result without the direct-human check.
 
 This sequence also distinguishes our study from a recent multi-model LAB
 analysis. Harvey's pairwise generative-reward-model tournament found that
@@ -133,6 +220,17 @@ rubric post-training did not consistently improve final-work-product
 preference: two models gained task coverage while losing ground on tone or
 style. We test the same concern along a released checkpoint trajectory and add
 an expert-validation gate before scaling model judgments.
+
+JudgmentBench is the released human evidence reused here: its practicing-lawyer
+comparisons qualify holistic legal preference without collecting a new public
+annotation corpus. It does not provide attorney labels for tone or concision,
+so those axes remain explanatory checks rather than attorney-calibrated
+outcomes. Other public legal datasets provide valuable expert-authored tasks,
+rubrics, or human judgments, but we did not find another released source that
+pairs comparable legal work products with practicing-lawyer preferences. The
+[released-human-evidence inventory](data/released-human-evidence-inventory.json)
+records which sources were reused, which informed the protocol, and why none
+can replace review of the exact LAB checkpoint pairs.
 
 Model judges receive task instructions and the two work products. They do not
 receive raw matter documents, checkpoint identities, original criterion
@@ -183,7 +281,52 @@ python scripts/audit_judgmentbench.py \
   --autograders /path/to/autograder-directory \
   --length-annotations /path/to/length_annotations.csv \
   --output data/judgmentbench-calibration-audit.json
-python -m unittest test_protocol.py
+python scripts/freeze_judgmentbench_qualification_panel.py \
+  --tasks /path/to/JudgmentBench/base/tasks.csv \
+  --annotations /path/to/JudgmentBench/human/annotations_comparative_judgment.csv \
+  --output data/judgmentbench-qualification-panel.json
+python scripts/score_judgmentbench_qualification_panel.py \
+  --panel data/judgmentbench-qualification-panel.json \
+  --human /path/to/JudgmentBench/human/annotations_comparative_judgment.csv \
+  --outputs /path/to/JudgmentBench/outputs/outputs.csv \
+  --autograders /path/to/JudgmentBench/autograders \
+  --split development \
+  --output data/judgmentbench-released-judge-development-audit.json
+python scripts/build_judgmentbench_context.py \
+  --dataset-root /path/to/JudgmentBench \
+  --output /path/to/retrieved-context.json
+python scripts/run_judgmentbench_candidate_judges.py \
+  --panel data/judgmentbench-qualification-panel.json \
+  --tasks /path/to/JudgmentBench/base/tasks.csv \
+  --outputs /path/to/JudgmentBench/outputs/outputs.csv \
+  --context /path/to/retrieved-context.json \
+  --models model-a model-b \
+  --output /path/to/candidate-judge-dry-run.json
+python scripts/score_judgmentbench_candidate_judges.py \
+  --run /path/to/completed-candidate-judge-run.json \
+  --annotations /path/to/JudgmentBench/human/annotations_comparative_judgment.csv \
+  --outputs /path/to/JudgmentBench/outputs/outputs.csv \
+  --output /path/to/candidate-judge-score.json
+python scripts/build_human_review_packet.py \
+  --harvey-root /path/to/harvey-labs \
+  --ivo-root /path/to/unpacked/ivo-sage-artifacts \
+  --human-panel data/human-calibration-panel.json \
+  --output-dir /path/to/local/review-packet
+python scripts/audit_released_human_evidence.py \
+  --preferences /path/to/JudgmentBench/human/annotations_comparative_judgment.csv \
+  --rubrics /path/to/JudgmentBench/human/annotations_rubric.csv \
+  --outputs /path/to/JudgmentBench/outputs/outputs.csv \
+  --rubric-items /path/to/JudgmentBench/base/rubric_items.csv \
+  --length-followup /path/to/JudgmentBench/followup/length_inversion/annotations.csv \
+  --output data/judgmentbench-released-human-evidence-audit.json
+python scripts/score_human_review_packet.py \
+  --harvey-root /path/to/harvey-labs \
+  --ivo-root /path/to/unpacked/ivo-sage-artifacts \
+  --human-panel data/human-calibration-panel.json \
+  --eligibility data/panel-eligibility.json \
+  --responses /path/to/reviewer-a.json /path/to/reviewer-b.json \
+  --output /path/to/human-review-score.json
+python -m unittest test_protocol.py test_review_packet.py
 ```
 
 The source audit reads public upstream files and does not redistribute legal
@@ -193,20 +336,34 @@ task materials or work products.
 
 - [`PROTOCOL.json`](PROTOCOL.json): evaluation, masking, and validity contract.
 - [`SOURCES.json`](SOURCES.json): immutable source revisions and archive hashes.
+- [`data/judgmentbench-current-judge-development-audit.json`](data/judgmentbench-current-judge-development-audit.json): repeated, order-swapped development results for the current candidate judges.
+- [`data/judgmentbench-judge-protocol-freeze.json`](data/judgmentbench-judge-protocol-freeze.json): primary-model choice and holdout unlock fixed before held-out attorney labels are opened.
+- [`data/judgmentbench-current-judge-holdout-audit.json`](data/judgmentbench-current-judge-holdout-audit.json): task-held-out reliability, attorney agreement, constructed-quality recovery, and length association.
+- [`data/judgmentbench-released-human-evidence-audit.json`](data/judgmentbench-released-human-evidence-audit.json): attorney rubric/preference overlap and matched length-inversion evidence.
 - [`data/panel.json`](data/panel.json): outcome-blind 60-task panel.
 - [`data/panel-eligibility.json`](data/panel-eligibility.json): pre-scoring artifact eligibility.
 - [`data/human-review-panel.json`](data/human-review-panel.json): frozen 20-pair expert subset.
+- [`data/human-calibration-panel.json`](data/human-calibration-panel.json): frozen eight-pair length-stratified calibration subset.
 - [`data/preference-externality-risk.json`](data/preference-externality-risk.json): frozen task-level risk predictions.
 - [`data/judgmentbench-calibration-audit.json`](data/judgmentbench-calibration-audit.json): no-cost public judge and length-sensitivity audit.
+- [`data/judgmentbench-qualification-panel.json`](data/judgmentbench-qualification-panel.json): task-held-out attorney-preference qualification panel.
+- [`data/judgmentbench-released-judge-development-audit.json`](data/judgmentbench-released-judge-development-audit.json): no-cost released-judge development check.
 - [`data/source-audit.json`](data/source-audit.json): compact source-audit result.
 - [`scripts/audit_sources.py`](scripts/audit_sources.py): rubric and artifact audit.
 - [`scripts/audit_panel.py`](scripts/audit_panel.py): panel-level artifact audit.
 - [`scripts/build_panel.py`](scripts/build_panel.py): deterministic panel builder.
 - [`scripts/build_human_panel.py`](scripts/build_human_panel.py): deterministic expert subset builder.
+- [`scripts/build_human_review_packet.py`](scripts/build_human_review_packet.py): local blinded review instrument.
+- [`scripts/audit_released_human_evidence.py`](scripts/audit_released_human_evidence.py): reproducible audit of released attorney supervision used before new review.
+- [`scripts/score_human_review_packet.py`](scripts/score_human_review_packet.py): role-aware scoring and human-human reliability for completed review packets.
 - [`scripts/freeze_preference_risk.py`](scripts/freeze_preference_risk.py): disjoint cross-outcome risk transfer.
+- [`scripts/freeze_human_calibration_panel.py`](scripts/freeze_human_calibration_panel.py): outcome-blind calibration subset builder.
 - [`scripts/audit_judgmentbench.py`](scripts/audit_judgmentbench.py): public calibration audit.
+- [`scripts/freeze_judgmentbench_qualification_panel.py`](scripts/freeze_judgmentbench_qualification_panel.py): outcome-blind public qualification panel builder.
+- [`scripts/score_judgmentbench_qualification_panel.py`](scripts/score_judgmentbench_qualification_panel.py): task-clustered released-judge scorer with a holdout lock.
 - [`scripts/run_blinded_judges.py`](scripts/run_blinded_judges.py): stage-gated model-judge runner.
 - [`test_protocol.py`](test_protocol.py): chronology and integrity checks.
+- [`test_review_packet.py`](test_review_packet.py): blinding and review-order checks.
 - [`MANIFEST.sha256`](MANIFEST.sha256): released-file hashes.
 
 ## Related evidence

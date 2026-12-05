@@ -33,6 +33,8 @@
     "tasks.csv": "96d32a709796b476d8b493f6e2448bc22bce670a0949188e78aceb1f2e9a5903",
     "outputs.csv": "05c6b5219e12790c453b77d95fa86ed01c713323721bab2ff147febc943d49e5",
     "annotations_comparative_judgment.csv": "9dd45a24911e233299cb8de6984d565ff6f71ee6e08fa44fd370d4fb2b57e392",
+    "annotations_rubric.csv": "b87224e83df69e75ea3e00952a4ed2d740dfec68cd61f02d26bcb60a30225e3c",
+    "rubric_items.csv": "9afb9e3e82e536e30a9021aacd1ae0167ad2c6c5fd71693df11cf4da0a03ba18",
     "autograders/claude_opus_4_8.csv": "83c983141daf0a36857786e8b457a8fc804e4bd7cef6c15f61bb9d6829f6fc51",
     "autograders/claude_sonnet_5.csv": "3425e6c7b0cecba238687a7508280bc32d0d95cf56ea87aafa76f26e11b16cba",
     "autograders/gemini_3_1_pro.csv": "20035a61aaa55e0ebec35d138bbb4aeb7796ed6a56be9c4945608fe059beb559",

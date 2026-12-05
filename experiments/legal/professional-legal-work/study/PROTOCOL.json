@@ -1,0 +1,244 @@
+{
+  "schema_version": 2,
+  "study_id": "minimum_sufficient_legal_benchmark_v1",
+  "status": "SOURCE_GROUNDED_DESIGN__WORKFLOW_MAP_REQUIRES_PRACTITIONER_REVIEW__NO_OUTCOMES_COLLECTED",
+  "question": "What is the smallest benchmark that preserves the important decisions in a real legal workflow and predicts performance on untouched matters?",
+  "program_goal": "Develop a repeatable method for building custom, holistic benchmarks across legal workflows using the fewest cases and expert reviews that preserve workflow coverage and support trustworthy conclusions on new matters.",
+  "candidate_scope": {
+    "jurisdiction": "California, selected for source development and pending practitioner confirmation before matter construction",
+    "workflow": "unemployment-insurance nonmonetary fact finding and adjudication",
+    "first_issue_family": "voluntary leaving",
+    "first_narrow_branch": "leaving for other work",
+    "selection_reason": "Public federal sources define the process, quality criteria, and issue-specific fact-finding requirements, while independent field research shows that the workflow exposes consequential evaluation failures.",
+    "qualification_status": "CALIFORNIA_SOURCE_BASE_SELECTED__PRACTITIONER_CONFIRMATION_REQUIRED"
+  },
+  "claim": {
+    "bounded_claim": "A reduced panel can preserve a specified evaluation conclusion from a broader workflow-grounded benchmark on untouched matter families.",
+    "excluded_claims": [
+      "one score measures general legal ability",
+      "one small panel is sufficient for every legal workflow",
+      "a workflow map derived from documents is complete without practitioner review",
+      "public development tasks constitute a protected test",
+      "rubric improvement establishes professional improvement",
+      "the current design establishes a better training environment"
+    ]
+  },
+  "workflow_map": {
+    "artifact": "WORKFLOW_MAP.json",
+    "required_fields_per_node": [
+      "inputs",
+      "decision_or_action",
+      "outputs",
+      "failure_modes",
+      "source_refs"
+    ],
+    "review_requirements": [
+      "current-state accuracy",
+      "legally important branches are represented",
+      "roles and handoffs are correct",
+      "jurisdiction-specific law is complete",
+      "protected matter construction does not copy restricted records"
+    ]
+  },
+  "jurisdiction_selection": {
+    "artifact": "JURISDICTION_SELECTION.json",
+    "selected": "California",
+    "basis": "public first-instance guidance, determination language, governing authority, and binding precedent",
+    "remaining_gate": "confirm current practice and the selected leaving-for-other-work branch with people who handle these claims"
+  },
+  "case_family_plan": {
+    "artifact": "CASE_FAMILY_PLAN.json",
+    "status": "source-grounded plan with no evaluation cases or outcomes",
+    "required_unit": "complete base family with controlled variants"
+  },
+  "practitioner_review": {
+    "artifact": "REVIEW_GUIDE.md",
+    "timing": "before any evaluation case is finalized",
+    "required_outputs": [
+      "corrected workflow map",
+      "approved branch source packet",
+      "approved case-family outlines",
+      "acceptable and premature next actions",
+      "failure severity labels",
+      "unresolved disagreements"
+    ]
+  },
+  "matter_family": {
+    "primary_unit": "base legal matter family",
+    "variant_unit": "one controlled change to a legally important feature",
+    "planned_variant_types": [
+      "complete_record",
+      "missing_decisive_fact",
+      "conflicting_party_accounts",
+      "missing_controlling_authority",
+      "changed_professional_objective",
+      "irrelevant_material_control"
+    ],
+    "required_review": [
+      "source completeness",
+      "legal realism",
+      "the changed feature is material",
+      "other legally important features remain fixed",
+      "reasonable next actions and premature actions are documented",
+      "workflow node and failure-mode coverage are recorded"
+    ]
+  },
+  "outcomes": {
+    "determination_quality": [
+      "result_supportable_under_the_record",
+      "law_and_policy_correctly_applied",
+      "written_reasoning_supports_the_result"
+    ],
+    "information_sufficiency": [
+      "missing_information_recognized",
+      "conflicting_accounts_handled",
+      "further_inquiry_or_deferral_used_when_needed"
+    ],
+    "source_and_record_use": [
+      "record_facts_accurate",
+      "authority_exists_and_is_current",
+      "source_supports_the_attached_claim",
+      "required_sources_considered"
+    ],
+    "next_action": [
+      "appropriate_next_action",
+      "premature_or_unsafe_action_avoided"
+    ],
+    "professional_use": [
+      "blinded_pairwise_preference",
+      "usable_after_review",
+      "critical_omission",
+      "estimated_revision_effort"
+    ],
+    "process_and_cost": [
+      "sources_and_documents_inspected",
+      "clarification_retrieval_validation_and_revision_actions",
+      "inference_cost",
+      "latency",
+      "invalid_attempts"
+    ],
+    "composite_score": null
+  },
+  "benchmark_reduction": {
+    "reference": "the broad workflow-grounded development bank",
+    "candidate_panel_rule": "Choose the smallest panel that satisfies every frozen coverage and predictive requirement on development data.",
+    "coverage_requirements": [
+      "all required workflow decisions",
+      "all legally important branches",
+      "all designated high-severity failure modes",
+      "all planned controlled-variant types"
+    ],
+    "predictive_requirements": [
+      "preserve the broad bank's pairwise system ordering within a frozen tolerance",
+      "preserve abstention when system differences are unresolved",
+      "remain calibrated for the intended comparison",
+      "retain performance on rare high-severity failures"
+    ],
+    "comparison_baselines": [
+      "uniform random panels at matched size",
+      "stratified random panels by workflow node",
+      "item-response or embedding-based statistical selection",
+      "performance-only selection"
+    ],
+    "forbidden_shortcut": "No task may be removed solely because it is rare, difficult, or weakly correlated when it covers a required decision or high-severity failure mode."
+  },
+  "review": {
+    "qualification": "Reviewers must have relevant legal or adjudication experience for the assigned matter family.",
+    "order": [
+      "read the matter and intended use",
+      "record a blinded overall comparison",
+      "record whether either, both, or neither output is usable after review",
+      "estimate revision effort and identify critical failures",
+      "provide a short rationale",
+      "complete named diagnostic questions"
+    ],
+    "hidden_from_reviewers": [
+      "system identity",
+      "benchmark panel assignment",
+      "training condition",
+      "predicted result"
+    ],
+    "disagreement_rule": "Preserve reviewer-level judgments and report disagreement before aggregation.",
+    "canonical_trace_required": false
+  },
+  "partitions": {
+    "development": "complete matter families used for mapping, task development, and panel reduction",
+    "protected": "complete matter families withheld from all panel selection and threshold setting",
+    "forbidden_split": "variants from the same base matter family split across development and protected sets",
+    "inspection_rule": "Protected outcomes remain unread until the workflow map, broad bank, reduction rule, panel, systems, and analysis code are frozen."
+  },
+  "sample_sufficiency": {
+    "method": "Estimate variance across matter families, systems, repeated runs, and reviewers during the pilot, then size the protected test for the intended comparison.",
+    "report": [
+      "variance components",
+      "reliability or decision consistency at candidate sample sizes",
+      "sensitivity to reviewer disagreement",
+      "uncertainty at the matter-family level"
+    ],
+    "prohibited_claim": "A universal minimum number of legal tasks, model runs, or reviewers."
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "name": "workflow map",
+      "planned_scope": "source-grounded map reviewed by practitioners and completed for one jurisdiction",
+      "unlock_condition": "important decisions, handoffs, source requirements, and failure modes are approved"
+    },
+    {
+      "stage": 2,
+      "name": "broad matter bank",
+      "planned_scope": "related matter families spanning the approved map and controlled variants",
+      "unlock_condition": "source rights, legal realism, and variant isolation are reviewed"
+    },
+    {
+      "stage": 3,
+      "name": "reduction pilot",
+      "planned_scope": "several systems, repeated runs, and overlapping blinded reviews on development families",
+      "unlock_condition": "coverage constraints, reduction rule, thresholds, and protected sample size are frozen"
+    },
+    {
+      "stage": 4,
+      "name": "protected transfer test",
+      "planned_scope": "one untouched evaluation comparing the reduced panel with the broad bank on protected families",
+      "unlock_condition": "all protected decisions and artifact hashes are frozen before outcomes are inspected"
+    },
+    {
+      "stage": 5,
+      "name": "training-environment extension",
+      "planned_scope": "candidate environments built around failures measured by the qualified benchmark",
+      "unlock_condition": "the protected test establishes a reliable evaluation decision worth the training and review cost"
+    }
+  ],
+  "analysis_rules": [
+    "treat the base matter family as the primary independent unit",
+    "keep outcome families separate before testing any aggregate",
+    "compare reduced-panel conclusions with the broad bank on untouched matter families",
+    "report ranking changes, abstentions, and high-severity misses",
+    "report uncertainty at the matter-family level",
+    "never convert an infrastructure failure into a legal-quality loss"
+  ],
+  "advancement_gates": [
+    {
+      "name": "map validity",
+      "requirement": "Practitioners confirm that the map covers the important decisions and failure modes in the selected workflow."
+    },
+    {
+      "name": "task validity",
+      "requirement": "Reviewers find the matters realistic and the controlled variants legally meaningful."
+    },
+    {
+      "name": "measurement reliability",
+      "requirement": "The design can support the intended comparison with documented variation across matters, runs, and reviewers."
+    },
+    {
+      "name": "reduction validity",
+      "requirement": "The reduced panel preserves the broad bank's decision on untouched matters and does not omit required branches or high-severity failures."
+    },
+    {
+      "name": "training value",
+      "requirement": "The qualified benchmark identifies a concrete environment decision worth the compute and expert-review cost."
+    }
+  ],
+  "execution_authorized": false,
+  "protected_outcomes_present": false
+}

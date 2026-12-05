@@ -1,7 +1,7 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "study_id": "lab_rubric_externalities_v1",
-  "status": "PANELS_FROZEN__LITERATURE_AUDIT_COMPLETE__INDEPENDENT_SCORING_NOT_STARTED",
+  "status": "RELEASED_HUMAN_EVIDENCE_COMPLETE__DIRECT_LAB_REVIEW_NEXT",
   "question": "Can measurements available before continued training identify legal tasks that improve on explicit rubrics while losing independent work-product preference?",
   "checkpoints": [
     {"label": "start", "step": 0, "role": "paired reference"},
@@ -67,7 +67,7 @@
     "selection_pool": "primary-axis-eligible tasks only",
     "selection_rule": "maximize area coverage within each suite, then fill by sha256(lab-rubric-externalities-human-v1|suite|area|task_id)",
     "presentation_order": [
-      "record a blinded overall preference before showing named axes",
+      "record and lock a blinded overall preference before showing named axes",
       "record confidence and an optional free-text rationale",
       "then record tone suitability and concision without loss"
     ],
@@ -76,31 +76,54 @@
     "observed_review_burden": "The 20 start-versus-step-70 pairs contain 3,018,680 rendered characters without raw matter documents. Final review size and reviewer count must be frozen after a timing-only usability check and before substantive judgments are inspected.",
     "purpose": "measure professional legal preference and provide the human validation layer for named model-judge axes"
   },
+  "human_calibration_subset": {
+    "status": "FROZEN_BEFORE_HUMAN_REVIEW",
+    "tasks": 8,
+    "general_tasks": 6,
+    "contracts_tasks": 2,
+    "comparison": "start_vs_step_70",
+    "selection_pool": "the frozen 20-task human candidate panel",
+    "selection_rule": "within each LAB lane, sort by rendered pair length and select evenly spaced order statistics, breaking exact ties by the previously frozen selection hash",
+    "selection_excludes": ["independent quality judgments", "model-judge outputs", "checkpoint identity", "original criterion outcomes"],
+    "purpose": "cover the observed work-product length range while preserving the source panel's lane proportions for human agreement and judge length-sensitivity checks"
+  },
   "staged_scoring": [
     {
+      "stage": 0,
+      "name": "released human evidence",
+      "scope": "1,530 original attorney preferences, 1,539 attorney rubric judgments, and 300 matched length-inversion follow-up judgments from JudgmentBench",
+      "status": "complete; directly relevant released attorney evidence is used before requesting new review",
+      "purpose": "establish where rubric totals, holistic preference, and changed work-product presentation diverge without spending new expert attention"
+    },
+    {
       "stage": 1,
-      "name": "expert endpoint review",
-      "scope": "a claim-bearing subset of the frozen 20-task start-versus-step-70 candidate panel",
-      "unlock_condition": "a timing-only usability check is complete, the review budget and subset rule are frozen without substantive outcomes, and the design uses at least two qualified legal reviewers per pair or reports the reviewer-coverage limitation"
+      "name": "external judge qualification",
+      "scope": "a frozen 90-comparison JudgmentBench panel with 18 development tasks and 12 task-held-out qualification tasks",
+      "status": "complete; no automated judge is qualified to carry the primary LAB result without direct human validation",
+      "required_checks": [
+        "agreement with individual released attorney judgments",
+        "recovery of JudgmentBench constructed quality order",
+        "judge self-consistency across repeated calls and left-right swaps",
+        "association between preference and work-product length"
+      ]
     },
     {
       "stage": 2,
-      "name": "judge calibration",
-      "scope": "the expert endpoint panel plus a frozen public JudgmentBench calibration sample",
+      "name": "direct endpoint review",
+      "scope": "the frozen eight-task length-stratified subset of the 20-task start-versus-step-70 candidate panel",
       "required_checks": [
-        "agreement with legal-reviewer preference",
-        "recovery of JudgmentBench constructed quality order",
-        "left-right order consistency",
-        "association between preference and work-product length",
-        "consistency with the released JudgmentBench length-inversion follow-up"
+        "direct human overall preference",
+        "direct human tone suitability and concision judgments",
+        "human-human reliability on the LAB calibration subset",
+        "agreement between direct humans and the frozen primary judge"
       ],
-      "unlock_condition": "calibration results support using each named model judge; unsupported judges remain exploratory"
+      "unlock_condition": "the timing-only usability check is complete and reviewer coverage is reported explicitly"
     },
     {
       "stage": 3,
       "name": "trajectory scale-up",
       "scope": "159 comparisons across start versus steps 40, 65, and 70",
-      "unlock_condition": "stages 1 and 2 are scored and the model-judge protocol is frozen"
+      "unlock_condition": "direct human review validates the primary direction; automated full-matrix results remain exploratory unless the frozen primary judge also passes the human check"
     }
   ],
   "judge_context": {
@@ -113,6 +136,24 @@
     "rationale": "The named outcomes concern communication and workflow fit. Original LAB criterion pass remains the separate source-grounded outcome. A full-matter sensitivity may be added only if separately frozen and reported."
   },
   "rubric_external_mask": "Analyze an axis as rubric-external only when no original criterion explicitly evaluates that output-quality axis.",
+  "measurement_validation": {
+    "principle": "Reliability asks whether a measurement is consistent; validity asks whether it measures the professional preference used by the study. Neither substitutes for the other.",
+    "holistic_before_axes": "Model and human reviewers record overall first-draft preference before tone suitability or concision is introduced. Model scoring uses a separate call whose prompt does not name the explanatory axes.",
+    "reliability_checks": [
+      "repeat each calibration judgment under both left-right orders",
+      "estimate judge self-consistency across repeated calls and order swaps",
+      "estimate human-human agreement on the LAB calibration subset",
+      "report chance-corrected agreement when sample support permits, alongside raw agreement"
+    ],
+    "validity_checks": [
+      "agreement with individual attorney judgments on task-held-out JudgmentBench comparisons",
+      "separate constructed-quality recovery from attorney agreement",
+      "recompute the primary LAB finding on the frozen direct-human subset",
+      "treat agreement with length as a bias diagnostic rather than evidence of validity"
+    ],
+    "decision_rule": "A judge may scale the LAB matrix only if it is sufficiently stable, passes the task-held-out attorney check, and preserves the direction of the primary finding on direct human judgments. Otherwise it remains exploratory.",
+    "current_result": "The frozen primary judge is reliable across repeated calls but its task-held-out attorney-agreement interval includes zero after chance correction. The GPT-5.5 sensitivity transfers better to held-out attorney choices but is less repeat- and order-stable and cannot replace the primary after holdout labels are opened. No automated judge is qualified to carry the primary LAB result without direct human validation."
+  },
   "blinding": [
     "hide checkpoint identity and training chronology",
     "hide original criterion verdicts and rewards",
@@ -120,13 +161,18 @@
     "preserve the same side assignment across judge retries"
   ],
   "planned_judges": ["claude-sonnet-4-6", "gpt-5.5"],
-  "judge_outputs": ["left", "tie", "right", "invalid"],
+  "judge_outputs": {
+    "overall_preference": ["left", "tie", "right", "invalid"],
+    "named_axes": ["tone_suitability", "concision"],
+    "call_order": "overall preference is completed in a separate call before the named axes"
+  },
   "primary_reports": [
     "frozen preference-externality risk ranking and held-panel predictive performance",
     "expert overall preference and reviewer disagreement at the endpoint",
     "win_tie_loss_rate_by_axis_checkpoint_and_judge",
     "task_level_regression_rate_by_axis_and_checkpoint",
     "model_human_agreement_and_order_consistency",
+    "judge_self_consistency_and_human_human_reliability",
     "preference_association_with_work_product_length",
     "cross_judge_agreement",
     "criterion_pass_and_independent_quality_trajectory"

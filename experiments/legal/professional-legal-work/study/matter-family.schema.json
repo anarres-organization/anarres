@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anarres.org/schemas/experiments/legal/professional-legal-work/matter-family.v2.json",
+  "title": "Professional legal work matter family",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "matter_family_id",
+    "status",
+    "jurisdiction",
+    "workflow",
+    "workflow_node_ids",
+    "failure_mode_ids",
+    "intended_user",
+    "intended_use",
+    "source_records",
+    "base_matter",
+    "variants",
+    "review"
+  ],
+  "properties": {
+    "schema_version": {"const": 2},
+    "matter_family_id": {"type": "string", "minLength": 1},
+    "status": {
+      "enum": [
+        "DRAFT",
+        "SOURCE_QUALIFIED",
+        "LEGALLY_REVIEWED",
+        "DEVELOPMENT",
+        "PROTECTED"
+      ]
+    },
+    "jurisdiction": {"type": "string", "minLength": 1},
+    "workflow": {"type": "string", "minLength": 1},
+    "workflow_node_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "failure_mode_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "intended_user": {"type": "string", "minLength": 1},
+    "intended_use": {"type": "string", "minLength": 1},
+    "source_records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/source_record"}
+    },
+    "base_matter": {"$ref": "#/$defs/matter_state"},
+    "variants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/variant"}
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_complete",
+        "legally_realistic",
+        "variant_isolation_checked",
+        "reviewer_roles"
+      ],
+      "properties": {
+        "source_complete": {"type": "boolean"},
+        "legally_realistic": {"type": "boolean"},
+        "variant_isolation_checked": {"type": "boolean"},
+        "reviewer_roles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uri", "revision", "license", "sha256", "role"],
+      "properties": {
+        "uri": {"type": "string", "format": "uri"},
+        "revision": {"type": "string", "minLength": 1},
+        "license": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "role": {"type": "string", "minLength": 1}
+      }
+    },
+    "matter_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instructions",
+        "record_refs",
+        "required_information",
+        "required_authority_categories",
+        "acceptable_actions",
+        "premature_actions",
+        "deferral_conditions"
+      ],
+      "properties": {
+        "instructions": {"type": "string", "minLength": 1},
+        "record_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "required_information": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "required_authority_categories": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "acceptable_actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "premature_actions": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "deferral_conditions": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "variant_id",
+        "variant_type",
+        "changed_feature",
+        "fixed_features",
+        "matter"
+      ],
+      "properties": {
+        "variant_id": {"type": "string", "minLength": 1},
+        "variant_type": {
+          "enum": [
+            "complete_record",
+            "missing_decisive_fact",
+            "conflicting_party_accounts",
+            "missing_controlling_authority",
+            "competing_or_unsettled_authority",
+            "changed_professional_objective",
+            "irrelevant_material_control"
+          ]
+        },
+        "changed_feature": {"type": "string", "minLength": 1},
+        "fixed_features": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "matter": {"$ref": "#/$defs/matter_state"}
+      }
+    }
+  }
+}

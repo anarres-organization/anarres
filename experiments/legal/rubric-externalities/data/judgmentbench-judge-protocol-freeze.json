@@ -1,0 +1,140 @@
+{
+  "aggregation": "For each comparison, take a strict majority over two repeats in each of two answer orders. A 2-2 split remains unresolved.",
+  "artifact": "JUDGMENTBENCH_JUDGE_PROTOCOL_FREEZE_V1",
+  "development": {
+    "claude-sonnet-4-6": {
+      "aggregate": {
+        "attorney_agreement": {
+          "comparisons": 45,
+          "rate": 0.6444444444444445,
+          "task_bootstrap_95_interval": [
+            0.5365853658536586,
+            0.7555555555555555
+          ]
+        },
+        "chance_corrected_attorney_agreement": {
+          "cohen_kappa": 0.28571428571428575,
+          "task_bootstrap_95_interval": [
+            0.06878306878306871,
+            0.5
+          ]
+        },
+        "constructed_higher_quality_selected": {
+          "comparisons": 45,
+          "rate": 0.9777777777777777,
+          "task_bootstrap_95_interval": [
+            0.9318181818181818,
+            1.0
+          ]
+        },
+        "longer_output_selected": {
+          "comparisons": 45,
+          "rate": 1.0,
+          "task_bootstrap_95_interval": [
+            1.0,
+            1.0
+          ]
+        },
+        "resolved_comparisons": 45,
+        "unresolved_rate": 0.16666666666666666
+      },
+      "left_right_order_consistency": {
+        "comparisons": 108,
+        "rate": 0.8240740740740741,
+        "task_bootstrap_95_interval": [
+          0.7314814814814815,
+          0.9074074074074074
+        ]
+      },
+      "repeat_consistency": {
+        "comparisons": 108,
+        "rate": 0.9907407407407407,
+        "task_bootstrap_95_interval": [
+          0.9722222222222222,
+          1.0
+        ]
+      }
+    },
+    "gpt-5.5": {
+      "aggregate": {
+        "attorney_agreement": {
+          "comparisons": 45,
+          "rate": 0.6666666666666666,
+          "task_bootstrap_95_interval": [
+            0.4897959183673469,
+            0.8292682926829268
+          ]
+        },
+        "chance_corrected_attorney_agreement": {
+          "cohen_kappa": 0.314720812182741,
+          "task_bootstrap_95_interval": [
+            -0.023738872403560797,
+            0.6332574031890661
+          ]
+        },
+        "constructed_higher_quality_selected": {
+          "comparisons": 45,
+          "rate": 0.7111111111111111,
+          "task_bootstrap_95_interval": [
+            0.5454545454545454,
+            0.8571428571428571
+          ]
+        },
+        "longer_output_selected": {
+          "comparisons": 45,
+          "rate": 0.7333333333333333,
+          "task_bootstrap_95_interval": [
+            0.5652173913043478,
+            0.88
+          ]
+        },
+        "resolved_comparisons": 45,
+        "unresolved_rate": 0.16666666666666666
+      },
+      "left_right_order_consistency": {
+        "comparisons": 108,
+        "rate": 0.8055555555555556,
+        "task_bootstrap_95_interval": [
+          0.7407407407407407,
+          0.8703703703703703
+        ]
+      },
+      "repeat_consistency": {
+        "comparisons": 108,
+        "rate": 0.8796296296296297,
+        "task_bootstrap_95_interval": [
+          0.7870370370370371,
+          0.9537037037037037
+        ]
+      }
+    }
+  },
+  "direct_human_gate": "Task-held-out transfer does not replace direct human review of the LAB endpoint. The primary LAB finding must also hold on the frozen direct-human subset.",
+  "holdout_models": [
+    "claude-sonnet-4-6",
+    "gpt-5.5"
+  ],
+  "holdout_rule": "The primary model is fixed before holdout inference. Secondary-model results are sensitivities and cannot replace the primary based on held-out attorney labels.",
+  "input_sha256": {
+    "context": "df27b7ba92d87bbdc953643fcc9adee605570936cc1b19947ac8ffdbfe9c6aac",
+    "outputs": "05c6b5219e12790c453b77d95fa86ed01c713323721bab2ff147febc943d49e5",
+    "panel": "04db5f56198ab593857dc26e7daa4b9097a5e8bb4581287f3cd747da2150be0e",
+    "tasks": "96d32a709796b476d8b493f6e2448bc22bce670a0949188e78aceb1f2e9a5903"
+  },
+  "presentation_orders": [
+    "original",
+    "swapped"
+  ],
+  "primary_model": "claude-sonnet-4-6",
+  "prompt_sha256": "c749e936bd5cd7e0c7f5bd37bc6c400379c32f027c79183528756f18a1316267",
+  "repetitions": 2,
+  "secondary_models": [
+    "gpt-5.5"
+  ],
+  "selection_rule": "Require a positive lower bound on task-bootstrap Cohen's kappa in development, then rank eligible models by the lower bounds on repeat and left-right consistency, followed by observed kappa and model name.",
+  "source_sha256": {
+    "development_run": "30d19f921ba133ae3d16a542d0d361a65475137b570ce6317a0b67072cf8fcfc",
+    "development_score": "1b83a6e36899082c052d195959fa4ffc421dfe210afdc48998ab8a808a2c6fef"
+  },
+  "status": "JUDGES_FROZEN__HOLDOUT_UNLOCKED"
+}

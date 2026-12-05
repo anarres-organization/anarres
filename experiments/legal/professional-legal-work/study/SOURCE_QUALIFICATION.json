@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-04",
+  "status": "WORKFLOW_AND_DEVELOPMENT_SOURCES_QUALIFIED__NO_PROTECTED_MATTER_SOURCE_QUALIFIED",
+  "conclusion": "Official federal sources support the workflow and quality criteria. California was selected for source development because its public materials connect first-instance guidance, fact-finding questions, determination language, and binding precedent. JudgmentBench and the CoCoBench sample remain licensed development resources. None of these sources can serve as the protected matter set. RegLab SPEC remains a methodological reference because its repository does not state a data license and omits the agency adjudication guides used by the original study.",
+  "audits": [
+    {
+      "source_name": "RegLab SPEC benchmark",
+      "repository": "https://github.com/reglab/spec",
+      "revision": "642b5f145f7944fcc468eeaa723f93ce743b95a6",
+      "artifact": "data/benchmark.xlsx",
+      "artifact_sha256": "6f2d4904a229e8e63f57118133ec25ac1f1ccef689387bf06731cbf41d4209bd",
+      "observed_schema": ["No", "Question", "Answer", "Long Answer"],
+      "observed_rows": 250,
+      "observed_answer_counts": {
+        "Inconclusive": 140,
+        "Eligible": 54,
+        "Not Eligible": 49,
+        "Yes": 5,
+        "No": 2
+      },
+      "duplicate_question_count": 0,
+      "missing_value_count": {"Long Answer": 1},
+      "public_components": [
+        "benchmark questions",
+        "benchmark labels",
+        "SPEC pipeline code",
+        "prompt templates"
+      ],
+      "unavailable_components": [
+        "Colorado Department of Labor and Employment internal adjudication guides used by the study"
+      ],
+      "license_finding": "No LICENSE, COPYING, NOTICE, or repository-level reuse statement is present at the audited revision. The paper's CC BY 4.0 license does not by itself establish a license for the repository or benchmark spreadsheet.",
+      "scientific_value": [
+        "controlled complete and insufficient-information cases",
+        "explicit eligible, ineligible, and inconclusive outcomes",
+        "a real administrative-law setting",
+        "a direct test of premature legal conclusions"
+      ],
+      "limitations_for_this_study": [
+        "the released rows do not include the complete authority and guidance packet used by the original system",
+        "the spreadsheet does not identify base matter families or controlled-variant membership",
+        "the released labels do not establish professional usability or lawyer preference",
+        "reuse and redistribution rights are not explicit"
+      ],
+      "disposition": "METHODOLOGICAL_REFERENCE_ONLY__DO_NOT_COPY_OR_REDISTRIBUTE",
+      "unlock_conditions": [
+        "obtain an explicit license or written reuse permission for the benchmark data",
+        "obtain a reproducible authority packet or construct an independently sourced public packet",
+        "recover or independently define matter-family membership",
+        "complete legal review of realism, materiality, and acceptable actions"
+      ]
+    },
+    {
+      "source_name": "JudgmentBench",
+      "repository": "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
+      "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+      "observed_components": {
+        "tasks": 30,
+        "supporting_documents": 27,
+        "model_outputs": 2274,
+        "annotator_metadata_rows": 53,
+        "human_rubric_annotations": 1539,
+        "human_comparative_judgments": 1530,
+        "transactional_tasks": 16,
+        "litigation_tasks": 14
+      },
+      "artifact_sha256": {
+        "base/tasks.csv": "96d32a709796b476d8b493f6e2448bc22bce670a0949188e78aceb1f2e9a5903",
+        "base/documents.csv": "e804a735cdfd34c535fd14451cd175dadd8bfd0453c584b1fddc05867b8c5214",
+        "base/rubric_items.csv": "9afb9e3e82e536e30a9021aacd1ae0167ad2c6c5fd71693df11cf4da0a03ba18",
+        "human/annotators.csv": "fbcf80d9fbbb2cdcdee5714594c49c9f0137df89dfd9d71d1bfe7779c263c763",
+        "human/annotations_rubric.csv": "b87224e83df69e75ea3e00952a4ed2d740dfec68cd61f02d26bcb60a30225e3c",
+        "human/annotations_comparative_judgment.csv": "9dd45a24911e233299cb8de6984d565ff6f71ee6e08fa44fd370d4fb2b57e392"
+      },
+      "license_finding": "The dataset card states that the released dataset is MIT licensed and that tasks drawn from BigLaw Bench are included with permission from the original rights holder.",
+      "scientific_value": [
+        "rubric and comparative judgments from practicing attorneys on the same tasks and outputs",
+        "task-specific rubric items and anonymized reviewer metadata",
+        "transactional and litigation work products with supporting documents",
+        "a direct calibration resource for measuring disagreement between explicit criteria and holistic preference"
+      ],
+      "limitations_for_this_study": [
+        "quality levels were constructed through generation instructions rather than produced by distinct training environments",
+        "the public outputs and tasks cannot remain hidden from evaluated model developers",
+        "the dataset measures completed work products rather than adaptive multi-step matter handling",
+        "public familiarity prevents use as the protected test of the study's primary claim"
+      ],
+      "disposition": "QUALIFIED_FOR_CALIBRATION_AND_DEVELOPMENT__PROTECTED_SET_INELIGIBLE",
+      "permitted_uses": [
+        "validate rubric and pairwise-preference analysis code",
+        "estimate reviewer disagreement and annotation time for pilot planning",
+        "test whether direct checks and rubric scores recover attorney preferences",
+        "validate the professional-outcome schema before new protected matters are collected"
+      ]
+    },
+    {
+      "source_name": "CoCoBench public sample",
+      "repository": "https://github.com/thomsonreuters/cocobench-sample",
+      "revision": "c6e00f6401b6f1b1724cc99241807d9d03e3c9fd",
+      "observed_components": {
+        "tasks": 5,
+        "tasks_with_supporting_documents": 4,
+        "supporting_documents": 15,
+        "represented_top_level_categories": 3
+      },
+      "task_sha256": {
+        "tests/2-005/test.json": "7167dfbe17039c54419f5f493658cf050282f1b8e2fa2359e9e8e17bdbab9b48",
+        "tests/2-059/test.json": "ef1d1c60ca8196a43a255d990156b81e957483f762b0f7441d754db45ed80794",
+        "tests/2-099/test.json": "d2b42f52f5fd8b36a8c6c9115dd3eb50fd03e629da728ac38f2d493a462c617e",
+        "tests/4-050/test.json": "3b0dadce7c4ec6eb16f493fc066148d3a67e8a0993e79dfa5553767bd12d7638",
+        "tests/PLHO20260120-3-032/test.json": "672034f10163abaaff332558c1510779b7ca10a74fcf1e62a7fb5b8be830d729"
+      },
+      "license_finding": "The repository explicitly releases its five sample tasks, source documents, rubrics, ideal answers, and code under the MIT License. The full benchmark is proprietary and is not covered by this grant.",
+      "scientific_value": [
+        "self-contained practitioner-style tasks with source documents",
+        "attorney-authored and peer-reviewed ideal responses",
+        "rubrics separating essential requirements, prohibited behavior, and optional improvements",
+        "severity-aware scoring and realistic output formats"
+      ],
+      "limitations_for_this_study": [
+        "the five tasks are described by the publisher as a deliberate spread rather than a representative sample",
+        "only three of the benchmark's five top-level categories appear",
+        "public tasks cannot serve as a protected evaluation set",
+        "ideal-response scoring does not replace blinded lawyer preference, usability, or revision-effort outcomes"
+      ],
+      "disposition": "QUALIFIED_FOR_SCHEMA_AND_HARNESS_DEVELOPMENT__PROTECTED_SET_INELIGIBLE",
+      "permitted_uses": [
+        "validate ingestion of prompts, documents, rubrics, and ideal answers",
+        "test direct citation and source-support checks",
+        "exercise the matter-family schema on realistic legal artifacts",
+        "compare ideal-response scoring with separate professional outcome measures"
+      ]
+    },
+    {
+      "source_name": "US Department of Labor UI benefits-administration process map",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/publications/ETAOP_2013_23.pdf",
+      "artifact_title": "Implementation of the American Recovery and Reinvestment Act: Workforce Development and Unemployment Insurance Provisions",
+      "artifact_location": "Figure 8.1, Core Business Processes for UI Benefits Administration",
+      "revision": "ETA Occasional Paper 2013-23; final report dated October 2012",
+      "artifact_sha256": "fa8f704e791ef5ca555197724dfb68fc06d0bc3f4ff7b74afb6f3cad7616a60a",
+      "observed_components": {
+        "core_lanes": 4,
+        "adjudication_steps": 6,
+        "adjudication_step_labels": [
+          "assignment of issues to staff",
+          "employer protest processing",
+          "fact finding or issue investigation",
+          "BTQ documentation",
+          "adjudication determination or decision",
+          "redetermination"
+        ]
+      },
+      "provenance_finding": "The report was prepared under a US Department of Labor grant. Figure 8.1 credits the NASWA UI Performance and Accountability Project for an intermediate product dated March 2011.",
+      "reuse_finding": "The artifact is publicly accessible from the Department of Labor. This project records its structure and citation but does not redistribute the PDF or assume broader rights in contractor-authored material.",
+      "scientific_value": [
+        "bounds the adjudication workflow within the full benefits process",
+        "identifies the sequence from issue assignment through determination and redetermination",
+        "makes handoffs to intake, continuing claims, and appeals visible"
+      ],
+      "limitations_for_this_study": [
+        "the report describes a general process and does not establish current practice in one state",
+        "the map does not supply state substantive law",
+        "the map alone does not identify all rare or high-severity failure modes"
+      ],
+      "disposition": "QUALIFIED_AS_PUBLIC_WORKFLOW_METHOD_SOURCE__NOT_MATTER_DATA",
+      "permitted_uses": [
+        "bound the first workflow",
+        "name process nodes and handoffs",
+        "design practitioner-review questions"
+      ]
+    },
+    {
+      "source_name": "US Department of Labor ET Handbook No. 301",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/advisories/UIPL/2012/UIPL_1-13_Att.pdf",
+      "artifact_title": "UI Performs Benefits Timeliness and Quality Nonmonetary Determinations Quality Review",
+      "revision": "sixth edition, revised March 2012",
+      "artifact_sha256": "acc24e3c88778efc7e0fe8aadc1c6b1f9b83aafdb8062bb5439c6e97addabf35",
+      "observed_components": {
+        "claimant_employer_and_other_information_elements": 3,
+        "law_and_written_determination_elements": 2,
+        "issue_guide_sheets": 15,
+        "first_issue_guide": "voluntary leaving"
+      },
+      "provenance_finding": "The handbook is an official Employment and Training Administration attachment to UIPL No. 1-13.",
+      "reuse_finding": "The artifact is publicly accessible from the Department of Labor. This project records derived process and quality concepts but does not package the PDF as matter data.",
+      "scientific_value": [
+        "defines federal quality elements for fact finding, law and policy, and written determinations",
+        "separates information obtained from the claimant, employer, and other sources",
+        "provides issue-specific basic factors for constructing controlled matter families"
+      ],
+      "limitations_for_this_study": [
+        "the handbook does not replace current state law or policy",
+        "quality-review elements require practitioner interpretation before becoming model scores",
+        "the document does not provide a protected set of matters"
+      ],
+      "disposition": "QUALIFIED_AS_PUBLIC_QUALITY_METHOD_SOURCE__NOT_MATTER_DATA",
+      "permitted_uses": [
+        "define workflow failure modes",
+        "derive candidate quality checks",
+        "scope the first voluntary-leaving matter family",
+        "design practitioner-review questions"
+      ]
+    },
+    {
+      "source_name": "US Department of Labor UI claimant journey",
+      "uri": "https://www.dol.gov/sites/dolgov/files/ETA/advisories/UIPL/2024/UIPL%2001-24/Attachment%20I%20%28Accessible%20PDF%29.pdf",
+      "artifact_title": "General Application of Equitable Access to the UI Program and Graphical Representation of the Claimant Journey",
+      "revision": "Attachment I to UIPL No. 01-24, November 2023",
+      "artifact_sha256": "3aad2eb2b016300195a2c73d490f33b62ce2cca3008ea145107d5f458c5cc38f",
+      "observed_components": {
+        "claimant_journey_stages": 8,
+        "fact_finding_stage_present": true,
+        "correspondence_and_adjudication_stage_present": true,
+        "appeals_stage_present": true
+      },
+      "provenance_finding": "The document is an official Employment and Training Administration attachment to UIPL No. 01-24.",
+      "reuse_finding": "The artifact is publicly accessible from the Department of Labor. This project records derived process and quality concepts but does not package the PDF as matter data.",
+      "scientific_value": [
+        "confirms fact finding, adjudication, and appeals in a recent claimant journey",
+        "identifies forced choices and confusing or restrictive fact-finding methods as current barriers",
+        "recommends free-form responses, correction of misunderstandings, and use of appeal reversals to improve fact finding"
+      ],
+      "limitations_for_this_study": [
+        "the claimant journey is not a detailed adjudicator task analysis",
+        "the document does not supply state substantive law",
+        "the artifact identifies barriers and actions rather than protected evaluation matters"
+      ],
+      "disposition": "QUALIFIED_AS_PUBLIC_CURRENT_CONTEXT_SOURCE__NOT_MATTER_DATA",
+      "permitted_uses": [
+        "check that the older process map still reflects current high-level stages",
+        "define candidate information-collection failure modes",
+        "design practitioner-review questions"
+      ]
+    },
+    {
+      "source_name": "California voluntary-leaving public authority base",
+      "uris": [
+        "https://edd.ca.gov/en/uibdg",
+        "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_-_Table_of_Contents",
+        "https://edd.ca.gov/en/UIBDG/Voluntary_Quit_VQ_5",
+        "https://cuiab.ca.gov/legal-resources/",
+        "https://cuiab.ca.gov/precedent-decisions-t-z/"
+      ],
+      "revision": "public pages reviewed 2026-12-04",
+      "provenance_finding": "The Employment Development Department states that department personnel use the Benefit Determination Guide to make eligibility decisions. The California Unemployment Insurance Appeals Board states that its precedent decisions are binding on EDD and the Board's administrative law judges, subject to judicial review.",
+      "observed_components": [
+        "first-instance eligibility guide",
+        "voluntary-leaving issue map",
+        "issue-specific fact-finding guides",
+        "determination language",
+        "official source hierarchy",
+        "binding precedent index",
+        "VQ 365 rule and public examples",
+        "VQ 365 fact-finding questions",
+        "six case-specific precedent decisions with pinned content hashes"
+      ],
+      "precedent_packet": {
+        "artifact": "DECISION_SOURCE_MAP.json",
+        "decision_ids": [
+          "P-B-277",
+          "P-B-366",
+          "P-B-123",
+          "P-R-380",
+          "P-R-136",
+          "P-R-278"
+        ],
+        "covered_distinctions": [
+          "firm offer versus speculative possibility",
+          "offer withdrawn before the actual leaving date",
+          "whole-job comparison across pay, location, and working conditions",
+          "full-time permanent work versus part-time work with no steady prospect",
+          "short gap before a definite new job",
+          "temporary work evaluated in the context of a prior commitment and stop-gap employment"
+        ]
+      },
+      "scientific_value": [
+        "supports a trace from a planned factual change to the governing rule and expected process response",
+        "separates the moving-party question from good cause and preservation of employment",
+        "supports direct checks of fact gathering, legal application, and written determination quality",
+        "permits original case construction without copying the unlicensed SPEC rows"
+      ],
+      "limitations_for_this_study": [
+        "public guidance does not establish that every documented step matches current day-to-day practice",
+        "web pages may change and each case family still requires a pinned authority packet",
+        "official examples and precedents are development sources rather than protected matters",
+        "the public source base does not replace practitioner review of realism and acceptable next actions"
+      ],
+      "reuse_finding": "The pages are public official sources. The study records citations and derived workflow concepts but does not assume permission to redistribute the source pages or copy claimant records.",
+      "disposition": "QUALIFIED_FOR_SOURCE_DEVELOPMENT__NOT_MATTER_DATA__PRACTITIONER_CONFIRMATION_REQUIRED",
+      "permitted_uses": [
+        "complete the California source-development workflow map",
+        "define coverage blocks and controlled changes",
+        "scope the first leaving-for-other-work case families",
+        "construct original development cases after authority pinning and review",
+        "design direct legal and process checks"
+      ]
+    },
+    {
+      "source_name": "Cross-jurisdiction public unemployment decision collections",
+      "artifact": "DECISION_SOURCE_MAP.json",
+      "reviewed_collections": [
+        "New Jersey Appeals Research Tool",
+        "Michigan Unemployment Insurance Appeals Commission Decision Search",
+        "New York Unemployment Insurance Appeal Board Searchable Decisions",
+        "Maryland Unemployment Decisions Digest"
+      ],
+      "scientific_value": [
+        "reveals factual structures that recur across state systems",
+        "supports a check for omissions in the California development map",
+        "provides public decisions that can inform failure-mode discovery without inventing every case structure"
+      ],
+      "limitations_for_this_study": [
+        "state law and legal labels differ across jurisdictions",
+        "no collection identified here provides protected California outcomes",
+        "the sites do not provide a common dataset license or uniform bulk-release terms",
+        "privacy and redaction practices differ by source"
+      ],
+      "disposition": "QUALIFIED_FOR_STRUCTURE_DISCOVERY_ONLY__NOT_CALIFORNIA_LABELS__NO_BULK_REDISTRIBUTION",
+      "permitted_uses": [
+        "identify recurring factual distinctions",
+        "check coverage of process failures and record-sufficiency issues",
+        "inform practitioner-review questions"
+      ]
+    }
+  ],
+  "next_source_path": {
+    "preferred": "Check the selected leaving-for-other-work families against public decisions from other states, then review the California map and pinned precedent packet with people who handle these claims before writing original cases.",
+    "independent_fallback": "Construct original development matter families from pinned public authorities, then obtain qualified review of realism, materiality, and permissible next actions. Keep complete original families protected from panel selection.",
+    "selected_public_authorities": [
+      {
+        "name": "California Employment Development Department Benefit Determination Guide",
+        "index_uri": "https://edd.ca.gov/en/uibdg",
+        "status": "QUALIFIED_FOR_SOURCE_DEVELOPMENT__CASE_SPECIFIC_PAGES_MUST_BE_PINNED"
+      },
+      {
+        "name": "California Unemployment Insurance Code and EDD regulations",
+        "index_uri": "https://cuiab.ca.gov/legal-resources/",
+        "status": "OFFICIAL_INDEX_SELECTED__EXACT_PROVISIONS_MUST_BE_PINNED"
+      },
+      {
+        "name": "California Unemployment Insurance Appeals Board precedent decisions",
+        "index_uri": "https://cuiab.ca.gov/precedent-decisions-t-z/",
+        "status": "OFFICIAL_INDEX_SELECTED__CASE_SPECIFIC_PRECEDENTS_MUST_BE_PINNED"
+      }
+    ]
+  },
+  "execution_authorized": false
+}
