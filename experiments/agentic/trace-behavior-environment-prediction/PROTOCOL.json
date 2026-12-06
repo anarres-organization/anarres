@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "study_id": "agent_trace_behavior_environment_prediction_v1",
-  "status": "DEVELOPMENT_BASELINE_RELEASED__DISCOVERED_BEHAVIOR_PROTOCOL_NOT_FROZEN",
+  "status": "CROSS_SOURCE_BEHAVIOR_BASELINE_RELEASED__ENVIRONMENT_BRIDGE_AUDITED",
   "questions": {
     "trace_level": "Do behavior features from an outcome-blind trace prefix improve held-out outcome prediction beyond surface and possible leakage features?",
     "environment_level": "Do aggregates of qualified trace behaviors improve prediction of post-training utility and localized regressions for unseen candidate environments?"
@@ -65,6 +65,12 @@
     "complete_endpoint_cohort_holdout"
   ],
   "primary_trace_endpoint": "held_out_log_loss_reduction_over_surface_condition",
+  "outcome_contract": {
+    "binary": "evaluate normalized outcomes equal to zero or one with log loss, Brier score, AUROC, and calibration",
+    "continuous": "retain normalized outcomes strictly between zero and one and evaluate them separately with proper continuous-score metrics; never threshold them into pass or fail",
+    "cross_source_primary": "complete-source holdout on the binary panel",
+    "cross_source_secondary": "complete-source holdout on the continuous panel when at least two eligible sources remain in both train and test comparisons"
+  },
   "secondary_trace_endpoints": [
     "brier_score_reduction",
     "roc_auc_increase",
@@ -95,6 +101,13 @@
     "abstention_value"
   ],
   "environment_advancement_gate": "Trace measurements must improve a decision endpoint on an unseen independently trained intervention after measurement cost is charged.",
+  "environment_entry_rule": "A frozen qualified trace feature family may enter an exploratory environment-level comparison even if it fails attempt-outcome transfer. That comparison cannot support a general trace-representation claim; only the unseen-intervention result can establish environment-selection value.",
+  "first_environment_bridge": {
+    "panel": "Marin Snowball turn-budget sweep",
+    "result": "not qualified for an incremental trace-feature test",
+    "reason": "The public panel contains one matched training decision, and its only additional public trace field is nonzero for one of 299 step-zero records.",
+    "next_panel": "customer-support utility after candidate-learning outcomes are released, or another matched intervention with candidate-specific prediction-time traces"
+  },
   "causal_boundary": "Trace behavior is observational unless a replay, restart, environment edit, or training intervention changes the behavior and measures the resulting outcome.",
   "prohibitions": [
     "using final outcomes to propose or score behaviors for the same evaluation fold",

@@ -133,6 +133,95 @@ artifact, taxonomy version, record identity, outcome field, license, and
 duplicate policy. Taxonomy labels alone provide neither an attempt outcome nor
 a post-training effect.
 
+### Wild-Trajectory and A-B-D
+
+Audited dataset revision:
+`4c48e7f26b6cacf925ad2663653ed49ca3292b8b`.
+
+Audited code revision:
+`1dd8f77df70f6b3a044895440cf65993a381208c`.
+
+The pinned Wild-Trajectory release contains 27,803 ATIF-v1.8 trajectories from
+19 public sources. The Anarres qualifier admits 8,575 full-fidelity trajectories
+with a valid normalized outcome and an admitted license label. The
+admitted panel covers 12 sources, 73 models, 27 harnesses, and 11 task types.
+It contains 7,538 binary outcomes and 1,037 partial-credit outcomes.
+
+The remaining 19,228 rows are excluded by one mutually exclusive rule: 10,361
+are lossy exports, 7,445 do not carry an admitted license label, and 1,422 lack
+a valid normalized outcome. Missing outcomes are not converted into failures.
+The complete receipt and shard hashes are recorded in
+[`WILD_TRAJECTORY_QUALIFICATION.json`](WILD_TRAJECTORY_QUALIFICATION.json).
+
+A-B-D releases a 10-group, 46-subaction functional taxonomy and annotations for
+947,383 agent steps. Its feature pipeline measures behavior frequency,
+co-occurrence, transitions, and stage. Its trait analysis then controls for
+task type and harness before testing stability, cross-task consistency, and
+model distinctiveness. These controls address a different question from
+Anarres: a stable model trait may still add no value for an outcome forecast.
+The released annotations enter as a named baseline, truncated at
+the same fixed observed-step landmarks as every other feature family.
+
+The binary and partial-credit outcomes remain separate. Binary outcomes support
+log loss and calibration. Partial-credit outcomes retain their native values
+and receive a separate continuous-score analysis. Thresholding them would erase
+benchmark-specific information and create an artificial pass/fail boundary.
+
+At the eight-step landmark, 7,534 admitted trajectories remain active. On the
+6,584 binary outcomes, the generic structural features reduce
+held-out-source log loss by 0.002 relative to surface features; the
+source-bootstrap interval [-0.009, 0.020] includes zero. Both learned
+conditions are worse than the fold-mean forecast. On 950 partial-credit
+outcomes, the structural features reduce held-out-source mean squared error by
+0.0276 relative to surface features and 0.0070 relative to the fold mean. The
+source-bootstrap interval for the former comparison is [0.0057, 0.0435]. The
+same features worsen held-out-task-type error by 0.0119.
+
+This result establishes that the common exporter preserves some transferable
+partial-credit signal. It does not establish a general representation: binary
+calibration does not improve across sources, and partial-credit performance
+does not transfer to unseen task types. The result is exploratory because the
+features and sources were selected after the outcomes were public.
+
+The released A-B-D annotations cover all 60,272 expected prefix steps, with
+121,529 valid behavior spans and no missing or duplicate keys. The prefix-safe
+condition retains the paper's group frequencies and group transitions but omits
+features defined by final trajectory position. It improves binary
+held-out-model log loss by 0.003 over surface features and by 0.008 when joined
+with the generic structural features. The grouped interval for the latter is
+[0.0016, 0.0161]. The condition worsens the held-out-source, held-out-task-type,
+and held-out-harness comparisons, and it does not improve partial-credit
+prediction.
+
+This pattern supports a narrow conclusion: the published annotations contain
+model-attributable behavior, as intended by A-B-D, but do not provide a portable
+attempt-outcome representation. It also shows why a direct environment-level
+test remains necessary. A behavior distribution could predict what a candidate
+environment teaches even when it does not predict whether one attempt succeeds.
+
+### Environment-bridge audit
+
+The released SylloGym, coding, customer-support, and Marin panels were audited
+for candidate-specific prediction-time traces, matched training outcomes, and
+trace information beyond the existing Anarres measurements. None currently
+supports an incremental trace-feature test with a complete-intervention
+holdout.
+
+The closest completed panel is Marin's three-candidate Snowball turn-budget
+sweep. Its public step-zero records contain response length, termination state,
+verifier state, starting-policy outcome, and loop-span count. The first four
+quantities already enter the released measurements. Loop-span count is nonzero
+for one of 299 step-zero records. The full response archives are not public,
+and the sweep is one independent training decision. Fitting or validating a
+trace-aware environment predictor on this panel would therefore overstate the
+evidence.
+
+The audit result is an abstention, not a negative test of trace value. It
+identifies the missing evidence: candidate-specific response or tool-event
+traces for at least one development decision and one untouched training
+decision. [`ENVIRONMENT_BRIDGE_AUDIT.md`](ENVIRONMENT_BRIDGE_AUDIT.md) records
+the panel comparison and qualification rule.
+
 ## Correction to the first baseline
 
 The first implementation sampled a fixed fraction of each completed trajectory.
@@ -173,23 +262,27 @@ therefore uses an unweighted sparse classifier and evaluates probability loss.
   on this source.
 - The richer state-transition representation captures model- and
   scaffold-specific signal but does not transfer to unseen tasks.
-- The result does not test discovered behaviors, cross-source transfer,
-  continuation value, or environment-effect prediction.
+- The generic cross-source representation carries partial-credit signal across
+  sources but not task types, and it does not improve binary calibration.
+- The result does not test discovered behaviors, continuation value, or
+  environment-effect prediction.
 
 ## Next experiments
 
 The next work should reduce uncertainty in this order:
 
-1. Obtain or regenerate the released oracle responses, then rerun the pinned
-   scorer against the reconstructed 2,659-prefix sample. This closes the
-   remaining `t_commit` reproduction gap.
-2. Qualify a second source from another domain with native outcomes and complete
-   execution metadata. Cross-source transfer is required before a general trace
-   representation can advance.
-3. Freeze behavior discovery on development sources, measure scorer agreement,
-   and evaluate on untouched task, model, scaffold, and source groups.
-4. Aggregate only qualified trace measurements at the environment level and
-   test whether they improve prediction of a held-out training intervention.
+1. Complete the customer-support candidate-learning experiment, or qualify
+   another matched intervention with candidate-specific prediction-time traces.
+2. Use one or more completed decisions for development and keep one training
+   decision untouched for the final comparison.
+3. Freeze the existing, trace-only, and existing-plus-trace conditions before
+   the untouched outcomes open.
+4. Score candidate ordering, allocation regret, localized regression
+   calibration, uncertainty coverage, measurement cost, and abstention.
+
+Regenerating the unavailable `t_commit` oracle responses remains a reproduction
+task. It does not block the cross-source transfer test because its target is a
+descriptive failure boundary rather than the attempt outcome.
 
 Repeated black-box Micro features, LLM-discovered behaviors, inverse reward
 models, and restart experiments remain useful extensions. They are not the next

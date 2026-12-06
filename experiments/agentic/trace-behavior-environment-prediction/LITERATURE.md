@@ -22,6 +22,15 @@ motivates complete-group transfer tests rather than random trajectory splits.
 
 ## Behavior and failure representations
 
+[On the Behavioral Traits of LLM Agents](https://arxiv.org/abs/2609.32776)
+releases 27,803 ATIF trajectories and functional behavior annotations across
+models, harnesses, sources, and task types. Its analysis removes task-type and
+harness effects before testing whether behavior is stable within a model,
+consistent across tasks, and distinguishable across models. Anarres uses this
+as a cross-source representation baseline. Model-attributable traits are not
+assumed to predict attempt outcomes or training effects; both require separate
+held-out tests.
+
 [Failure as a Process](https://arxiv.org/abs/2607.09510) shows that failure has
 an onset, a lock-in point, and an observable surface point. The released corpus
 contains multiple models and scaffolds on the same tasks, making it suitable for
@@ -60,7 +69,12 @@ Models](https://arxiv.org/abs/2610.12235) evaluates whether experimental
 history helps predict intervention outcomes and allocate research budgets. It
 supplies the closest high-level baseline for the Anarres bridge from trace
 measurements to environment selection. Attempt prediction does not substitute
-for this intervention-level evaluation.
+for this intervention-level evaluation. Trace measurements advance only if
+they improve the ranking, regret, calibration, or abstention decision for an
+unseen intervention. The paper also finds that adding real experimental
+history can improve intervention ranking more than changing the model or its
+reasoning effort. The immediate priority is therefore a trace-enriched archive
+of qualified interventions, not a larger trace predictor.
 
 ## Trace interchange and fidelity
 

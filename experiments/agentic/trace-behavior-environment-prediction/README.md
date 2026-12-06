@@ -1,6 +1,7 @@
 # Agent-trace behavior and environment prediction
 
-**Status:** public source qualified; first development baseline released. No
+**Status:** two public trace datasets qualified; within-source and cross-source
+development baselines released; existing environment panels audited. No
 prospective trace or environment-selection claim has been established.
 
 This study asks whether behaviors visible in a starting policy's execution
@@ -122,23 +123,73 @@ scores and evidence boundary.
 
 ## Next comparisons
 
-The next two comparisons test the pipeline before introducing a learned
-behavior scorer:
+The second source is the pinned Wild-Trajectory release. Its qualifier admits
+8,575 full-fidelity ATIF trajectories across 12 sources, 73 models, 27
+harnesses, and 11 task types. The admitted panel contains 7,538 binary outcomes
+and 1,037 partial-credit outcomes. It excludes 19,228 rows with lossy traces,
+unadmitted license labels, or missing outcomes. The exclusions are recorded in
+[`WILD_TRAJECTORY_QUALIFICATION.json`](WILD_TRAJECTORY_QUALIFICATION.json).
 
-1. complete the released descriptive `t_commit` reproduction from *Failure as
-   a Process* without treating it as a causal point of no return; the sample and
-   request construction reproduce, while the raw model responses needed to
-   rerun the scorer are absent from the release
-2. qualify a second trace source with native outcomes and execution metadata,
-   then test the frozen surface and state-transition representations across
-   sources.
+The cross-source comparison uses the same fixed observed-step landmarks for
+every trace. Binary outcomes will be evaluated with probability metrics.
+Partial-credit outcomes will retain their native values and be evaluated
+separately rather than converted into pass/fail labels. The conditions are:
 
-Only after those checks will the study induce human-readable behavior
-candidates on development sources and test them on untouched task, model,
-scaffold, and source groups. The primary metric remains held-out log-loss
+1. surface prefix features
+2. the current state-transition representation
+3. the released A-B-D functional behavior annotations, truncated at the same
+   landmark.
+
+The evaluation holds out complete sources, task types, models, and harnesses.
+It tests whether a representation transfers, not whether it can identify the
+source that produced the trace.
+
+## Cross-source development baseline
+
+At the eight-step landmark, 7,534 admitted trajectories remain active. The
+binary analysis contains 6,584 trajectories. Adding the generic structural
+features to the surface condition reduces held-out-source log loss by 0.002,
+with a source-bootstrap 95% interval of [-0.009, 0.020]. Both learned
+conditions are worse than the training-fold prevalence forecast. The features
+therefore do not improve calibrated binary prediction across sources.
+
+The partial-credit analysis contains 950 trajectories from four sources.
+Adding the structural features reduces held-out-source mean squared error by
+0.0276 relative to surface features, with a source-bootstrap interval of
+[0.0057, 0.0435]. Its mean squared error is 0.1019, compared with 0.1088 for
+the training-fold mean. The same representation worsens held-out-task-type
+error by 0.0119. This is evidence of source-level partial-credit signal, not a
+general behavior representation.
+
+The released A-B-D annotations join exactly to all 60,272 prefix steps in the
+panel. The prefix-safe functional condition uses behavior frequencies and
+transitions from those annotations. It improves binary held-out-model log loss
+by 0.003 relative to surface features, or 0.008 when combined with the generic
+structural features. The latter interval is [0.0016, 0.0161]. It worsens the
+held-out-source, held-out-task-type, and held-out-harness comparisons. It also
+does not improve the partial-credit comparisons.
+
+The result is consistent with the source paper's purpose: the annotations carry
+model-attributable behavior, but they do not form a general outcome
+representation. Neither cross-source condition passes the trace advancement
+gate. The next Anarres test is environment-level: aggregate the frozen trace
+measurements for candidate environments and test whether they improve ordering,
+regression, regret, or abstention on an independently trained intervention.
+
+The generic aggregate result is in
+[`CROSS_SOURCE_DEVELOPMENT_BASELINE.json`](CROSS_SOURCE_DEVELOPMENT_BASELINE.json),
+and the behavior result is in
+[`CROSS_SOURCE_BEHAVIOR_BASELINE.json`](CROSS_SOURCE_BEHAVIOR_BASELINE.json).
+The deterministic export and annotation receipts are
+[`WILD_PREFIX_EXPORT.json`](WILD_PREFIX_EXPORT.json) and
+[`WILD_BEHAVIOR_ANNOTATION_QUALIFICATION.json`](WILD_BEHAVIOR_ANNOTATION_QUALIFICATION.json).
+
+Open-ended behavior discovery remains deferred. The current baselines do not
+justify adding another learned scorer before the environment-level comparison.
+For any later trace-level result, the primary metric remains held-out log-loss
 reduction over the surface condition. Brier score, AUROC, calibration, and
 abstention are secondary. A behavior advances only if it transfers across
-complete task families and at least one of model or scaffold. Source identity
+complete task families and at least one of model or harness. Source identity
 prediction is a leakage audit, not evidence of useful behavior.
 
 The exact partial-reproduction boundary is recorded in
@@ -146,17 +197,29 @@ The exact partial-reproduction boundary is recorded in
 
 ## Environment-level test
 
-Attempt-level behavior scores will be aggregated only after the trace benchmark
-passes its transfer gate. For each candidate environment, repeated
-starting-policy attempts produce behavior prevalence, variation, recovery, and
-coverage measurements. An environment predictor then compares existing Anarres
-measurements with and without the trace measurements under complete-intervention
-holdouts.
+Qualified trace features may enter an exploratory environment-level comparison
+even when they fail attempt-outcome transfer. That failure prevents a general
+trace-representation claim, but it does not show that candidate-level behavior
+aggregates lack training-effect signal. For each candidate environment,
+repeated starting-policy attempts produce behavior prevalence, variation,
+recovery, and coverage measurements. An environment predictor then compares
+existing Anarres measurements with and without the trace measurements under
+complete-intervention holdouts.
 
 The endpoints are candidate ordering, allocation regret, regression-event
 calibration, uncertainty coverage, measurement cost, and the option not to
 train. A trace representation is useful to Anarres only if it improves one of
 these decisions on an unseen training intervention.
+
+The first bridge audit examined the released SylloGym, coding,
+customer-support, and Marin panels. Marin's Snowball turn-budget sweep is the
+closest completed comparison: it has three candidate-specific step-zero
+evaluations and three matched trained candidates. Its public records add only
+loop-span count beyond the existing measurements, and that field is nonzero for
+one of 299 step-zero records. One training decision also cannot supply a
+complete-intervention development and test split. The study therefore abstains
+rather than treating this panel as evidence for trace-aware selection. See
+[`ENVIRONMENT_BRIDGE_AUDIT.md`](ENVIRONMENT_BRIDGE_AUDIT.md).
 
 ## Role in bounded improvement loops
 
@@ -202,6 +265,50 @@ uv run --group surrogate-test python scripts/trace_study.py landmark-sweep \
   --annotations /path/to/data/traj_data_v2_all89tasks.json \
   --source-revision d80f527918762bdb2dc0c6746964d908198ee10b \
   --output DEVELOPMENT_LANDMARK_SWEEP.json
+
+python scripts/qualify_wild_trajectory.py \
+  /path/to/wild-trajectory/data/train-00000-of-00004.parquet \
+  /path/to/wild-trajectory/data/train-00001-of-00004.parquet \
+  /path/to/wild-trajectory/data/train-00002-of-00004.parquet \
+  /path/to/wild-trajectory/data/train-00003-of-00004.parquet \
+  --source-revision 4c48e7f26b6cacf925ad2663653ed49ca3292b8b \
+  --output WILD_TRAJECTORY_QUALIFICATION.json
+
+python scripts/wild_trace_study.py export \
+  /path/to/wild-trajectory/data/train-00000-of-00004.parquet \
+  /path/to/wild-trajectory/data/train-00001-of-00004.parquet \
+  /path/to/wild-trajectory/data/train-00002-of-00004.parquet \
+  /path/to/wild-trajectory/data/train-00003-of-00004.parquet \
+  --landmark-step 8 \
+  --output /tmp/anarres-wild-prefixes-step8.jsonl \
+  --receipt WILD_PREFIX_EXPORT.json
+
+uv run --group surrogate-test python scripts/wild_trace_study.py score \
+  --input /tmp/anarres-wild-prefixes-step8.jsonl \
+  --output CROSS_SOURCE_DEVELOPMENT_BASELINE.json
+
+python scripts/wild_behavior_features.py qualify \
+  --prefixes /tmp/anarres-wild-prefixes-step8.jsonl \
+  --annotations /path/to/wild-trajectory-annotations/annotations.jsonl \
+  --turns /path/to/wild-trajectory-annotations/turns.parquet \
+  --source-revision 89f5888230b402f0cb4fbd1a9edb51962d960d39 \
+  --output WILD_BEHAVIOR_ANNOTATION_QUALIFICATION.json
+
+python scripts/wild_behavior_features.py enrich \
+  --prefixes /tmp/anarres-wild-prefixes-step8.jsonl \
+  --annotations /path/to/wild-trajectory-annotations/annotations.jsonl \
+  --output /tmp/anarres-wild-prefixes-step8-abd.jsonl
+
+uv run --group surrogate-test python scripts/wild_trace_study.py score \
+  --input /tmp/anarres-wild-prefixes-step8-abd.jsonl \
+  --output CROSS_SOURCE_BEHAVIOR_BASELINE.json
+
+python scripts/audit_environment_bridge.py \
+  --eval-records /path/to/turn-budget-sweep/publication/eval_records.csv \
+  --selector-audit \
+    experiments/surrogate-models/prospective-marin-rl-mixture-v1/SNOWBALL_TURN_BUDGET_SELECTOR_AUDIT.json \
+  --output \
+    experiments/agentic/trace-behavior-environment-prediction/ENVIRONMENT_BRIDGE_AUDIT.json
 ```
 
 Generated prefix rows remain outside Git because they contain outcome-bearing
