@@ -1,0 +1,32 @@
+{
+  "claim_boundary": "This receipt qualifies a public development source and deterministic prefix representation. It is not a trace-prediction or environment-selection result.",
+  "evidence_tier": "source_qualification",
+  "failed_runs": 1184,
+  "full_step_count": 63276,
+  "models": [
+    "claude",
+    "deepseek-v3.2",
+    "devstral",
+    "gemini",
+    "gpt5",
+    "kimi",
+    "qwen"
+  ],
+  "prefix_fraction": 0.1,
+  "prefix_step_count": 7129,
+  "record_set_digest": "44d07feb3838dc0e6247465592a264d4ae54ad0e5454f71eec1d4694643a03ce",
+  "scaffolds": [
+    "miniswe",
+    "openhands",
+    "terminus2"
+  ],
+  "schema_version": 1,
+  "scored_run_count": 1794,
+  "source_id": "failure_as_a_process_cli_trajectories",
+  "source_revision": "d80f527918762bdb2dc0c6746964d908198ee10b",
+  "source_run_count": 1794,
+  "study_id": "agent_trace_behavior_environment_prediction_v1",
+  "successful_runs": 610,
+  "task_count": 89,
+  "unscored_run_count": 0
+}

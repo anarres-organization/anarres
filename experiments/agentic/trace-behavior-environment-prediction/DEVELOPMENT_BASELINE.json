@@ -1,0 +1,98 @@
+{
+  "claim_boundary": "The source and feature families were selected after outcomes were public. These results qualify baselines and cannot support a prospective claim.",
+  "conditions": {
+    "surface": [
+      "prefix_fraction",
+      "step_count",
+      "command_chars_per_step",
+      "analysis_chars_per_step",
+      "output_chars_per_step",
+      "nonempty_output_rate",
+      "error_output_rate",
+      "outcome_marker_rate"
+    ],
+    "surface_plus_structural_behavior": [
+      "prefix_fraction",
+      "step_count",
+      "command_chars_per_step",
+      "analysis_chars_per_step",
+      "output_chars_per_step",
+      "nonempty_output_rate",
+      "error_output_rate",
+      "outcome_marker_rate",
+      "distinct_action_rate",
+      "immediate_repeat_rate",
+      "two_cycle_rate",
+      "max_action_share",
+      "inspection_rate",
+      "edit_rate",
+      "verification_rate",
+      "verification_after_edit",
+      "error_then_change_rate",
+      "error_then_repeat_rate"
+    ]
+  },
+  "evidence_tier": "exploratory_development",
+  "input_digest": "326f9e17b9bc70fdb4b906ecf35274a7c7fdeac67c9bc6ca4f0f8bbd53fbdab2",
+  "schema_version": 1,
+  "splits": {
+    "model": {
+      "incremental_value": {
+        "brier_reduction": -0.0017670861851601105,
+        "log_loss_reduction": -0.0012640095230914694,
+        "roc_auc_increase": -0.004139898094816186
+      },
+      "surface": {
+        "brier": 0.21073493235417093,
+        "log_loss": 0.6219213948755979,
+        "record_count": 1794,
+        "roc_auc": 0.6546854231280461
+      },
+      "surface_plus_structural_behavior": {
+        "brier": 0.21250201853933104,
+        "log_loss": 0.6231854043986894,
+        "record_count": 1794,
+        "roc_auc": 0.6505455250332299
+      }
+    },
+    "scaffold": {
+      "incremental_value": {
+        "brier_reduction": -0.003922435140934655,
+        "log_loss_reduction": -0.011819069609082744,
+        "roc_auc_increase": -0.005708628710677899
+      },
+      "surface": {
+        "brier": 0.23234975523363094,
+        "log_loss": 0.7297715657457161,
+        "record_count": 1794,
+        "roc_auc": 0.5801644882587506
+      },
+      "surface_plus_structural_behavior": {
+        "brier": 0.2362721903745656,
+        "log_loss": 0.7415906353547989,
+        "record_count": 1794,
+        "roc_auc": 0.5744558595480727
+      }
+    },
+    "task": {
+      "incremental_value": {
+        "brier_reduction": -0.0039071573607990795,
+        "log_loss_reduction": -0.0064689283876169235,
+        "roc_auc_increase": -0.008566404519273263
+      },
+      "surface": {
+        "brier": 0.21536144701797313,
+        "log_loss": 0.6279556339974289,
+        "record_count": 1794,
+        "roc_auc": 0.6290159780682321
+      },
+      "surface_plus_structural_behavior": {
+        "brier": 0.21926860437877221,
+        "log_loss": 0.6344245623850459,
+        "record_count": 1794,
+        "roc_auc": 0.6204495735489588
+      }
+    }
+  },
+  "study_id": "agent_trace_behavior_environment_prediction_v1"
+}

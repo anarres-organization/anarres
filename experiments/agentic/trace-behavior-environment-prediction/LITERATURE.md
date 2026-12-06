@@ -1,0 +1,98 @@
+# Literature and design decisions
+
+This note records why each part of the study exists. The planned method remains
+unevaluated.
+
+## Prefix outcome prediction
+
+[EarlyEval](https://arxiv.org/abs/2609.02783) expands historical trajectories
+into labeled prefixes and predicts success or failure from behavioral, textual,
+and reference-solution features. It partitions by task and leaves one agent out,
+showing that early outcome prediction can reduce evaluation cost. Anarres uses
+it as the direct baseline for prefix prediction. The additional question here
+is whether an induced behavior representation adds predictive information
+beyond a declared surface-feature condition.
+
+[Monitoring Web Agents Without Internal
+Signals](https://arxiv.org/abs/2609.02057) separates macro features computed
+from realized behavior from micro features computed through repeated black-box
+queries. Its macro features include repetition, loops, errors, action diversity,
+and reasoning length. Its cross-category evaluation motivates complete-group
+transfer tests rather than random trajectory splits.
+
+## Behavior and failure representations
+
+[Failure as a Process](https://arxiv.org/abs/2607.09510) shows that failure has
+an onset, a lock-in point, and an observable surface point. The released corpus
+contains multiple models and scaffolds on the same tasks, making it suitable for
+the first public development baseline. The annotations are outcomes and audit
+evidence, not predictor features.
+
+[Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657)
+develops a human-grounded taxonomy before scaling annotation with a model-based
+judge. This motivates separating behavior proposal, behavior scoring, and
+outcome prediction. A single model should not define a behavior and validate
+its predictive value on the same records.
+
+[AutoLibra](https://arxiv.org/abs/2505.02820) grounds open-ended feedback in
+agent behavior, clusters related observations, and produces named evaluation
+criteria. It motivates interpretable behavior induction, while the Anarres
+protocol adds outcome blinding, grouped transfer, and incremental-value tests.
+
+[Automata from Agent Traces](https://arxiv.org/abs/2608.23670) compresses
+bounded tool-action alphabets into finite-state representations. Its results
+show that structural features can predict failure but can also reflect the
+harness more strongly than the model. This motivates both the structural
+baseline and an explicit source, model, and scaffold leakage audit.
+
+## Causal interpretation and intervention
+
+[Executable Prefix Values for Locating Agent
+Failures](https://arxiv.org/abs/2610.17633) estimates success probability by
+restarting from reconstructed intermediate states. It finds that descriptive
+first-error labels often do not identify the step that changes continuation
+value. Anarres therefore treats behavior-outcome association as predictive
+evidence. Causal claims require replay or another executed intervention.
+
+[Language Models as AI Research World
+Models](https://arxiv.org/abs/2610.12235) evaluates whether experimental
+history helps predict intervention outcomes and allocate research budgets. It
+supplies the closest high-level baseline for the Anarres bridge from trace
+measurements to environment selection. Attempt prediction does not substitute
+for this intervention-level evaluation.
+
+## Trace interchange and fidelity
+
+[ATIF](https://github.com/harbor-framework/harbor/blob/main/rfcs/0001-trajectory-format.md)
+defines a JSON representation for messages, reasoning, tool calls,
+observations, metrics, and nested agent trajectories. This study accepts ATIF
+as a preferred source format when available. Its internal event table is a
+derived analysis view and must retain a reconstruction path to the native trace.
+
+The first source predates a common ATIF export. The adapter therefore reads its
+released native step logs and preserves the source revision, run identity,
+scaffold, model, task, and content digest. Future source adapters must meet the
+same fidelity checks rather than flattening all sources into one lossy text
+field.
+
+## Reward inference
+
+[GRACE](https://arxiv.org/abs/2510.02180) uses language models and evolutionary
+search to recover executable reward functions from expert trajectories. It is
+a useful later baseline for non-verifiable domains. Reward inference is not in
+the first benchmark because inverse reinforcement learning requires assumptions
+about expertise, state, action, and environment dynamics. A recovered reward
+must be evaluated through a new intervention before it can guide environment
+selection.
+
+## Design conclusions
+
+1. Use native traces as evidence and a small common event view for comparison.
+2. Remove direct outcomes before representation or behavior scoring.
+3. Retain source, model, scaffold, task family, and harness only for grouped
+   evaluation and leakage audits.
+4. Compare discovered behaviors with strong surface and structural baselines.
+5. Prefer log loss and Brier score to AUROC when forecasts will guide decisions.
+6. Test transfer across complete groups and report abstention.
+7. Require an environment-level intervention test before claiming value for
+   post-training selection or automated environment design.
