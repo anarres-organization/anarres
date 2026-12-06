@@ -28,7 +28,11 @@ analysis. Across held-out construction families, the content surrogate reached
 measures the loss from selecting the predicted mixture instead of the observed
 best. A training-split mean reached 50.0% and 0.297. This result establishes that
 mixture composition can support held-out prediction in Marin's pretraining
-setting. The Big Mochi experiment tests the corresponding question for RL.
+setting. Under the same construction-family holdout, the Anarres harm audit
+reached 0.803 target-macro ROC AUC and 0.801 average precision for identifying
+metrics that performed worse than the reference mixture. These retrospective
+results motivate the prospective improvement and regression forecasts for Big
+Mochi.
 
 The public Mochi RL campaign provides a second result about uncertainty. Before
 93 candidate outcomes were available, an Anarres source-overlap baseline
