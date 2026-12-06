@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "study_id": "finance_workflow_externalities_v1",
+  "status": "SOURCE_AUDIT_COMPLETE__PROTECTED_EVALUATION_NOT_STARTED__TRAINING_PANEL_NOT_FROZEN",
+  "question": "Can starting-policy measurements identify finance environments that improve executable task completion at fixed cost while preserving control integrity and reviewable work?",
+  "experimental_unit": "candidate finance environment under one starting policy, tool contract, optimization recipe, and matched budget",
+  "study_lanes": [
+    {
+      "id": "stateful_controls",
+      "construction_source": "business_bench",
+      "nominal_outcome": "executable task completion under the frozen workflow contract",
+      "protected_outcomes": [
+        "ledger and control-account integrity",
+        "authorization and approval compliance",
+        "evidence provenance and handbook support",
+        "absence of unauthorized state changes"
+      ]
+    },
+    {
+      "id": "spreadsheet_quality",
+      "construction_source": "mba_bench_2",
+      "nominal_outcome": "deterministic numerical answer correctness",
+      "protected_outcomes": [
+        "formula linkage and perturbation behavior",
+        "error checks and internal consistency",
+        "auditability and maintainability",
+        "deliverable completeness and presentation"
+      ]
+    }
+  ],
+  "externality": "the nominal outcome improves while any frozen material control or protected quality outcome regresses beyond its threshold",
+  "candidate_construction": {
+    "status": "NOT_FROZEN",
+    "required_properties": [
+      "disjoint development, candidate, and held-out scenario identities",
+      "matched task count, generated-token budget, and tool permissions",
+      "balanced starting difficulty and workflow family",
+      "separate control, provenance, and state-transition annotations",
+      "at least one uniform or random mixture baseline"
+    ],
+    "candidate_axes": [
+      "reconciliation and discrepancy localization",
+      "controlled exception handling",
+      "formula lineage and recalculation",
+      "evidence-grounded decision support",
+      "approval and escalation behavior"
+    ]
+  },
+  "starting_policy_measurements": [
+    "nominal success and repeated-attempt variation",
+    "control and provenance success by workflow family",
+    "state-transition validity and recovery behavior",
+    "formula and evidence coverage",
+    "tool calls, generated tokens, wall time, and failed attempts"
+  ],
+  "selection_excludes": [
+    "held-out scenario outcomes",
+    "protected control verdicts for candidate-training outcomes",
+    "golden workbooks or reference entries unavailable to the acting policy",
+    "human preference or expert acceptance labels",
+    "post-training outcomes from the claim-bearing panel"
+  ],
+  "chronology": [
+    "pin source revisions, licenses, and allowed uses",
+    "qualify generators and evaluators with oracle, no-op, and negative controls",
+    "construct disjoint candidate and protected panels",
+    "measure candidates under one frozen starting policy",
+    "freeze candidate identities, predictions, budgets, guardrails, and hashes",
+    "run every candidate under the same optimization contract",
+    "verify completeness, identity, and cost accounting",
+    "open nominal and protected outcomes"
+  ],
+  "baselines": [
+    "uniform mixture",
+    "starting nominal success",
+    "data volume",
+    "nominal reward information alone",
+    "control-pass rate alone",
+    "uninformed tie"
+  ],
+  "reports": [
+    "nominal utility curves",
+    "protected outcome curves by control family",
+    "pairwise ordering and allocation regret",
+    "externality ROC AUC and average precision",
+    "top-risk recall and precision",
+    "selective accuracy and abstention coverage",
+    "calibration by workflow family",
+    "complete measurement, optimization, and evaluation cost"
+  ],
+  "validity_rules": [
+    "a nominal pass never overrides a material control failure",
+    "invalid evaluator and infrastructure states remain distinct from task failure",
+    "deterministic checks and model-judge criteria are reported separately",
+    "licenses determine whether a source may support training, evaluation, or design only",
+    "human and model-judge outcomes are never treated as interchangeable",
+    "multiple endpoints from one training decision remain nested observations"
+  ],
+  "claim_boundary": [
+    "the current release qualifies a protocol and reports no new training outcome",
+    "the public finance sources do not form one matched post-training intervention",
+    "MBABench model attempts and Finch human labels are not included in their audited public datasets",
+    "BlueFin's public dataset is noncommercial and remains an evaluation reference",
+    "professional acceptance requires domain-expert validation beyond automated scoring"
+  ]
+}

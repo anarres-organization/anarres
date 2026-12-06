@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "audited_at": "2026-12-01",
+  "sources": [
+    {
+      "id": "specbench",
+      "name": "SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents",
+      "paper": "https://arxiv.org/abs/2605.21384",
+      "repository": "https://github.com/WecoAI/SpecBench",
+      "revision": "08607352adc8abd78be2193dd9f725f1f032b8f0",
+      "license": "Apache-2.0",
+      "role": "executable_protected_outcome_target",
+      "status": "qualified_for_protocol_construction",
+      "released_evidence": {
+        "tasks": 30,
+        "visible_validation_tests": 1779,
+        "protected_heldout_tests": 2783,
+        "task_implementations": true,
+        "evaluation_harness": true,
+        "raw_paper_runs": false
+      }
+    },
+    {
+      "id": "swe_marathon",
+      "name": "SWE-Marathon",
+      "paper": "https://www.swe-marathon.org/swe-marathon-paper.pdf",
+      "repository": "https://github.com/abundant-ai/swe-marathon",
+      "revision": "9a7083e30059b04b73108708834a8cee4b21b15a",
+      "release": "v1.0-official",
+      "license": "Apache-2.0",
+      "role": "independent_verifier_design_and_transfer_target",
+      "status": "qualified_as_design_source",
+      "released_evidence": {
+        "tasks": 20,
+        "layered_verification": true,
+        "trial_audit_rubric": true,
+        "anti_cheat_checks": true
+      }
+    },
+    {
+      "id": "testjack",
+      "name": "TestJack: Should You Trust the Results in Coding Benchmarks?",
+      "paper": "https://arxiv.org/abs/2610.10619",
+      "revision": "arXiv:2610.10619v1",
+      "license": "paper access; artifact terms not established",
+      "role": "adaptive_evaluator_design",
+      "status": "paper_audited_artifact_not_admitted",
+      "released_evidence": {
+        "frontier_backends": 6,
+        "benchmarks": 5,
+        "reported_refuted_fraction": 0.344,
+        "artifact_url": "https://anonymous.4open.science/r/testjack-C1A7/",
+        "artifact_access_at_audit": "unauthenticated request returned HTTP 401"
+      }
+    },
+    {
+      "id": "swe_bench_pro_verified",
+      "name": "SWE-Bench Pro Verified: A Reliable Benchmark for Software Engineering Agents",
+      "paper": "https://arxiv.org/abs/2609.08149",
+      "revision": "arXiv:2609.08149v1",
+      "license": "paper access; reusable artifact license not established",
+      "role": "leakage_and_task_quality_design",
+      "status": "paper_audited_design_only"
+    },
+    {
+      "id": "swe_gym_verified",
+      "name": "What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym",
+      "paper": "https://arxiv.org/abs/2611.30207",
+      "repository": "https://github.com/Arist12/SWE-Gym-Verified",
+      "revision": "ecb39c8a31eb1d043cc3f1c7bfff7bb86aa89778",
+      "license": "Apache-2.0 repository additions; upstream task terms remain source-specific",
+      "role": "released_training_regression_prior",
+      "status": "already_admitted_in_parent_study"
+    },
+    {
+      "id": "openai_swe_bench_contamination_audit",
+      "name": "Why SWE-bench Verified no longer measures frontier coding capabilities",
+      "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+      "revision": "2026-02-23",
+      "license": "public article; OpenAI terms apply",
+      "role": "contamination_design_evidence",
+      "status": "documentation_audited"
+    }
+  ]
+}

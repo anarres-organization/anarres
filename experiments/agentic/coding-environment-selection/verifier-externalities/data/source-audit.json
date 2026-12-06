@@ -1,0 +1,23 @@
+{
+  "audit_date": "2026-12-01",
+  "decision": "ADMIT_SPECBENCH_FOR_PROTOCOL_CONSTRUCTION",
+  "findings": [
+    "SpecBench provides an Apache-2.0 executable harness with 30 tasks, separate visible and held-out test suites, reference implementations, and cost-aware iterative search.",
+    "The SpecBench repository does not contain the paper's raw model-run outputs, so the paper tables are design evidence rather than a locally reproducible predictive panel.",
+    "SWE-Marathon provides an Apache-2.0 official release with layered verification, anti-cheat checks, and trial-audit rubrics suitable for an independent transfer design.",
+    "TestJack provides direct evidence that fixed evaluators miss material task requirements, but its anonymous artifact endpoint was not accessible without authentication during this audit.",
+    "SWE-Bench Pro Verified supports leakage and task-quality controls, while the reusable artifact and its license were not established from the paper release audited here.",
+    "SWE-Gym-Verified remains the released model-weight regression prior and is not counted as a new independent outcome in this protocol."
+  ],
+  "qualified_now": [
+    "source-pinned protected-outcome protocol construction",
+    "outcome-blind candidate design on SpecBench",
+    "source-separated verifier-transfer planning"
+  ],
+  "not_qualified_now": [
+    "a new predictive result",
+    "a universal coding-environment selector",
+    "a prospective model-weight training claim",
+    "pooling paper-level aggregates across benchmarks"
+  ]
+}

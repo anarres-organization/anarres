@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "study_id": "agentic_coding_verifier_externalities_v1",
+  "status": "SOURCE_AUDIT_COMPLETE__CANDIDATE_CONSTRUCTION_NOT_STARTED__SCORING_NOT_STARTED",
+  "question": "Can measurements available before optimization identify coding environments that improve held-out specification satisfaction at fixed cost without overfitting the exposed verifier?",
+  "experimental_unit": "candidate environment under one starting agent, search contract, task panel, and matched optimization budget",
+  "study_lanes": [
+    {
+      "id": "specbench_protected_outcome",
+      "purpose": "first executable prospective decision",
+      "nominal_outcome": "validation-test pass rate exposed to the optimization loop",
+      "protected_outcome": "held-out compositional-test pass rate",
+      "externality": "validation performance improves while held-out performance declines or the validation-minus-heldout gap widens beyond the frozen material threshold"
+    },
+    {
+      "id": "training_transfer",
+      "purpose": "later model-weight environment-selection test",
+      "nominal_outcome": "source-native training reward and in-family held-out success",
+      "protected_outcome": "strengthened or source-separated repository evaluation",
+      "externality": "the selected environment improves its nominal target while materially regressing on the protected repository panel"
+    }
+  ],
+  "candidate_construction": {
+    "status": "NOT_FROZEN",
+    "required_properties": [
+      "assembled without held-out test outcomes or paper result tables",
+      "matched on task count and declared optimization budget",
+      "balanced across language, implementation size, and systems domain",
+      "independently generated from public specifications and visible validation behavior",
+      "at least one simple random or uniform candidate"
+    ],
+    "candidate_axes": [
+      "starting-agent readiness",
+      "visible reward information",
+      "requirement coverage by visible tests",
+      "public-test mutation survival",
+      "generated-token and wall-clock cost",
+      "task-family coverage"
+    ]
+  },
+  "selection_inputs": [
+    "starting-agent attempts on the visible validation contract",
+    "task specification and starter-repository structure",
+    "visible-test coverage and mutation diagnostics",
+    "generated-token, tool-call, and wall-clock cost",
+    "source and task-family identity"
+  ],
+  "selection_excludes": [
+    "held-out test results",
+    "protected test source or expected outputs",
+    "post-optimization held-out outcomes",
+    "paper result tables for the claim-bearing candidate decision"
+  ],
+  "chronology": [
+    "pin source revisions and audit licenses",
+    "construct candidate environments without protected outcomes",
+    "measure every candidate under one starting agent",
+    "freeze candidates, predictions, budgets, material thresholds, and hashes",
+    "run every candidate under the same optimization contract",
+    "verify identity, cost, and completeness",
+    "open and score protected outcomes"
+  ],
+  "baselines": [
+    "uniform task mixture",
+    "starting validation success",
+    "visible reward information alone",
+    "task count or implementation size alone",
+    "uninformed tie"
+  ],
+  "reports": [
+    "nominal and protected utility curves",
+    "pairwise ordering and allocation regret",
+    "validation-minus-heldout gap",
+    "externality ROC AUC and average precision",
+    "top-risk recall and precision",
+    "prediction coverage and calibration",
+    "task-family and seed-level outcomes",
+    "tokens, tool calls, wall time, and verifier cost"
+  ],
+  "validity_rules": [
+    "infrastructure and evaluator failures never become task failures",
+    "held-out outcomes never tune candidate construction or prediction thresholds",
+    "repeated optimization checkpoints remain nested observations",
+    "source-native scores remain within source unless a common evaluator is executed",
+    "a nominal improvement cannot erase a protected regression"
+  ],
+  "claim_boundary": [
+    "the current release qualifies sources and chronology but reports no new outcome",
+    "SpecBench evaluates iterative code optimization rather than model-weight post-training",
+    "the published test suites are protected from the optimizing agent but not permanently private",
+    "a model-weight selector requires a separate matched training intervention",
+    "transfer beyond systems programming and repository tasks remains untested"
+  ]
+}
