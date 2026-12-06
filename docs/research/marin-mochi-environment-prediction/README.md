@@ -26,8 +26,7 @@ mixture-construction-family holdouts, allocation regret, and target-level harm
 analysis. Across held-out construction families, the content surrogate reached
 66.7% pairwise ordering accuracy and 0.154 normalized allocation regret, which
 measures the loss from selecting the predicted mixture instead of the observed
-best. A
-training-split mean reached 50.0% and 0.297. This result establishes that
+best. A training-split mean reached 50.0% and 0.297. This result establishes that
 mixture composition can support held-out prediction in Marin's pretraining
 setting. The Big Mochi experiment tests the corresponding question for RL.
 
@@ -61,8 +60,9 @@ same qualified task pool:
 | Difficulty balanced | Allocate tasks across starting-checkpoint solve-rate bands while retaining a fixed quota for tasks with insufficient evidence. |
 | Signal and coverage | Combine model-relative learning signal with task-family coverage under the same source caps. |
 
-These policies become immutable task manifests after Marin publishes the
-qualified pool. Each candidate then fixes its task identities, source
+These four policies define the candidate panel for this proposal.
+After Marin publishes the qualified pool, each policy produces an immutable
+task manifest that fixes its task identities, source
 revisions, sampling probabilities, and content digest. Model, optimizer,
 rollout runtime, verifier, token budget, stopping rules, seeds, checkpoint
 selection, and evaluation remain identical across candidates.
@@ -104,8 +104,8 @@ reported before any weighted summary.
 
 ## Initial compute scope
 
-The current measurement plan contains 9,024 generation-only attempts and no
-optimizer updates:
+The minimum initial request is 9,024 generation-only attempts with no optimizer
+updates, followed by two matched short pilots:
 
 | Stage | Scope |
 | --- | ---: |
