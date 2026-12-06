@@ -92,6 +92,35 @@ the workflow and first case families with people who handle these claims. It
 also gives a decision-boundary checklist for reviewing the evidence and
 expected process in each planned family.
 
+## Pilot scope and data
+
+The public guidance and six California precedents define the workflow and legal
+boundaries. They are not the evaluation cases. The benchmark will use original,
+reviewed case families grounded in those sources.
+
+The first construction target is eight development families, with two families
+for each of the four legal questions above. Every family contains a complete
+case and four controlled versions: a missing decisive fact, conflicting party
+accounts, one legally important change, and an irrelevant-detail control. This
+produces 40 development matters. At least four additional families, or 20
+matters, will be kept for the final test and enlarged if the development pilot
+shows that more evidence is needed. These values scope the first pilot; they do
+not assume that this amount of evidence is sufficient.
+
+The pilot will compare two model families under two fixed conditions: direct
+response and a structured, authority-aware workflow. Three initial runs per
+system and development matter produce 480 outputs for measuring variation.
+Direct checks cover facts, authority, information sufficiency, next actions,
+and whether a determination is supportable. Blinded reviewers separately
+assess professional usefulness and revision effort. Complete case families are
+assigned to development or final evaluation before any model is run, so
+related versions cannot leak across the split.
+
+[`PILOT_SCOPE.md`](study/PILOT_SCOPE.md) states the proposed joint pilot in
+plain language. [`DATA_PLAN.json`](study/DATA_PLAN.json) records each data
+layer, the initial construction targets, the review design, and everything that
+must be frozen before the final test.
+
 ## How the study works
 
 ### 1. Map the work
@@ -149,15 +178,20 @@ We have completed the initial study design, mapped the first workflow, selected
 California for the first source-development pass, and selected leaving for
 other work as the first narrow branch. Six published California precedents now
 anchor the first case-family plan, and the review packet records the evidence
-and expected process for each boundary. The next step is to review it with
-people who handle these claims and draft the first original case families.
-Those cases will form the broad benchmark and a separate final evaluation on
-new matters.
+and expected process for each boundary. The pilot now specifies its source
+materials, original case data, initial construction target, system comparison,
+review data, and protected decision. The next step is to review the workflow
+and case-family outlines with people who handle these claims before drafting
+the original cases.
 
 ## Technical files
 
 - [`PROTOCOL.json`](study/PROTOCOL.json): study rules, stages, outcomes, and the
   conditions for moving to each stage
+- [`PILOT_SCOPE.md`](study/PILOT_SCOPE.md): concrete first pilot and division
+  of work
+- [`DATA_PLAN.json`](study/DATA_PLAN.json): source, case, model, review, and
+  protected-test data
 - [`WORKFLOW_MAP.json`](study/WORKFLOW_MAP.json): first workflow map based on
   public process and quality documents
 - [`study/`](study): sources, schemas, validation code, tests, and release hashes

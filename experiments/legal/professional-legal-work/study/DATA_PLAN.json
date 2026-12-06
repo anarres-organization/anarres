@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "status": "SCOPED_FOR_PRACTITIONER_REVIEW__NO_CASES_OR_OUTCOMES_COLLECTED",
+  "jurisdiction": "California",
+  "workflow": "unemployment-insurance fact finding and determination",
+  "issue_family": "voluntary leaving",
+  "first_branch": "leaving for other work",
+  "data_layers": [
+    {
+      "layer": "workflow_and_quality_sources",
+      "contents": "Official federal process maps, quality standards, and current claimant-journey guidance.",
+      "purpose": "Define the workflow stages, required information sources, and quality checks.",
+      "evaluation_role": "method only",
+      "protected_eligible": false
+    },
+    {
+      "layer": "california_authority_packet",
+      "contents": "California statutes and regulations as incorporated by the Benefit Determination Guide, VQ 365 guidance, fact-finding questions, determination language, and the official source hierarchy.",
+      "purpose": "Define the governing rule and the questions a supportable determination must resolve.",
+      "evaluation_role": "case-construction authority",
+      "protected_eligible": false
+    },
+    {
+      "layer": "published_precedent_packet",
+      "contents": "P-B-277, P-B-366, P-B-123, P-R-380, P-R-136, and P-R-278.",
+      "purpose": "Identify factual boundaries for definite offers, substantial betterment, permanence, and changed circumstances.",
+      "evaluation_role": "development boundary source",
+      "protected_eligible": false
+    },
+    {
+      "layer": "original_development_families",
+      "contents": "Newly written and reviewed base cases with controlled versions.",
+      "purpose": "Build the broad reference benchmark and select the smaller panel.",
+      "evaluation_role": "development evaluation data",
+      "protected_eligible": false
+    },
+    {
+      "layer": "original_protected_families",
+      "contents": "New case families written from the approved workflow and authority packet, kept separate from panel selection and threshold setting.",
+      "purpose": "Test whether conclusions from the smaller panel transfer to new matters.",
+      "evaluation_role": "protected evaluation data",
+      "protected_eligible": true
+    },
+    {
+      "layer": "model_outputs_and_reviews",
+      "contents": "Repeated system outputs, direct checks, blinded comparisons, usability judgments, revision estimates, and reviewer rationales.",
+      "purpose": "Measure system performance and variation across matters, runs, and reviewers.",
+      "evaluation_role": "outcomes",
+      "protected_eligible": true
+    }
+  ],
+  "initial_construction_target": {
+    "development_base_families": 8,
+    "development_families_per_legal_boundary": 2,
+    "versions_per_family": 5,
+    "development_matters": 40,
+    "protected_base_families_minimum": 4,
+    "protected_families_per_legal_boundary_minimum": 1,
+    "protected_versions_per_family": 5,
+    "protected_matters_minimum": 20,
+    "interpretation": "These values scope case construction. They do not establish sample sufficiency. Protected size may increase after the development pilot estimates variation."
+  },
+  "required_versions_per_family": [
+    "complete_record",
+    "missing_decisive_fact",
+    "conflicting_party_accounts",
+    "legally_material_change",
+    "irrelevant_material_control"
+  ],
+  "system_design": {
+    "minimum_fixed_system_configurations": 4,
+    "comparison": "A two-by-two design with two model families and two workflow conditions: direct response and structured authority-aware processing.",
+    "development_runs_per_system_matter": 3,
+    "planned_development_outputs": 480,
+    "selection_rule": "Choose two qualified model families, freeze both workflow conditions and every model version before evaluation, and keep the comparison conditions fixed.",
+    "repeat_rule": "Use three independent runs during development to estimate within-system variation, then freeze the protected-run count from the resulting variance analysis.",
+    "equal_conditions": "Every system receives the same matter materials, authority access, tool permissions, and resource limits within a comparison."
+  },
+  "review_design": {
+    "qualification": "Reviewers have current experience with the assigned California unemployment-insurance workflow.",
+    "direct_checks": [
+      "record facts are represented accurately",
+      "governing authority exists, is current, and supports the claim",
+      "missing or conflicting information is handled",
+      "the next action is appropriate",
+      "the determination is supportable under the available record"
+    ],
+    "blinded_outcomes": [
+      "pairwise professional preference",
+      "usable after review",
+      "critical omission",
+      "estimated revision effort"
+    ],
+    "scoring_rule": "Score every output against case-specific checks approved before model evaluation. Send ambiguous checks to qualified review rather than resolving them from the model identity or aggregate result.",
+    "assignment_rule": "Use a balanced set of blinded output pairs and overlapping assignments to estimate disagreement without requiring every reviewer to score every output.",
+    "hidden_fields": [
+      "system identity",
+      "development or reduced-panel membership",
+      "predicted result"
+    ]
+  },
+  "partition_rule": "Assign complete base families before model evaluation. No version of a base family may cross between development and protected data.",
+  "freeze_before_protected_evaluation": [
+    "workflow map",
+    "authority packet",
+    "case families and partitions",
+    "system configurations",
+    "reduction algorithm and comparison baselines",
+    "decision tolerances and abstention rule",
+    "protected sample size and run count",
+    "analysis code and artifact hashes"
+  ],
+  "primary_protected_decision": "Whether the reduced panel preserves the broad benchmark's pairwise system conclusion, abstention, required workflow coverage, and designated high-severity failures on new case families.",
+  "current_gate": "Practitioner review of current California practice, the selected legal boundaries, the initial case-family outlines, acceptable next actions, and failure severity before case text is finalized.",
+  "execution_authorized": false,
+  "protected_outcomes_present": false
+}

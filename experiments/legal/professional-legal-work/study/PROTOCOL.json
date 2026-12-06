@@ -51,6 +51,16 @@
     "status": "source-grounded plan with no evaluation cases or outcomes",
     "required_unit": "complete base family with controlled variants"
   },
+  "pilot_scope": {
+    "artifact": "PILOT_SCOPE.md",
+    "decision": "whether a reduced panel preserves the broad benchmark's practical system comparison and required legal coverage on new matter families"
+  },
+  "data_plan": {
+    "artifact": "DATA_PLAN.json",
+    "status": "scoped for practitioner review with no cases or outcomes collected",
+    "development_target": "eight base families and forty controlled matters",
+    "protected_target": "at least four new base families and twenty controlled matters, subject to expansion after development variance is measured"
+  },
   "practitioner_review": {
     "artifact": "REVIEW_GUIDE.md",
     "timing": "before any evaluation case is finalized",

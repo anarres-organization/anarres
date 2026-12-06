@@ -20,6 +20,7 @@ def validate() -> None:
     qualification = load("SOURCE_QUALIFICATION.json")
     jurisdiction = load("JURISDICTION_SELECTION.json")
     family_plan = load("CASE_FAMILY_PLAN.json")
+    data_plan = load("DATA_PLAN.json")
     decision_sources = load("DECISION_SOURCE_MAP.json")
     matter_schema = load("matter-family.schema.json")
     workflow_schema = load("workflow-map.schema.json")
@@ -36,6 +37,10 @@ def validate() -> None:
     assert protocol["jurisdiction_selection"]["selected"] == "California"
     assert protocol["jurisdiction_selection"]["artifact"] == "JURISDICTION_SELECTION.json"
     assert protocol["case_family_plan"]["artifact"] == "CASE_FAMILY_PLAN.json"
+    assert protocol["pilot_scope"]["artifact"] == "PILOT_SCOPE.md"
+    assert protocol["data_plan"]["artifact"] == "DATA_PLAN.json"
+    assert (ROOT / protocol["pilot_scope"]["artifact"]).is_file()
+    assert (ROOT / protocol["data_plan"]["artifact"]).is_file()
     assert protocol["practitioner_review"]["artifact"] == "REVIEW_GUIDE.md"
     assert (ROOT / protocol["practitioner_review"]["artifact"]).is_file()
     assert len(protocol["practitioner_review"]["required_outputs"]) == 6
@@ -46,6 +51,24 @@ def validate() -> None:
     assert "matter family" in protocol["analysis_rules"][0]
     assert "never convert" in protocol["analysis_rules"][-1]
     assert "high-severity" in protocol["benchmark_reduction"]["forbidden_shortcut"]
+
+    assert "NO_CASES_OR_OUTCOMES_COLLECTED" in data_plan["status"]
+    assert data_plan["initial_construction_target"]["development_base_families"] == 8
+    assert data_plan["initial_construction_target"]["development_matters"] == 40
+    assert data_plan["initial_construction_target"]["protected_base_families_minimum"] == 4
+    assert data_plan["initial_construction_target"]["protected_matters_minimum"] == 20
+    assert data_plan["system_design"]["minimum_fixed_system_configurations"] == 4
+    assert data_plan["system_design"]["development_runs_per_system_matter"] == 3
+    assert data_plan["system_design"]["planned_development_outputs"] == 480
+    assert data_plan["execution_authorized"] is False
+    assert data_plan["protected_outcomes_present"] is False
+    protected_layers = [
+        layer for layer in data_plan["data_layers"] if layer["protected_eligible"]
+    ]
+    assert {layer["layer"] for layer in protected_layers} == {
+        "original_protected_families",
+        "model_outputs_and_reviews",
+    }
 
     assert workflow["status"] == "SOURCE_GROUNDED_DRAFT"
     assert workflow["review"]["completed"] is False

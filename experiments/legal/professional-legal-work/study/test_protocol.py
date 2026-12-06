@@ -25,6 +25,7 @@ class MinimumSufficientLegalBenchmarkTest(unittest.TestCase):
         self.qualification = json.loads((ROOT / "SOURCE_QUALIFICATION.json").read_text())
         self.jurisdiction = json.loads((ROOT / "JURISDICTION_SELECTION.json").read_text())
         self.family_plan = json.loads((ROOT / "CASE_FAMILY_PLAN.json").read_text())
+        self.data_plan = json.loads((ROOT / "DATA_PLAN.json").read_text())
         self.decision_sources = json.loads(
             (ROOT / "DECISION_SOURCE_MAP.json").read_text()
         )
@@ -129,6 +130,37 @@ class MinimumSufficientLegalBenchmarkTest(unittest.TestCase):
         self.assertIn("These decisions do not\nsupply California outcomes", guide)
         self.assertIn("approved for case construction", guide)
         self.assertIn("Only after these items are complete", guide)
+
+    def test_pilot_has_concrete_but_noninferential_construction_targets(self) -> None:
+        target = self.data_plan["initial_construction_target"]
+        self.assertEqual(target["development_base_families"], 8)
+        self.assertEqual(target["development_matters"], 40)
+        self.assertEqual(target["protected_base_families_minimum"], 4)
+        self.assertEqual(target["protected_matters_minimum"], 20)
+        self.assertIn("do not establish sample sufficiency", target["interpretation"])
+
+    def test_public_sources_and_protected_cases_are_separate_data_layers(self) -> None:
+        layers = {layer["layer"]: layer for layer in self.data_plan["data_layers"]}
+        self.assertFalse(layers["published_precedent_packet"]["protected_eligible"])
+        self.assertFalse(layers["california_authority_packet"]["protected_eligible"])
+        self.assertTrue(layers["original_protected_families"]["protected_eligible"])
+        self.assertIn("No version", self.data_plan["partition_rule"])
+
+    def test_pilot_comparison_and_review_are_scoped(self) -> None:
+        self.assertEqual(
+            self.data_plan["system_design"]["minimum_fixed_system_configurations"], 4
+        )
+        self.assertEqual(
+            self.data_plan["system_design"]["planned_development_outputs"], 480
+        )
+        self.assertIn("two-by-two", self.data_plan["system_design"]["comparison"])
+        self.assertIn(
+            "overlapping assignments", self.data_plan["review_design"]["assignment_rule"]
+        )
+        self.assertIn(
+            "pairwise system conclusion", self.data_plan["primary_protected_decision"]
+        )
+        self.assertFalse(self.data_plan["execution_authorized"])
 
     def test_map_covers_the_full_initial_decision_sequence(self) -> None:
         node_ids = [node["node_id"] for node in self.workflow["nodes"]]
