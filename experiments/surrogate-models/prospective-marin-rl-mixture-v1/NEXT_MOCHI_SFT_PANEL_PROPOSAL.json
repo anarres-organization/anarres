@@ -1,12 +1,12 @@
 {
-  "artifact": "anarres_next_mochi_sft_panel_proposal_v6",
+  "artifact": "anarres_next_mochi_sft_panel_proposal_v5",
   "created_on": "2026-11-28",
   "status": "public_design_proposal_not_frozen",
   "question": "Which data environment best reduces repeated agent behavior while preserving broad capability under one fixed Mochi SFT contract?",
   "claim_boundary": "This is an outcome-blind design proposal based on public Marin records. It does not imply Marin endorsement, a fixed experiment, or authorization to run training.",
   "starting_policy": {
-    "checkpoint": "open-athena/Marin-Mochi-535B-A23B@sft-fullab-v2-step-400407",
-    "requirement": "confirm the public checkpoint digest and exact Marin runtime before any candidate-specific measurement"
+    "checkpoint": null,
+    "requirement": "one content-addressed Mochi checkpoint before any candidate-specific measurement"
   },
   "validation_path": {
     "development": {
@@ -59,44 +59,6 @@
       "assuming a Snowball effect direction transfers to Mochi",
       "choosing the history-use rule after Mochi candidate outcomes are opened"
     ]
-  },
-  "initial_compute_estimate": {
-    "status": "public_run_based_estimate_not_reservation",
-    "starting_policy_measurement": {
-      "accelerator": "GB200",
-      "accelerators": 128,
-      "canary_attempts": 64,
-      "prompt_groups_per_candidate": 64,
-      "attempts_per_prompt_group": 8,
-      "candidate_attempts": 2048,
-      "maximum_accelerator_hours": 1775,
-      "scope": "one canary followed by candidate-specific starting-policy measurements across all four mixtures",
-      "basis": "conservative linear ceiling from Marin's released 823-trial Mochi panel on 128 GB200s for about 5.4 hours; replace with measured canary throughput before launch",
-      "reuse": "reuse the sealed starting-policy traces wherever the task identity and runtime match"
-    },
-    "minimum_training_comparison": {
-      "candidate_ids": [
-        "current_mix",
-        "Anarres-selected candidate"
-      ],
-      "updates_per_candidate": 60,
-      "accelerator": "GB200",
-      "accelerators_per_candidate": 64,
-      "estimated_accelerator_hours_per_candidate": 265.4,
-      "estimated_pair_accelerator_hours": 530.8,
-      "basis": "linear extrapolation from Marin's released three-update one-rack Mochi SFT run at 13.27 GB200-hours"
-    },
-    "matched_post_training_evaluation": {
-      "candidate_count": 2,
-      "maximum_accelerator_hours": 1380,
-      "basis": "two evaluations capped at the released 823-trial Mochi panel cost"
-    },
-    "initial_upper_bound_accelerator_hours": 3685.8,
-    "excludes": [
-      "failed infrastructure attempts",
-      "optional checkpoint exports"
-    ],
-    "boundary": "This is a bounded pilot estimate. Replace every ceiling with canary measurements before launch."
   },
   "prediction_freezes": [
     {
