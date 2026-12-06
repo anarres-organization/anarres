@@ -1,164 +1,184 @@
-# Predicting Mochi RL environment outcomes before training
+# Predicting which Big Mochi RL mixture will work before training
 
-Anarres proposes a prospective experiment with the Marin team running Mochi
-post-training. The experiment asks whether measurements from one fixed Mochi
-checkpoint can predict which of four RL task mixtures will improve the model,
-where performance may regress, and when the evidence is too weak to recommend
-training.
+Anarres proposes a prospective experiment with the Marin team running Big
+Mochi. The experiment uses one starting checkpoint to measure four candidate
+task mixtures, publishes forecasts before training, and tests those forecasts
+against matched runs.
 
-Marin already provides the model, RL sources, training system, and evaluation
-suite. Anarres adds a decision test around that system. It measures how the
-starting checkpoint interacts with the candidate task mixtures, publishes
-forecasts before training, and scores those forecasts against matched runs.
+Marin is already building a large RL task pool, validating its sources, and
+planning a short pilot with the intended training stack. Anarres fits between
+task validation and training: it asks which mixture is most likely to improve
+the model, which capabilities may regress, and whether the evidence supports
+training at all.
 
 The experiment tests one decision:
 
-> Which RL task mixture should be used for the next bounded Mochi run?
+> How should a fixed Big Mochi RL budget be allocated across the qualified
+> task pool?
 
 ## Evidence supporting the experiment
 
-The strongest current result comes from Marin's public Grug pretraining-mixture
-study. Marin introduced the content-based prediction method in
+The strongest mixture-prediction result comes from Marin's public Grug
+pretraining study. Marin developed the content-based surrogate in
 [issue 7067](https://github.com/marin-community/marin/issues/7067). Anarres
-extended its evaluation by keeping repeated runs of the same mixture together,
-holding out complete mixture-construction families, and measuring selection
-error and target-level harm. Across held-out construction families, its mean
-pairwise ordering accuracy was 66.7%, compared with 50.0% for the training-fold
-mean. Its normalized allocation regret was 0.154, compared with 0.297 for that
-baseline. These are pretraining-mixture results, not evidence that the same
-method will predict Mochi RL outcomes.
+extended the evaluation with repeated-run grouping, complete
+mixture-construction-family holdouts, allocation regret, and target-level harm
+analysis. Across held-out construction families, the content surrogate reached
+66.7% pairwise ordering accuracy and 0.154 normalized allocation regret, which
+measures the loss from selecting the predicted mixture instead of the observed
+best. A
+training-split mean reached 50.0% and 0.297. This result establishes that
+mixture composition can support held-out prediction in Marin's pretraining
+setting. The Big Mochi experiment tests the corresponding question for RL.
 
-The second result tests when not to make a prediction. Before outcomes opened
-for 93 candidates in Marin's Mochi RL data campaign, Anarres evaluated a public
-source-overlap baseline. It achieved 47.6% pairwise ordering under
-complete-candidate holdouts and failed its 50% advancement requirement. The
-frozen decision therefore abstained from ranking the unopened candidates and
-retained the best completed candidate. This is a prospective abstention result,
-not a successful ranking result.
+The public Mochi RL campaign provides a second result about uncertainty. Before
+93 candidate outcomes were available, an Anarres source-overlap baseline
+reached 47.6% pairwise ordering when entire candidate mixtures were held out.
+It failed the declared 50% advancement threshold, so the frozen decision
+retained the best completed candidate instead of ranking the unopened mixtures.
+This prospective abstention is the behavior the Big Mochi experiment preserves
+when measurements are incomplete or outside the development evidence.
 
-A separate post hoc carry-forward baseline copied the aggregate change from one
-Mochi run to the next. It predicted 11 looping cases and 67 correct answers,
-compared with 11 and 66 observed. It used no Anarres starting-checkpoint
-measurements and missed a four-answer math regression, so it is not the lead
-evidence for this proposal.
+A same-Mochi carry-forward baseline also predicted 11 looping cases and 67
+correct answers for a later 128-task run, compared with 11 and 66 observed. The
+rule was constructed after both runs were public, used no starting-checkpoint
+measurements, and missed the localized math regression. It remains a
+development diagnostic for the endpoints that the prospective study must
+predict.
 
-## Candidate RL task mixtures
+## Candidate mixtures
 
-This proposal uses Marin's existing 100-mixture Mochi RL campaign. Seven
-completed mixtures form the development set. The following four unopened
-mixtures are the first prospective candidates under the published
-metadata-only selection rule:
+The current Big Mochi plan starts from the published
+`snowball-100k@2026.11.25.1` source mix, expands the candidate pool, measures
+difficulty with the Big Mochi SFT checkpoint, and validates source execution
+before launch. The proposed experiment applies four sampling policies to the
+same qualified task pool:
 
-| Candidate | Equal-weight source families |
+| Candidate | Sampling policy |
 | --- | --- |
-| `v3-mix-005` | NL-to-Bash, CalibForge, AIME, HardMath |
-| `v2-mix-004` | Python methods-to-tests, CalibForge, AIME, HardMath |
-| `v2-mix-006` | DAPO Math, SWE-Gym, end-to-end Git, AIME |
-| `v2-mix-008` | DAPO Math, Polaris, NL-to-Bash, TACO |
+| Marin baseline | Reproduce the accepted Big Mochi source and family weights. |
+| Breadth balanced | Apply family quotas and source caps so that large sources do not displace distinct task families. |
+| Difficulty balanced | Allocate tasks across starting-checkpoint solve-rate bands while retaining a fixed quota for tasks with insufficient evidence. |
+| Signal and coverage | Combine model-relative learning signal with task-family coverage under the same source caps. |
 
-Each mixture assigns 25% of its sampling probability to each listed source.
-The exact source revisions, eligible tasks, sampler, rollout runtime, verifier,
-optimizer, stopping rules, generated-token budget, checkpoint rule, seeds, and
-evaluation procedure must remain fixed.
+These policies become immutable task manifests after Marin publishes the
+qualified pool. Each candidate then fixes its task identities, source
+revisions, sampling probabilities, and content digest. Model, optimizer,
+rollout runtime, verifier, token budget, stopping rules, seeds, checkpoint
+selection, and evaluation remain identical across candidates.
 
-This panel is provisional until every source passes current qualification. The
-top-ranked candidate contains a source with a documented verifier defect. If
-that defect is unresolved, the frozen selection rule replaces the candidate
-with the next qualified mixture rather than weakening the gate.
+Source qualification is shared across the panel. Tasks with unresolved grader,
+runtime, or answer-contract defects are repaired or excluded before any policy
+constructs a mixture. Marin's
+[source-quality audit](https://github.com/marin-community/marin/issues/12694)
+provides the current record for this gate.
 
-## Prospective test
+## Prospective experiment
 
-The experiment has five stages:
+The experiment proceeds in six stages:
 
-1. Run a 64-attempt canary on the Mochi V5 SFT step-2100 starting checkpoint to
-   verify model identity, task identity, token accounting, verifier results,
-   failure handling, and retained trajectories.
-2. Measure 26 source pools and seven completed RL mixtures without optimizer
-   updates. Use complete-mixture holdouts to test whether the measurements add
-   predictive value beyond the campaign mean and source-overlap baselines.
-3. Measure the four proposed mixtures directly with 64 prompt groups and eight
-   attempts per group, or 2,048 attempts total. Freeze the candidate ordering,
-   expected target changes, regression risks, looping risks, uncertainty, and
-   any decision to abstain.
-4. Train the candidates under matched compute. The minimum comparison is the
-   unchanged Exp5 allocation against the Anarres-selected mixture. Running all
-   four gives the stronger ordering and regret test.
-5. Score target-level error, pairwise ordering, regression detection, interval
-   coverage, allocation regret including the option not to train, and total
-   measurement, training, and evaluation cost.
+1. **Freeze the decision.** Confirm the qualified task pool, starting
+   checkpoint, four candidate manifests, training contract, target metrics,
+   regression margins, seeds, and compute budget.
+2. **Verify the measurement path.** Run a 64-attempt canary and check model and
+   task identity, token accounting, verifier results, retained trajectories,
+   and failure classification.
+3. **Measure the starting checkpoint.** Collect repeated attempts without
+   optimizer updates. Preserve task family, prompt-group identity, reward
+   variation, generated tokens, verifier status, and infrastructure status.
+4. **Validate and freeze the forecast.** Fit the declared predictor on completed
+   Marin studies with complete-mixture or complete-family holdouts. Publish the
+   candidate ordering, expected target changes, regression risks, uncertainty,
+   and any decision to abstain before pilot outcomes are available.
+5. **Run matched pilots.** Compare the Anarres-selected mixture with the Marin
+   baseline under the same short-pilot contract. Running all four candidates
+   provides the stronger test of ordering and selection regret.
+6. **Score and decide.** Evaluate ordering, target-level error, regression
+   detection, interval coverage, looping, total cost, and the cost of selecting
+   a worse mixture. If the pilot passes its gate, freeze a separate forecast
+   for the full Big Mochi run.
 
-Anarres will abstain if the prediction rule does not beat the declared
-baselines under complete-mixture holdouts, if source measurements fail to
-reconstruct direct mixture measurements, or if a candidate lies outside the
-measured support.
+Verifier failures, infrastructure failures, and incorrect task responses remain
+separate outcomes throughout the experiment. Native capability results are
+reported before any weighted summary.
 
 ## Initial compute scope
 
-Anarres cannot currently serve or train the 535B Mochi checkpoint. Marin would
-therefore run the checkpoint-dependent stages on its infrastructure. Anarres
-would provide the frozen manifests, measurement and aggregation code,
-prediction receipt, and scorer.
+The current measurement plan contains 9,024 generation-only attempts and no
+optimizer updates:
 
-The proposed workload is:
-
-| Stage | Initial scope |
+| Stage | Scope |
 | --- | ---: |
-| Canary | 64 generation-only attempts |
-| Development measurements | 6,912 generation-only attempts across 26 sources and seven completed mixtures |
-| Prospective measurements | 2,048 generation-only attempts across four candidate mixtures |
-| Minimum training comparison | Two matched 50-update Mochi RL runs |
-| Stronger training comparison | Four matched 50-update Mochi RL runs |
+| Canary | 64 attempts |
+| Development measurements | 6,912 attempts across 26 source pools and seven completed mixtures |
+| Candidate measurements | 2,048 attempts across four candidate mixtures |
 
-The canary should measure attempts per accelerator-hour before the remaining
-probe budget is reserved. Training and evaluation accelerator-hours should use
-Marin's current Mochi campaign throughput rather than a linear extrapolation
-from a different training procedure.
+Anarres cannot currently serve or train the 535B Mochi checkpoint. Marin would
+run the checkpoint-dependent stages on its infrastructure. The canary would
+measure attempts per accelerator-hour before the remaining probes are
+reserved.
 
-## What Anarres adds
+The minimum training test is two matched short pilots: the Marin baseline and
+the Anarres-selected mixture. Four matched pilots are preferred because they
+test the full ordering and the cost of selecting the wrong mixture. Pilot
+throughput and failure rates determine the accelerator-hour estimate for any
+full run, following Marin's
+[Big Mochi launch plan](https://github.com/marin-community/marin/issues/12798).
 
-Marin's existing method predicts pretraining-mixture outcomes from mixture
-content. This experiment tests four additions for RL environment selection:
+## What Anarres contributes
 
-- measurements of how the starting Mochi checkpoint responds to each source
-  and candidate mixture
-- separate forecasts for task success, looping, and capabilities that must not
-  regress
-- validation that leaves complete mixtures out of model fitting, with an
-  explicit option to abstain
-- a prediction frozen before training and scored by regret, regression error,
-  uncertainty, and total compute.
+Marin provides the qualified task pool, model, training system, and evaluation
+suite. Anarres turns those components into a prospective environment decision
+by adding:
 
-This design tests whether those additions improve a real Mochi mixture
-decision. It does not assume that the pretraining result transfers to RL.
+- measurements of how the starting Mochi checkpoint responds to each candidate
+- forecasts for overall improvement, target-level regressions, and looping
+- validation that holds out complete mixtures or construction families
+- uncertainty and an explicit option to retain the baseline
+- a prediction record with a published hash, written before training and scored
+  afterward.
+
+The experiment therefore evaluates whether model-relative measurements improve
+the mixture decision beyond static source information and Marin's accepted
+baseline.
+
+## Relation to Marin's curation work
+
+Marin's [spec-driven curation project](https://github.com/marin-community/marin/issues/2351)
+separates content validity from mixture selection and preserves broad coverage
+before assigning training weights. The resulting
+[Generative Curation study](https://arxiv.org/abs/2612.02061) shows that this
+process can produce large pretraining corpora whose distribution is adjusted
+through mixing. The Big Mochi proposal follows the same separation: source
+validation defines the eligible pool, while the four candidate policies test
+how that pool should be sampled for RL. The pretraining result motivates the
+design and does not determine the RL forecast.
 
 ## What is needed from Marin
 
 The next coordination step is to confirm:
 
-- whether the four proposed allocations represent a useful Mochi decision
-- the loadable V5 SFT step-2100 checkpoint and common generation-only runtime
-- the fixed 50-update training contract, seeds, target metrics, regression
-  margins, and current compute estimate
-- access to run the starting-checkpoint measurements and at least the two-run
-  matched comparison on Marin's infrastructure.
+- whether the four sampling policies represent a useful Big Mochi decision
+- the qualified task-pool manifest and accepted baseline weights
+- access to the Big Mochi SFT checkpoint through the common generation runtime
+- the short-pilot training contract, seeds, evaluation targets, and regression
+  margins
+- capacity for the canary, starting-checkpoint measurements, and at least two
+  matched pilots.
 
 ## Current status
 
-The development archive, abstention decision, candidate-selection rule,
-starting-policy probe plan, and prospective scorer are public. The experiment
-is not ready to run until Marin reviews the panel and the checkpoint, source,
-runtime, budget, seed, and target contracts pass their stated gates.
-
-The separate loop-filtering and wait-demonstration SFT panel remains a possible
-follow-up study.
+The development evidence, prospective abstention, measurement contract, and
+scoring path are public. The four policy definitions are ready for technical
+review. Their task manifests and execution receipts will be frozen after the
+qualified Big Mochi pool and pilot contract are confirmed.
 
 ## Technical record
 
-- [Prospective protocol](https://github.com/anarres-organization/anarres/blob/main/experiments/surrogate-models/prospective-marin-rl-mixture-v1/PROSPECTIVE_PROTOCOL.md)
+- [Candidate-policy proposal](BIG_MOCHI_CANDIDATE_POLICY_PROPOSAL.json)
 - [Development evidence](https://github.com/anarres-organization/anarres/blob/main/experiments/surrogate-models/prospective-marin-rl-mixture-v1/DEVELOPMENT_EVIDENCE.md)
-- [Campaign candidates](https://github.com/anarres-organization/anarres/blob/main/experiments/surrogate-models/prospective-marin-rl-mixture-v1/MOCHI_RL_CAMPAIGN_CANDIDATES.json)
-- [Starting-policy probe plan](https://github.com/anarres-organization/anarres/blob/main/experiments/surrogate-models/prospective-marin-rl-mixture-v1/MOCHI_STARTING_POLICY_PROBE_PLAN.json)
-- [Prospective abstention](https://github.com/anarres-organization/anarres/blob/main/experiments/surrogate-models/prospective-marin-rl-mixture-v1/MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE_V3.json)
+- [Grug mixture results](https://github.com/anarres-organization/anarres/blob/main/experiments/surrogate-models/prospective-marin-rl-mixture-v1/GRUG_SWARM_BASELINE_RESULTS.json)
+- [Prospective Mochi abstention](https://github.com/anarres-organization/anarres/blob/main/experiments/surrogate-models/prospective-marin-rl-mixture-v1/MOCHI_RL_CAMPAIGN_PROSPECTIVE_FREEZE_V3.json)
 
 This proposal is based on Marin's public work and is intended as a starting
 point for technical coordination.
