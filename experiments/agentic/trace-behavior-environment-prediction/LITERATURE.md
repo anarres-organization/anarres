@@ -7,18 +7,18 @@ unevaluated.
 
 [EarlyEval](https://arxiv.org/abs/2609.02783) expands historical trajectories
 into labeled prefixes and predicts success or failure from behavioral, textual,
-and reference-solution features. It partitions by task and leaves one agent out,
-showing that early outcome prediction can reduce evaluation cost. Anarres uses
-it as the direct baseline for prefix prediction. The additional question here
-is whether an induced behavior representation adds predictive information
-beyond a declared surface-feature condition.
+and reference-solution features. Its released code fits transforms on training
+data and checks task and model separation. Anarres uses it as a direct baseline
+for prefix prediction. The current transparent feature set is not an EarlyEval
+reproduction; the released EarlyEval feature contract is substantially richer.
 
 [Monitoring Web Agents Without Internal
 Signals](https://arxiv.org/abs/2609.02057) separates macro features computed
 from realized behavior from micro features computed through repeated black-box
 queries. Its macro features include repetition, loops, errors, action diversity,
-and reasoning length. Its cross-category evaluation motivates complete-group
-transfer tests rather than random trajectory splits.
+and reasoning length. It defines prefixes at observed execution steps and keeps
+all prefixes from one task in the same fold. Its cross-category evaluation
+motivates complete-group transfer tests rather than random trajectory splits.
 
 ## Behavior and failure representations
 
@@ -26,7 +26,8 @@ transfer tests rather than random trajectory splits.
 an onset, a lock-in point, and an observable surface point. The released corpus
 contains multiple models and scaffolds on the same tasks, making it suitable for
 the first public development baseline. The annotations are outcomes and audit
-evidence, not predictor features.
+evidence, not predictor features. Its lock-in point is defined from the observed
+continuation and is descriptive rather than a counterfactual point of no return.
 
 [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657)
 develops a human-grounded taxonomy before scaling annotation with a model-based
@@ -91,8 +92,10 @@ selection.
 2. Remove direct outcomes before representation or behavior scoring.
 3. Retain source, model, scaffold, task family, and harness only for grouped
    evaluation and leakage audits.
-4. Compare discovered behaviors with strong surface and structural baselines.
-5. Prefer log loss and Brier score to AUROC when forecasts will guide decisions.
-6. Test transfer across complete groups and report abstention.
-7. Require an environment-level intervention test before claiming value for
+4. Use fixed observed-step landmarks for live prediction; final-length fractions
+   are post-hoc diagnostics only.
+5. Compare discovered behaviors with strong surface and structural baselines.
+6. Prefer log loss and Brier score to AUROC when forecasts will guide decisions.
+7. Report grouped uncertainty intervals, calibration, and abstention.
+8. Require an environment-level intervention test before claiming value for
    post-training selection or automated environment design.

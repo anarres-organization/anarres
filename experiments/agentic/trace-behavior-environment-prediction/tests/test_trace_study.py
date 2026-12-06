@@ -20,6 +20,12 @@ class TraceStudyTests(unittest.TestCase):
         )
         self.assertEqual(trace_study.canonical_action("rg --files /private/path"), "rg")
 
+    def test_semantic_activity_uses_fixed_alphabet(self) -> None:
+        self.assertEqual(trace_study.semantic_activity("rg"), "search")
+        self.assertEqual(trace_study.semantic_activity("apply_patch"), "edit")
+        self.assertEqual(trace_study.semantic_activity("pytest"), "test")
+        self.assertEqual(trace_study.semantic_activity("unknown_tool"), "other")
+
     def test_prefix_record_excludes_identity_from_features(self) -> None:
         run = {
             "run_id": "task__harness__model",
@@ -117,6 +123,49 @@ class TraceStudyTests(unittest.TestCase):
         first = trace_study.prefix_record(base, 1.0)
         second = trace_study.prefix_record(changed, 1.0)
         self.assertEqual(first["sanitized_prefix_digest"], second["sanitized_prefix_digest"])
+
+    def test_landmark_prefix_uses_only_observed_steps(self) -> None:
+        run = {
+            "run_id": "task__harness__model",
+            "task_id": "task",
+            "scaffold": "harness",
+            "model": "model",
+            "outcome": False,
+            "steps": [
+                {
+                    "step_index": index,
+                    "command": f"cmd{index}",
+                    "analysis": "work",
+                    "observation": "output",
+                }
+                for index in range(1, 6)
+            ],
+        }
+        record = trace_study.landmark_record(run, 3)
+        assert record is not None
+        self.assertEqual(record["prefix_step_count"], 3)
+        self.assertEqual(record["landmark_step"], 3)
+        self.assertEqual(record["sampling_rule"], "fixed_observed_step")
+        self.assertNotIn("prefix_fraction", record["features"])
+        self.assertNotIn("step_count", record["features"])
+
+    def test_landmark_excludes_runs_that_already_ended(self) -> None:
+        run = {
+            "run_id": "task__harness__model",
+            "task_id": "task",
+            "scaffold": "harness",
+            "model": "model",
+            "outcome": True,
+            "steps": [
+                {
+                    "step_index": 1,
+                    "command": "ls",
+                    "analysis": "inspect",
+                    "observation": "file",
+                }
+            ],
+        }
+        self.assertIsNone(trace_study.landmark_record(run, 2))
 
 
 if __name__ == "__main__":

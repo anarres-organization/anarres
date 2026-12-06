@@ -10,17 +10,21 @@
     "trace_level": "one agent attempt, grouped by task, scaffold, model, source, and endpoint cohort",
     "environment_level": "one independently trained intervention; repeated attempts, targets, seeds, and checkpoints remain nested"
   },
-  "prediction_times": [
-    "2_percent_of_trace_steps",
-    "5_percent_of_trace_steps",
-    "10_percent_of_trace_steps",
-    "25_percent_of_trace_steps",
-    "complete_starting_policy_trace"
+  "prediction_landmarks": [
+    "after_1_observed_step",
+    "after_2_observed_steps",
+    "after_4_observed_steps",
+    "after_8_observed_steps",
+    "after_16_observed_steps"
   ],
+  "landmark_population": "attempts still active at the declared observed-step landmark",
+  "post_hoc_sensitivity_analysis": "fractions of final trajectory length may be reported only as retrospective diagnostics because final length is unavailable during execution",
   "development_conditions": [
     "prevalence_only",
     "surface_and_possible_leakage_features",
     "predefined_structural_behavior_features",
+    "paper_based_state_transition_features",
+    "surface_plus_sparse_state_transition_features",
     "discovered_behavior_features",
     "surface_plus_structural_plus_discovered_behavior_features"
   ],
@@ -95,6 +99,7 @@
   "prohibitions": [
     "using final outcomes to propose or score behaviors for the same evaluation fold",
     "splitting prefixes from one attempt across training and evaluation",
+    "using final trajectory length to define a claim-bearing live prefix",
     "using source, model, scaffold, harness, or task identity as predictor inputs",
     "treating infrastructure failure as scientific failure",
     "calling a retrospective comparison prospective",

@@ -38,10 +38,10 @@
     {
       "id": "mast",
       "name": "Why Do Multi-Agent LLM Systems Fail?",
-      "url": "https://arxiv.org/abs/2503.13657",
-      "revision": "arXiv:2503.13657",
-      "license": "paper and linked data have separate terms",
-      "role": "failure-taxonomy and annotation baseline"
+      "url": "https://github.com/multi-agent-systems-failure-taxonomy/MAST",
+      "revision": "a70542e541b2104ef8fcd785778179e173fb8d70",
+      "license": "repository and linked Hugging Face data require separate qualification",
+      "role": "candidate failure-taxonomy and annotation source; not yet admitted"
     },
     {
       "id": "observable_trajectory_monitoring",
