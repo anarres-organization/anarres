@@ -235,7 +235,7 @@ def side_assignment(task_id: str, checkpoint: str) -> str:
 
 
 def build_comparisons(
-    harvey_root: Path,
+    lab_root: Path,
     ivo_root: Path,
     panel: dict,
     eligibility: dict,
@@ -250,7 +250,7 @@ def build_comparisons(
         task_id = row["task_id"]
         if task_id not in eligible:
             continue
-        task = json.loads((harvey_root / "tasks" / task_id / "task.json").read_text())
+        task = json.loads((lab_root / "tasks" / task_id / "task.json").read_text())
         work_products = {
             label: "\n\n".join(
                 f"--- {name} ---\n{text}" for name, text in sorted(narrative_files(path).items())
@@ -447,7 +447,7 @@ def append_jsonl(path: Path, value: dict) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--harvey-root", type=Path, required=True)
+    parser.add_argument("--lab-root", type=Path, required=True)
     parser.add_argument("--ivo-root", type=Path, required=True)
     parser.add_argument("--panel", type=Path, default=Path("data/panel.json"))
     parser.add_argument("--eligibility", type=Path, default=Path("data/panel-eligibility.json"))
@@ -478,7 +478,7 @@ def main() -> None:
     panel = json.loads(args.panel.read_text())
     eligibility = json.loads(args.eligibility.read_text())
     comparisons = build_comparisons(
-        args.harvey_root,
+        args.lab_root,
         args.ivo_root,
         panel,
         eligibility,

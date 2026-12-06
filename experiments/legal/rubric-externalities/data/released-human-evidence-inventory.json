@@ -13,14 +13,6 @@
       "reason": "This is the closest released evidence for calibrating holistic legal-work preference and auditing rubric, preference, and length divergence."
     },
     {
-      "name": "Harvey generative reward model study",
-      "url": "https://www.harvey.ai/blog/augmenting-human-preference-in-complex-domains",
-      "human_evidence": "Lawyer preference comparisons across 24 LAB tasks are reported in aggregate.",
-      "public_row_level_judgments": false,
-      "disposition": "design evidence",
-      "reason": "It directly motivates the question but cannot be rescored or joined to the released Ivo Sage trajectory."
-    },
-    {
       "name": "Supreme Court oral-argument human annotations",
       "url": "https://huggingface.co/datasets/ai-law-society-lab/oral-args-data-and-results/tree/main/human_annotations",
       "human_evidence": "Released human annotations and pairwise preferences for generated judicial remarks.",

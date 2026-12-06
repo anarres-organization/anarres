@@ -63,7 +63,7 @@ def task_outputs(root: Path, run: str, stage: str) -> dict[str, Path]:
     }
 
 
-def audit(harvey_root: Path, ivo_root: Path) -> dict:
+def audit(lab_root: Path, ivo_root: Path) -> dict:
     outputs = {
         label: task_outputs(ivo_root, run, stage) for label, (run, stage) in CHECKPOINTS.items()
     }
@@ -73,7 +73,7 @@ def audit(harvey_root: Path, ivo_root: Path) -> dict:
     tone_matches = []
     concision_matches = []
     for task_id in sorted(validation_tasks):
-        task = json.loads((harvey_root / "tasks" / task_id / "task.json").read_text())
+        task = json.loads((lab_root / "tasks" / task_id / "task.json").read_text())
         for criterion in task["criteria"]:
             criterion_count += 1
             text = f"{criterion.get('title', '')} {criterion.get('match_criteria', '')}"
@@ -139,11 +139,11 @@ def audit(harvey_root: Path, ivo_root: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--harvey-root", type=Path, required=True)
+    parser.add_argument("--lab-root", type=Path, required=True)
     parser.add_argument("--ivo-root", type=Path, required=True)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    result = audit(args.harvey_root, args.ivo_root)
+    result = audit(args.lab_root, args.ivo_root)
     encoded = json.dumps(result, indent=2, sort_keys=True) + "\n"
     if args.output:
         args.output.write_text(encoded)

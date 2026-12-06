@@ -52,7 +52,7 @@ the ROC curve, average precision, and recall and precision within the
 highest-risk 20% when endpoint support permits.
 
 This design tests a more useful question than whether rubric and preference
-scores can diverge. Harvey has already reported models that gained LAB task
+scores can diverge. A released multi-model LAB study reports models that gained task
 coverage while losing ground on tone, style, or final-work-product preference.
 JudgmentBench likewise finds that attorney comparative judgments recover its
 constructed quality order more faithfully than atomized rubric scores. The
@@ -215,7 +215,7 @@ primary after the held-out labels are opened. No automated judge is therefore
 qualified to carry the main LAB result without the direct-human check.
 
 This sequence also distinguishes our study from a recent multi-model LAB
-analysis. Harvey's pairwise generative-reward-model tournament found that
+analysis. Its pairwise generative-reward-model tournament found that
 rubric post-training did not consistently improve final-work-product
 preference: two models gained task coverage while losing ground on tone or
 style. We test the same concern along a released checkpoint trajectory and add
@@ -265,7 +265,7 @@ would be needed for stronger causal or articulability claims.
 ```bash
 cd experiments/legal/rubric-externalities
 python scripts/audit_sources.py \
-  --harvey-root /path/to/harvey-labs \
+  --lab-root /path/to/legal-agent-benchmark \
   --ivo-root /path/to/unpacked/ivo-sage-artifacts
 python scripts/build_panel.py \
   --validation-csv /path/to/ivo-sage-artifacts/splits/validation.csv \
@@ -308,7 +308,7 @@ python scripts/score_judgmentbench_candidate_judges.py \
   --outputs /path/to/JudgmentBench/outputs/outputs.csv \
   --output /path/to/candidate-judge-score.json
 python scripts/build_human_review_packet.py \
-  --harvey-root /path/to/harvey-labs \
+  --lab-root /path/to/legal-agent-benchmark \
   --ivo-root /path/to/unpacked/ivo-sage-artifacts \
   --human-panel data/human-calibration-panel.json \
   --output-dir /path/to/local/review-packet
@@ -320,7 +320,7 @@ python scripts/audit_released_human_evidence.py \
   --length-followup /path/to/JudgmentBench/followup/length_inversion/annotations.csv \
   --output data/judgmentbench-released-human-evidence-audit.json
 python scripts/score_human_review_packet.py \
-  --harvey-root /path/to/harvey-labs \
+  --lab-root /path/to/legal-agent-benchmark \
   --ivo-root /path/to/unpacked/ivo-sage-artifacts \
   --human-panel data/human-calibration-panel.json \
   --eligibility data/panel-eligibility.json \
@@ -378,7 +378,6 @@ the original LAB score as a separate outcome.
 
 - [Verifiable, Articulable, and Tacit Components of Preference](https://arxiv.org/abs/2610.03025)
 - [JudgmentBench: Comparing Rubric and Preference Evaluation for Quality Assessment](https://arxiv.org/abs/2605.25240)
-- [Pushing the US Open-Weight Frontier](https://www.harvey.ai/blog/applying-the-harvey-tenet-training-recipe-to-us-open-weight-models)
 - [The Law of Evaluation: Beyond Benchmarks for AI Governance](https://reglab.stanford.edu/publications/the-law-of-evaluation/)
 - [There's No Free Benchmark: An Institutional View of Legal AI Benchmarking](https://reglab.stanford.edu/publications/theres-no-free-benchmark-an-institutional-view-of-legal-ai-benchmarking/)
 - [LegalBench2: Towards Measuring Subjective Quality in Legal Work](https://law.nus.edu.sg/trail/wp-content/uploads/sites/9/2026/09/Neel.pdf)

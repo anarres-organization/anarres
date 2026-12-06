@@ -1,8 +1,8 @@
 {
   "sources": [
     {
-      "name": "Harvey Legal Agent Benchmark",
-      "uri": "https://github.com/harveyai/harvey-labs",
+      "name": "Legal Agent Benchmark",
+      "uri": "https://www.vals.ai/benchmarks/hlab",
       "revision": "a2b429eb6c9683c4fdeced3bc6b3af36edf239a6",
       "license": "MIT",
       "role": "task instructions, work-product specifications, and original criteria"

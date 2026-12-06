@@ -35,7 +35,7 @@ def select(rows: list[dict]) -> list[dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--harvey-root", type=Path, required=True)
+    parser.add_argument("--lab-root", type=Path, required=True)
     parser.add_argument("--ivo-root", type=Path, required=True)
     parser.add_argument("--human-panel", type=Path, default=Path("data/human-review-panel.json"))
     parser.add_argument("--eligibility", type=Path, default=Path("data/panel-eligibility.json"))
@@ -46,7 +46,7 @@ def main() -> None:
     eligibility = json.loads(args.eligibility.read_text())
     comparisons = {
         row["task_id"]: row
-        for row in build_comparisons(args.harvey_root, args.ivo_root, panel, eligibility)
+        for row in build_comparisons(args.lab_root, args.ivo_root, panel, eligibility)
         if row["checkpoint"] == "step_70"
     }
     candidates = []
