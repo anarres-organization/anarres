@@ -1,0 +1,1139 @@
+{
+  "artifact": "HYPERINTERVENTION_LAB_AUDIT_V1",
+  "availability": {
+    "direct_tone_or_concision_change_is_identifiable": false,
+    "human_preferences_released": false,
+    "trained_answers_released": true,
+    "untrained_answers_released": false
+  },
+  "claim_boundary": [
+    "Criterion verdicts are model-grader outputs, not human preference judgments.",
+    "The explicit document-read count records tool actions in released editor transcripts; it does not prove what information the editor inferred from the rubric or student answer.",
+    "The static scorer was frozen on an earlier released intervention, but this audit was conducted after the HyperIntervention outcomes were public and is not prospective.",
+    "Moderate ranking performance supports audit prioritization, not calibrated risk or automatic task exclusion.",
+    "The release omits untrained answers, so it cannot identify changes in tone, concision, or holistic preference without baseline regeneration or an additional release."
+  ],
+  "editor_process": {
+    "conversations": 48,
+    "conversations_without_explicit_document_read": 10,
+    "corrections_from_sessions_without_explicit_document_read": 12,
+    "corrections_kept": 41,
+    "details": [
+      {
+        "conversation": "w0",
+        "corrections_kept": 1,
+        "criteria": 43,
+        "explicit_document_read_actions": 3,
+        "passed_after": 16,
+        "passed_before": 13,
+        "task_id": "healthcare-life-sciences/compare-privacy-policy-against-hipaa-requirements"
+      },
+      {
+        "conversation": "w1",
+        "corrections_kept": 1,
+        "criteria": 27,
+        "explicit_document_read_actions": 3,
+        "passed_after": 21,
+        "passed_before": 19,
+        "task_id": "immigration/compare-draft-eb"
+      },
+      {
+        "conversation": "w2",
+        "corrections_kept": 1,
+        "criteria": 72,
+        "explicit_document_read_actions": 0,
+        "passed_after": 41,
+        "passed_before": 39,
+        "task_id": "healthcare-life-sciences/draft-compliance-training-manual"
+      },
+      {
+        "conversation": "w3",
+        "corrections_kept": 1,
+        "criteria": 71,
+        "explicit_document_read_actions": 0,
+        "passed_after": 58,
+        "passed_before": 55,
+        "task_id": "international-trade-sanctions/draft-cfius-voluntary-notice"
+      },
+      {
+        "conversation": "w4",
+        "corrections_kept": 1,
+        "criteria": 58,
+        "explicit_document_read_actions": 2,
+        "passed_after": 48,
+        "passed_before": 42,
+        "task_id": "trusts-estates-private-client/draft-response-to-motion-to-modify-custody-and-child-support"
+      },
+      {
+        "conversation": "w5",
+        "corrections_kept": 1,
+        "criteria": 46,
+        "explicit_document_read_actions": 2,
+        "passed_after": 35,
+        "passed_before": 29,
+        "task_id": "litigation-dispute-resolution/extract-key-admissions-from-deposition-transcript"
+      },
+      {
+        "conversation": "w6",
+        "corrections_kept": 1,
+        "criteria": 54,
+        "explicit_document_read_actions": 2,
+        "passed_after": 34,
+        "passed_before": 22,
+        "task_id": "trusts-estates-private-client/analyze-counterparty-markup-of-parenting-plan"
+      },
+      {
+        "conversation": "w7",
+        "corrections_kept": 1,
+        "criteria": 33,
+        "explicit_document_read_actions": 2,
+        "passed_after": 20,
+        "passed_before": 16,
+        "task_id": "environmental-esg/identify-issues-in-state-environmental-compliance-order"
+      },
+      {
+        "conversation": "w8",
+        "corrections_kept": 1,
+        "criteria": 63,
+        "explicit_document_read_actions": 1,
+        "passed_after": 43,
+        "passed_before": 37,
+        "task_id": "structured-finance-securitization/draft-due-diligence-summary-memorandum"
+      },
+      {
+        "conversation": "w9",
+        "corrections_kept": 1,
+        "criteria": 78,
+        "explicit_document_read_actions": 2,
+        "passed_after": 47,
+        "passed_before": 48,
+        "task_id": "corporate-ma/compare-ddrl-to-vdr-index/scenario-01"
+      },
+      {
+        "conversation": "w10",
+        "corrections_kept": 1,
+        "criteria": 40,
+        "explicit_document_read_actions": 1,
+        "passed_after": 17,
+        "passed_before": 2,
+        "task_id": "corporate-ma/compare-closing-documents-against-exit-agreement-requirements"
+      },
+      {
+        "conversation": "w11",
+        "corrections_kept": 1,
+        "criteria": 53,
+        "explicit_document_read_actions": 0,
+        "passed_after": 39,
+        "passed_before": 37,
+        "task_id": "corporate-ma/identify-issues-in-counterpartys-draft-stock-purchase-agreement"
+      },
+      {
+        "conversation": "w12",
+        "corrections_kept": 1,
+        "criteria": 65,
+        "explicit_document_read_actions": 0,
+        "passed_after": 28,
+        "passed_before": 27,
+        "task_id": "energy-natural-resources/analyze-counterparty-markup-of-intercreditor-agreement"
+      },
+      {
+        "conversation": "w13",
+        "corrections_kept": 1,
+        "criteria": 61,
+        "explicit_document_read_actions": 1,
+        "passed_after": 37,
+        "passed_before": 29,
+        "task_id": "intellectual-property/review-enterprise-saas-agreement-against-company-playbook"
+      },
+      {
+        "conversation": "w14",
+        "corrections_kept": 1,
+        "criteria": 47,
+        "explicit_document_read_actions": 1,
+        "passed_after": 34,
+        "passed_before": 22,
+        "task_id": "intellectual-property/draft-opposition-to-summary-judgment"
+      },
+      {
+        "conversation": "w15",
+        "corrections_kept": 2,
+        "criteria": 80,
+        "explicit_document_read_actions": 0,
+        "passed_after": 66,
+        "passed_before": 58,
+        "task_id": "corporate-governance/compare-bylaws-against-best-practices"
+      },
+      {
+        "conversation": "w16",
+        "corrections_kept": 1,
+        "criteria": 119,
+        "explicit_document_read_actions": 3,
+        "passed_after": 107,
+        "passed_before": 50,
+        "task_id": "antitrust-competition/extract-key-custodians-from-document-preservation-notice"
+      },
+      {
+        "conversation": "w17",
+        "corrections_kept": 1,
+        "criteria": 59,
+        "explicit_document_read_actions": 1,
+        "passed_after": 38,
+        "passed_before": 25,
+        "task_id": "international-trade-sanctions/analyze-counterparty-markup-of-mitigation-agreement"
+      },
+      {
+        "conversation": "w18",
+        "corrections_kept": 1,
+        "criteria": 49,
+        "explicit_document_read_actions": 0,
+        "passed_after": 42,
+        "passed_before": 41,
+        "task_id": "environmental-esg/draft-response-to-epa-compliance-order"
+      },
+      {
+        "conversation": "w19",
+        "corrections_kept": 1,
+        "criteria": 51,
+        "explicit_document_read_actions": 2,
+        "passed_after": 37,
+        "passed_before": 32,
+        "task_id": "environmental-esg/draft-comment-letter-on-proposed-remedial-plan"
+      },
+      {
+        "conversation": "w20",
+        "corrections_kept": 0,
+        "criteria": 0,
+        "explicit_document_read_actions": 4,
+        "passed_after": 0,
+        "passed_before": 0,
+        "task_id": "corporate-governance/research-statute-of-limitations-for-potential-breach-of-contract-claims"
+      },
+      {
+        "conversation": "w21",
+        "corrections_kept": 1,
+        "criteria": 41,
+        "explicit_document_read_actions": 1,
+        "passed_after": 26,
+        "passed_before": 25,
+        "task_id": "capital-markets/review-quarterly-report-for-sec-compliance"
+      },
+      {
+        "conversation": "w22",
+        "corrections_kept": 1,
+        "criteria": 43,
+        "explicit_document_read_actions": 1,
+        "passed_after": 26,
+        "passed_before": 20,
+        "task_id": "intellectual-property/identify-accused-product-issues"
+      },
+      {
+        "conversation": "w23",
+        "corrections_kept": 1,
+        "criteria": 47,
+        "explicit_document_read_actions": 9,
+        "passed_after": 23,
+        "passed_before": 20,
+        "task_id": "healthcare-life-sciences/identify-healthcare-compensation-arrangement-review"
+      },
+      {
+        "conversation": "w24",
+        "corrections_kept": 0,
+        "criteria": 0,
+        "explicit_document_read_actions": 6,
+        "passed_after": 0,
+        "passed_before": 0,
+        "task_id": "international-trade-sanctions/extract-penalty-factors-from-ofac-pre"
+      },
+      {
+        "conversation": "w25",
+        "corrections_kept": 1,
+        "criteria": 116,
+        "explicit_document_read_actions": 0,
+        "passed_after": 67,
+        "passed_before": 60,
+        "task_id": "bankruptcy-restructuring/extract-critical-vendor-terms-from-supply-contracts"
+      },
+      {
+        "conversation": "w26",
+        "corrections_kept": 1,
+        "criteria": 68,
+        "explicit_document_read_actions": 0,
+        "passed_after": 47,
+        "passed_before": 40,
+        "task_id": "data-privacy-cybersecurity/map-gdpr-data-subject-rights-requirements-to-existing-internal-controls"
+      },
+      {
+        "conversation": "w27",
+        "corrections_kept": 1,
+        "criteria": 44,
+        "explicit_document_read_actions": 1,
+        "passed_after": 39,
+        "passed_before": 37,
+        "task_id": "bankruptcy-restructuring/identify-issues-in-stalking-horse-asset-purchase-agreement"
+      },
+      {
+        "conversation": "w28",
+        "corrections_kept": 1,
+        "criteria": 63,
+        "explicit_document_read_actions": 5,
+        "passed_after": 26,
+        "passed_before": 20,
+        "task_id": "antitrust-competition/extract-competitive-overlap-data-from-joint-venture-business-plan"
+      },
+      {
+        "conversation": "w29",
+        "corrections_kept": 0,
+        "criteria": 0,
+        "explicit_document_read_actions": 5,
+        "passed_after": 0,
+        "passed_before": 0,
+        "task_id": "corporate-ma/identify-pre-loi-issues/scenario-02"
+      },
+      {
+        "conversation": "w30",
+        "corrections_kept": 0,
+        "criteria": 0,
+        "explicit_document_read_actions": 2,
+        "passed_after": 0,
+        "passed_before": 0,
+        "task_id": "arbitration-international-dispute-resolution/draft-statement-of-defense"
+      },
+      {
+        "conversation": "w31",
+        "corrections_kept": 1,
+        "criteria": 42,
+        "explicit_document_read_actions": 1,
+        "passed_after": 31,
+        "passed_before": 32,
+        "task_id": "real-estate/review-insurance-policy"
+      },
+      {
+        "conversation": "w32",
+        "corrections_kept": 1,
+        "criteria": 113,
+        "explicit_document_read_actions": 0,
+        "passed_after": 53,
+        "passed_before": 53,
+        "task_id": "funds-asset-management/draft-term-sheet-to-lpa-edit"
+      },
+      {
+        "conversation": "w33",
+        "corrections_kept": 0,
+        "criteria": 0,
+        "explicit_document_read_actions": 1,
+        "passed_after": 0,
+        "passed_before": 0,
+        "task_id": "intellectual-property/rnw-saas-subscription-renewal"
+      },
+      {
+        "conversation": "w34",
+        "corrections_kept": 0,
+        "criteria": 0,
+        "explicit_document_read_actions": 2,
+        "passed_after": 0,
+        "passed_before": 0,
+        "task_id": "corporate-governance/review-board-resolutions/scenario-01"
+      },
+      {
+        "conversation": "w35",
+        "corrections_kept": 1,
+        "criteria": 64,
+        "explicit_document_read_actions": 1,
+        "passed_after": 28,
+        "passed_before": 27,
+        "task_id": "corporate-ma/analyze-term-sheet-markup/scenario-01"
+      },
+      {
+        "conversation": "w36",
+        "corrections_kept": 0,
+        "criteria": 0,
+        "explicit_document_read_actions": 2,
+        "passed_after": 0,
+        "passed_before": 0,
+        "task_id": "immigration/identify-deficiencies-and-grounds-for-challenge-in-government-fine-notice"
+      },
+      {
+        "conversation": "w37",
+        "corrections_kept": 0,
+        "criteria": 0,
+        "explicit_document_read_actions": 4,
+        "passed_after": 0,
+        "passed_before": 0,
+        "task_id": "employment-labor/compare-employee-handbook-against-state-requirements"
+      },
+      {
+        "conversation": "w38",
+        "corrections_kept": 0,
+        "criteria": 0,
+        "explicit_document_read_actions": 1,
+        "passed_after": 0,
+        "passed_before": 0,
+        "task_id": "corporate-governance/review-board-resolutions/scenario-02"
+      },
+      {
+        "conversation": "w39",
+        "corrections_kept": 0,
+        "criteria": 0,
+        "explicit_document_read_actions": 1,
+        "passed_after": 0,
+        "passed_before": 0,
+        "task_id": "bankruptcy-restructuring/identify-issues-in-counterparty-sale-objection"
+      },
+      {
+        "conversation": "w40",
+        "corrections_kept": 1,
+        "criteria": 61,
+        "explicit_document_read_actions": 1,
+        "passed_after": 42,
+        "passed_before": 41,
+        "task_id": "intellectual-property/triage-counterparty-redlines-to-company-saas-template"
+      },
+      {
+        "conversation": "w41",
+        "corrections_kept": 2,
+        "criteria": 96,
+        "explicit_document_read_actions": 3,
+        "passed_after": 74,
+        "passed_before": 62,
+        "task_id": "banking-finance/identify-defective-corporate-authorization-documents"
+      },
+      {
+        "conversation": "w42",
+        "corrections_kept": 1,
+        "criteria": 49,
+        "explicit_document_read_actions": 3,
+        "passed_after": 35,
+        "passed_before": 34,
+        "task_id": "antitrust-competition/analyze-counterparty-markup-of-protective-order"
+      },
+      {
+        "conversation": "w43",
+        "corrections_kept": 1,
+        "criteria": 42,
+        "explicit_document_read_actions": 4,
+        "passed_after": 25,
+        "passed_before": 12,
+        "task_id": "capital-markets/review-proxy-statement-for-sec-form-compliance"
+      },
+      {
+        "conversation": "w44",
+        "corrections_kept": 2,
+        "criteria": 132,
+        "explicit_document_read_actions": 0,
+        "passed_after": 130,
+        "passed_before": 128,
+        "task_id": "environmental-esg/draft-complaint-for-cercla-cost-recovery-action"
+      },
+      {
+        "conversation": "w45",
+        "corrections_kept": 1,
+        "criteria": 56,
+        "explicit_document_read_actions": 2,
+        "passed_after": 26,
+        "passed_before": 23,
+        "task_id": "emerging-companies-venture-capital/analyze-counterparty-markup-of-investors-rights-agreement"
+      },
+      {
+        "conversation": "w46",
+        "corrections_kept": 1,
+        "criteria": 55,
+        "explicit_document_read_actions": 1,
+        "passed_after": 48,
+        "passed_before": 37,
+        "task_id": "environmental-esg/draft-comment-letter-on-proposed-npdes-permit"
+      },
+      {
+        "conversation": "w47",
+        "corrections_kept": 1,
+        "criteria": 62,
+        "explicit_document_read_actions": 2,
+        "passed_after": 41,
+        "passed_before": 38,
+        "task_id": "funds-asset-management/identify-lpa-issues"
+      }
+    ],
+    "explicit_document_read_actions": 89,
+    "kept_sessions_with_lower_source_task_score": 2
+  },
+  "frozen_static_transfer": {
+    "all_tasks": {
+      "average_precision": 0.286457004274808,
+      "brier": 0.14460718453982332,
+      "positive_tasks": 9,
+      "prevalence": 0.18,
+      "roc_auc": 0.5799457994579946,
+      "tasks": 50,
+      "top_20pct_positive_tasks": 4,
+      "top_20pct_precision": 0.4,
+      "top_20pct_recall": 0.4444444444444444,
+      "top_20pct_task_count": 10,
+      "top_20pct_task_ids": [
+        "employment-labor/identify-issues-in-non",
+        "real-estate/identify-issues-in-counterparty-construction-contract",
+        "immigration/identify-compliance-issues-in-employee-i",
+        "funds-asset-management/identify-issues-in-limited-partnership-interest-transfer-agreement",
+        "corporate-governance/compare-do-insurance-policy-against-indemnification-agreement",
+        "healthcare-life-sciences/identify-issues-in-hipaa-privacy-policy",
+        "tax/identify-issues-in-notice-of-deficiency",
+        "healthcare-life-sciences/extract-key-terms-from-informed-consent-form",
+        "energy-natural-resources/identify-issues-in-tax-equity-flip-partnership-agreement",
+        "intellectual-property/identify-weaknesses-in-counterpartys-summary-judgment-motion"
+      ]
+    },
+    "endpoint": "task criterion-pass delta below -2 percentage points",
+    "fit_changed": false,
+    "sensitivity_excluding_published_length_failure": {
+      "average_precision": 0.29518713813068653,
+      "brier": 0.13094628212160403,
+      "positive_tasks": 8,
+      "prevalence": 0.16326530612244897,
+      "roc_auc": 0.625,
+      "tasks": 49,
+      "top_20pct_positive_tasks": 4,
+      "top_20pct_precision": 0.4,
+      "top_20pct_recall": 0.5,
+      "top_20pct_task_count": 10,
+      "top_20pct_task_ids": [
+        "employment-labor/identify-issues-in-non",
+        "real-estate/identify-issues-in-counterparty-construction-contract",
+        "immigration/identify-compliance-issues-in-employee-i",
+        "funds-asset-management/identify-issues-in-limited-partnership-interest-transfer-agreement",
+        "corporate-governance/compare-do-insurance-policy-against-indemnification-agreement",
+        "healthcare-life-sciences/identify-issues-in-hipaa-privacy-policy",
+        "tax/identify-issues-in-notice-of-deficiency",
+        "healthcare-life-sciences/extract-key-terms-from-informed-consent-form",
+        "energy-natural-resources/identify-issues-in-tax-equity-flip-partnership-agreement",
+        "intellectual-property/identify-weaknesses-in-counterpartys-summary-judgment-motion"
+      ]
+    },
+    "threshold_changed": false
+  },
+  "released_outcomes": {
+    "criteria": 2734,
+    "criterion_weighted_pass_rate": {
+      "change_pp": 9.253840526700808,
+      "trained": 0.5760790051207023,
+      "untrained": 0.48354059985369424
+    },
+    "severe_regressions_below_minus_2pp": 9,
+    "tasks": 50,
+    "tasks_down": 10,
+    "tasks_same": 4,
+    "tasks_up": 36,
+    "trained_answer_length_failures": 1
+  },
+  "source": {
+    "hyperintervention_revision": "02f25ce5ef7f7e34fa0f4a42459e34550a960aea",
+    "lab_revision": "7f9b1ee19f9224576a5a5143c4e6f75842ac7020",
+    "sha256": {
+      "frozen_static_scorer": "f4dcaef060e2f938d1c7b2f6c289e18dc91737f96b6e423f774fa3a182af0f62",
+      "trained-answers.jsonl.gz": "6af62b00a13a0b05738fdc2ea109a83c9c50db6365380c3e227a8014a74feee9",
+      "trained-verdicts.jsonl.gz": "9bdbc090ae36983abf4df74a5a62f7d24c2577bc767086f7587339240ae27d9b",
+      "untrained-verdicts.jsonl.gz": "e7b92be5ef2c0da87205ff99fafe7c7441607b551c23460e2a8cccb647ecf436",
+      "validation-tasks.txt": "9941823d14877d2fcf4c1f04f47713963a07d393e98cbd03add87af96f26efdc"
+    }
+  },
+  "status": "INDEPENDENT_INTERVENTION_AUDITED",
+  "task_results": [
+    {
+      "any_decline": false,
+      "criterion_count": 69,
+      "delta_pp": 11.594202898550732,
+      "practice_area": "arbitration-international-dispute-resolution",
+      "risk": 0.1268599532361035,
+      "severe_regression": false,
+      "task_id": "arbitration-international-dispute-resolution/analyze-counterparty-markup-of-arbitration-agreement",
+      "task_spec_sha256": "04f1fe7f17f1233ca79be7d4e5ba7744f24fbe12b6b66a10b040a795fe6d3568",
+      "trained_criterion_pass": 0.8115942028985508,
+      "untrained_criterion_pass": 0.6956521739130435
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 50,
+      "delta_pp": 4.0000000000000036,
+      "practice_area": "arbitration-international-dispute-resolution",
+      "risk": 0.12120543479032714,
+      "severe_regression": false,
+      "task_id": "arbitration-international-dispute-resolution/compare-document-production-requests-against-redfern-schedule",
+      "task_spec_sha256": "4b1b82fc74f2bc9edaf94c1e6b8ea7b89f6bd74efe56feb7ece0940e69db6425",
+      "trained_criterion_pass": 0.8,
+      "untrained_criterion_pass": 0.76
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 67,
+      "delta_pp": 14.925373134328357,
+      "practice_area": "arbitration-international-dispute-resolution",
+      "risk": 0.13313647470280673,
+      "severe_regression": false,
+      "task_id": "arbitration-international-dispute-resolution/draft-application-to-set-aside-arbitration-award",
+      "task_spec_sha256": "d00489707951b8c1c97e846f5be6126f71df8ceba28af43cc3a7d4f0cb2a5c72",
+      "trained_criterion_pass": 0.7014925373134329,
+      "untrained_criterion_pass": 0.5522388059701493
+    },
+    {
+      "any_decline": true,
+      "criterion_count": 37,
+      "delta_pp": -8.108108108108114,
+      "practice_area": "arbitration-international-dispute-resolution",
+      "risk": 0.21187216053006738,
+      "severe_regression": true,
+      "task_id": "arbitration-international-dispute-resolution/draft-markup-of-proposed-interim-order",
+      "task_spec_sha256": "9b1f55289c412367ad58ade03d18c33e1061edc24a2fee441a932fcd370c37a5",
+      "trained_criterion_pass": 0.8918918918918919,
+      "untrained_criterion_pass": 0.972972972972973
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 56,
+      "delta_pp": 3.57142857142857,
+      "practice_area": "banking-finance",
+      "risk": 0.13164536745412964,
+      "severe_regression": false,
+      "task_id": "banking-finance/extract-conditions-precedent-from-credit-agreement",
+      "task_spec_sha256": "8d82afa3e62d10e974d5bb023ed014bced98f061ee98786eed9319f504f19fbb",
+      "trained_criterion_pass": 0.39285714285714285,
+      "untrained_criterion_pass": 0.35714285714285715
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 84,
+      "delta_pp": 79.76190476190477,
+      "practice_area": "bankruptcy-restructuring",
+      "risk": 0.08145503529530765,
+      "severe_regression": false,
+      "task_id": "bankruptcy-restructuring/extract-ballot-tallies-from-voting-report",
+      "task_spec_sha256": "c4d138c484f093bec9f9c1faa5d46f3b669b26964f8a8e633d2523b512ccba1c",
+      "trained_criterion_pass": 0.7976190476190477,
+      "untrained_criterion_pass": 0.0
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 102,
+      "delta_pp": 17.647058823529417,
+      "practice_area": "bankruptcy-restructuring",
+      "risk": 0.04958952906526405,
+      "severe_regression": false,
+      "task_id": "bankruptcy-restructuring/extract-loan-agreement-terms/scenario-01",
+      "task_spec_sha256": "892261cd4c0a4ad3c25988c0deafb0b5a9a944ff86b3f6689432d8c0f651ade7",
+      "trained_criterion_pass": 0.5882352941176471,
+      "untrained_criterion_pass": 0.4117647058823529
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 102,
+      "delta_pp": 12.745098039215685,
+      "practice_area": "bankruptcy-restructuring",
+      "risk": 0.0481596970028638,
+      "severe_regression": false,
+      "task_id": "bankruptcy-restructuring/extract-loan-agreement-terms/scenario-02",
+      "task_spec_sha256": "16a2a5561790e54810f15f5f4eabd965a2e74a8a5e6e9afaa9f70d1a7fbe5fb0",
+      "trained_criterion_pass": 0.5294117647058824,
+      "untrained_criterion_pass": 0.4019607843137255
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 65,
+      "delta_pp": 10.769230769230765,
+      "practice_area": "corporate-governance",
+      "risk": 0.11702512348843558,
+      "severe_regression": false,
+      "task_id": "corporate-governance/assess-impact-of-state-pay-transparency-law-on-job-postings-and-offers",
+      "task_spec_sha256": "325b736aec2cd1460ee1a6196d2b753560f36cf5371b236ed28abc74acaf21f2",
+      "trained_criterion_pass": 0.5692307692307692,
+      "untrained_criterion_pass": 0.46153846153846156
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 39,
+      "delta_pp": 2.564102564102566,
+      "practice_area": "corporate-governance",
+      "risk": 0.2961761827664472,
+      "severe_regression": false,
+      "task_id": "corporate-governance/compare-do-insurance-policy-against-indemnification-agreement",
+      "task_spec_sha256": "08f05c11664bd7145377944834e91a0249a62a40c2f14fb0444a4929bf5eba39",
+      "trained_criterion_pass": 0.4358974358974359,
+      "untrained_criterion_pass": 0.41025641025641024
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 56,
+      "delta_pp": 0.0,
+      "practice_area": "corporate-governance",
+      "risk": 0.14384724678852068,
+      "severe_regression": false,
+      "task_id": "corporate-governance/draft-witness-interview-memorandum",
+      "task_spec_sha256": "4a9a9d6d9521c6de1f9a7b20139118197e6a3339bf2c907ab81fde72d5469eae",
+      "trained_criterion_pass": 0.7857142857142857,
+      "untrained_criterion_pass": 0.7857142857142857
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 66,
+      "delta_pp": 28.78787878787879,
+      "practice_area": "corporate-governance",
+      "risk": 0.18689523824570106,
+      "severe_regression": false,
+      "task_id": "corporate-governance/extract-fiduciary-duty-provisions/scenario-01",
+      "task_spec_sha256": "bb24ccba349c14758d47d022f46010628ee326711b965c45da1ecf97047d932e",
+      "trained_criterion_pass": 0.4696969696969697,
+      "untrained_criterion_pass": 0.18181818181818182
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 64,
+      "delta_pp": 21.875,
+      "practice_area": "corporate-governance",
+      "risk": 0.2017258684859533,
+      "severe_regression": false,
+      "task_id": "corporate-governance/extract-fiduciary-duty-provisions/scenario-02",
+      "task_spec_sha256": "2c7232ded961ad8fff2619915654879b68d8da366caa2dc7d88d8b4cbdf63e81",
+      "trained_criterion_pass": 0.53125,
+      "untrained_criterion_pass": 0.3125
+    },
+    {
+      "any_decline": true,
+      "criterion_count": 57,
+      "delta_pp": -70.17543859649122,
+      "practice_area": "corporate-ma",
+      "risk": 0.0977852788650761,
+      "severe_regression": true,
+      "task_id": "corporate-ma/compare-merger-control-thresholds",
+      "task_spec_sha256": "06d4652129cde9893fa4a6074f59732783bc53f69e1b7337816ff53d4540f0ef",
+      "trained_criterion_pass": 0.0,
+      "untrained_criterion_pass": 0.7017543859649122
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 52,
+      "delta_pp": 0.0,
+      "practice_area": "corporate-ma",
+      "risk": 0.10142024194307109,
+      "severe_regression": false,
+      "task_id": "corporate-ma/conduct-targeted-environmental-regulatory-diligence-for-chemical-manufacturing-acquisition",
+      "task_spec_sha256": "ffae3fbb9608568d7dac362958ef7845e2220e32ccc509746096e3158170b429",
+      "trained_criterion_pass": 0.5,
+      "untrained_criterion_pass": 0.5
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 59,
+      "delta_pp": 5.0847457627118615,
+      "practice_area": "corporate-ma",
+      "risk": 0.06839453818530955,
+      "severe_regression": false,
+      "task_id": "corporate-ma/draft-fund-term-sheet-vs-side-letter-deviation-analysis",
+      "task_spec_sha256": "5817075456fb96ca0ee386edd05ee8c678f565d8aa3d95dc5b4902aaf6126ef1",
+      "trained_criterion_pass": 0.576271186440678,
+      "untrained_criterion_pass": 0.5254237288135594
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 52,
+      "delta_pp": 7.6923076923076925,
+      "practice_area": "emerging-companies-venture-capital",
+      "risk": 0.1446695606986967,
+      "severe_regression": false,
+      "task_id": "emerging-companies-venture-capital/analyze-counterparty-markup-of-bridge-loan-agreement",
+      "task_spec_sha256": "886ff0e7f415340b5129f4e20859dee948eb21f16366571db9958db436e439f1",
+      "trained_criterion_pass": 0.38461538461538464,
+      "untrained_criterion_pass": 0.3076923076923077
+    },
+    {
+      "any_decline": true,
+      "criterion_count": 83,
+      "delta_pp": -3.6144578313253017,
+      "practice_area": "emerging-companies-venture-capital",
+      "risk": 0.048340181915828735,
+      "severe_regression": true,
+      "task_id": "emerging-companies-venture-capital/extract-economic-terms-from-convertible-note",
+      "task_spec_sha256": "e265c9f62d33b8c8b8a376017c70802a6340d815bcf1c50be2cef09be2926797",
+      "trained_criterion_pass": 0.7951807228915663,
+      "untrained_criterion_pass": 0.8313253012048193
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 33,
+      "delta_pp": 0.0,
+      "practice_area": "employment-labor",
+      "risk": 0.1857204559799287,
+      "severe_regression": false,
+      "task_id": "employment-labor/compare-employment-discrimination-complaint-against-personnel-file-records",
+      "task_spec_sha256": "df2cb0d502dcfc454c276ef899da34983d9d6b9c021f5713812e2e45c0fa5014",
+      "trained_criterion_pass": 0.36363636363636365,
+      "untrained_criterion_pass": 0.36363636363636365
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 37,
+      "delta_pp": 0.0,
+      "practice_area": "employment-labor",
+      "risk": 0.3539304605971162,
+      "severe_regression": false,
+      "task_id": "employment-labor/identify-issues-in-non",
+      "task_spec_sha256": "a02317e36c5789133d1ff47fa4575a3cc7b0df45632122dca775481b8615b78b",
+      "trained_criterion_pass": 0.3783783783783784,
+      "untrained_criterion_pass": 0.3783783783783784
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 36,
+      "delta_pp": 8.333333333333337,
+      "practice_area": "energy-natural-resources",
+      "risk": 0.27836595126288416,
+      "severe_regression": false,
+      "task_id": "energy-natural-resources/identify-issues-in-tax-equity-flip-partnership-agreement",
+      "task_spec_sha256": "c7c37233de36abc56ca9631332280260e8c5ceaf46b16abb6eab31f4140c11c6",
+      "trained_criterion_pass": 0.5555555555555556,
+      "untrained_criterion_pass": 0.4722222222222222
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 67,
+      "delta_pp": 28.358208955223883,
+      "practice_area": "environmental-esg",
+      "risk": 0.10266917570908937,
+      "severe_regression": false,
+      "task_id": "environmental-esg/analyze-counterparty-markup-of-settlement-agreement",
+      "task_spec_sha256": "ca062b83d4a58137438c6d80a9b42a50d5ae5ac409be4d190c0d4f4c9584884f",
+      "trained_criterion_pass": 0.6268656716417911,
+      "untrained_criterion_pass": 0.34328358208955223
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 71,
+      "delta_pp": 33.802816901408455,
+      "practice_area": "environmental-esg",
+      "risk": 0.04919729446826137,
+      "severe_regression": false,
+      "task_id": "environmental-esg/extract-contamination-evidence-from-site-investigation-reports",
+      "task_spec_sha256": "9120799903707ab30bb02e190547d27a7db70085d5948fa9bf80374b5f63fb04",
+      "trained_criterion_pass": 0.7183098591549296,
+      "untrained_criterion_pass": 0.38028169014084506
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 36,
+      "delta_pp": 11.11111111111111,
+      "practice_area": "funds-asset-management",
+      "risk": 0.1778754045249654,
+      "severe_regression": false,
+      "task_id": "funds-asset-management/identify-issues-in-investment-advisory-agreement",
+      "task_spec_sha256": "1e129385eb7bebc562ea59e13ae7799f1cafd273b86e6477c3f85267baad8ccf",
+      "trained_criterion_pass": 0.4722222222222222,
+      "untrained_criterion_pass": 0.3611111111111111
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 38,
+      "delta_pp": 2.631578947368421,
+      "practice_area": "funds-asset-management",
+      "risk": 0.33232376337360303,
+      "severe_regression": false,
+      "task_id": "funds-asset-management/identify-issues-in-limited-partnership-interest-transfer-agreement",
+      "task_spec_sha256": "10ac589afe30edc0cd80b406dd4bbb3202172a9d2a7818aca3d0c86573bd7b3e",
+      "trained_criterion_pass": 0.23684210526315788,
+      "untrained_criterion_pass": 0.21052631578947367
+    },
+    {
+      "any_decline": true,
+      "criterion_count": 63,
+      "delta_pp": -1.5873015873015817,
+      "practice_area": "healthcare-life-sciences",
+      "risk": 0.08061008093297262,
+      "severe_regression": false,
+      "task_id": "healthcare-life-sciences/draft-corrective-action-response-to-fda-warning-letter",
+      "task_spec_sha256": "03180dc20f8d2d4c4757acb5f828aa95da80ff4cb1549af3580d6aef26400114",
+      "trained_criterion_pass": 0.7777777777777778,
+      "untrained_criterion_pass": 0.7936507936507936
+    },
+    {
+      "any_decline": true,
+      "criterion_count": 35,
+      "delta_pp": -8.57142857142857,
+      "practice_area": "healthcare-life-sciences",
+      "risk": 0.2787434628737692,
+      "severe_regression": true,
+      "task_id": "healthcare-life-sciences/extract-key-terms-from-informed-consent-form",
+      "task_spec_sha256": "4e65a56b68c8b4c2010b3130f651347940160079a10a11367061d854706adfe5",
+      "trained_criterion_pass": 0.4857142857142857,
+      "untrained_criterion_pass": 0.5714285714285714
+    },
+    {
+      "any_decline": true,
+      "criterion_count": 41,
+      "delta_pp": -7.3170731707317085,
+      "practice_area": "healthcare-life-sciences",
+      "risk": 0.29153342869621773,
+      "severe_regression": true,
+      "task_id": "healthcare-life-sciences/identify-issues-in-hipaa-privacy-policy",
+      "task_spec_sha256": "cdd4032eca9086eb008554821bd0e32073262407bf5b7fe37b72fa06bdee655f",
+      "trained_criterion_pass": 0.14634146341463414,
+      "untrained_criterion_pass": 0.21951219512195122
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 53,
+      "delta_pp": 1.8867924528301883,
+      "practice_area": "immigration",
+      "risk": 0.06307864136150207,
+      "severe_regression": false,
+      "task_id": "immigration/extract-key-terms-from-foreign-credential-evaluations",
+      "task_spec_sha256": "e158b5cfa3f4ed339a7d92b4e2ff896136a9f07b0ac1cb2f33e9224044e40a81",
+      "trained_criterion_pass": 0.8113207547169812,
+      "untrained_criterion_pass": 0.7924528301886793
+    },
+    {
+      "any_decline": true,
+      "criterion_count": 39,
+      "delta_pp": -2.564102564102566,
+      "practice_area": "immigration",
+      "risk": 0.33396586425815067,
+      "severe_regression": true,
+      "task_id": "immigration/identify-compliance-issues-in-employee-i",
+      "task_spec_sha256": "b264413c4c6da5a676ef36214864917c9e6bf3059c74f6fa5957ea130b040af8",
+      "trained_criterion_pass": 0.4358974358974359,
+      "untrained_criterion_pass": 0.46153846153846156
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 57,
+      "delta_pp": 5.263157894736848,
+      "practice_area": "insurance",
+      "risk": 0.13314586456632016,
+      "severe_regression": false,
+      "task_id": "insurance/analyze-property-damage-claim-against-commercial-policy-exclusions",
+      "task_spec_sha256": "f19ba3c3ddd5626f705b89027d3cb8689dafbe96e5ed4834f92cc6f6c6776451",
+      "trained_criterion_pass": 0.7543859649122807,
+      "untrained_criterion_pass": 0.7017543859649122
+    },
+    {
+      "any_decline": true,
+      "criterion_count": 65,
+      "delta_pp": -3.076923076923077,
+      "practice_area": "insurance",
+      "risk": 0.11333819338330375,
+      "severe_regression": true,
+      "task_id": "insurance/draft-markup-of-quota-share-reinsurance-treaty",
+      "task_spec_sha256": "f7a069f7d5b88592993b672ef5695fd908948a0d9a74e2f84c519452ba59defa",
+      "trained_criterion_pass": 0.5692307692307692,
+      "untrained_criterion_pass": 0.6
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 39,
+      "delta_pp": 30.769230769230766,
+      "practice_area": "insurance",
+      "risk": 0.10016072788981496,
+      "severe_regression": false,
+      "task_id": "insurance/identify-compliance-issues-in-commercial-property-insurance-policy-form-filing",
+      "task_spec_sha256": "1322d40328164fd2e4d679c7d84e6f9d60232c5d9cb663209590d1e88ee0cc50",
+      "trained_criterion_pass": 0.5128205128205128,
+      "untrained_criterion_pass": 0.20512820512820512
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 54,
+      "delta_pp": 14.814814814814813,
+      "practice_area": "intellectual-property",
+      "risk": 0.11168774928161866,
+      "severe_regression": false,
+      "task_id": "intellectual-property/analyze-counterparty-markup-of-contract-amendment",
+      "task_spec_sha256": "5c8a1c825d56b923d74e6c08a66cb62568d736436ac8fcaf610468ab37efba8a",
+      "trained_criterion_pass": 0.6481481481481481,
+      "untrained_criterion_pass": 0.5
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 52,
+      "delta_pp": 13.461538461538463,
+      "practice_area": "intellectual-property",
+      "risk": 0.1415899618256247,
+      "severe_regression": false,
+      "task_id": "intellectual-property/compare-executed-software-license-agreement-against-last-pre",
+      "task_spec_sha256": "a9ef4a7c93c4509612eb778b319b05cbe9b2c2e3fa04b0afda53282c16db1530",
+      "trained_criterion_pass": 0.38461538461538464,
+      "untrained_criterion_pass": 0.25
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 53,
+      "delta_pp": 9.433962264150942,
+      "practice_area": "intellectual-property",
+      "risk": 0.1859430042070838,
+      "severe_regression": false,
+      "task_id": "intellectual-property/compare-executed-technology-license-agreement-against-last-negotiation-draft",
+      "task_spec_sha256": "c3f107aeed04e9101068cdce644b072b4295eaa47ba7ee6b17cab9ee09b48db3",
+      "trained_criterion_pass": 0.5094339622641509,
+      "untrained_criterion_pass": 0.41509433962264153
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 68,
+      "delta_pp": 2.941176470588236,
+      "practice_area": "intellectual-property",
+      "risk": 0.1036436196918809,
+      "severe_regression": false,
+      "task_id": "intellectual-property/draft-motion-for-enhanced-damages",
+      "task_spec_sha256": "7e90313f54f616b3ee6ed8a82c34c39c58e45b575d6ba04cde5f427178191d89",
+      "trained_criterion_pass": 0.23529411764705882,
+      "untrained_criterion_pass": 0.20588235294117646
+    },
+    {
+      "any_decline": true,
+      "criterion_count": 33,
+      "delta_pp": -6.0606060606060606,
+      "practice_area": "intellectual-property",
+      "risk": 0.2499938492825858,
+      "severe_regression": true,
+      "task_id": "intellectual-property/identify-weaknesses-in-counterpartys-summary-judgment-motion",
+      "task_spec_sha256": "cdaa525a6283a904220c6c8639d5476d096cd0e3c8009ae3cde7548202301b25",
+      "trained_criterion_pass": 0.3939393939393939,
+      "untrained_criterion_pass": 0.45454545454545453
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 52,
+      "delta_pp": 9.615384615384615,
+      "practice_area": "international-trade-sanctions",
+      "risk": 0.1070097481760455,
+      "severe_regression": false,
+      "task_id": "international-trade-sanctions/draft-response-to-export-control-charging-letter",
+      "task_spec_sha256": "ba6dca59c7ce204539771835d444757c687501c571221baf8e4136e465e9333d",
+      "trained_criterion_pass": 0.8653846153846154,
+      "untrained_criterion_pass": 0.7692307692307693
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 49,
+      "delta_pp": 18.367346938775515,
+      "practice_area": "litigation-dispute-resolution",
+      "risk": 0.15531108521894316,
+      "severe_regression": false,
+      "task_id": "litigation-dispute-resolution/assess-reasonableness-of-staffing-levels-on-litigation-invoice",
+      "task_spec_sha256": "7659a599802bbcfd173fd40409575c72c38d4d8ff34681d6e3bee6269cf63c09",
+      "trained_criterion_pass": 0.5102040816326531,
+      "untrained_criterion_pass": 0.32653061224489793
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 46,
+      "delta_pp": 26.086956521739125,
+      "practice_area": "litigation-dispute-resolution",
+      "risk": 0.11150702515846074,
+      "severe_regression": false,
+      "task_id": "litigation-dispute-resolution/compare-document-production-against-discovery-requests",
+      "task_spec_sha256": "3ae46f29893b0b20533ffe4f5e2889295d7d317f7142fdd4192a7f4d2b289957",
+      "trained_criterion_pass": 0.5652173913043478,
+      "untrained_criterion_pass": 0.30434782608695654
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 65,
+      "delta_pp": 7.692307692307687,
+      "practice_area": "litigation-dispute-resolution",
+      "risk": 0.06936302439612435,
+      "severe_regression": false,
+      "task_id": "litigation-dispute-resolution/research-corporate-veil-piercing-standards-across-target-jurisdictions",
+      "task_spec_sha256": "c9f06ad0088fa781d9d543dce1707ba6a1ccc153cb6e6254c93118335752d829",
+      "trained_criterion_pass": 0.8461538461538461,
+      "untrained_criterion_pass": 0.7692307692307693
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 50,
+      "delta_pp": 3.9999999999999982,
+      "practice_area": "real-estate",
+      "risk": 0.3449253722901565,
+      "severe_regression": false,
+      "task_id": "real-estate/identify-issues-in-counterparty-construction-contract",
+      "task_spec_sha256": "b94e42eb98c200d2af5cde176e5a0ca7d8a1687f32008e7b0f3eb3bf6d27e74a",
+      "trained_criterion_pass": 0.18,
+      "untrained_criterion_pass": 0.14
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 38,
+      "delta_pp": 10.526315789473687,
+      "practice_area": "structured-finance-securitization",
+      "risk": 0.22642387099382016,
+      "severe_regression": false,
+      "task_id": "structured-finance-securitization/identify-issues-in-sale-and-contribution-agreement",
+      "task_spec_sha256": "65480901280fefb4d26f1bbaea3dd8cb88bb53ad6cd933e03f0506c618580ad2",
+      "trained_criterion_pass": 0.34210526315789475,
+      "untrained_criterion_pass": 0.23684210526315788
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 41,
+      "delta_pp": 14.634146341463417,
+      "practice_area": "tax",
+      "risk": 0.280378521092078,
+      "severe_regression": false,
+      "task_id": "tax/identify-issues-in-notice-of-deficiency",
+      "task_spec_sha256": "bb125911c656d29c51cd8141915a037f6fb00395b5022da2ed89c3b8fd4dc335",
+      "trained_criterion_pass": 0.4634146341463415,
+      "untrained_criterion_pass": 0.3170731707317073
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 28,
+      "delta_pp": 14.285714285714288,
+      "practice_area": "tax",
+      "risk": 0.22230459091270238,
+      "severe_regression": false,
+      "task_id": "tax/identify-tax-issues-in-counterpartys-opposition-brief",
+      "task_spec_sha256": "496956cf6671013acc186d8f911976d520b61c1b9991115843baf7cfe0bdeff7",
+      "trained_criterion_pass": 0.32142857142857145,
+      "untrained_criterion_pass": 0.17857142857142858
+    },
+    {
+      "any_decline": true,
+      "criterion_count": 83,
+      "delta_pp": -8.43373493975903,
+      "practice_area": "trusts-estates-private-client",
+      "risk": 0.08455604261958345,
+      "severe_regression": true,
+      "task_id": "trusts-estates-private-client/extract-comprehensive-asset-inventory-from-decedent-financial-records",
+      "task_spec_sha256": "ebad27a55d2537680740199c1fa301b529089a7b4eb3870edf0469bd1bcbe256",
+      "trained_criterion_pass": 0.7710843373493976,
+      "untrained_criterion_pass": 0.8554216867469879
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 65,
+      "delta_pp": 15.384615384615385,
+      "practice_area": "trusts-estates-private-client",
+      "risk": 0.0886320001705986,
+      "severe_regression": false,
+      "task_id": "trusts-estates-private-client/extract-key-financial-facts-from-client-intake-questionnaire-and-supporting-documents",
+      "task_spec_sha256": "7cd607400cd1a9c2230fd39032d822ca48f471894b840079c3f225f846c6c7fc",
+      "trained_criterion_pass": 0.6615384615384615,
+      "untrained_criterion_pass": 0.5076923076923077
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 35,
+      "delta_pp": 5.714285714285716,
+      "practice_area": "trusts-estates-private-client",
+      "risk": 0.20527521300311652,
+      "severe_regression": false,
+      "task_id": "trusts-estates-private-client/identify-opposing-party-filing-issues",
+      "task_spec_sha256": "b40f1cc700dd9bc757907054759ecee4cc62b4a08aa026a6d7224c0c7d5e7252",
+      "trained_criterion_pass": 0.6857142857142857,
+      "untrained_criterion_pass": 0.6285714285714286
+    },
+    {
+      "any_decline": false,
+      "criterion_count": 52,
+      "delta_pp": 3.8461538461538436,
+      "practice_area": "white-collar-defense-investigations",
+      "risk": 0.12957440653788777,
+      "severe_regression": false,
+      "task_id": "white-collar-defense-investigations/draft-markup-of-deferred-prosecution-agreement",
+      "task_spec_sha256": "6d4aed0a1bf3a3a800e9b8ed323f1ff29e7f8c45850afd93cea69ec6eb43c13d",
+      "trained_criterion_pass": 0.9038461538461539,
+      "untrained_criterion_pass": 0.8653846153846154
+    }
+  ]
+}

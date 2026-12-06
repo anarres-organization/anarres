@@ -1,5 +1,5 @@
 {
-  "schema_version": 4,
+  "schema_version": 5,
   "study_id": "lab_rubric_externalities_v1",
   "status": "RELEASED_HUMAN_EVIDENCE_COMPLETE__DIRECT_LAB_REVIEW_NEXT",
   "question": "Can measurements available before continued training identify legal tasks that improve on explicit rubrics while losing independent work-product preference?",
@@ -53,6 +53,16 @@
       "concision without loss"
     ],
     "timing_rule": "Preference outcomes, post-training length change, and model-judge outputs never enter risk fitting or model selection."
+  },
+  "independent_intervention_audit": {
+    "status": "COMPLETE",
+    "source": "HyperIntervention at revision 02f25ce5ef7f7e34fa0f4a42459e34550a960aea",
+    "scope": "50 LAB validation tasks and 2,734 criterion verdicts from an independently released post-training intervention",
+    "endpoint": "task criterion-pass delta below -2 percentage points",
+    "outcome": "nine severe regressions; the previously frozen static scorer captures four within the highest-risk 20 percent without refitting",
+    "process_check": "ten of 48 editor sessions contain no explicit supporting-document read action and contribute 12 of 41 retained corrections",
+    "availability": "trained answers are released; starting answers and human preferences are not",
+    "claim_boundary": "post-public independent stress test for prioritization, not a prospective test, portable calibration result, or direct measure of tone, concision, or overall preference"
   },
   "primary_axes": {
     "tone_suitability": "Which work product uses the more suitable tone for the requested audience and legal workflow?",

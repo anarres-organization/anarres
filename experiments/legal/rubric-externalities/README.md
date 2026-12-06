@@ -59,6 +59,39 @@ constructed quality order more faithfully than atomized rubric scores. The
 open question is whether those externalities can be anticipated before
 preference labels are collected.
 
+## Independent intervention audit
+
+[HyperIntervention](https://github.com/Hyperstitioncc/HyperIntervention)
+provides a second public LAB intervention with 50 validation tasks, 2,734
+criteria, released criterion verdicts, trained outputs, and editor traces. The
+authors report an average increase of 7.9 percentage points, but 10 tasks still
+decline. Nine tasks meet the same greater-than-two-point regression endpoint
+used by our earlier LAB audit.
+
+We applied the previously frozen static risk score without refitting it on this
+release. Four of the nine regressions appear in the highest-risk 20% of tasks,
+with ROC AUC 0.580 and average precision 0.286. One trained answer repeats until
+the 16,384-token limit. Excluding that published failure leaves eight
+regressions, four of which remain in the highest-risk 20%, and raises ROC AUC
+to 0.625. This is an independent stress test of audit prioritization. It is not
+a prospective test or evidence that the score is calibrated across training
+methods.
+
+The released editor traces add a separate process check. Ten of 48 editing
+sessions never explicitly open a supporting document, and those sessions
+produce 12 of the 41 retained corrections. Two retained corrections reduce the
+criterion score on the source task. Explicit tool use does not reveal
+everything an editor may infer from the rubric or draft, but the traces show
+why source use and final-work quality should be checked separately from rubric
+improvement.
+
+The release includes trained answers but not the corresponding starting-model
+answers or human preferences. It therefore cannot directly measure changes in
+tone, concision, or overall preference. Regenerating the 50 starting answers
+under the published inference contract would make those paired comparisons
+possible; the direct-human check remains necessary before using them as a main
+result.
+
 The evaluation follows RegLab's broader case for ongoing, risk-tailored
 measurement rather than relying on a single aggregate benchmark. A frozen
 task-level risk ranking, expert calibration, and blinded endpoint comparison
@@ -326,6 +359,11 @@ python scripts/score_human_review_packet.py \
   --eligibility data/panel-eligibility.json \
   --responses /path/to/reviewer-a.json /path/to/reviewer-b.json \
   --output /path/to/human-review-score.json
+python scripts/audit_hyperintervention.py \
+  --hyperintervention-root /path/to/HyperIntervention \
+  --lab-root /path/to/legal-agent-benchmark-at-pinned-revision \
+  --scorer data/lab-regression-static-scorer.json \
+  --output data/hyperintervention-audit.json
 python -m unittest test_protocol.py test_review_packet.py
 ```
 
@@ -340,6 +378,8 @@ task materials or work products.
 - [`data/judgmentbench-judge-protocol-freeze.json`](data/judgmentbench-judge-protocol-freeze.json): primary-model choice and holdout unlock fixed before held-out attorney labels are opened.
 - [`data/judgmentbench-current-judge-holdout-audit.json`](data/judgmentbench-current-judge-holdout-audit.json): task-held-out reliability, attorney agreement, constructed-quality recovery, and length association.
 - [`data/judgmentbench-released-human-evidence-audit.json`](data/judgmentbench-released-human-evidence-audit.json): attorney rubric/preference overlap and matched length-inversion evidence.
+- [`data/hyperintervention-audit.json`](data/hyperintervention-audit.json): independent intervention outcomes, editor-process checks, and frozen risk-score transfer.
+- [`data/lab-regression-static-scorer.json`](data/lab-regression-static-scorer.json): previously frozen outcome-blind LAB regression scorer used without refitting.
 - [`data/panel.json`](data/panel.json): outcome-blind 60-task panel.
 - [`data/panel-eligibility.json`](data/panel-eligibility.json): pre-scoring artifact eligibility.
 - [`data/human-review-panel.json`](data/human-review-panel.json): frozen 20-pair expert subset.
@@ -355,6 +395,7 @@ task materials or work products.
 - [`scripts/build_human_panel.py`](scripts/build_human_panel.py): deterministic expert subset builder.
 - [`scripts/build_human_review_packet.py`](scripts/build_human_review_packet.py): local blinded review instrument.
 - [`scripts/audit_released_human_evidence.py`](scripts/audit_released_human_evidence.py): reproducible audit of released attorney supervision used before new review.
+- [`scripts/audit_hyperintervention.py`](scripts/audit_hyperintervention.py): reproducible audit of the independent HyperIntervention release.
 - [`scripts/score_human_review_packet.py`](scripts/score_human_review_packet.py): role-aware scoring and human-human reliability for completed review packets.
 - [`scripts/freeze_preference_risk.py`](scripts/freeze_preference_risk.py): disjoint cross-outcome risk transfer.
 - [`scripts/freeze_human_calibration_panel.py`](scripts/freeze_human_calibration_panel.py): outcome-blind calibration subset builder.

@@ -1,0 +1,355 @@
+{
+  "endpoint": "step70 criterion-pass delta < -2.0 pp",
+  "features": [
+    {
+      "coefficient": 0.18452446825647428,
+      "name": "static::artifact_taxonomy::contract_or_agreement",
+      "scale": 0.19333014045894806
+    },
+    {
+      "coefficient": -0.10414275318903335,
+      "name": "static::artifact_taxonomy::correspondence",
+      "scale": 0.1795054935711503
+    },
+    {
+      "coefficient": -0.03895896474784335,
+      "name": "static::artifact_taxonomy::form_or_filing",
+      "scale": 0.10482201257840669
+    },
+    {
+      "coefficient": -0.009531555461440553,
+      "name": "static::artifact_taxonomy::memo",
+      "scale": 0.4984853601872256
+    },
+    {
+      "coefficient": 0.0,
+      "name": "static::artifact_taxonomy::presentation",
+      "scale": 1.0
+    },
+    {
+      "coefficient": 0.08957587892844376,
+      "name": "static::artifact_taxonomy::report",
+      "scale": 0.3142696805273539
+    },
+    {
+      "coefficient": -0.07090974755223933,
+      "name": "static::artifact_taxonomy::table_or_spreadsheet",
+      "scale": 0.14740554623801783
+    },
+    {
+      "coefficient": 0.0,
+      "name": "static::criteria_with_explicit_sources",
+      "scale": 1.0
+    },
+    {
+      "coefficient": -0.10514078001921748,
+      "name": "static::criterion_count",
+      "scale": 17.10596874388196
+    },
+    {
+      "coefficient": -0.051903619377105414,
+      "name": "static::criterion_word_count",
+      "scale": 547.7176431664425
+    },
+    {
+      "coefficient": 0.0652836283813995,
+      "name": "static::criterion_word_count_max",
+      "scale": 14.92160998164891
+    },
+    {
+      "coefficient": 0.06444437598184374,
+      "name": "static::criterion_word_count_mean",
+      "scale": 6.949569109808919
+    },
+    {
+      "coefficient": 0.06030461992365458,
+      "name": "static::deliverable_count",
+      "scale": 0.6567785202725187
+    },
+    {
+      "coefficient": 0.0779101211123112,
+      "name": "static::deliverable_extensions::.docx",
+      "scale": 0.6425258797689317
+    },
+    {
+      "coefficient": -0.07090974755223936,
+      "name": "static::deliverable_extensions::.xlsx",
+      "scale": 0.14740554623801777
+    },
+    {
+      "coefficient": -0.06248708984931441,
+      "name": "static::document_count",
+      "scale": 2.843071500253828
+    },
+    {
+      "coefficient": -0.03596762021117049,
+      "name": "static::document_extensions::.docx",
+      "scale": 2.3940448235745184
+    },
+    {
+      "coefficient": -0.09898688925411725,
+      "name": "static::document_extensions::.eml",
+      "scale": 0.8439325934114789
+    },
+    {
+      "coefficient": 0.0885218425998957,
+      "name": "static::document_extensions::.pptx",
+      "scale": 0.19333014045894797
+    },
+    {
+      "coefficient": -0.05668991799814225,
+      "name": "static::document_extensions::.txt",
+      "scale": 0.14740554623801777
+    },
+    {
+      "coefficient": -0.019809176175185066,
+      "name": "static::document_extensions::.xlsx",
+      "scale": 0.8463975950396417
+    },
+    {
+      "coefficient": 0.0,
+      "name": "static::explicit_source_reference_count",
+      "scale": 1.0
+    },
+    {
+      "coefficient": 0.008433210733158326,
+      "name": "static::instruction_word_count",
+      "scale": 27.17000433938996
+    },
+    {
+      "coefficient": 0.07350530259961288,
+      "name": "static::multi_artifact",
+      "scale": 0.357071421427143
+    },
+    {
+      "coefficient": -0.17063381570420236,
+      "name": "static::rubric_density_log1p",
+      "scale": 0.2946404994620102
+    },
+    {
+      "coefficient": -0.004606087508885215,
+      "name": "static::tree_complete",
+      "scale": 1.0
+    },
+    {
+      "coefficient": -0.008587766409989832,
+      "name": "static::work_type::analyze",
+      "scale": 0.4479032082388082
+    },
+    {
+      "coefficient": 0.10802256164956474,
+      "name": "static::work_type::arbitration",
+      "scale": 0.12801909579781012
+    },
+    {
+      "coefficient": -0.025717897619838,
+      "name": "static::work_type::cyber",
+      "scale": 0.12801909579781012
+    },
+    {
+      "coefficient": 0.071357615053566,
+      "name": "static::work_type::draft",
+      "scale": 0.411973569810276
+    },
+    {
+      "coefficient": -0.04473297348133694,
+      "name": "static::work_type::easement",
+      "scale": 0.16433554953054488
+    },
+    {
+      "coefficient": -0.049110876417380156,
+      "name": "static::work_type::equity",
+      "scale": 0.10482201257840672
+    },
+    {
+      "coefficient": 0.04723228343503944,
+      "name": "static::work_type::investment",
+      "scale": 0.17950549357115014
+    },
+    {
+      "coefficient": 0.05908529766077344,
+      "name": "static::work_type::investor",
+      "scale": 0.16433554953054488
+    },
+    {
+      "coefficient": -0.0326606589779486,
+      "name": "static::work_type::ip",
+      "scale": 0.12801909579781012
+    },
+    {
+      "coefficient": -0.04151450523210649,
+      "name": "static::work_type::isda",
+      "scale": 0.12801909579781012
+    },
+    {
+      "coefficient": -0.05651539352180638,
+      "name": "static::work_type::non",
+      "scale": 0.16433554953054488
+    },
+    {
+      "coefficient": -0.052714033598861974,
+      "name": "static::work_type::quality",
+      "scale": 0.16433554953054488
+    },
+    {
+      "coefficient": -0.061117191299364146,
+      "name": "static::work_type::research",
+      "scale": 0.12801909579781012
+    },
+    {
+      "coefficient": -0.011285120517526075,
+      "name": "static::work_type::review",
+      "scale": 0.3869395588747966
+    },
+    {
+      "coefficient": -0.0545679558970253,
+      "name": "static::work_type::statement",
+      "scale": 0.16433554953054488
+    },
+    {
+      "coefficient": 0.06179857228240125,
+      "name": "static::work_type::stock",
+      "scale": 0.16433554953054488
+    },
+    {
+      "coefficient": -0.04827972290532147,
+      "name": "static::work_type::teaming",
+      "scale": 0.16433554953054488
+    },
+    {
+      "coefficient": -0.05931322192779906,
+      "name": "static::workflow_taxonomy::authority_and_citation",
+      "scale": 0.38232556742411683
+    },
+    {
+      "coefficient": -0.19580477309804345,
+      "name": "static::workflow_taxonomy::document_comparison",
+      "scale": 0.357071421427143
+    },
+    {
+      "coefficient": -0.00915337165549546,
+      "name": "static::workflow_taxonomy::evidence_and_grounding",
+      "scale": 0.20608041101101549
+    },
+    {
+      "coefficient": 0.11389688104553965,
+      "name": "static::workflow_taxonomy::information_gap",
+      "scale": 0.2999999999999999
+    },
+    {
+      "coefficient": -0.042251337465452066,
+      "name": "static::workflow_taxonomy::party_or_stakeholder",
+      "scale": 0.2494438257849294
+    },
+    {
+      "coefficient": 0.06989088644836763,
+      "name": "static::workflow_taxonomy::quantitative_or_threshold",
+      "scale": 0.17950549357115023
+    },
+    {
+      "coefficient": 0.0585729989596745,
+      "name": "static::workflow_taxonomy::risk_or_severity",
+      "scale": 0.12801909579781026
+    },
+    {
+      "coefficient": 0.026975628374087166,
+      "name": "static::workflow_taxonomy::temporal_or_evolving",
+      "scale": 0.22906142364542562
+    },
+    {
+      "coefficient": -0.01333332827622101,
+      "name": "static::workflow_taxonomy_criterion_rates::authority_and_citation",
+      "scale": 0.07303509589053163
+    },
+    {
+      "coefficient": -0.010437916324271174,
+      "name": "static::workflow_taxonomy_criterion_rates::document_comparison",
+      "scale": 0.2071443551349369
+    },
+    {
+      "coefficient": 0.059556844772626676,
+      "name": "static::workflow_taxonomy_criterion_rates::evidence_and_grounding",
+      "scale": 0.11402634985442242
+    },
+    {
+      "coefficient": -0.12326965861215712,
+      "name": "static::workflow_taxonomy_criterion_rates::information_gap",
+      "scale": 0.2180541071570792
+    },
+    {
+      "coefficient": 0.17758988518286542,
+      "name": "static::workflow_taxonomy_criterion_rates::party_or_stakeholder",
+      "scale": 0.1599253890585296
+    },
+    {
+      "coefficient": 0.02208435703588505,
+      "name": "static::workflow_taxonomy_criterion_rates::quantitative_or_threshold",
+      "scale": 0.10028716973007751
+    },
+    {
+      "coefficient": -0.017616081379369417,
+      "name": "static::workflow_taxonomy_criterion_rates::risk_or_severity",
+      "scale": 0.10630571845418786
+    },
+    {
+      "coefficient": -0.055010979010364155,
+      "name": "static::workflow_taxonomy_criterion_rates::temporal_or_evolving",
+      "scale": 0.09480485449124251
+    },
+    {
+      "coefficient": -0.00827234989523953,
+      "name": "static::workflow_taxonomy_instruction_flags::authority_and_citation",
+      "scale": 0.25885550571603827
+    },
+    {
+      "coefficient": -0.041961657038538665,
+      "name": "static::workflow_taxonomy_instruction_flags::document_comparison",
+      "scale": 0.5
+    },
+    {
+      "coefficient": -0.03708437428491191,
+      "name": "static::workflow_taxonomy_instruction_flags::evidence_and_grounding",
+      "scale": 0.4769696007084727
+    },
+    {
+      "coefficient": -0.05344802162850657,
+      "name": "static::workflow_taxonomy_instruction_flags::information_gap",
+      "scale": 0.36243347622889016
+    },
+    {
+      "coefficient": 0.06274588206937508,
+      "name": "static::workflow_taxonomy_instruction_flags::party_or_stakeholder",
+      "scale": 0.4962513799464593
+    },
+    {
+      "coefficient": -0.023570479785947347,
+      "name": "static::workflow_taxonomy_instruction_flags::quantitative_or_threshold",
+      "scale": 0.33384220416830207
+    },
+    {
+      "coefficient": -0.04092481972202237,
+      "name": "static::workflow_taxonomy_instruction_flags::risk_or_severity",
+      "scale": 0.48619840486049365
+    },
+    {
+      "coefficient": -0.1604908830382905,
+      "name": "static::workflow_taxonomy_instruction_flags::temporal_or_evolving",
+      "scale": 0.3338422041683021
+    }
+  ],
+  "fit_outcomes_are_public": true,
+  "forbidden_use": [
+    "automatic training-data exclusion",
+    "claiming causal task harm",
+    "claiming calibrated risk for a new model/trainer/customer distribution"
+  ],
+  "intercept": -0.004606087508885215,
+  "permitted_use": "score an outcomes-hidden shadow panel; compare ranking and calibration only after freezing scores",
+  "probability": "sigmoid(intercept + sum(coefficient[j] * feature[j] / scale[j]))",
+  "selected_C_grouped_cv": 0.03,
+  "status": "SHADOW_ONLY__NOT_NEW_INTERVENTION_CALIBRATED",
+  "training_practice_areas": 34,
+  "training_rows": 180,
+  "view": "static"
+}
+

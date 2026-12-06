@@ -21,6 +21,13 @@
       "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
       "license": "MIT",
       "role": "public attorney-preference, released-autograder, and length-sensitivity calibration source"
+    },
+    {
+      "name": "HyperIntervention",
+      "uri": "https://github.com/Hyperstitioncc/HyperIntervention",
+      "revision": "02f25ce5ef7f7e34fa0f4a42459e34550a960aea",
+      "license": "MIT",
+      "role": "independent LAB intervention, criterion verdicts, trained outputs, and editor-process traces"
     }
   ],
   "archives": {

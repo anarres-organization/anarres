@@ -86,6 +86,9 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.released_human_evidence = json.loads(
             (ROOT / "data" / "judgmentbench-released-human-evidence-audit.json").read_text()
         )
+        self.hyperintervention = json.loads(
+            (ROOT / "data" / "hyperintervention-audit.json").read_text()
+        )
 
     def test_direct_lab_review_is_next(self) -> None:
         self.assertIn("DIRECT_LAB_REVIEW_NEXT", self.protocol["status"])
@@ -104,6 +107,45 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.assertEqual(followup["matched_judgments"], 300)
         self.assertEqual(followup["individual_choices_flipped"], 162)
         self.assertIn("cannot score", self.released_human_evidence["claim_boundary"])
+
+    def test_independent_intervention_outcomes_are_reproduced(self) -> None:
+        audit = self.hyperintervention
+        self.assertEqual(audit["status"], "INDEPENDENT_INTERVENTION_AUDITED")
+        outcomes = audit["released_outcomes"]
+        self.assertEqual(outcomes["tasks"], 50)
+        self.assertEqual(outcomes["criteria"], 2734)
+        self.assertEqual(
+            (outcomes["tasks_up"], outcomes["tasks_down"], outcomes["tasks_same"]),
+            (36, 10, 4),
+        )
+        self.assertEqual(outcomes["severe_regressions_below_minus_2pp"], 9)
+        self.assertEqual(outcomes["trained_answer_length_failures"], 1)
+
+    def test_frozen_static_score_is_not_refit_on_external_outcomes(self) -> None:
+        transfer = self.hyperintervention["frozen_static_transfer"]
+        self.assertFalse(transfer["fit_changed"])
+        self.assertFalse(transfer["threshold_changed"])
+        self.assertEqual(transfer["all_tasks"]["top_20pct_positive_tasks"], 4)
+        self.assertAlmostEqual(transfer["all_tasks"]["top_20pct_recall"], 4 / 9)
+        self.assertEqual(
+            transfer["sensitivity_excluding_published_length_failure"]["top_20pct_positive_tasks"],
+            4,
+        )
+
+    def test_external_editor_process_audit_is_bounded(self) -> None:
+        process = self.hyperintervention["editor_process"]
+        self.assertEqual(process["conversations"], 48)
+        self.assertEqual(process["explicit_document_read_actions"], 89)
+        self.assertEqual(process["conversations_without_explicit_document_read"], 10)
+        self.assertEqual(process["corrections_kept"], 41)
+        self.assertEqual(process["corrections_from_sessions_without_explicit_document_read"], 12)
+        self.assertEqual(process["kept_sessions_with_lower_source_task_score"], 2)
+        self.assertFalse(
+            self.hyperintervention["availability"]["direct_tone_or_concision_change_is_identifiable"]
+        )
+        boundary = " ".join(self.hyperintervention["claim_boundary"]).lower()
+        self.assertIn("not prospective", boundary)
+        self.assertIn("not human preference", boundary)
 
     def test_predictive_endpoint_is_frozen_before_preference_scoring(self) -> None:
         extension = self.protocol["predictive_extension"]
