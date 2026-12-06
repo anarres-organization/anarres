@@ -14,8 +14,8 @@ This project asks:
 ## Why this matters
 
 Legal benchmarks become expensive quickly. [LegalBench](https://hazyresearch.stanford.edu/legalbench/)
-brings together 162 tasks from 40 contributors. [Harvey's Legal Agent
-Benchmark](https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark)
+brings together 162 tasks from 40 contributors. The [Legal Agent
+Benchmark](https://www.vals.ai/benchmarks/hlab)
 contains more than 1,200 agent tasks and 75,000 expert-written criteria.
 Extending that level of coverage to each new workflow requires realistic cases,
 detailed scoring criteria, repeated model runs, and qualified review.

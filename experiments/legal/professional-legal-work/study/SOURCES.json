@@ -101,16 +101,16 @@
       "role": "separating direct checks, explicit criteria, and preference information that is difficult to articulate"
     },
     {
-      "name": "Open-Sourcing Harvey's Long Horizon Legal Agent Benchmark",
+      "name": "Legal Agent Benchmark public release",
       "authors": "Niko Grupen, Gabe Pereyra, and Julio Pereyra",
-      "uri": "https://www.harvey.ai/blog/introducing-harveys-legal-agent-benchmark",
+      "uri": "https://www.vals.ai/benchmarks/hlab",
       "version": "public benchmark release, May 6, 2026",
       "role": "scale of workflow-based task construction and expert-written evaluation criteria"
     },
     {
       "name": "Initial Results on Legal Agent Benchmark",
       "authors": "Niko Grupen, Gabe Pereyra, and Julio Pereyra",
-      "uri": "https://www.harvey.ai/blog/legal-agent-benchmark-initial-results",
+      "uri": "https://www.vals.ai/benchmarks/hlab",
       "version": "public results, May 26, 2026",
       "role": "long-horizon legal-agent actions, rubric outcomes, cost, and practice-area variation"
     },
