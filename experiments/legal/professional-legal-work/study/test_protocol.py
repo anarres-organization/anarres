@@ -73,6 +73,17 @@ class MinimumSufficientLegalBenchmarkTest(unittest.TestCase):
         self.assertIn("missing_decisive_fact", variants)
         self.assertIn("irrelevant_material_control", variants)
 
+    def test_variant_scope_is_consistent_across_public_artifacts(self) -> None:
+        protocol_variants = set(self.protocol["matter_family"]["planned_variant_types"])
+        family_variants = {
+            variant["variant_type"]
+            for variant in self.family_plan["required_variants_per_base_family"]
+        }
+        self.assertEqual(protocol_variants, family_variants)
+        self.assertEqual(
+            protocol_variants, set(self.data_plan["required_versions_per_family"])
+        )
+
     def test_first_narrow_branch_has_separable_decision_elements(self) -> None:
         branch = self.family_plan["first_narrow_branch"]
         self.assertEqual(branch["guide_section"], "VQ 365")

@@ -133,8 +133,9 @@ and ways the process can fail.
 
 Create families of related matters rather than isolated questions. Each family
 changes one legally important feature while holding the rest of the matter
-fixed. Planned changes include a missing decisive fact, conflicting accounts,
-an omitted legal source, and a different professional objective.
+fixed. Each family contains a complete record, a missing decisive fact,
+conflicting accounts, one legally important change, and an irrelevant-detail
+control.
 
 The evaluation keeps five questions separate:
 

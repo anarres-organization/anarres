@@ -104,6 +104,13 @@ def validate() -> None:
     assert family_plan["execution_authorized"] is False
     assert len(family_plan["coverage_blocks"]) == 5
     assert len(family_plan["required_variants_per_base_family"]) == 5
+    protocol_variants = set(protocol["matter_family"]["planned_variant_types"])
+    family_variants = {
+        variant["variant_type"]
+        for variant in family_plan["required_variants_per_base_family"]
+    }
+    assert protocol_variants == family_variants
+    assert protocol_variants == set(data_plan["required_versions_per_family"])
     assert len(family_plan["first_family_archetypes"]) == 4
     assert "complete base families" in family_plan["partition_rule"]
     assert decision_sources["execution_authorized"] is False

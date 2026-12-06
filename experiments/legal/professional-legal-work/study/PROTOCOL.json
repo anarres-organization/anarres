@@ -80,8 +80,7 @@
       "complete_record",
       "missing_decisive_fact",
       "conflicting_party_accounts",
-      "missing_controlling_authority",
-      "changed_professional_objective",
+      "legally_material_change",
       "irrelevant_material_control"
     ],
     "required_review": [
