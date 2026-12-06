@@ -52,6 +52,19 @@ executing alternative continuations. The released oracle experiment samples
 prefixes relative to `t_commit`; that supports descriptive failure monitoring.
 Live attempt-outcome prediction requires a prefix rule available during a run.
 
+The upstream sample builder and request builder reproduce from the pinned
+release. They select 300 failed and 300 passing trajectories, construct 2,659
+prefix labels, and build 2,659 calibrated requests with task requirements. The
+sample contains 84 silent failures and covers all 21 scaffold-model cells.
+
+The released aggregate result files report 71.9% precision and 28.8% recall for
+the calibrated monitor with task requirements, and 86.1% agreement within two
+steps of `t_commit` when the monitor emits a decisive step. The release omits
+the raw model responses consumed by the scorer. Those aggregate metrics are
+therefore recorded as released results rather than independently reproduced
+scores. [`UPSTREAM_T_COMMIT_AUDIT.json`](UPSTREAM_T_COMMIT_AUDIT.json) records
+the reconstructed artifact hashes and missing inputs.
+
 ### EarlyEval
 
 Audited code revision:
@@ -167,9 +180,9 @@ therefore uses an unweighted sparse classifier and evaluates probability loss.
 
 The next work should reduce uncertainty in this order:
 
-1. Reproduce the released `t_commit` prefix task separately. This checks whether
-   the pipeline can recover established descriptive trace evidence without
-   confusing that task with final-outcome prediction.
+1. Obtain or regenerate the released oracle responses, then rerun the pinned
+   scorer against the reconstructed 2,659-prefix sample. This closes the
+   remaining `t_commit` reproduction gap.
 2. Qualify a second source from another domain with native outcomes and complete
    execution metadata. Cross-source transfer is required before a general trace
    representation can advance.

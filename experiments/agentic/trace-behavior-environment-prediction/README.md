@@ -125,8 +125,10 @@ scores and evidence boundary.
 The next two comparisons test the pipeline before introducing a learned
 behavior scorer:
 
-1. reproduce the released descriptive `t_commit` prefix task from *Failure as
-   a Process* without treating it as a causal point of no return
+1. complete the released descriptive `t_commit` reproduction from *Failure as
+   a Process* without treating it as a causal point of no return; the sample and
+   request construction reproduce, while the raw model responses needed to
+   rerun the scorer are absent from the release
 2. qualify a second trace source with native outcomes and execution metadata,
    then test the frozen surface and state-transition representations across
    sources.
@@ -138,6 +140,9 @@ reduction over the surface condition. Brier score, AUROC, calibration, and
 abstention are secondary. A behavior advances only if it transfers across
 complete task families and at least one of model or scaffold. Source identity
 prediction is a leakage audit, not evidence of useful behavior.
+
+The exact partial-reproduction boundary is recorded in
+[`UPSTREAM_T_COMMIT_AUDIT.json`](UPSTREAM_T_COMMIT_AUDIT.json).
 
 ## Environment-level test
 
