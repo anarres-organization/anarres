@@ -8,6 +8,7 @@ copyright: Anarres is released under the Apache License 2.0.
 
 exclude_docs: |
   first-run-evaluation.md
+  research/
   standards/writing.md
 
 theme:
@@ -92,5 +93,3 @@ nav:
   - Research standards:
       - Artifacts: standards/artifacts.md
       - Reproducibility: standards/reproducibility.md
-  - Research proposals:
-      - Automated post-training surrogates: research/post-training-surrogate-models.md
