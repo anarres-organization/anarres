@@ -17,9 +17,10 @@ to compare cost-matched note-generation environments. The protocol keeps
 benchmark performance, overall note quality, correction burden, and
 clinically important regressions separate.
 
-The project currently releases source qualification and prospective study
-code. It does not release a trained clinical model or evidence that one
-candidate environment is best.
+The project currently releases source and evaluation-data qualification,
+starting-model measurement and scoring code, and a prospective study protocol.
+It does not release a trained clinical model or evidence that one candidate
+environment is best.
 
 ## Scope
 

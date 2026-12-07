@@ -1,9 +1,9 @@
 # Clinical-documentation environment selection
 
-**Status:** source qualification, deterministic rendering, exact-token
-materialization, starting-model measurement, and prospective scoring paths are
-implemented. Evaluator calibration and model preflight remain. No candidate
-training outcomes have been opened.
+**Status:** source and evaluation-data qualification, deterministic rendering,
+exact-token materialization, starting-model measurement, model-qualification,
+and prospective scoring paths are implemented. Evaluator calibration and the
+starting-model run remain. No candidate training outcomes have been opened.
 
 This study asks whether starting-model measurements can select a
 clinical-documentation training environment before matched post-training. It

@@ -17,5 +17,6 @@ do not release a validated general predictor.
 
 The [healthcare program](healthcare/) begins with clinical-documentation
 environment selection on public synthetic and mock encounters. It currently
-releases source qualification and a prospective protocol, not trained-model
+releases source and evaluation-data qualification, starting-model measurement
+and scoring code, and a prospective protocol. It does not release trained-model
 outcomes or evidence of clinical effectiveness.
