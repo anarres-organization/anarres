@@ -10,9 +10,9 @@ diagnostics for any divergence.
 ## Current status
 
 **Source, literature, and released-human-evidence audits are complete.
-Preference-externality risk scores and the primary judge protocol are frozen.
-Task-held-out judge qualification is complete. Direct LAB endpoint review is
-reserved for the exact checkpoint pairs that have no released human labels.**
+Preference-externality risk scores were frozen before endpoint scoring. The
+no-new-annotation endpoint test is complete. Its conservative surrogate
+abstains on most pairs, so direct-human claims remain locked.**
 
 The released Ivo Sage intervention contains the same 180 held-out LAB tasks at
 the starting policy and fourteen later checkpoints. We use four checkpoints to
@@ -257,6 +257,30 @@ eight-task LAB endpoint panel and abstain everywhere else. Overall preference
 is reported as an attorney-calibrated surrogate, while tone and concision
 remain model-consensus diagnostics. Neither replaces direct legal judgment.
 
+## No-new-annotation endpoint result
+
+The frozen rule resolves overall preference on three of eight LAB endpoint
+pairs, and all three favor the post-trained work product. It resolves none of
+the four pairs whose criterion pass rate increased, so this small panel cannot
+test whether a rubric gain predicts a loss in overall preference. The absence
+of a resolved preference externality is therefore inconclusive rather than a
+negative result. The frozen risk ranking also remains unscored for its intended
+endpoint because no criterion-gain task has a resolved overall-preference label.
+
+The supplementary axes reveal a narrower tradeoff. Tone does not resolve on
+any pair. Concision resolves on three pairs, and all three favor the starting
+work product. One of those tasks gains 0.54 percentage points on the original
+criteria, while the other two are unchanged. The strict model consensus thus
+finds one case where a rubric gain coincides with a less concise work product,
+but it does not establish a general effect on tone or overall legal quality.
+
+Four of 64 comparison-model-repetition records never returned both structured
+calls after unchanged retries. Their successful axis calls remain usable, and
+their missing holistic votes force abstention under the frozen eight-vote
+rule. The complete append-only run contains 107 records; the released result
+contains only consolidated vote counts, decisions, source hashes, and the
+original claim boundary.
+
 This sequence also distinguishes our study from a recent multi-model LAB
 analysis. Its pairwise generative-reward-model tournament found that
 rubric post-training did not consistently improve final-work-product
@@ -374,6 +398,12 @@ python scripts/audit_hyperintervention.py \
   --lab-root /path/to/legal-agent-benchmark-at-pinned-revision \
   --scorer data/lab-regression-static-scorer.json \
   --output data/hyperintervention-audit.json
+python scripts/score_attorney_calibrated_surrogate.py \
+  --run /path/to/append-only-lab-surrogate-run.jsonl \
+  --freeze data/attorney-calibrated-surrogate-freeze.json \
+  --trajectory /path/to/task-outcomes.jsonl \
+  --risk data/preference-externality-risk.json \
+  --output data/attorney-calibrated-surrogate-result.json
 python -m unittest test_protocol.py test_review_packet.py
 ```
 
@@ -389,6 +419,7 @@ task materials or work products.
 - [`data/judgmentbench-current-judge-holdout-audit.json`](data/judgmentbench-current-judge-holdout-audit.json): task-held-out reliability, attorney agreement, constructed-quality recovery, and length association.
 - [`data/judgmentbench-released-human-evidence-audit.json`](data/judgmentbench-released-human-evidence-audit.json): attorney rubric/preference overlap and matched length-inversion evidence.
 - [`data/attorney-calibrated-surrogate-freeze.json`](data/attorney-calibrated-surrogate-freeze.json): unanimous, abstaining surrogate rule frozen before LAB endpoint inference.
+- [`data/attorney-calibrated-surrogate-result.json`](data/attorney-calibrated-surrogate-result.json): consolidated endpoint decisions, abstentions, and source hashes.
 - [`data/hyperintervention-audit.json`](data/hyperintervention-audit.json): independent intervention outcomes, editor-process checks, and frozen risk-score transfer.
 - [`data/lab-regression-static-scorer.json`](data/lab-regression-static-scorer.json): previously frozen outcome-blind LAB regression scorer used without refitting.
 - [`data/panel.json`](data/panel.json): outcome-blind 60-task panel.

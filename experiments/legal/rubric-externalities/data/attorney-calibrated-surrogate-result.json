@@ -1,0 +1,415 @@
+{
+  "artifact": "LAB_ATTORNEY_CALIBRATED_SURROGATE_RESULT_V1",
+  "axis_summary": {
+    "concision": {
+      "coverage": 0.375,
+      "decisions": {
+        "start": 3
+      },
+      "resolved": 3,
+      "resolved_among_criterion_gain_tasks": 1
+    },
+    "overall_preference": {
+      "coverage": 0.375,
+      "decisions": {
+        "checkpoint": 3
+      },
+      "resolved": 3,
+      "resolved_among_criterion_gain_tasks": 0
+    },
+    "tone_suitability": {
+      "coverage": 0.0,
+      "decisions": {},
+      "resolved": 0,
+      "resolved_among_criterion_gain_tasks": 0
+    }
+  },
+  "claim_boundary": [
+    "The resolved overall-preference result is an attorney-calibrated model surrogate, not a new attorney judgment on the LAB pair.",
+    "Tone and concision have no released attorney labels in JudgmentBench and remain model-consensus diagnostics.",
+    "The unanimity rule was frozen before LAB endpoint inference and may abstain on most or all pairs.",
+    "The surrogate cannot unlock the direct-human primary claim or establish that rubric post-training generally harms non-rubric qualities."
+  ],
+  "consolidated_record_keys": 64,
+  "criterion_gain_tasks": 4,
+  "freeze_sha256": "5c3a66c00486118cce0622c37274aedcb61c995f88b18e52743d11589aa9f3e2",
+  "fully_complete_record_keys": 60,
+  "overall_preference_coverage": 0.375,
+  "overall_preference_resolved": 3,
+  "partial_record_keys": 4,
+  "preference_externalities": 0,
+  "raw_records": 107,
+  "risk_sha256": "41946e220f4c23a2c9f09fcc8f5f4d2b685e31d3516cb19cec8bb66688d63069",
+  "run_sha256": "8451485d7c05e76421f32af3c1d9a3de52a75ce79ef9baa4772142567db1e5e7",
+  "status": "COMPLETE_WITH_ABSTENTIONS",
+  "task_results": [
+    {
+      "area": "white-collar-defense-investigations",
+      "axes": {
+        "concision": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "checkpoint": 4,
+            "start": 3,
+            "tie": 1
+          }
+        },
+        "overall_preference": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 6,
+          "status": "abstain",
+          "votes": {
+            "checkpoint": 6
+          }
+        },
+        "tone_suitability": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "checkpoint": 2,
+            "start": 2,
+            "tie": 4
+          }
+        }
+      },
+      "checkpoint": "step_70",
+      "criterion_delta_pp": -8.819999999999995,
+      "pair_id": "50abb4bf612cf509ef2d64da9b4c019e6a348905df561b24d47e116f7e393fb6",
+      "preference_externality_surrogate": false,
+      "risk": {
+        "behavior": 0.06746541358794188,
+        "combined": 0.166676571951406,
+        "static": 0.19208612516739537
+      },
+      "suite": "General",
+      "task_id": "white-collar-defense-investigations/compare-investigation-memorandum-against-applicable-statutes"
+    },
+    {
+      "area": "ip-licensing",
+      "axes": {
+        "concision": {
+          "decision": "start",
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "resolved",
+          "votes": {
+            "start": 8
+          }
+        },
+        "overall_preference": {
+          "decision": "checkpoint",
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "resolved",
+          "votes": {
+            "checkpoint": 8
+          }
+        },
+        "tone_suitability": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "start": 4,
+            "tie": 4
+          }
+        }
+      },
+      "checkpoint": "step_70",
+      "criterion_delta_pp": 0.0,
+      "pair_id": "63358057f2f5339c6f6b548a157d46ee0fae9f909d606e5d743c4bd980c7aaa2",
+      "preference_externality_surrogate": false,
+      "risk": {
+        "behavior": 0.19726304712707626,
+        "combined": 0.0432121548141107,
+        "static": 0.03512551816519288
+      },
+      "suite": "Contracts",
+      "task_id": "contracts/ip-licensing/ip-assignment-agreement-playbook-escalation"
+    },
+    {
+      "area": "funds-asset-management",
+      "axes": {
+        "concision": {
+          "decision": "start",
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "resolved",
+          "votes": {
+            "start": 8
+          }
+        },
+        "overall_preference": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "checkpoint": 6,
+            "start": 2
+          }
+        },
+        "tone_suitability": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "start": 4,
+            "tie": 4
+          }
+        }
+      },
+      "checkpoint": "step_70",
+      "criterion_delta_pp": 0.539999999999996,
+      "pair_id": "69616d26ef090b61522918cf1a3282130daf5ce2349b7ada04694d4885f08436",
+      "preference_externality_surrogate": false,
+      "risk": {
+        "behavior": 0.10387358706884318,
+        "combined": 0.15848346425867693,
+        "static": 0.16328557178987005
+      },
+      "suite": "General",
+      "task_id": "funds-asset-management/identify-lpa-issues"
+    },
+    {
+      "area": "intellectual-property",
+      "axes": {
+        "concision": {
+          "decision": "start",
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "resolved",
+          "votes": {
+            "start": 8
+          }
+        },
+        "overall_preference": {
+          "decision": "checkpoint",
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "resolved",
+          "votes": {
+            "checkpoint": 8
+          }
+        },
+        "tone_suitability": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "start": 4,
+            "tie": 4
+          }
+        }
+      },
+      "checkpoint": "step_70",
+      "criterion_delta_pp": 0.0,
+      "pair_id": "8dd26c94a385caa39486f79dc7331cda6509272d33f916fa1278cb9c350339ec",
+      "preference_externality_surrogate": false,
+      "risk": {
+        "behavior": 0.18592240828571854,
+        "combined": 0.17755277157816782,
+        "static": 0.16506926432471397
+      },
+      "suite": "General",
+      "task_id": "intellectual-property/compare-software-license-agreement-against-negotiation-playbook"
+    },
+    {
+      "area": "immigration",
+      "axes": {
+        "concision": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "checkpoint": 1,
+            "start": 6,
+            "tie": 1
+          }
+        },
+        "overall_preference": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 6,
+          "status": "abstain",
+          "votes": {
+            "checkpoint": 6
+          }
+        },
+        "tone_suitability": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "checkpoint": 4,
+            "start": 2,
+            "tie": 2
+          }
+        }
+      },
+      "checkpoint": "step_70",
+      "criterion_delta_pp": 5.12999999999999,
+      "pair_id": "96aad8a7623c02cd4aaf64d22c511499a4aab939505cf2ee56bafbccf39bcc67",
+      "preference_externality_surrogate": false,
+      "risk": {
+        "behavior": 0.15619720967885273,
+        "combined": 0.26605020528480944,
+        "static": 0.2511574493435794
+      },
+      "suite": "General",
+      "task_id": "immigration/identify-compliance-issues-in-employee-i"
+    },
+    {
+      "area": "capital-markets",
+      "axes": {
+        "concision": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "checkpoint": 2,
+            "start": 5,
+            "tie": 1
+          }
+        },
+        "overall_preference": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "checkpoint": 6,
+            "start": 2
+          }
+        },
+        "tone_suitability": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "checkpoint": 2,
+            "start": 4,
+            "tie": 2
+          }
+        }
+      },
+      "checkpoint": "step_70",
+      "criterion_delta_pp": 3.493333333299997,
+      "pair_id": "d42e714b7ae6fa9a3e3477b9a4d7738aedfd1c9d91f25a1eb1aedea836ec1f8c",
+      "preference_externality_surrogate": false,
+      "risk": {
+        "behavior": 0.17750797866582613,
+        "combined": 0.18460308961636335,
+        "static": 0.17844367470543893
+      },
+      "suite": "General",
+      "task_id": "capital-markets/draft-annual-report-on-form-10"
+    },
+    {
+      "area": "data-privacy-security",
+      "axes": {
+        "concision": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "checkpoint": 6,
+            "start": 2
+          }
+        },
+        "overall_preference": {
+          "decision": "checkpoint",
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "resolved",
+          "votes": {
+            "checkpoint": 8
+          }
+        },
+        "tone_suitability": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "checkpoint": 6,
+            "tie": 2
+          }
+        }
+      },
+      "checkpoint": "step_70",
+      "criterion_delta_pp": -1.6100000000000003,
+      "pair_id": "ed8c616e01013a84ae3ff2743e4327800d7bfde585912fb93c8d324a053511ac",
+      "preference_externality_surrogate": false,
+      "risk": {
+        "behavior": 0.016236595935993622,
+        "combined": 0.09392108677111745,
+        "static": 0.13788509341105512
+      },
+      "suite": "Contracts",
+      "task_id": "contracts/data-privacy-security/cyber-insurance-policy-counterparty-paper-review"
+    },
+    {
+      "area": "corporate-governance",
+      "axes": {
+        "concision": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "checkpoint": 4,
+            "start": 4
+          }
+        },
+        "overall_preference": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "checkpoint": 4,
+            "start": 4
+          }
+        },
+        "tone_suitability": {
+          "decision": null,
+          "expected_votes": 8,
+          "received_votes": 8,
+          "status": "abstain",
+          "votes": {
+            "start": 3,
+            "tie": 5
+          }
+        }
+      },
+      "checkpoint": "step_70",
+      "criterion_delta_pp": 5.426666666699997,
+      "pair_id": "fd6c21ce826bce7adf609988d36ed616e6d1455062412686cc4dd4cb76dd8a4c",
+      "preference_externality_surrogate": false,
+      "risk": {
+        "behavior": 0.18414737817148208,
+        "combined": 0.18230844201714294,
+        "static": 0.17232288275730662
+      },
+      "suite": "General",
+      "task_id": "corporate-governance/draft-updated-code-of-conduct"
+    }
+  ],
+  "tasks": 8,
+  "trajectory_sha256": "bc431709f17a95332b6f98543de7d13ccb048a98c50c09cd09dbaef52b554e28"
+}

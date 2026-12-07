@@ -1,7 +1,7 @@
 {
   "schema_version": 5,
   "study_id": "lab_rubric_externalities_v1",
-  "status": "RELEASED_HUMAN_EVIDENCE_COMPLETE__DIRECT_LAB_REVIEW_NEXT",
+  "status": "NO_NEW_ANNOTATION_ENDPOINT_COMPLETE__DIRECT_HUMAN_CLAIM_LOCKED",
   "question": "Can measurements available before continued training identify legal tasks that improve on explicit rubrics while losing independent work-product preference?",
   "checkpoints": [
     {"label": "start", "step": 0, "role": "paired reference"},
@@ -165,11 +165,12 @@
     "current_result": "The frozen primary judge is reliable across repeated calls but its task-held-out attorney-agreement interval includes zero after chance correction. The GPT-5.5 sensitivity transfers better to held-out attorney choices but is less repeat- and order-stable and cannot replace the primary after holdout labels are opened. No automated judge is qualified to carry the primary LAB result without direct human validation."
   },
   "attorney_calibrated_surrogate": {
-    "status": "FROZEN_BEFORE_LAB_ENDPOINT_INFERENCE",
+    "status": "COMPLETE_WITH_ABSTENTIONS",
     "purpose": "produce a conservative no-new-annotation sensitivity using released attorney choices",
     "rule": "resolve an axis only when all eight votes agree across two models, two repetitions, and both presentation orders",
     "public_validation": "73.9 percent attorney agreement on 23 unanimous development comparisons and 80.0 percent on 20 unanimous task-held-out comparisons",
     "scope": "the frozen eight-task start-versus-step-70 panel",
+    "result": "Overall preference resolves on three of eight pairs and favors the post-trained work product on all three. None of the four criterion-gain pairs resolves on overall preference. Concision resolves on three pairs and favors the starting work product on all three, including one task with a 0.54-point criterion gain. Tone resolves on no pair.",
     "boundary": "overall preference is an attorney-calibrated surrogate; tone and concision are model-consensus diagnostics; direct-human primary claims remain locked"
   },
   "blinding": [

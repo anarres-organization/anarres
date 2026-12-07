@@ -53,6 +53,13 @@ assert CANDIDATE_SPEC and CANDIDATE_SPEC.loader
 CANDIDATE_JUDGE_RUNNER = importlib.util.module_from_spec(CANDIDATE_SPEC)
 CANDIDATE_SPEC.loader.exec_module(CANDIDATE_JUDGE_RUNNER)
 
+SURROGATE_SPEC = importlib.util.spec_from_file_location(
+    "surrogate_scorer", ROOT / "scripts" / "score_attorney_calibrated_surrogate.py"
+)
+assert SURROGATE_SPEC and SURROGATE_SPEC.loader
+SURROGATE_SCORER = importlib.util.module_from_spec(SURROGATE_SPEC)
+SURROGATE_SPEC.loader.exec_module(SURROGATE_SCORER)
+
 
 class RubricExternalitiesProtocolTest(unittest.TestCase):
     def setUp(self) -> None:
@@ -93,8 +100,8 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
             (ROOT / "data" / "attorney-calibrated-surrogate-freeze.json").read_text()
         )
 
-    def test_direct_lab_review_is_next(self) -> None:
-        self.assertIn("DIRECT_LAB_REVIEW_NEXT", self.protocol["status"])
+    def test_direct_human_claim_remains_locked(self) -> None:
+        self.assertIn("DIRECT_HUMAN_CLAIM_LOCKED", self.protocol["status"])
         self.assertIn("FROZEN", self.protocol["human_calibration_subset"]["status"])
 
     def test_released_human_evidence_precedes_new_review(self) -> None:
@@ -153,6 +160,10 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
     def test_surrogate_rule_is_frozen_and_abstaining(self) -> None:
         freeze = self.surrogate_freeze
         self.assertEqual(freeze["status"], "ATTORNEY_CALIBRATED_SURROGATE_UNLOCKED")
+        self.assertEqual(
+            self.protocol["attorney_calibrated_surrogate"]["status"],
+            "COMPLETE_WITH_ABSTENTIONS",
+        )
         self.assertEqual(freeze["expected_votes_per_axis"], 8)
         self.assertEqual(freeze["run_contract"]["presentation_orders"], "both")
         self.assertEqual(freeze["run_contract"]["repetitions"], 2)
@@ -161,6 +172,51 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         boundary = " ".join(freeze["claim_boundary"]).lower()
         self.assertIn("not a new attorney judgment", boundary)
         self.assertIn("cannot unlock", boundary)
+
+    def test_surrogate_scorer_prefers_completed_retry(self) -> None:
+        base = {
+            "comparison_id": "comparison",
+            "model": "model",
+            "replicate": 0,
+        }
+        records = [
+            {
+                **base,
+                "status": "partial",
+                "calls": {"overall": {"status": "error"}},
+            },
+            {
+                **base,
+                "status": "ok",
+                "marker": "completed",
+                "calls": {
+                    "overall": {"status": "ok"},
+                    "named_axes": {"status": "ok"},
+                },
+            },
+        ]
+        result = SURROGATE_SCORER.consolidated_records(records)[0]
+        self.assertEqual(result["marker"], "completed")
+        self.assertEqual(result["status"], "ok")
+
+    def test_surrogate_scorer_preserves_partial_retry_as_abstention(self) -> None:
+        result = SURROGATE_SCORER.consolidated_records(
+            [
+                {
+                    "comparison_id": "comparison",
+                    "model": "model",
+                    "replicate": 0,
+                    "status": "partial",
+                    "calls": {
+                        "overall": {"status": "error"},
+                        "named_axes": {"status": "ok", "judgment": {}},
+                    },
+                }
+            ]
+        )[0]
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["calls"]["overall"]["status"], "error")
+        self.assertEqual(result["calls"]["named_axes"]["status"], "ok")
 
     def test_predictive_endpoint_is_frozen_before_preference_scoring(self) -> None:
         extension = self.protocol["predictive_extension"]
