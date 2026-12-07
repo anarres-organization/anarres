@@ -1,9 +1,9 @@
 # Predicting which Big Mochi RL mixture will work before training
 
 Anarres proposes a prospective experiment with the Marin team running Big
-Mochi. The experiment uses one starting checkpoint to measure four candidate
-task mixtures, publishes forecasts before training, and tests those forecasts
-against matched runs.
+Mochi. The experiment uses historical V5 runs for development, measures four
+candidate task mixtures on the final Big Mochi starting checkpoint, publishes
+forecasts before training, and tests those forecasts against matched runs.
 
 Marin is already building a large RL task pool, validating its sources, and
 planning a short pilot with the intended training stack. Anarres fits between
@@ -32,7 +32,9 @@ setting. Under the same construction-family holdout, the Anarres harm audit
 reached 0.803 target-macro ROC AUC and 0.801 average precision for identifying
 metrics that performed worse than the reference mixture. These retrospective
 results motivate the prospective improvement and regression forecasts for Big
-Mochi.
+Mochi. The harm result is a triage result rather than calibrated risk: targets
+are correlated, only three reference runs are available, and the zero-margin
+labels do not distinguish small changes from material regressions.
 
 The public Mochi RL campaign provides a second result about uncertainty. Before
 93 candidate outcomes were available, an Anarres source-overlap baseline
@@ -79,7 +81,7 @@ provides the current record for this gate.
 
 ## Prospective experiment
 
-The experiment proceeds in six stages:
+The experiment proceeds in seven stages:
 
 1. **Freeze the decision.** Confirm the qualified task pool, starting
    checkpoint, four candidate manifests, training contract, target metrics,
@@ -87,20 +89,36 @@ The experiment proceeds in six stages:
 2. **Verify the measurement path.** Run a 64-attempt canary and check model and
    task identity, token accounting, verifier results, retained trajectories,
    and failure classification.
-3. **Measure the starting checkpoint.** Collect repeated attempts without
-   optimizer updates. Preserve task family, prompt-group identity, reward
-   variation, generated tokens, verifier status, and infrastructure status.
-4. **Validate and freeze the forecast.** Fit the declared predictor on completed
-   Marin studies with complete-mixture or complete-family holdouts. Publish the
-   candidate ordering, expected target changes, regression risks, uncertainty,
-   and any decision to abstain before pilot outcomes are available.
-5. **Run matched pilots.** Compare the Anarres-selected mixture with the Marin
-   baseline under the same short-pilot contract. Running all four candidates
-   provides the stronger test of ordering and selection regret.
-6. **Score and decide.** Evaluate ordering, target-level error, regression
-   detection, interval coverage, looping, total cost, and the cost of selecting
-   a worse mixture. If the pilot passes its gate, freeze a separate forecast
-   for the full Big Mochi run.
+3. **Measure the starting checkpoints.** Reconstruct the development record on
+   the V5 SFT step-2100 checkpoint, then measure the four prospective mixtures
+   on the final Big Mochi starting checkpoint. Preserve task family,
+   prompt-group identity, reward variation, generated tokens, verifier status,
+   and infrastructure status without optimizer updates.
+4. **Validate and freeze the forecast.** Fit the **Mochi probe model**, a compact
+   structured predictor using starting-policy success, admitted advantage mass,
+   effective coverage, generated-token cost, verifier and infrastructure
+   validity, and target and protected-capability coverage. Evaluate it with
+   complete-mixture holdouts over the seven V5 development mixtures. It
+   advances only if ordering exceeds 50%, absolute error beats the campaign
+   base rate, allocation regret is lower than retaining the incumbent, and the
+   support and measurement gates pass.
+   The 47.6% source-overlap model remains a baseline. Abstention is a likely
+   outcome with only seven development mixtures and a newer target checkpoint.
+5. **Estimate run-to-run variation.** Use a seed-variance estimate from earlier
+   pilots with the same training and evaluation contract. If none exists, run
+   the Marin baseline with a second seed. Freeze the resulting noise floor
+   before interpreting candidate differences.
+6. **Run matched pilots.** If the predictor passes its gate, the minimum test
+   compares the Marin baseline with the selected mixture under the same
+   short-pilot contract. It scores the preregistered target-level forecasts,
+   prediction intervals, regression calls, and loop-rate forecasts. One pair
+   does not establish full mixture ordering or allocation regret. Running all
+   four mixtures supports those stronger tests. A selected-mixture win shows
+   that the rule produced a useful mixture. Forecast accuracy is judged
+   separately against the preregistered target-level values and intervals.
+7. **Score and decide.** Evaluate the claims supported by the completed design,
+   together with total cost and the option not to train. If the pilot passes its
+   gate, freeze a separate forecast for the full Big Mochi run.
 
 Verifier failures, infrastructure failures, and incorrect task responses remain
 separate outcomes throughout the experiment. Native capability results are
@@ -109,25 +127,41 @@ reported before any weighted summary.
 ## Initial compute scope
 
 The minimum initial request is 9,024 generation-only attempts with no optimizer
-updates, followed by two matched short pilots:
+updates, followed by at least two matched short pilots:
 
 | Stage | Scope |
 | --- | ---: |
 | Canary | 64 attempts |
-| Development measurements | 6,912 attempts across 26 source pools and seven completed mixtures |
-| Candidate measurements | 2,048 attempts across four candidate mixtures |
+| V5 development measurements | 6,912 attempts across 26 source pools and seven completed mixtures |
+| Big Mochi candidate measurements | 2,048 attempts across four candidate mixtures |
 
 Anarres cannot currently serve or train the 535B Mochi checkpoint. Marin would
 run the checkpoint-dependent stages on its infrastructure. The canary would
 measure attempts per accelerator-hour before the remaining probes are
 reserved.
 
-The minimum training test is two matched short pilots: the Marin baseline and
-the Anarres-selected mixture. Four matched pilots are preferred because they
-test the full ordering and the cost of selecting the wrong mixture. Pilot
+The 6,912 development attempts use V5 SFT step 2100 because it is the only
+identified Mochi checkpoint with seven matched mixture outcomes under one
+campaign contract. They estimate the relationship between model-relative
+measurements and later outcomes on that checkpoint. They do not establish that
+the relationship transfers to the final Big Mochi starting checkpoint. The
+2,048 candidate attempts therefore run directly on that final checkpoint. The
+Mochi probe model may rank those candidates only when their normalized
+measurement vectors remain within the V5 development support. Otherwise it
+abstains. This restriction follows the observed Snowball-to-Mochi direction
+reversal, which shows that a smaller or older model cannot determine the Mochi
+choice by itself.
+
+If the predictor passes its gate, the minimum training test is two matched short
+pilots when Marin already has a usable seed-variance estimate: the Marin
+baseline and the selected mixture. If no estimate exists, the minimum adds an
+independent repeat of the baseline. Four candidate pilots are preferred because
+they test the full ordering and the cost of selecting the wrong mixture. Pilot
 throughput and failure rates determine the accelerator-hour estimate for any
 full run, following Marin's
 [Big Mochi launch plan](https://github.com/marin-community/marin/issues/12798).
+No candidate difference is interpreted until the seed-variance estimate is
+frozen.
 
 ## What Anarres contributes
 
@@ -144,7 +178,9 @@ by adding:
 
 The experiment therefore evaluates whether model-relative measurements improve
 the mixture decision beyond static source information and Marin's accepted
-baseline.
+baseline. If the predictor abstains, the measurements still provide
+starting-checkpoint solve-rate bands, loop rates, per-source generated-token
+cost, and verifier and infrastructure failure rates for the qualified pool.
 
 ## Relation to Marin's curation work
 
@@ -167,8 +203,14 @@ The next coordination step is to confirm:
 - access to the Big Mochi SFT checkpoint through the common generation runtime
 - the short-pilot training contract, seeds, evaluation targets, and regression
   margins
+- a seed-variance estimate from comparable pilots, or capacity for an
+  independent repeat of the Marin baseline
 - capacity for the canary, starting-checkpoint measurements, and at least two
   matched pilots.
+
+This experiment will not delay Marin's pilot. Marin sets the launch cutoff. If
+the forecast and its content digest are not frozen before that cutoff, Marin
+proceeds on schedule and Anarres records an abstention for that round.
 
 ## Current status
 
