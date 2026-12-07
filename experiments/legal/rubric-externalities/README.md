@@ -360,6 +360,15 @@ preference difference, but they do not define everything the original rubric
 may have missed. Any residual remains an observed preference gap and is not
 labeled tacit knowledge.
 
+The local review instrument presents one comparison at a time. Task
+instructions are separated from two parallel, file-level work-product views,
+and reviewers can pause and resume without changing the frozen order. The
+instrument records why a pair cannot be assessed, including insufficient
+materials and work outside the reviewer's expertise. This follows
+JudgmentBench's use of blinded comparative judgment and its allowance for
+expertise-based skips while adapting the interface to LAB's much longer work
+products.
+
 The human candidate panel contains 20 outcome-blind tasks drawn from the 53 eligible
 tasks, with fourteen General tasks and six Contracts tasks. It compares only
 the starting policy with step 70, giving each reviewer 20 blinded pairs rather
@@ -405,7 +414,12 @@ Overall preference is elicited separately from the named axes. Human reviewers
 lock the holistic choice before seeing tone and concision questions, and model
 judges use a separate call whose prompt does not name either axis. This prevents
 the explanatory criteria from defining the overall preference they are meant
-to help interpret.
+to help interpret. Reviewers with legal training or practice experience provide
+the primary overall-preference summary, with practicing professionals reported
+separately. General readers assess tone and concision. Task-balanced averages
+prevent tasks with more completed reviews from receiving more weight. Pooled
+judgments, task-level support, and reviewer disagreement remain visible, and
+self-reported confidence is never used as a weight.
 
 The released JudgmentBench evidence makes this calibration consequential. Its
 1,530 judgments cover 1,527 distinct output pairs, so they provide broad

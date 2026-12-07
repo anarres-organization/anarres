@@ -34,7 +34,11 @@ class ReviewPacketTest(unittest.TestCase):
             "area": "example-area",
             "checkpoint": "step_70",
             "side_assignment": "checkpoint_left",
-            "prompt": "TASK\nLEFT WORK PRODUCT\nA\nRIGHT WORK PRODUCT\nB",
+            "prompt": (
+                "TASK TITLE\nExample task\n\nTASK INSTRUCTIONS\nReview the drafts."
+                "\n\nLEFT WORK PRODUCT\n--- answer.docx ---\nA"
+                "\n\nRIGHT WORK PRODUCT\n--- answer.docx ---\nB\n"
+            ),
         }
         self.rendered = REVIEW_PACKET.packet_html([self.row], "packet")
 
@@ -53,13 +57,27 @@ class ReviewPacketTest(unittest.TestCase):
             self.rendered.index('data-axis="concision"'),
         )
         self.assertIn('class="named-axes" data-named-axes="0" hidden', self.rendered)
-        self.assertNotIn("onchange=\"reveal(0)\"", self.rendered)
+        self.assertNotIn('onchange="reveal(0)"', self.rendered)
         self.assertIn("Lock overall preference and continue", self.rendered)
         self.assertIn("function lockOverall", self.rendered)
 
     def test_packet_records_reviewer_role(self) -> None:
         self.assertIn("legal_professional", self.rendered)
         self.assertIn("general_reader", self.rendered)
+        self.assertIn("General readers should choose", self.rendered)
+
+    def test_packet_presents_one_comparison_at_a_time(self) -> None:
+        second = {**self.row, "pair_id": "pair-2", "comparison_id": "comparison-2"}
+        rendered = REVIEW_PACKET.packet_html([self.row, second], "packet")
+        self.assertIn('data-pair-panel="1" hidden', rendered)
+        self.assertIn("function showPair", rendered)
+        self.assertIn("comparison-grid", rendered)
+        self.assertNotIn("<pre>", rendered)
+
+    def test_packet_records_cannot_assess_reason(self) -> None:
+        self.assertIn('data-field="invalid_reason"', self.rendered)
+        self.assertIn("outside_expertise", self.rendered)
+        self.assertIn("Supplied materials are insufficient", self.rendered)
 
     def test_packet_can_resume_saved_progress(self) -> None:
         self.assertIn('id="resume" type="file"', self.rendered)
@@ -96,8 +114,20 @@ class ReviewPacketTest(unittest.TestCase):
         legal = {**base, "reviewer_code": "legal", "reviewer_role": "legal_professional"}
         general = {**base, "reviewer_code": "general", "reviewer_role": "general_reader"}
         result = SCORE_REVIEW.score([legal, general], comparisons)
-        self.assertEqual(result["axes"]["overall_preference"]["legal_reviewers"]["counts"], {"checkpoint": 1})
-        self.assertEqual(result["axes"]["tone_suitability"]["all_reviewers"]["counts"], {"start": 2})
+        self.assertEqual(
+            result["axes"]["overall_preference"]["legal_training_primary"]["pooled"]["counts"],
+            {"checkpoint": 1},
+        )
+        self.assertEqual(
+            result["axes"]["tone_suitability"]["all_reviewers"]["pooled"]["counts"],
+            {"start": 2},
+        )
+        self.assertEqual(
+            result["axes"]["overall_preference"]["all_reviewers"]["task_balanced"][
+                "macro_checkpoint_preference_rate_including_ties"
+            ],
+            1.0,
+        )
         self.assertEqual(result["pairwise_reviewer_agreement"][0]["raw_agreement"], 1.0)
 
 

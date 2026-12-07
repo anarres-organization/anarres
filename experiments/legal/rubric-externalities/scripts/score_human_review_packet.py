@@ -12,9 +12,11 @@ from pathlib import Path
 from run_blinded_judges import build_comparisons
 
 AXES = ("overall_preference", "tone_suitability", "concision")
-LEGAL_ROLES = {"legal_professional", "legal_trainee"}
-REVIEWER_ROLES = LEGAL_ROLES | {"general_reader"}
+LEGAL_PROFESSIONAL_ROLES = {"legal_professional"}
+PRIMARY_LEGAL_ROLES = LEGAL_PROFESSIONAL_ROLES | {"legal_trainee"}
+REVIEWER_ROLES = PRIMARY_LEGAL_ROLES | {"general_reader"}
 VALID_CHOICES = {"left", "tie", "right", "invalid"}
+INVALID_REASONS = {"outside_expertise", "insufficient_materials", "not_comparable", "other"}
 
 
 def orient(choice: str | None, side_assignment: str) -> str | None:
@@ -27,7 +29,11 @@ def orient(choice: str | None, side_assignment: str) -> str | None:
 
 
 def cohen_kappa(left: list[str], right: list[str]) -> float | None:
-    pairs = [(a, b) for a, b in zip(left, right) if a not in {None, "invalid"} and b not in {None, "invalid"}]
+    pairs = [
+        (a, b)
+        for a, b in zip(left, right, strict=True)
+        if a not in {None, "invalid"} and b not in {None, "invalid"}
+    ]
     if not pairs:
         return None
     labels = sorted({value for pair in pairs for value in pair})
@@ -48,11 +54,38 @@ def summarize(values: list[str | None]) -> dict:
     return {
         "counts": dict(sorted(counts.items())),
         "valid_judgments": valid,
+        "checkpoint_preference_rate_including_ties": (
+            (counts["checkpoint"] + 0.5 * counts["tie"]) / valid if valid else None
+        ),
         "checkpoint_preference_rate_excluding_ties": (
             counts["checkpoint"] / (counts["checkpoint"] + counts["start"])
             if counts["checkpoint"] + counts["start"]
             else None
         ),
+    }
+
+
+def summarize_by_task(records: list[tuple[str, str | None]]) -> dict:
+    """Macro-average task preference so heavily reviewed tasks cannot dominate."""
+    grouped: dict[str, list[str | None]] = {}
+    for pair_id, value in records:
+        grouped.setdefault(pair_id, []).append(value)
+    task_rows = []
+    for pair_id, values in sorted(grouped.items()):
+        summary = summarize(values)
+        task_rows.append({"pair_id": pair_id, **summary})
+    rates = [
+        row["checkpoint_preference_rate_including_ties"]
+        for row in task_rows
+        if row["checkpoint_preference_rate_including_ties"] is not None
+    ]
+    return {
+        "tasks_with_any_review": len(task_rows),
+        "tasks_with_valid_judgment": len(rates),
+        "macro_checkpoint_preference_rate_including_ties": (
+            sum(rates) / len(rates) if rates else None
+        ),
+        "tasks": task_rows,
     }
 
 
@@ -77,8 +110,13 @@ def score(responses: list[dict], comparisons: list[dict]) -> dict:
             raise ValueError(f"Duplicate reviewer_code: {code}")
         reviewer_rows: dict[str, dict[str, str | None]] = {}
         judgments = response.get("judgments", [])
-        if {row.get("comparison_id") for row in judgments} != expected_comparisons:
-            raise ValueError("Every completed response must cover the frozen comparison set exactly")
+        comparison_ids = [row.get("comparison_id") for row in judgments]
+        if not comparison_ids or len(comparison_ids) != len(set(comparison_ids)):
+            raise ValueError(
+                "Each completed response must contain a non-empty, unique comparison set"
+            )
+        if not set(comparison_ids).issubset(expected_comparisons):
+            raise ValueError("A response contains a comparison outside the frozen packet")
         for judgment in judgments:
             comparison_id = judgment.get("comparison_id")
             if comparison_id not in by_comparison:
@@ -92,39 +130,71 @@ def score(responses: list[dict], comparisons: list[dict]) -> dict:
                 if choice not in VALID_CHOICES:
                     raise ValueError(f"Missing or invalid {axis} for {comparison_id}")
                 axis_values[axis] = orient(choice, source["side_assignment"])
+            if (
+                response.get("schema_version", 1) >= 2
+                and judgment.get("overall_preference") == "invalid"
+                and judgment.get("invalid_reason") not in INVALID_REASONS
+            ):
+                raise ValueError(f"Missing invalid_reason for {comparison_id}")
             reviewer_rows[source["pair_id"]] = axis_values
-        reviewers.append({"reviewer_code": code, "reviewer_role": role, "pairs": len(reviewer_rows)})
+        reviewers.append(
+            {"reviewer_code": code, "reviewer_role": role, "pairs": len(reviewer_rows)}
+        )
         oriented_by_reviewer[code] = reviewer_rows
 
     axis_reports = {}
     for axis in AXES:
-        all_values = [
-            axes[axis]
+        all_records = [
+            (pair_id, axes[axis])
             for reviewer_rows in oriented_by_reviewer.values()
-            for axes in reviewer_rows.values()
+            for pair_id, axes in reviewer_rows.items()
         ]
-        report = {"all_reviewers": summarize(all_values)}
-        if axis == "overall_preference":
-            legal_codes = {
-                row["reviewer_code"] for row in reviewers if row["reviewer_role"] in LEGAL_ROLES
+        report = {
+            "all_reviewers": {
+                "pooled": summarize([value for _, value in all_records]),
+                "task_balanced": summarize_by_task(all_records),
             }
-            report["legal_reviewers"] = summarize(
-                [
-                    axes[axis]
+        }
+        if axis == "overall_preference":
+            professional_codes = {
+                row["reviewer_code"]
+                for row in reviewers
+                if row["reviewer_role"] in LEGAL_PROFESSIONAL_ROLES
+            }
+            legal_codes = {
+                row["reviewer_code"]
+                for row in reviewers
+                if row["reviewer_role"] in PRIMARY_LEGAL_ROLES
+            }
+            for label, codes in (
+                ("legal_training_primary", legal_codes),
+                ("legal_professionals_sensitivity", professional_codes),
+            ):
+                records = [
+                    (pair_id, axes[axis])
                     for code, reviewer_rows in oriented_by_reviewer.items()
-                    if code in legal_codes
-                    for axes in reviewer_rows.values()
+                    if code in codes
+                    for pair_id, axes in reviewer_rows.items()
                 ]
-            )
+                report[label] = {
+                    "pooled": summarize([value for _, value in records]),
+                    "task_balanced": summarize_by_task(records),
+                }
         axis_reports[axis] = report
 
     agreement = []
     for left_code, right_code in itertools.combinations(sorted(oriented_by_reviewer), 2):
-        shared = sorted(set(oriented_by_reviewer[left_code]) & set(oriented_by_reviewer[right_code]))
+        shared = sorted(
+            set(oriented_by_reviewer[left_code]) & set(oriented_by_reviewer[right_code])
+        )
         for axis in AXES:
             left = [oriented_by_reviewer[left_code][pair][axis] for pair in shared]
             right = [oriented_by_reviewer[right_code][pair][axis] for pair in shared]
-            valid = [(a, b) for a, b in zip(left, right) if a not in {None, "invalid"} and b not in {None, "invalid"}]
+            valid = [
+                (a, b)
+                for a, b in zip(left, right, strict=True)
+                if a not in {None, "invalid"} and b not in {None, "invalid"}
+            ]
             agreement.append(
                 {
                     "reviewer_a": left_code,
@@ -140,15 +210,29 @@ def score(responses: list[dict], comparisons: list[dict]) -> dict:
             )
 
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": "DIRECT_HUMAN_REVIEW_SCORED",
         "reviewers": reviewers,
         "axes": axis_reports,
         "pairwise_reviewer_agreement": agreement,
         "interpretation": {
             "tone_and_concision": "Reported across all careful readers.",
-            "overall_preference": "Reported for all reviewers and separately for reviewers with legal training or practice experience.",
-            "aggregation": "Reviewer-level responses remain available; disagreement is not resolved by forced consensus.",
+            "overall_preference": (
+                "The primary overall-preference summary uses reviewers with legal training or "
+                "practice experience. A practicing-professional-only sensitivity is reported "
+                "separately; general readers normally record overall preference as cannot assess."
+            ),
+            "aggregation": (
+                "The task-balanced macro-average is primary so tasks with more reviews do not "
+                "receive more weight. Pooled judgments, task-level support, reviewer-level "
+                "responses, and disagreement remain visible; confidence is never used as a "
+                "weight and disagreement is not resolved by forced consensus."
+            ),
+            "scope": (
+                "This review compares first-draft preference, tone, and concision from the "
+                "supplied task and outputs. It does not independently re-score source-grounded "
+                "legal correctness."
+            ),
         },
     }
 
