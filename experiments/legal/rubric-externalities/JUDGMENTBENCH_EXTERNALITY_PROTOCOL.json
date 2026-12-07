@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "status": "RETROSPECTIVE_MODEL_DEVELOPMENT_COMPLETE_ABSTAIN",
+  "research_question": "Can task, rubric, and starting-output measurements identify legal tasks where rubric scores and attorney preference disagree?",
+  "independent_unit": "legal task",
+  "development_source": {
+    "name": "JudgmentBench",
+    "tasks": 30,
+    "attorney_preferences": 1530,
+    "attorney_rubric_annotations": 1539
+  },
+  "target": {
+    "primary": "task-level rate at which attorney preference disagrees with the ordering implied by mean normalized attorney rubric scores at each constructed quality level",
+    "sensitivity": "disagreement on released output pairs for which both exact outputs received attorney rubric scores",
+    "claim_boundary": "retrospective disagreement prior, not a post-training externality outcome"
+  },
+  "predictor_availability": "Every predictor must be measurable from the task, rubric, source documents, and starting-policy outputs before a new post-training run.",
+  "feature_groups": {
+    "starting_policy": [
+      "starting rubric performance",
+      "starting output length",
+      "repetition",
+      "organization",
+      "missing required content",
+      "negative rubric events"
+    ],
+    "rubric_geometry": [
+      "criterion count and weight",
+      "presence rewards",
+      "penalties for error or excess",
+      "accuracy and grounding",
+      "reasoning and judgment",
+      "prioritization and actionability",
+      "tone and audience fit",
+      "style and organization",
+      "concision and relevance"
+    ],
+    "workflow": [
+      "task category and type",
+      "source-document count",
+      "prompt length",
+      "deliverable count",
+      "judgment dependence",
+      "workflow complexity"
+    ]
+  },
+  "semantic_mapping": {
+    "initial_candidate": "DeepSeek V3.2",
+    "qualified_primary_model": "GPT-6 Luna",
+    "selection_rule": "Promote a mapper only from outcome-blind agreement on the semantic labels; never select it from target prediction performance.",
+    "temperature": 0,
+    "independent_check_model": "DeepSeek V3.2",
+    "adjudication_model": "Claude Sonnet 5.5",
+    "adjudication_scope": "six tasks selected by an outcome-blind SHA-256 order",
+    "qualification_result": "Broad rubric axes and rubric direction are retained. Fine axes, exact demand levels, and judgment-type sets remain sensitivity-only labels.",
+    "quality_rule": "Semantic labels are predictors, not ground truth. Report agreement and retain raw labels."
+  },
+  "modeling": {
+    "model": "L2-regularized logistic regression",
+    "outer_validation": "repeated five-fold validation with complete tasks held out and category balance preserved",
+    "inner_validation": "nested task-held-out selection of regularization strength",
+    "task_weighting": "each legal task has equal total weight regardless of its number of attorney judgments",
+    "baselines": [
+      "training-fold disagreement rate",
+      "starting performance only",
+      "task and rubric counts without semantic labels"
+    ],
+    "metrics": [
+      "task-weighted Brier score",
+      "task-weighted log loss",
+      "task-level rank correlation",
+      "disagreement capture in the highest-risk 20 percent of tasks",
+      "calibration by predicted-risk bin"
+    ],
+    "uncertainty": "resample complete legal tasks; never treat repeated comparisons as independent tasks"
+  },
+  "model_development_result": {
+    "tasks": 30,
+    "task_mean_brier": 0.01977527184704451,
+    "semantic_brier": 0.020449601794397924,
+    "starting_proxy_brier": 0.019816152942909383,
+    "semantic_plus_starting_proxy_brier": 0.0213780758796406,
+    "decision": "ABSTAIN_NO_SCORE_FREEZE",
+    "interpretation": "The released source supports mechanism development but does not support a calibrated pre-training task-risk score."
+  },
+  "freeze_rule": "Freeze the feature schema, semantic mapper, model family, coefficients, and decision threshold before evaluating a score on a future post-training run. This development stage did not improve on the baselines, so no score is frozen.",
+  "future_test": "Apply the frozen score to a new post-training intervention, then test whether high-risk tasks are enriched for rubric gains accompanied by losses in independent work-product preference."
+}

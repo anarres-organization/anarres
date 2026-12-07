@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "purpose": "Map task demands and rubric coverage without using attorney preference outcomes.",
+  "task_axes": [
+    "legal_accuracy",
+    "coverage",
+    "source_grounding",
+    "reasoning_and_judgment",
+    "prioritization_and_next_action",
+    "audience_and_tone",
+    "organization_and_format",
+    "concision_and_relevance"
+  ],
+  "demand_levels": {
+    "0": "not required by the task",
+    "1": "helpful or secondary",
+    "2": "material to a strong response"
+  },
+  "rubric_item_directions": [
+    "reward_required_content",
+    "reward_qualitative_quality",
+    "penalize_error",
+    "penalize_excess",
+    "prescribe_format"
+  ],
+  "judgment_types": [
+    "apply_rule_to_facts",
+    "weigh_competing_interpretations",
+    "identify_missing_information",
+    "select_next_action",
+    "adapt_to_client_goal",
+    "synthesize_sources",
+    "none"
+  ],
+  "confidence_levels": [
+    "high",
+    "medium",
+    "low"
+  ],
+  "output_contract": {
+    "task_id": "string copied from the input",
+    "task_demand": {
+      "axis_levels": "object containing every task axis with an integer from 0 to 2",
+      "axis_evidence": "object whose keys are axes with level 1 or 2 and whose values are short phrases copied from the task or prompt",
+      "judgment_types": "list containing one or more allowed judgment types",
+      "deliverable_count": "integer count of distinct requested work products",
+      "source_dependence": "low, medium, or high",
+      "evidence": "short phrases copied from the task or prompt",
+      "confidence": "high, medium, or low"
+    },
+    "rubric_items": [
+      {
+        "rubric_item_id": "string copied from the input",
+        "primary_axis": "one allowed task axis",
+        "secondary_axes": "zero or more allowed task axes",
+        "direction": "one allowed rubric item direction",
+        "requires_professional_judgment": "boolean",
+        "evidence": "short phrase copied from the rubric item",
+        "confidence": "high, medium, or low"
+      }
+    ]
+  }
+}

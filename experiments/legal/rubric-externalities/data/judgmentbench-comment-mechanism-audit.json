@@ -1,0 +1,68 @@
+{
+  "claim_boundary": "Comments are optional and therefore selection-biased. Rubric-coverage labels were not used because their mapper agreement was insufficiently stable.",
+  "interpretation": [
+    "The broad rationale groups are more stable than the fine labels. Only broad groups are summarized as quantitative evidence.",
+    "Optional comments frequently cite presentation and workflow judgment, but their factor distribution is similar for agreement and disagreement cases.",
+    "The comments refine the feature ontology. They do not improve or validate the pre-training risk score."
+  ],
+  "mapping_agreement": {
+    "check_vs_adjudicator": {
+      "broad_factor_agreement": 0.7777777777777778,
+      "comments": 27,
+      "fine_factor_agreement": 0.6666666666666666,
+      "rubric_coverage_agreement": 0.5185185185185185,
+      "tasks": 5
+    },
+    "primary_vs_adjudicator": {
+      "broad_factor_agreement": 0.8888888888888888,
+      "comments": 27,
+      "fine_factor_agreement": 0.8518518518518519,
+      "rubric_coverage_agreement": 0.7037037037037037,
+      "tasks": 5
+    },
+    "primary_vs_check": {
+      "broad_factor_agreement": 0.782608695652174,
+      "comments": 138,
+      "fine_factor_agreement": 0.7246376811594203,
+      "rubric_coverage_agreement": 0.34782608695652173,
+      "tasks": 26
+    }
+  },
+  "models": {
+    "adjudicator": "claude-sonnet-5-5",
+    "check": "DeepSeek-V3.2",
+    "primary": "gpt-6-luna"
+  },
+  "schema_version": 1,
+  "status": "OPTIONAL_COMMENT_MECHANISMS_AUDITED",
+  "summary": {
+    "disagreements": 68,
+    "eligible_commented_comparisons": 138,
+    "factor_counts": {
+      "other": {
+        "comments": 2,
+        "disagreement_rate": 0.5,
+        "disagreements": 1,
+        "share": 0.014492753623188406
+      },
+      "presentation": {
+        "comments": 42,
+        "disagreement_rate": 0.47619047619047616,
+        "disagreements": 20,
+        "share": 0.30434782608695654
+      },
+      "substance": {
+        "comments": 81,
+        "disagreement_rate": 0.49382716049382713,
+        "disagreements": 40,
+        "share": 0.5869565217391305
+      },
+      "workflow_judgment": {
+        "comments": 13,
+        "disagreement_rate": 0.5384615384615384,
+        "disagreements": 7,
+        "share": 0.09420289855072464
+      }
+    }
+  }
+}

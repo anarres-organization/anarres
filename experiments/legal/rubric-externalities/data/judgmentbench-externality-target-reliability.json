@@ -1,0 +1,25 @@
+{
+  "claim_boundary": "Split-half stability measures repeatability of this released disagreement target. It does not establish validity for post-training externalities.",
+  "eligible_preferences": 1513,
+  "independent_unit": "legal task",
+  "mean_absolute_rate_difference": {
+    "lower_2_5pct": 0.08052323833573834,
+    "median": 0.10900272566939233,
+    "upper_97_5pct": 0.1394348795494629
+  },
+  "method": "Within each task and quality-pair stratum, assign attorney comparisons to two halves by a seeded SHA-256 order. Repeat 500 times and correlate task disagreement rates across halves.",
+  "pearson_split_half": {
+    "lower_2_5pct": 0.43783646732050296,
+    "median": 0.6218514749625113,
+    "upper_97_5pct": 0.7581810381098333
+  },
+  "schema_version": 1,
+  "spearman_brown_from_median_pearson": 0.766841458126596,
+  "spearman_split_half": {
+    "lower_2_5pct": 0.41134006863012035,
+    "median": 0.599231470160556,
+    "upper_97_5pct": 0.751146780949862
+  },
+  "status": "TARGET_RELIABILITY_AUDITED",
+  "tasks": 30
+}

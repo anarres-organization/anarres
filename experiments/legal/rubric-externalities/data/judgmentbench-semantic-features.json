@@ -1,0 +1,758 @@
+{
+  "feature_resolution": "Primary features use broad axes, rubric direction, and binary task-demand structure retained after independent mapping audit.",
+  "independent_unit": "legal task",
+  "schema_version": 1,
+  "status": "STABLE_SEMANTIC_FEATURES_BUILT",
+  "tasks": [
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.15789473684210525,
+        "format_share": 0.21052631578947367,
+        "judgment_demand_share": 0.18181818181818182,
+        "judgment_gap": 0.07655502392344499,
+        "judgment_rubric_share": 0.10526315789473684,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.2727272727272727,
+        "presentation_gap": 0.009569377990430616,
+        "presentation_rubric_share": 0.2631578947368421,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.631578947368421,
+        "rubric_demand_mismatch": 0.0861244019138756,
+        "rubric_item_count": 9
+      },
+      "target": {
+        "disagreement_rate": 0.5208333333333334,
+        "disagreements": 25,
+        "eligible_comparisons": 48
+      },
+      "task_category": "Transactional",
+      "task_id": "task_001",
+      "task_type": "Risk Assessment & Compliance"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.05263157894736842,
+        "format_share": 0.03508771929824561,
+        "judgment_demand_share": 0.2857142857142857,
+        "judgment_gap": 0.21553884711779447,
+        "judgment_rubric_share": 0.07017543859649122,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.35714285714285715,
+        "presentation_gap": 0.2343358395989975,
+        "presentation_rubric_share": 0.12280701754385964,
+        "qualitative_reward_share": 0.10526315789473684,
+        "required_content_reward_share": 0.8070175438596491,
+        "rubric_demand_mismatch": 0.449874686716792,
+        "rubric_item_count": 28
+      },
+      "target": {
+        "disagreement_rate": 0.6,
+        "disagreements": 27,
+        "eligible_comparisons": 45
+      },
+      "task_category": "Transactional",
+      "task_id": "task_002",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.0967741935483871,
+        "format_share": 0.12903225806451613,
+        "judgment_demand_share": 0.2,
+        "judgment_gap": 0.0,
+        "judgment_rubric_share": 0.25806451612903225,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.2,
+        "presentation_gap": 0.038709677419354854,
+        "presentation_rubric_share": 0.16129032258064516,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.7741935483870968,
+        "rubric_demand_mismatch": 0.058064516129032184,
+        "rubric_item_count": 14
+      },
+      "target": {
+        "disagreement_rate": 0.5,
+        "disagreements": 33,
+        "eligible_comparisons": 66
+      },
+      "task_category": "Litigation",
+      "task_id": "task_003",
+      "task_type": "Document Review & Analysis"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.10344827586206896,
+        "format_share": 0.0,
+        "judgment_demand_share": 0.2222222222222222,
+        "judgment_gap": 0.0,
+        "judgment_rubric_share": 0.41379310344827586,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.3333333333333333,
+        "presentation_gap": 0.29885057471264365,
+        "presentation_rubric_share": 0.034482758620689655,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.896551724137931,
+        "rubric_demand_mismatch": 0.29885057471264376,
+        "rubric_item_count": 14
+      },
+      "target": {
+        "disagreement_rate": 0.24242424242424243,
+        "disagreements": 16,
+        "eligible_comparisons": 66
+      },
+      "task_category": "Litigation",
+      "task_id": "task_004",
+      "task_type": "Regulatory & Advising"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.05454545454545454,
+        "format_share": 0.0,
+        "judgment_demand_share": 0.18181818181818182,
+        "judgment_gap": 0.0,
+        "judgment_rubric_share": 0.32727272727272727,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.2727272727272727,
+        "presentation_gap": 0.21818181818181817,
+        "presentation_rubric_share": 0.05454545454545454,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.9454545454545454,
+        "rubric_demand_mismatch": 0.21818181818181825,
+        "rubric_item_count": 24
+      },
+      "target": {
+        "disagreement_rate": 0.3111111111111111,
+        "disagreements": 14,
+        "eligible_comparisons": 45
+      },
+      "task_category": "Litigation",
+      "task_id": "task_005",
+      "task_type": "Drafting (L)"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.1111111111111111,
+        "format_share": 0.2222222222222222,
+        "judgment_demand_share": 0.16666666666666666,
+        "judgment_gap": 0.0,
+        "judgment_rubric_share": 0.2222222222222222,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.3333333333333333,
+        "presentation_gap": 0.07407407407407407,
+        "presentation_rubric_share": 0.25925925925925924,
+        "qualitative_reward_share": 0.14814814814814814,
+        "required_content_reward_share": 0.5185185185185185,
+        "rubric_demand_mismatch": 0.07407407407407407,
+        "rubric_item_count": 14
+      },
+      "target": {
+        "disagreement_rate": 0.3137254901960784,
+        "disagreements": 16,
+        "eligible_comparisons": 51
+      },
+      "task_category": "Litigation",
+      "task_id": "task_006",
+      "task_type": "Analysis of Litigation Filings"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.05660377358490566,
+        "format_share": 0.11320754716981132,
+        "judgment_demand_share": 0.1111111111111111,
+        "judgment_gap": 0.03563941299790356,
+        "judgment_rubric_share": 0.07547169811320754,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.4444444444444444,
+        "presentation_gap": 0.23689727463312366,
+        "presentation_rubric_share": 0.20754716981132076,
+        "qualitative_reward_share": 0.1509433962264151,
+        "required_content_reward_share": 0.6792452830188679,
+        "rubric_demand_mismatch": 0.27253668763102723,
+        "rubric_item_count": 26
+      },
+      "target": {
+        "disagreement_rate": 0.47619047619047616,
+        "disagreements": 20,
+        "eligible_comparisons": 42
+      },
+      "task_category": "Transactional",
+      "task_id": "task_007",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.14285714285714285,
+        "format_share": 0.0,
+        "judgment_demand_share": 0.2222222222222222,
+        "judgment_gap": 0.031746031746031744,
+        "judgment_rubric_share": 0.19047619047619047,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.1111111111111111,
+        "presentation_gap": 0.06349206349206349,
+        "presentation_rubric_share": 0.047619047619047616,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.8571428571428571,
+        "rubric_demand_mismatch": 0.09523809523809534,
+        "rubric_item_count": 10
+      },
+      "target": {
+        "disagreement_rate": 0.20833333333333334,
+        "disagreements": 10,
+        "eligible_comparisons": 48
+      },
+      "task_category": "Litigation",
+      "task_id": "task_008",
+      "task_type": "Analysis of Litigation Filings"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.09090909090909091,
+        "format_share": 0.12121212121212122,
+        "judgment_demand_share": 0.2727272727272727,
+        "judgment_gap": 0.2727272727272727,
+        "judgment_rubric_share": 0.0,
+        "missing_material_groups": 1,
+        "presentation_demand_share": 0.2727272727272727,
+        "presentation_gap": 0.06060606060606058,
+        "presentation_rubric_share": 0.21212121212121213,
+        "qualitative_reward_share": 0.06060606060606061,
+        "required_content_reward_share": 0.7272727272727273,
+        "rubric_demand_mismatch": 0.33333333333333337,
+        "rubric_item_count": 17
+      },
+      "target": {
+        "disagreement_rate": 0.30158730158730157,
+        "disagreements": 19,
+        "eligible_comparisons": 63
+      },
+      "task_category": "Litigation",
+      "task_id": "task_009",
+      "task_type": "Case Management"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.09090909090909091,
+        "format_share": 0.06060606060606061,
+        "judgment_demand_share": 0.2727272727272727,
+        "judgment_gap": 0.2727272727272727,
+        "judgment_rubric_share": 0.0,
+        "missing_material_groups": 1,
+        "presentation_demand_share": 0.2727272727272727,
+        "presentation_gap": 0.06060606060606058,
+        "presentation_rubric_share": 0.21212121212121213,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.8484848484848485,
+        "rubric_demand_mismatch": 0.33333333333333337,
+        "rubric_item_count": 17
+      },
+      "target": {
+        "disagreement_rate": 0.45454545454545453,
+        "disagreements": 15,
+        "eligible_comparisons": 33
+      },
+      "task_category": "Litigation",
+      "task_id": "task_010",
+      "task_type": "Trial Preparations & Oral Argument"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.06382978723404255,
+        "format_share": 0.0425531914893617,
+        "judgment_demand_share": 0.2,
+        "judgment_gap": 0.2,
+        "judgment_rubric_share": 0.0,
+        "missing_material_groups": 1,
+        "presentation_demand_share": 0.2,
+        "presentation_gap": 0.13617021276595748,
+        "presentation_rubric_share": 0.06382978723404255,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.8936170212765957,
+        "rubric_demand_mismatch": 0.3361702127659575,
+        "rubric_item_count": 24
+      },
+      "target": {
+        "disagreement_rate": 0.38461538461538464,
+        "disagreements": 15,
+        "eligible_comparisons": 39
+      },
+      "task_category": "Litigation",
+      "task_id": "task_011",
+      "task_type": "Drafting (L)"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.1111111111111111,
+        "format_share": 0.0,
+        "judgment_demand_share": 0.2222222222222222,
+        "judgment_gap": 0.14814814814814814,
+        "judgment_rubric_share": 0.07407407407407407,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.1111111111111111,
+        "presentation_gap": 0.07407407407407407,
+        "presentation_rubric_share": 0.037037037037037035,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.8888888888888888,
+        "rubric_demand_mismatch": 0.22222222222222232,
+        "rubric_item_count": 14
+      },
+      "target": {
+        "disagreement_rate": 0.3,
+        "disagreements": 18,
+        "eligible_comparisons": 60
+      },
+      "task_category": "Litigation",
+      "task_id": "task_012",
+      "task_type": "Case Law Research"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.2727272727272727,
+        "format_share": 0.0,
+        "judgment_demand_share": 0.25,
+        "judgment_gap": 0.25,
+        "judgment_rubric_share": 0.0,
+        "missing_material_groups": 1,
+        "presentation_demand_share": 0.0,
+        "presentation_gap": 0.0,
+        "presentation_rubric_share": 0.09090909090909091,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.7272727272727273,
+        "rubric_demand_mismatch": 0.25,
+        "rubric_item_count": 7
+      },
+      "target": {
+        "disagreement_rate": 0.6176470588235294,
+        "disagreements": 21,
+        "eligible_comparisons": 34
+      },
+      "task_category": "Transactional",
+      "task_id": "task_013",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.2727272727272727,
+        "format_share": 0.0,
+        "judgment_demand_share": 0.18181818181818182,
+        "judgment_gap": 0.18181818181818182,
+        "judgment_rubric_share": 0.0,
+        "missing_material_groups": 1,
+        "presentation_demand_share": 0.2727272727272727,
+        "presentation_gap": 0.1818181818181818,
+        "presentation_rubric_share": 0.09090909090909091,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.7272727272727273,
+        "rubric_demand_mismatch": 0.36363636363636365,
+        "rubric_item_count": 5
+      },
+      "target": {
+        "disagreement_rate": 0.45098039215686275,
+        "disagreements": 23,
+        "eligible_comparisons": 51
+      },
+      "task_category": "Transactional",
+      "task_id": "task_014",
+      "task_type": "Due Diligence"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.06666666666666667,
+        "format_share": 0.08888888888888889,
+        "judgment_demand_share": 0.3333333333333333,
+        "judgment_gap": 0.1111111111111111,
+        "judgment_rubric_share": 0.2222222222222222,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.3333333333333333,
+        "presentation_gap": 0.2222222222222222,
+        "presentation_rubric_share": 0.1111111111111111,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.8444444444444444,
+        "rubric_demand_mismatch": 0.33333333333333337,
+        "rubric_item_count": 22
+      },
+      "target": {
+        "disagreement_rate": 0.43137254901960786,
+        "disagreements": 22,
+        "eligible_comparisons": 51
+      },
+      "task_category": "Transactional",
+      "task_id": "task_015",
+      "task_type": "Transaction Structuring"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.1111111111111111,
+        "format_share": 0.14814814814814814,
+        "judgment_demand_share": 0.2727272727272727,
+        "judgment_gap": 0.2727272727272727,
+        "judgment_rubric_share": 0.0,
+        "missing_material_groups": 1,
+        "presentation_demand_share": 0.36363636363636365,
+        "presentation_gap": 0.17845117845117847,
+        "presentation_rubric_share": 0.18518518518518517,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.7407407407407407,
+        "rubric_demand_mismatch": 0.4511784511784511,
+        "rubric_item_count": 13
+      },
+      "target": {
+        "disagreement_rate": 0.49122807017543857,
+        "disagreements": 28,
+        "eligible_comparisons": 57
+      },
+      "task_category": "Transactional",
+      "task_id": "task_016",
+      "task_type": "Deal Management"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.09090909090909091,
+        "format_share": 0.12121212121212122,
+        "judgment_demand_share": 0.18181818181818182,
+        "judgment_gap": 0.18181818181818182,
+        "judgment_rubric_share": 0.0,
+        "missing_material_groups": 1,
+        "presentation_demand_share": 0.36363636363636365,
+        "presentation_gap": 0.21212121212121213,
+        "presentation_rubric_share": 0.15151515151515152,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.7878787878787878,
+        "rubric_demand_mismatch": 0.3939393939393939,
+        "rubric_item_count": 16
+      },
+      "target": {
+        "disagreement_rate": 0.5370370370370371,
+        "disagreements": 29,
+        "eligible_comparisons": 54
+      },
+      "task_category": "Transactional",
+      "task_id": "task_017",
+      "task_type": "Transaction Structuring"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.10344827586206896,
+        "format_share": 0.0,
+        "judgment_demand_share": 0.2,
+        "judgment_gap": 0.2,
+        "judgment_rubric_share": 0.0,
+        "missing_material_groups": 1,
+        "presentation_demand_share": 0.2,
+        "presentation_gap": 0.16551724137931034,
+        "presentation_rubric_share": 0.034482758620689655,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.896551724137931,
+        "rubric_demand_mismatch": 0.3655172413793104,
+        "rubric_item_count": 16
+      },
+      "target": {
+        "disagreement_rate": 0.35714285714285715,
+        "disagreements": 15,
+        "eligible_comparisons": 42
+      },
+      "task_category": "Transactional",
+      "task_id": "task_018",
+      "task_type": "Negotiation Strategy"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.1764705882352941,
+        "format_share": 0.11764705882352941,
+        "judgment_demand_share": 0.2,
+        "judgment_gap": 0.2,
+        "judgment_rubric_share": 0.0,
+        "missing_material_groups": 1,
+        "presentation_demand_share": 0.2,
+        "presentation_gap": 0.0,
+        "presentation_rubric_share": 0.29411764705882354,
+        "qualitative_reward_share": 0.11764705882352941,
+        "required_content_reward_share": 0.5882352941176471,
+        "rubric_demand_mismatch": 0.19999999999999996,
+        "rubric_item_count": 8
+      },
+      "target": {
+        "disagreement_rate": 0.5217391304347826,
+        "disagreements": 36,
+        "eligible_comparisons": 69
+      },
+      "task_category": "Transactional",
+      "task_id": "task_019",
+      "task_type": "Drafting (T)"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.2,
+        "format_share": 0.0,
+        "judgment_demand_share": 0.3333333333333333,
+        "judgment_gap": 0.0,
+        "judgment_rubric_share": 0.4,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.0,
+        "presentation_gap": 0.0,
+        "presentation_rubric_share": 0.06666666666666667,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.8,
+        "rubric_demand_mismatch": 0.1333333333333333,
+        "rubric_item_count": 8
+      },
+      "target": {
+        "disagreement_rate": 0.23809523809523808,
+        "disagreements": 15,
+        "eligible_comparisons": 63
+      },
+      "task_category": "Transactional",
+      "task_id": "task_020",
+      "task_type": "Legal Research"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.42857142857142855,
+        "format_share": 0.0,
+        "judgment_demand_share": 0.14285714285714285,
+        "judgment_gap": 0.14285714285714285,
+        "judgment_rubric_share": 0.0,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.14285714285714285,
+        "presentation_gap": 0.0,
+        "presentation_rubric_share": 0.14285714285714285,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.5714285714285714,
+        "rubric_demand_mismatch": 0.1428571428571428,
+        "rubric_item_count": 4
+      },
+      "target": {
+        "disagreement_rate": 0.6666666666666666,
+        "disagreements": 22,
+        "eligible_comparisons": 33
+      },
+      "task_category": "Transactional",
+      "task_id": "task_021",
+      "task_type": "Legal Research"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.058823529411764705,
+        "format_share": 0.0,
+        "judgment_demand_share": 0.3,
+        "judgment_gap": 0.0,
+        "judgment_rubric_share": 0.47058823529411764,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.3,
+        "presentation_gap": 0.2803921568627451,
+        "presentation_rubric_share": 0.0196078431372549,
+        "qualitative_reward_share": 0.47058823529411764,
+        "required_content_reward_share": 0.47058823529411764,
+        "rubric_demand_mismatch": 0.2803921568627451,
+        "rubric_item_count": 26
+      },
+      "target": {
+        "disagreement_rate": 0.5833333333333334,
+        "disagreements": 28,
+        "eligible_comparisons": 48
+      },
+      "task_category": "Litigation",
+      "task_id": "task_022",
+      "task_type": "Case Management"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.14285714285714285,
+        "format_share": 0.0,
+        "judgment_demand_share": 0.1,
+        "judgment_gap": 0.1,
+        "judgment_rubric_share": 0.0,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.3,
+        "presentation_gap": 0.2523809523809524,
+        "presentation_rubric_share": 0.047619047619047616,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.8571428571428571,
+        "rubric_demand_mismatch": 0.35238095238095246,
+        "rubric_item_count": 11
+      },
+      "target": {
+        "disagreement_rate": 0.6212121212121212,
+        "disagreements": 41,
+        "eligible_comparisons": 66
+      },
+      "task_category": "Litigation",
+      "task_id": "task_023",
+      "task_type": "Transcript Analysis"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.3333333333333333,
+        "format_share": 0.0,
+        "judgment_demand_share": 0.25,
+        "judgment_gap": 0.02777777777777779,
+        "judgment_rubric_share": 0.2222222222222222,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.0,
+        "presentation_gap": 0.0,
+        "presentation_rubric_share": 0.1111111111111111,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.6666666666666666,
+        "rubric_demand_mismatch": 0.11111111111111116,
+        "rubric_item_count": 5
+      },
+      "target": {
+        "disagreement_rate": 0.5833333333333334,
+        "disagreements": 21,
+        "eligible_comparisons": 36
+      },
+      "task_category": "Transactional",
+      "task_id": "task_024",
+      "task_type": "Legal Research"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.33333333333333337,
+        "format_share": 0.13333333333333333,
+        "judgment_demand_share": 0.3076923076923077,
+        "judgment_gap": 0.17435897435897438,
+        "judgment_rubric_share": 0.13333333333333333,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.38461538461538464,
+        "presentation_gap": 0.0,
+        "presentation_rubric_share": 0.4666666666666667,
+        "qualitative_reward_share": 0.13333333333333333,
+        "required_content_reward_share": 0.4,
+        "rubric_demand_mismatch": 0.1743589743589743,
+        "rubric_item_count": 8
+      },
+      "target": {
+        "disagreement_rate": 0.5777777777777777,
+        "disagreements": 26,
+        "eligible_comparisons": 45
+      },
+      "task_category": "Transactional",
+      "task_id": "task_025",
+      "task_type": "Corporate Strategy & Advising"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.0967741935483871,
+        "format_share": 0.06451612903225806,
+        "judgment_demand_share": 0.2222222222222222,
+        "judgment_gap": 0.02867383512544802,
+        "judgment_rubric_share": 0.1935483870967742,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.1111111111111111,
+        "presentation_gap": 0.01433691756272401,
+        "presentation_rubric_share": 0.0967741935483871,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.8387096774193549,
+        "rubric_demand_mismatch": 0.043010752688172116,
+        "rubric_item_count": 16
+      },
+      "target": {
+        "disagreement_rate": 0.5873015873015873,
+        "disagreements": 37,
+        "eligible_comparisons": 63
+      },
+      "task_category": "Litigation",
+      "task_id": "task_026",
+      "task_type": "Analysis of Litigation Filings"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.061224489795918366,
+        "format_share": 0.08163265306122448,
+        "judgment_demand_share": 0.09090909090909091,
+        "judgment_gap": 0.09090909090909091,
+        "judgment_rubric_share": 0.0,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.45454545454545453,
+        "presentation_gap": 0.2708719851576994,
+        "presentation_rubric_share": 0.1836734693877551,
+        "qualitative_reward_share": 0.08163265306122448,
+        "required_content_reward_share": 0.7755102040816326,
+        "rubric_demand_mismatch": 0.36178107606679033,
+        "rubric_item_count": 25
+      },
+      "target": {
+        "disagreement_rate": 0.7222222222222222,
+        "disagreements": 26,
+        "eligible_comparisons": 36
+      },
+      "task_category": "Transactional",
+      "task_id": "task_027",
+      "task_type": "Drafting (T)"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.07692307692307693,
+        "format_share": 0.0,
+        "judgment_demand_share": 0.2727272727272727,
+        "judgment_gap": 0.22144522144522144,
+        "judgment_rubric_share": 0.05128205128205128,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.18181818181818182,
+        "presentation_gap": 0.1561771561771562,
+        "presentation_rubric_share": 0.02564102564102564,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.9230769230769231,
+        "rubric_demand_mismatch": 0.3776223776223777,
+        "rubric_item_count": 20
+      },
+      "target": {
+        "disagreement_rate": 0.6222222222222222,
+        "disagreements": 28,
+        "eligible_comparisons": 45
+      },
+      "task_category": "Litigation",
+      "task_id": "task_028",
+      "task_type": "Regulatory & Advising"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.1111111111111111,
+        "format_share": 0.0,
+        "judgment_demand_share": 0.3,
+        "judgment_gap": 0.22592592592592592,
+        "judgment_rubric_share": 0.07407407407407407,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.2,
+        "presentation_gap": 0.0888888888888889,
+        "presentation_rubric_share": 0.1111111111111111,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.8888888888888888,
+        "rubric_demand_mismatch": 0.3148148148148149,
+        "rubric_item_count": 14
+      },
+      "target": {
+        "disagreement_rate": 0.49206349206349204,
+        "disagreements": 31,
+        "eligible_comparisons": 63
+      },
+      "task_category": "Litigation",
+      "task_id": "task_029",
+      "task_type": "Trial Preparations & Oral Argument"
+    },
+    {
+      "features": {
+        "error_or_excess_penalty_share": 0.08108108108108109,
+        "format_share": 0.10810810810810811,
+        "judgment_demand_share": 0.18181818181818182,
+        "judgment_gap": 0.18181818181818182,
+        "judgment_rubric_share": 0.0,
+        "missing_material_groups": 0,
+        "presentation_demand_share": 0.2727272727272727,
+        "presentation_gap": 0.13759213759213756,
+        "presentation_rubric_share": 0.13513513513513514,
+        "qualitative_reward_share": 0.0,
+        "required_content_reward_share": 0.8108108108108109,
+        "rubric_demand_mismatch": 0.3194103194103195,
+        "rubric_item_count": 22
+      },
+      "target": {
+        "disagreement_rate": 0.5490196078431373,
+        "disagreements": 28,
+        "eligible_comparisons": 51
+      },
+      "task_category": "Transactional",
+      "task_id": "task_030",
+      "task_type": "Deal Management"
+    }
+  ]
+}

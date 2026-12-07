@@ -1,0 +1,63 @@
+{
+  "claim_boundary": "Agreement qualifies the feature representation. It does not establish that any mapper recovers a legal ground truth.",
+  "comparisons": {
+    "check_vs_adjudicator": {
+      "broad_axis_agreement": 0.9104477611940298,
+      "direction_agreement": 0.9701492537313433,
+      "fine_axis_agreement": 0.6865671641791045,
+      "judgment_type_set_agreement": 0.16666666666666666,
+      "professional_judgment_agreement": 0.8059701492537313,
+      "rubric_items": 67,
+      "task_demand_exact_level_agreement": 0.8333333333333334,
+      "task_demand_material_agreement": 0.8958333333333334,
+      "task_demand_presence_agreement": 0.9375,
+      "tasks": 6
+    },
+    "primary_vs_adjudicator": {
+      "broad_axis_agreement": 0.9402985074626866,
+      "direction_agreement": 0.9701492537313433,
+      "fine_axis_agreement": 0.7761194029850746,
+      "judgment_type_set_agreement": 0.3333333333333333,
+      "professional_judgment_agreement": 0.8507462686567164,
+      "rubric_items": 67,
+      "task_demand_exact_level_agreement": 0.7916666666666666,
+      "task_demand_material_agreement": 0.875,
+      "task_demand_presence_agreement": 0.9166666666666666,
+      "tasks": 6
+    },
+    "primary_vs_check": {
+      "broad_axis_agreement": 0.9474835886214442,
+      "direction_agreement": 0.9584245076586433,
+      "fine_axis_agreement": 0.8161925601750547,
+      "judgment_type_set_agreement": 0.23333333333333334,
+      "professional_judgment_agreement": 0.8293216630196937,
+      "rubric_items": 457,
+      "task_demand_exact_level_agreement": 0.6708333333333333,
+      "task_demand_material_agreement": 0.8083333333333333,
+      "task_demand_presence_agreement": 0.8416666666666667,
+      "tasks": 30
+    }
+  },
+  "feature_resolution": {
+    "primary": [
+      "broad rubric axis",
+      "rubric direction",
+      "task-demand presence",
+      "task-demand materiality"
+    ],
+    "reason": "The primary representation retains labels with strong agreement across the independent check and adjudication. Less stable labels remain available for sensitivity analysis but cannot drive the main score.",
+    "sensitivity_only": [
+      "fine rubric axis",
+      "exact task-demand level",
+      "judgment-type set",
+      "professional-judgment item flag"
+    ]
+  },
+  "models": {
+    "adjudicator": "claude-sonnet-5-5",
+    "check": "DeepSeek-V3.2",
+    "primary": "gpt-6-luna"
+  },
+  "schema_version": 1,
+  "status": "SEMANTIC_MAPPING_AUDITED"
+}

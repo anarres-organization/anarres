@@ -1,0 +1,732 @@
+{
+  "brier_delta_95pct_task_bootstrap_intervals": {
+    "candidate_minus_counts_brier": [
+      -0.0011904274706780453,
+      0.003232146550817732
+    ],
+    "candidate_minus_starting_proxy_brier": [
+      0.00028326588838602245,
+      0.0032589839473625777
+    ],
+    "candidate_minus_task_mean_brier": [
+      0.0003252763646154818,
+      0.0033039589976124133
+    ]
+  },
+  "claim_boundary": "This is retrospective model development on 30 legal tasks. Cross-validation estimates within-source task transfer and does not replace a frozen test on a new post-training intervention.",
+  "freeze_decision": "ABSTAIN_NO_SCORE_FREEZE",
+  "independent_unit": "legal task",
+  "metric_95pct_task_bootstrap_intervals": {
+    "counts": {
+      "brier": [
+        0.013208078636770391,
+        0.027683626733369937
+      ],
+      "log_loss": [
+        0.6887324612592143,
+        0.7026753461305533
+      ],
+      "task_rank_correlation": [
+        -0.49726395453059996,
+        0.21266092883988189
+      ],
+      "top_20pct_disagreement_capture": [
+        0.14172083233363142,
+        0.24071533240959353
+      ]
+    },
+    "semantic": {
+      "brier": [
+        0.013677153885727456,
+        0.028111198567967653
+      ],
+      "log_loss": [
+        0.6887358911960465,
+        0.7029059730994943
+      ],
+      "task_rank_correlation": [
+        -0.3292095083813259,
+        0.43071350447727624
+      ],
+      "top_20pct_disagreement_capture": [
+        0.16988303126724158,
+        0.25523148620607544
+      ]
+    },
+    "semantic_plus_counts": {
+      "brier": [
+        0.013535744610686172,
+        0.02803673759956962
+      ],
+      "log_loss": [
+        0.6894628157757553,
+        0.7030755985426095
+      ],
+      "task_rank_correlation": [
+        -0.3637479372670395,
+        0.3370735574781152
+      ],
+      "top_20pct_disagreement_capture": [
+        0.1871716438168101,
+        0.26603056039430684
+      ]
+    },
+    "semantic_plus_starting_proxy": {
+      "brier": [
+        0.014427363199684443,
+        0.028918952818380625
+      ],
+      "log_loss": [
+        0.691965075334929,
+        0.7035607678096025
+      ],
+      "task_rank_correlation": [
+        -0.5942179511299828,
+        0.04657207573777557
+      ],
+      "top_20pct_disagreement_capture": [
+        0.13852753894305142,
+        0.21569266837169648
+      ]
+    },
+    "starting_proxy": {
+      "brier": [
+        0.012811197982872785,
+        0.027367843753935833
+      ],
+      "log_loss": [
+        0.6896678153529476,
+        0.6991043622580839
+      ],
+      "task_rank_correlation": [
+        -0.8716368942875748,
+        -0.4631620805977598
+      ],
+      "top_20pct_disagreement_capture": [
+        0.12369722406914894,
+        0.1825858729670104
+      ]
+    },
+    "task_mean": {
+      "brier": [
+        0.012780545710037164,
+        0.027330863033311507
+      ],
+      "log_loss": [
+        0.6895769470202548,
+        0.69903098499825
+      ],
+      "task_rank_correlation": [
+        0.0,
+        0.0
+      ],
+      "top_20pct_disagreement_capture": [
+        0.19999999999999998,
+        0.2
+      ]
+    }
+  },
+  "metrics": {
+    "counts": {
+      "brier": 0.020342157677208428,
+      "log_loss": 0.6954463427893482,
+      "task_rank_correlation": -0.15307598270270645,
+      "top_20pct_disagreement_capture": 0.19432624113475178
+    },
+    "semantic": {
+      "brier": 0.020449601794397924,
+      "log_loss": 0.6956710544906295,
+      "task_rank_correlation": 0.044498832181019306,
+      "top_20pct_disagreement_capture": 0.21560283687943263
+    },
+    "semantic_plus_counts": {
+      "brier": 0.020554124939097126,
+      "log_loss": 0.6958829059837782,
+      "task_rank_correlation": -0.03426410077938487,
+      "top_20pct_disagreement_capture": 0.225531914893617
+    },
+    "semantic_plus_starting_proxy": {
+      "brier": 0.0213780758796406,
+      "log_loss": 0.6975246239847327,
+      "task_rank_correlation": -0.3181666500942881,
+      "top_20pct_disagreement_capture": 0.17588652482269504
+    },
+    "starting_proxy": {
+      "brier": 0.019816152942909383,
+      "log_loss": 0.6943696319119445,
+      "task_rank_correlation": -0.7226610346197536,
+      "top_20pct_disagreement_capture": 0.14893617021276595
+    },
+    "task_mean": {
+      "brier": 0.01977527184704451,
+      "log_loss": 0.6942876583552133,
+      "task_rank_correlation": 0.0,
+      "top_20pct_disagreement_capture": 0.2
+    }
+  },
+  "models": {
+    "counts": [
+      "transactional",
+      "log_rubric_item_count"
+    ],
+    "semantic": [
+      "rubric_demand_mismatch",
+      "required_content_reward_share",
+      "judgment_gap",
+      "presentation_gap"
+    ],
+    "semantic_plus_counts": [
+      "transactional",
+      "log_rubric_item_count",
+      "rubric_demand_mismatch",
+      "required_content_reward_share",
+      "judgment_gap",
+      "presentation_gap"
+    ],
+    "semantic_plus_starting_proxy": [
+      "starting_proxy_rubric_score",
+      "starting_proxy_missing_required_content",
+      "starting_proxy_penalty_points",
+      "starting_proxy_log_word_count",
+      "starting_proxy_repeated_4gram_fraction",
+      "starting_proxy_organization_marker_rate",
+      "rubric_demand_mismatch",
+      "required_content_reward_share",
+      "judgment_gap",
+      "presentation_gap"
+    ],
+    "starting_proxy": [
+      "starting_proxy_rubric_score",
+      "starting_proxy_missing_required_content",
+      "starting_proxy_penalty_points",
+      "starting_proxy_log_word_count",
+      "starting_proxy_repeated_4gram_fraction",
+      "starting_proxy_organization_marker_rate"
+    ],
+    "task_mean": []
+  },
+  "penalty_selection_counts": {
+    "counts": {
+      "0.01": 6,
+      "0.1": 35,
+      "1.0": 32,
+      "10.0": 6,
+      "100.0": 21
+    },
+    "semantic": {
+      "0.01": 3,
+      "0.1": 32,
+      "1.0": 26,
+      "10.0": 4,
+      "100.0": 35
+    },
+    "semantic_plus_counts": {
+      "0.1": 17,
+      "1.0": 50,
+      "10.0": 6,
+      "100.0": 27
+    },
+    "semantic_plus_starting_proxy": {
+      "0.01": 4,
+      "0.1": 9,
+      "1.0": 10,
+      "10.0": 2,
+      "100.0": 75
+    },
+    "starting_proxy": {
+      "10.0": 3,
+      "100.0": 97
+    }
+  },
+  "schema_version": 1,
+  "status": "RETROSPECTIVE_MODEL_DEVELOPMENT_COMPLETE",
+  "task_predictions": [
+    {
+      "counts_prediction": 0.49776925609444234,
+      "counts_rank_score": 0.020492938306372714,
+      "observed_disagreement_rate": 0.5208333333333334,
+      "semantic_plus_counts_prediction": 0.48150918271618287,
+      "semantic_plus_counts_rank_score": 0.004232864928113219,
+      "semantic_plus_starting_proxy_prediction": 0.47593347359507465,
+      "semantic_plus_starting_proxy_rank_score": -0.0013428441929948022,
+      "semantic_prediction": 0.47012613613665566,
+      "semantic_rank_score": -0.007150181651413942,
+      "starting_proxy_prediction": 0.4772839284873557,
+      "starting_proxy_rank_score": 7.6106992861979524e-06,
+      "task_id": "task_001",
+      "task_mean_prediction": 0.47727631778806945,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.48618787039690553,
+      "counts_rank_score": 0.01281312983749705,
+      "observed_disagreement_rate": 0.6,
+      "semantic_plus_counts_prediction": 0.5014327365999826,
+      "semantic_plus_counts_rank_score": 0.028057996040574,
+      "semantic_plus_starting_proxy_prediction": 0.4834789303161437,
+      "semantic_plus_starting_proxy_rank_score": 0.010104189756735191,
+      "semantic_prediction": 0.49796529643405407,
+      "semantic_rank_score": 0.024590555874645658,
+      "starting_proxy_prediction": 0.4733633702645045,
+      "starting_proxy_rank_score": -1.1370294904033962e-05,
+      "task_id": "task_002",
+      "task_mean_prediction": 0.47337474055940837,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.44951707926222256,
+      "counts_rank_score": -0.027715637701774255,
+      "observed_disagreement_rate": 0.5,
+      "semantic_plus_counts_prediction": 0.43743051809701605,
+      "semantic_plus_counts_rank_score": -0.03980219886698081,
+      "semantic_plus_starting_proxy_prediction": 0.47644326777548407,
+      "semantic_plus_starting_proxy_rank_score": -0.0007894491885126614,
+      "semantic_prediction": 0.4442570144435093,
+      "semantic_rank_score": -0.03297570252048742,
+      "starting_proxy_prediction": 0.4772782361487968,
+      "starting_proxy_rank_score": 4.5519184799894255e-05,
+      "task_id": "task_003",
+      "task_mean_prediction": 0.4772327169639968,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.47225309838232865,
+      "counts_rank_score": -0.01024531552341088,
+      "observed_disagreement_rate": 0.24242424242424243,
+      "semantic_plus_counts_prediction": 0.47089706315933055,
+      "semantic_plus_counts_rank_score": -0.01160135074640899,
+      "semantic_plus_starting_proxy_prediction": 0.479651345354157,
+      "semantic_plus_starting_proxy_rank_score": -0.002847068551582524,
+      "semantic_prediction": 0.4710490590227825,
+      "semantic_rank_score": -0.011449354882957025,
+      "starting_proxy_prediction": 0.4828422588260125,
+      "starting_proxy_rank_score": 0.000343844920272926,
+      "task_id": "task_004",
+      "task_mean_prediction": 0.48249841390573955,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.456931251095331,
+      "counts_rank_score": -0.022515826358492357,
+      "observed_disagreement_rate": 0.3111111111111111,
+      "semantic_plus_counts_prediction": 0.4603960345820967,
+      "semantic_plus_counts_rank_score": -0.019051042871726497,
+      "semantic_plus_starting_proxy_prediction": 0.47931257261137955,
+      "semantic_plus_starting_proxy_rank_score": -0.0001345048424437112,
+      "semantic_prediction": 0.46572265467892987,
+      "semantic_rank_score": -0.01372442277489338,
+      "starting_proxy_prediction": 0.47949338628004945,
+      "starting_proxy_rank_score": 4.630882622618238e-05,
+      "task_id": "task_005",
+      "task_mean_prediction": 0.4794470774538233,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.4676090642694649,
+      "counts_rank_score": -0.013524874444278353,
+      "observed_disagreement_rate": 0.3137254901960784,
+      "semantic_plus_counts_prediction": 0.4860414887107063,
+      "semantic_plus_counts_rank_score": 0.004907549996963139,
+      "semantic_plus_starting_proxy_prediction": 0.48898850133741395,
+      "semantic_plus_starting_proxy_rank_score": 0.007854562623670822,
+      "semantic_prediction": 0.5096039331092415,
+      "semantic_rank_score": 0.028469994395498282,
+      "starting_proxy_prediction": 0.481615130065031,
+      "starting_proxy_rank_score": 0.00048119135128776023,
+      "task_id": "task_006",
+      "task_mean_prediction": 0.48113393871374327,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.5052311156020532,
+      "counts_rank_score": 0.02654180675117097,
+      "observed_disagreement_rate": 0.47619047619047616,
+      "semantic_plus_counts_prediction": 0.4844521282278495,
+      "semantic_plus_counts_rank_score": 0.0057628193769671595,
+      "semantic_plus_starting_proxy_prediction": 0.49340434453058946,
+      "semantic_plus_starting_proxy_rank_score": 0.014715035679706986,
+      "semantic_prediction": 0.47993364468289174,
+      "semantic_rank_score": 0.001244335832009405,
+      "starting_proxy_prediction": 0.4789926493477982,
+      "starting_proxy_rank_score": 0.00030334049691576606,
+      "task_id": "task_007",
+      "task_mean_prediction": 0.47868930885088246,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.4713889040299278,
+      "counts_rank_score": -0.01191927450342432,
+      "observed_disagreement_rate": 0.20833333333333334,
+      "semantic_plus_counts_prediction": 0.4776398377345292,
+      "semantic_plus_counts_rank_score": -0.005668340798822819,
+      "semantic_plus_starting_proxy_prediction": 0.48107168483591084,
+      "semantic_plus_starting_proxy_rank_score": -0.00223649369744123,
+      "semantic_prediction": 0.47194081605669236,
+      "semantic_rank_score": -0.011367362476659657,
+      "starting_proxy_prediction": 0.48340176894059006,
+      "starting_proxy_rank_score": 9.359040723813939e-05,
+      "task_id": "task_008",
+      "task_mean_prediction": 0.4833081785333522,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.4646877585091988,
+      "counts_rank_score": -0.010152624563546783,
+      "observed_disagreement_rate": 0.30158730158730157,
+      "semantic_plus_counts_prediction": 0.4939870659769042,
+      "semantic_plus_counts_rank_score": 0.019146682904158524,
+      "semantic_plus_starting_proxy_prediction": 0.5035325270317313,
+      "semantic_plus_starting_proxy_rank_score": 0.02869214395898583,
+      "semantic_prediction": 0.5226419418234911,
+      "semantic_rank_score": 0.047801558750745446,
+      "starting_proxy_prediction": 0.4748319580061451,
+      "starting_proxy_rank_score": -8.42506660066189e-06,
+      "task_id": "task_009",
+      "task_mean_prediction": 0.47484038307274556,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.4522289960232544,
+      "counts_rank_score": -0.022016995014876743,
+      "observed_disagreement_rate": 0.45454545454545453,
+      "semantic_plus_counts_prediction": 0.4742509873690489,
+      "semantic_plus_counts_rank_score": 4.996330917622638e-06,
+      "semantic_plus_starting_proxy_prediction": 0.48277067242967864,
+      "semantic_plus_starting_proxy_rank_score": 0.008524681391547478,
+      "semantic_prediction": 0.487255034607274,
+      "semantic_rank_score": 0.013009043569142767,
+      "starting_proxy_prediction": 0.47424190080547496,
+      "starting_proxy_rank_score": -4.090232656217552e-06,
+      "task_id": "task_010",
+      "task_mean_prediction": 0.47424599103813125,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.46143248861629144,
+      "counts_rank_score": -0.016625172100623038,
+      "observed_disagreement_rate": 0.38461538461538464,
+      "semantic_plus_counts_prediction": 0.4730131822906215,
+      "semantic_plus_counts_rank_score": -0.0050444784262929,
+      "semantic_plus_starting_proxy_prediction": 0.48415509893331343,
+      "semantic_plus_starting_proxy_rank_score": 0.006097438216399018,
+      "semantic_prediction": 0.47711969357425155,
+      "semantic_rank_score": -0.0009379671426629155,
+      "starting_proxy_prediction": 0.47810428564714363,
+      "starting_proxy_rank_score": 4.662493022911662e-05,
+      "task_id": "task_011",
+      "task_mean_prediction": 0.4780576607169145,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.46695674731664216,
+      "counts_rank_score": -0.013182408411070568,
+      "observed_disagreement_rate": 0.3,
+      "semantic_plus_counts_prediction": 0.4661686825765101,
+      "semantic_plus_counts_rank_score": -0.013970473151202579,
+      "semantic_plus_starting_proxy_prediction": 0.47974259812515624,
+      "semantic_plus_starting_proxy_rank_score": -0.0003965576025564355,
+      "semantic_prediction": 0.4631526032379606,
+      "semantic_rank_score": -0.0169865524897521,
+      "starting_proxy_prediction": 0.48018946316856825,
+      "starting_proxy_rank_score": 5.030744085553207e-05,
+      "task_id": "task_012",
+      "task_mean_prediction": 0.48013915572771265,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.4886779199206921,
+      "counts_rank_score": 0.015390084226601245,
+      "observed_disagreement_rate": 0.6176470588235294,
+      "semantic_plus_counts_prediction": 0.4857157990432846,
+      "semantic_plus_counts_rank_score": 0.01242796334919367,
+      "semantic_plus_starting_proxy_prediction": 0.47337487106553267,
+      "semantic_plus_starting_proxy_rank_score": 8.703537144181816e-05,
+      "semantic_prediction": 0.4786428944975324,
+      "semantic_rank_score": 0.005355058803441337,
+      "starting_proxy_prediction": 0.4732266309989369,
+      "starting_proxy_rank_score": -6.120469515386585e-05,
+      "task_id": "task_013",
+      "task_mean_prediction": 0.473287835694091,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.4920578028359799,
+      "counts_rank_score": 0.016978638960014926,
+      "observed_disagreement_rate": 0.45098039215686275,
+      "semantic_plus_counts_prediction": 0.507019779042858,
+      "semantic_plus_counts_rank_score": 0.031940615166893074,
+      "semantic_plus_starting_proxy_prediction": 0.4805087107538636,
+      "semantic_plus_starting_proxy_rank_score": 0.00542954687789862,
+      "semantic_prediction": 0.49864564596972416,
+      "semantic_rank_score": 0.023566482093759233,
+      "starting_proxy_prediction": 0.4751847440048607,
+      "starting_proxy_rank_score": 0.00010558012889574919,
+      "task_id": "task_014",
+      "task_mean_prediction": 0.47507916387596494,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.506415622773225,
+      "counts_rank_score": 0.02805879954009923,
+      "observed_disagreement_rate": 0.43137254901960786,
+      "semantic_plus_counts_prediction": 0.4849900132381957,
+      "semantic_plus_counts_rank_score": 0.006633190005069736,
+      "semantic_plus_starting_proxy_prediction": 0.484284870360154,
+      "semantic_plus_starting_proxy_rank_score": 0.005928047127028038,
+      "semantic_prediction": 0.47072016736504924,
+      "semantic_rank_score": -0.007636655868076725,
+      "starting_proxy_prediction": 0.4783837219464734,
+      "starting_proxy_rank_score": 2.6898713347478508e-05,
+      "task_id": "task_015",
+      "task_mean_prediction": 0.4783568232331258,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.49489378013120466,
+      "counts_rank_score": 0.017822099341622856,
+      "observed_disagreement_rate": 0.49122807017543857,
+      "semantic_plus_counts_prediction": 0.5133145274328198,
+      "semantic_plus_counts_rank_score": 0.036242846643238055,
+      "semantic_plus_starting_proxy_prediction": 0.5090521385838763,
+      "semantic_plus_starting_proxy_rank_score": 0.03198045779429458,
+      "semantic_prediction": 0.520004376178332,
+      "semantic_rank_score": 0.04293269538875024,
+      "starting_proxy_prediction": 0.4770891344883556,
+      "starting_proxy_rank_score": 1.7453698773872706e-05,
+      "task_id": "task_016",
+      "task_mean_prediction": 0.4770716807895818,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.4971459341710469,
+      "counts_rank_score": 0.021683050326573826,
+      "observed_disagreement_rate": 0.5370370370370371,
+      "semantic_plus_counts_prediction": 0.49037363704037684,
+      "semantic_plus_counts_rank_score": 0.014910753195903844,
+      "semantic_plus_starting_proxy_prediction": 0.4594254739900456,
+      "semantic_plus_starting_proxy_rank_score": -0.016037409854427385,
+      "semantic_prediction": 0.49056057076015913,
+      "semantic_rank_score": 0.01509768691568603,
+      "starting_proxy_prediction": 0.4752726406709048,
+      "starting_proxy_rank_score": -0.00019024317356824695,
+      "task_id": "task_017",
+      "task_mean_prediction": 0.475462883844473,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.5092573875025816,
+      "counts_rank_score": 0.029670612253471434,
+      "observed_disagreement_rate": 0.35714285714285715,
+      "semantic_plus_counts_prediction": 0.49209202995029144,
+      "semantic_plus_counts_rank_score": 0.012505254701181263,
+      "semantic_plus_starting_proxy_prediction": 0.4906729032974835,
+      "semantic_plus_starting_proxy_rank_score": 0.011086128048373323,
+      "semantic_prediction": 0.47818976680997205,
+      "semantic_rank_score": -0.001397008439138181,
+      "starting_proxy_prediction": 0.4802186560454834,
+      "starting_proxy_rank_score": 0.000631880796373302,
+      "task_id": "task_018",
+      "task_mean_prediction": 0.4795867752491102,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.49935720561300967,
+      "counts_rank_score": 0.024344248710972377,
+      "observed_disagreement_rate": 0.5217391304347826,
+      "semantic_plus_counts_prediction": 0.5037840265146618,
+      "semantic_plus_counts_rank_score": 0.028771069612624434,
+      "semantic_plus_starting_proxy_prediction": 0.4764940328601611,
+      "semantic_plus_starting_proxy_rank_score": 0.0014810759581239618,
+      "semantic_prediction": 0.5016286515946555,
+      "semantic_rank_score": 0.026615694692618274,
+      "starting_proxy_prediction": 0.4748360894327074,
+      "starting_proxy_rank_score": -0.0001768674693298833,
+      "task_id": "task_019",
+      "task_mean_prediction": 0.4750129569020373,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.5154485935778025,
+      "counts_rank_score": 0.03228849327788354,
+      "observed_disagreement_rate": 0.23809523809523808,
+      "semantic_plus_counts_prediction": 0.48874928738479717,
+      "semantic_plus_counts_rank_score": 0.005589187084878144,
+      "semantic_plus_starting_proxy_prediction": 0.4832237453654263,
+      "semantic_plus_starting_proxy_rank_score": 6.364506550730897e-05,
+      "semantic_prediction": 0.47014493002221547,
+      "semantic_rank_score": -0.013015170277703514,
+      "starting_proxy_prediction": 0.48330810300838445,
+      "starting_proxy_rank_score": 0.00014800270846548335,
+      "task_id": "task_020",
+      "task_mean_prediction": 0.483160100299919,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.4651628955311723,
+      "counts_rank_score": -0.0013635246746332486,
+      "observed_disagreement_rate": 0.6666666666666666,
+      "semantic_plus_counts_prediction": 0.472133006865742,
+      "semantic_plus_counts_rank_score": 0.005606586659936533,
+      "semantic_plus_starting_proxy_prediction": 0.4565522263309131,
+      "semantic_plus_starting_proxy_rank_score": -0.00997419387489248,
+      "semantic_prediction": 0.47947798564041016,
+      "semantic_rank_score": 0.01295156543460459,
+      "starting_proxy_prediction": 0.46592001402782096,
+      "starting_proxy_rank_score": -0.0006064061779846141,
+      "task_id": "task_021",
+      "task_mean_prediction": 0.46652642020580554,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.4446534143233327,
+      "counts_rank_score": -0.024323773224249917,
+      "observed_disagreement_rate": 0.5833333333333334,
+      "semantic_plus_counts_prediction": 0.46183749975114424,
+      "semantic_plus_counts_rank_score": -0.007139687796438332,
+      "semantic_plus_starting_proxy_prediction": 0.4699798836009313,
+      "semantic_plus_starting_proxy_rank_score": 0.0010026960533486868,
+      "semantic_prediction": 0.4795819274571292,
+      "semantic_rank_score": 0.01060473990954668,
+      "starting_proxy_prediction": 0.4688553959292879,
+      "starting_proxy_rank_score": -0.00012179161829479756,
+      "task_id": "task_022",
+      "task_mean_prediction": 0.46897718754758255,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.4219702824009478,
+      "counts_rank_score": -0.0418517635989273,
+      "observed_disagreement_rate": 0.6212121212121212,
+      "semantic_plus_counts_prediction": 0.4319877281818629,
+      "semantic_plus_counts_rank_score": -0.03183431781801217,
+      "semantic_plus_starting_proxy_prediction": 0.4610128120850078,
+      "semantic_plus_starting_proxy_rank_score": -0.0028092339148673012,
+      "semantic_prediction": 0.45207377971014784,
+      "semantic_rank_score": -0.01174826628972736,
+      "starting_proxy_prediction": 0.46372816188871313,
+      "starting_proxy_rank_score": -9.388411116198759e-05,
+      "task_id": "task_023",
+      "task_mean_prediction": 0.46382204599987514,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.48061843658369446,
+      "counts_rank_score": 0.004800838335438018,
+      "observed_disagreement_rate": 0.5833333333333334,
+      "semantic_plus_counts_prediction": 0.4658610934277413,
+      "semantic_plus_counts_rank_score": -0.009956504820515074,
+      "semantic_plus_starting_proxy_prediction": 0.4727626046996424,
+      "semantic_plus_starting_proxy_rank_score": -0.003054993548614249,
+      "semantic_prediction": 0.4585708380528864,
+      "semantic_rank_score": -0.017246760195370043,
+      "starting_proxy_prediction": 0.4757425536085889,
+      "starting_proxy_rank_score": -7.504463966746533e-05,
+      "task_id": "task_024",
+      "task_mean_prediction": 0.47581759824825653,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.48607322883836374,
+      "counts_rank_score": 0.010787508863419639,
+      "observed_disagreement_rate": 0.5777777777777777,
+      "semantic_plus_counts_prediction": 0.5034539419427685,
+      "semantic_plus_counts_rank_score": 0.02816822196782439,
+      "semantic_plus_starting_proxy_prediction": 0.4807136896112264,
+      "semantic_plus_starting_proxy_rank_score": 0.005427969636282268,
+      "semantic_prediction": 0.5097089349026342,
+      "semantic_rank_score": 0.03442321492769025,
+      "starting_proxy_prediction": 0.47509987607929977,
+      "starting_proxy_rank_score": -0.0001858438956442887,
+      "task_id": "task_025",
+      "task_mean_prediction": 0.47528571997494407,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.4404883966596431,
+      "counts_rank_score": -0.02765581220477225,
+      "observed_disagreement_rate": 0.5873015873015873,
+      "semantic_plus_counts_prediction": 0.405753151096197,
+      "semantic_plus_counts_rank_score": -0.062391057768218364,
+      "semantic_plus_starting_proxy_prediction": 0.4044602117107449,
+      "semantic_plus_starting_proxy_rank_score": -0.06368399715367058,
+      "semantic_prediction": 0.39576437259761166,
+      "semantic_rank_score": -0.07237983626680375,
+      "starting_proxy_prediction": 0.46810504661465063,
+      "starting_proxy_rank_score": -3.916224976479865e-05,
+      "task_id": "task_026",
+      "task_mean_prediction": 0.4681442088644154,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.4817657388422637,
+      "counts_rank_score": 0.013162070050378765,
+      "observed_disagreement_rate": 0.7222222222222222,
+      "semantic_plus_counts_prediction": 0.47079476544228865,
+      "semantic_plus_counts_rank_score": 0.0021910966504038094,
+      "semantic_plus_starting_proxy_prediction": 0.46960499171320585,
+      "semantic_plus_starting_proxy_rank_score": 0.001001322921320813,
+      "semantic_prediction": 0.46249671249637603,
+      "semantic_rank_score": -0.006106956295508892,
+      "starting_proxy_prediction": 0.4682814363436954,
+      "starting_proxy_rank_score": -0.0003222324481895189,
+      "task_id": "task_027",
+      "task_mean_prediction": 0.46860366879188503,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.42855162205743325,
+      "counts_rank_score": -0.03853310790486396,
+      "observed_disagreement_rate": 0.6222222222222222,
+      "semantic_plus_counts_prediction": 0.43538487603903697,
+      "semantic_plus_counts_rank_score": -0.03169985392326015,
+      "semantic_plus_starting_proxy_prediction": 0.45707813326538915,
+      "semantic_plus_starting_proxy_rank_score": -0.010006596696908,
+      "semantic_prediction": 0.4537568481569821,
+      "semantic_rank_score": -0.013327881805315184,
+      "starting_proxy_prediction": 0.4671883935770059,
+      "starting_proxy_rank_score": 0.00010366361470879881,
+      "task_id": "task_028",
+      "task_mean_prediction": 0.4670847299622973,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.45390120187328353,
+      "counts_rank_score": -0.02101662495810606,
+      "observed_disagreement_rate": 0.49206349206349204,
+      "semantic_plus_counts_prediction": 0.4605236776479559,
+      "semantic_plus_counts_rank_score": -0.01439414918343366,
+      "semantic_plus_starting_proxy_prediction": 0.45805448569295076,
+      "semantic_plus_starting_proxy_rank_score": -0.01686334113843883,
+      "semantic_prediction": 0.46979495136831134,
+      "semantic_rank_score": -0.005122875463078225,
+      "starting_proxy_prediction": 0.47488222949819925,
+      "starting_proxy_rank_score": -3.5597333190223734e-05,
+      "task_id": "task_029",
+      "task_mean_prediction": 0.4749178268313896,
+      "task_mean_rank_score": 0.0
+    },
+    {
+      "counts_prediction": 0.4934380024813526,
+      "counts_rank_score": 0.0212470341005238,
+      "observed_disagreement_rate": 0.5490196078431373,
+      "semantic_plus_counts_prediction": 0.4813321426559162,
+      "semantic_plus_counts_rank_score": 0.00914117427508744,
+      "semantic_plus_starting_proxy_prediction": 0.4457943302884194,
+      "semantic_plus_starting_proxy_rank_score": -0.02639663809240948,
+      "semantic_prediction": 0.47434152350434544,
+      "semantic_rank_score": 0.0021505551235166203,
+      "starting_proxy_prediction": 0.4720739591577055,
+      "starting_proxy_rank_score": -0.00011700922312328221,
+      "task_id": "task_030",
+      "task_mean_prediction": 0.47219096838082886,
+      "task_mean_rank_score": 0.0
+    }
+  ],
+  "tasks": 30,
+  "validation": {
+    "bootstrap": "2,000 complete-task resamples of fixed out-of-fold predictions",
+    "inner": "category-balanced four-fold task-held-out selection of L2 penalty",
+    "outer": "20 repeats of category-balanced five-fold task-held-out validation",
+    "task_weighting": "equal weight per legal task"
+  }
+}

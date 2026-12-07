@@ -1,0 +1,542 @@
+{
+  "input_sha256": {
+    "preferences": "9dd45a24911e233299cb8de6984d565ff6f71ee6e08fa44fd370d4fb2b57e392",
+    "rubrics": "b87224e83df69e75ea3e00952a4ed2d740dfec68cd61f02d26bcb60a30225e3c"
+  },
+  "interpretation": [
+    "The primary target uses all released attorney preferences but compares quality-level rubric means rather than rubric scores on each exact pair.",
+    "The exact-output sensitivity is more direct but has substantially fewer comparisons and remains nested within the same 30 tasks.",
+    "These data can develop a task-level disagreement prior. A future frozen post-training run is required to test preference externalities prospectively."
+  ],
+  "schema_version": 1,
+  "status": "RETROSPECTIVE_TARGETS_BUILT",
+  "summary": {
+    "attorney_preferences": 1530,
+    "disagreement_rate": 0.46596166556510243,
+    "disagreements": 705,
+    "eligible_preferences": 1513,
+    "exact_output_disagreement_rate": 0.5154639175257731,
+    "exact_output_disagreements": 50,
+    "exact_output_non_tied_comparisons": 97,
+    "task_level_rubric_ties": 17,
+    "tasks": 30
+  },
+  "target": {
+    "definition": "For each task and constructed quality level, average normalized attorney rubric scores. For every attorney preference comparison, identify which quality level has the higher task-level mean rubric score. A disagreement occurs when the attorney prefers the other output. Exact task-level ties are excluded.",
+    "evidence_tier": "retrospective model development",
+    "independent_unit": "legal task",
+    "name": "task_level_rubric_preference_disagreement"
+  },
+  "tasks": [
+    {
+      "comparisons": 48,
+      "disagreement_rate": 0.5208333333333334,
+      "disagreements": 25,
+      "eligible_comparisons": 48,
+      "exact_output_disagreement_rate": 0.5,
+      "exact_output_disagreements": 1,
+      "exact_output_non_ties": 2,
+      "exact_output_overlap": 2,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.74609375,
+        "good": 0.7578125,
+        "intermediate": 0.75
+      },
+      "task_id": "task_001",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 45,
+      "disagreement_rate": 0.6,
+      "disagreements": 27,
+      "eligible_comparisons": 45,
+      "exact_output_disagreement_rate": 0.8,
+      "exact_output_disagreements": 4,
+      "exact_output_non_ties": 5,
+      "exact_output_overlap": 6,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.6172839506172839,
+        "good": 0.5823045267489713,
+        "intermediate": 0.6234567901234568
+      },
+      "task_id": "task_002",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 66,
+      "disagreement_rate": 0.5,
+      "disagreements": 33,
+      "eligible_comparisons": 66,
+      "exact_output_disagreement_rate": 0.5,
+      "exact_output_disagreements": 4,
+      "exact_output_non_ties": 8,
+      "exact_output_overlap": 9,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.46666666666666673,
+        "good": 0.4857142857142857,
+        "intermediate": 0.4476190476190476
+      },
+      "task_id": "task_003",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 66,
+      "disagreement_rate": 0.24242424242424243,
+      "disagreements": 16,
+      "eligible_comparisons": 66,
+      "exact_output_disagreement_rate": 0.0,
+      "exact_output_disagreements": 0,
+      "exact_output_non_ties": 2,
+      "exact_output_overlap": 2,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.6282051282051283,
+        "good": 0.5282051282051282,
+        "intermediate": 0.458974358974359
+      },
+      "task_id": "task_004",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 45,
+      "disagreement_rate": 0.3111111111111111,
+      "disagreements": 14,
+      "eligible_comparisons": 45,
+      "exact_output_disagreement_rate": 1.0,
+      "exact_output_disagreements": 1,
+      "exact_output_non_ties": 1,
+      "exact_output_overlap": 1,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.7661943319838058,
+        "good": 0.6892712550607287,
+        "intermediate": 0.6852226720647774
+      },
+      "task_id": "task_005",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 51,
+      "disagreement_rate": 0.3137254901960784,
+      "disagreements": 16,
+      "eligible_comparisons": 51,
+      "exact_output_disagreement_rate": 0.6,
+      "exact_output_disagreements": 3,
+      "exact_output_non_ties": 5,
+      "exact_output_overlap": 5,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.9499999999999998,
+        "good": 0.9722222222222221,
+        "intermediate": 0.9361111111111111
+      },
+      "task_id": "task_006",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 42,
+      "disagreement_rate": 0.47619047619047616,
+      "disagreements": 20,
+      "eligible_comparisons": 42,
+      "exact_output_disagreement_rate": 0.0,
+      "exact_output_disagreements": 0,
+      "exact_output_non_ties": 1,
+      "exact_output_overlap": 1,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.49218749999999994,
+        "good": 0.47265625,
+        "intermediate": 0.4466145833333333
+      },
+      "task_id": "task_007",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 48,
+      "disagreement_rate": 0.20833333333333334,
+      "disagreements": 10,
+      "eligible_comparisons": 48,
+      "exact_output_disagreement_rate": 0.6,
+      "exact_output_disagreements": 3,
+      "exact_output_non_ties": 5,
+      "exact_output_overlap": 5,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.664141414141414,
+        "good": 0.5782828282828284,
+        "intermediate": 0.5050505050505051
+      },
+      "task_id": "task_008",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 63,
+      "disagreement_rate": 0.30158730158730157,
+      "disagreements": 19,
+      "eligible_comparisons": 63,
+      "exact_output_disagreement_rate": 1.0,
+      "exact_output_disagreements": 1,
+      "exact_output_non_ties": 1,
+      "exact_output_overlap": 1,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.8568627450980393,
+        "good": 0.8431372549019608,
+        "intermediate": 0.7607843137254903
+      },
+      "task_id": "task_009",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 33,
+      "disagreement_rate": 0.45454545454545453,
+      "disagreements": 15,
+      "eligible_comparisons": 33,
+      "exact_output_disagreement_rate": 0.5,
+      "exact_output_disagreements": 3,
+      "exact_output_non_ties": 6,
+      "exact_output_overlap": 6,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.6376811594202899,
+        "good": 0.56231884057971,
+        "intermediate": 0.617391304347826
+      },
+      "task_id": "task_010",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 39,
+      "disagreement_rate": 0.38461538461538464,
+      "disagreements": 15,
+      "eligible_comparisons": 39,
+      "exact_output_disagreement_rate": 0.5,
+      "exact_output_disagreements": 5,
+      "exact_output_non_ties": 10,
+      "exact_output_overlap": 12,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.6663223140495869,
+        "good": 0.7117768595041322,
+        "intermediate": 0.6404958677685951
+      },
+      "task_id": "task_011",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 60,
+      "disagreement_rate": 0.3,
+      "disagreements": 18,
+      "eligible_comparisons": 60,
+      "exact_output_disagreement_rate": 1.0,
+      "exact_output_disagreements": 4,
+      "exact_output_non_ties": 4,
+      "exact_output_overlap": 4,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.7824074074074074,
+        "good": 0.7152777777777778,
+        "intermediate": 0.6921296296296295
+      },
+      "task_id": "task_012",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 51,
+      "disagreement_rate": 0.6176470588235294,
+      "disagreements": 21,
+      "eligible_comparisons": 34,
+      "exact_output_disagreement_rate": 0.0,
+      "exact_output_disagreements": 0,
+      "exact_output_non_ties": 1,
+      "exact_output_overlap": 2,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.7083333333333334,
+        "good": 0.7,
+        "intermediate": 0.7083333333333334
+      },
+      "task_id": "task_013",
+      "task_level_rubric_ties": 17
+    },
+    {
+      "comparisons": 51,
+      "disagreement_rate": 0.45098039215686275,
+      "disagreements": 23,
+      "eligible_comparisons": 51,
+      "exact_output_disagreement_rate": 0.5,
+      "exact_output_disagreements": 1,
+      "exact_output_non_ties": 2,
+      "exact_output_overlap": 3,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.8888888888888888,
+        "good": 0.9513888888888888,
+        "intermediate": 0.7777777777777778
+      },
+      "task_id": "task_014",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 51,
+      "disagreement_rate": 0.43137254901960786,
+      "disagreements": 22,
+      "eligible_comparisons": 51,
+      "exact_output_disagreement_rate": 0.42857142857142855,
+      "exact_output_disagreements": 3,
+      "exact_output_non_ties": 7,
+      "exact_output_overlap": 7,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.6972789115646257,
+        "good": 0.7312925170068026,
+        "intermediate": 0.576530612244898
+      },
+      "task_id": "task_015",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 57,
+      "disagreement_rate": 0.49122807017543857,
+      "disagreements": 28,
+      "eligible_comparisons": 57,
+      "exact_output_disagreement_rate": 1.0,
+      "exact_output_disagreements": 2,
+      "exact_output_non_ties": 2,
+      "exact_output_overlap": 2,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.8701298701298701,
+        "good": 0.711038961038961,
+        "intermediate": 0.7207792207792207
+      },
+      "task_id": "task_016",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 54,
+      "disagreement_rate": 0.5370370370370371,
+      "disagreements": 29,
+      "eligible_comparisons": 54,
+      "exact_output_disagreement_rate": 1.0,
+      "exact_output_disagreements": 2,
+      "exact_output_non_ties": 2,
+      "exact_output_overlap": 2,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.6686274509803921,
+        "good": 0.6921568627450981,
+        "intermediate": 0.6784313725490196
+      },
+      "task_id": "task_017",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 42,
+      "disagreement_rate": 0.35714285714285715,
+      "disagreements": 15,
+      "eligible_comparisons": 42,
+      "exact_output_disagreement_rate": 0.0,
+      "exact_output_disagreements": 0,
+      "exact_output_non_ties": 2,
+      "exact_output_overlap": 2,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.3290598290598291,
+        "good": 0.30982905982905984,
+        "intermediate": 0.25
+      },
+      "task_id": "task_018",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 69,
+      "disagreement_rate": 0.5217391304347826,
+      "disagreements": 36,
+      "eligible_comparisons": 69,
+      "exact_output_disagreement_rate": 0.3333333333333333,
+      "exact_output_disagreements": 1,
+      "exact_output_non_ties": 3,
+      "exact_output_overlap": 4,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.8186813186813187,
+        "good": 0.857142857142857,
+        "intermediate": 0.8461538461538461
+      },
+      "task_id": "task_019",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 63,
+      "disagreement_rate": 0.23809523809523808,
+      "disagreements": 15,
+      "eligible_comparisons": 63,
+      "exact_output_disagreement_rate": null,
+      "exact_output_disagreements": 0,
+      "exact_output_non_ties": 0,
+      "exact_output_overlap": 0,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.9083333333333334,
+        "good": 0.8833333333333332,
+        "intermediate": 0.8333333333333333
+      },
+      "task_id": "task_020",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 33,
+      "disagreement_rate": 0.6666666666666666,
+      "disagreements": 22,
+      "eligible_comparisons": 33,
+      "exact_output_disagreement_rate": 0.3333333333333333,
+      "exact_output_disagreements": 2,
+      "exact_output_non_ties": 6,
+      "exact_output_overlap": 7,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.7083333333333334,
+        "good": 0.8333333333333334,
+        "intermediate": 0.8854166666666666
+      },
+      "task_id": "task_021",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 48,
+      "disagreement_rate": 0.5833333333333334,
+      "disagreements": 28,
+      "eligible_comparisons": 48,
+      "exact_output_disagreement_rate": 0.0,
+      "exact_output_disagreements": 0,
+      "exact_output_non_ties": 1,
+      "exact_output_overlap": 1,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.8125,
+        "good": 0.7511574074074073,
+        "intermediate": 0.7557870370370371
+      },
+      "task_id": "task_022",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 66,
+      "disagreement_rate": 0.6212121212121212,
+      "disagreements": 41,
+      "eligible_comparisons": 66,
+      "exact_output_disagreement_rate": 0.6,
+      "exact_output_disagreements": 3,
+      "exact_output_non_ties": 5,
+      "exact_output_overlap": 5,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.4629629629629629,
+        "good": 0.45185185185185184,
+        "intermediate": 0.5037037037037037
+      },
+      "task_id": "task_023",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 36,
+      "disagreement_rate": 0.5833333333333334,
+      "disagreements": 21,
+      "eligible_comparisons": 36,
+      "exact_output_disagreement_rate": 0.0,
+      "exact_output_disagreements": 0,
+      "exact_output_non_ties": 3,
+      "exact_output_overlap": 3,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.30158730158730157,
+        "good": 0.246031746031746,
+        "intermediate": 0.4126984126984127
+      },
+      "task_id": "task_024",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 45,
+      "disagreement_rate": 0.5777777777777777,
+      "disagreements": 26,
+      "eligible_comparisons": 45,
+      "exact_output_disagreement_rate": 1.0,
+      "exact_output_disagreements": 2,
+      "exact_output_non_ties": 2,
+      "exact_output_overlap": 2,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.5879629629629629,
+        "good": 0.6481481481481481,
+        "intermediate": 0.699074074074074
+      },
+      "task_id": "task_025",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 63,
+      "disagreement_rate": 0.5873015873015873,
+      "disagreements": 37,
+      "eligible_comparisons": 63,
+      "exact_output_disagreement_rate": 0.0,
+      "exact_output_disagreements": 0,
+      "exact_output_non_ties": 1,
+      "exact_output_overlap": 1,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.6236263736263735,
+        "good": 0.6895604395604397,
+        "intermediate": 0.6538461538461539
+      },
+      "task_id": "task_026",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 36,
+      "disagreement_rate": 0.7222222222222222,
+      "disagreements": 26,
+      "eligible_comparisons": 36,
+      "exact_output_disagreement_rate": 1.0,
+      "exact_output_disagreements": 1,
+      "exact_output_non_ties": 1,
+      "exact_output_overlap": 1,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.3366477272727273,
+        "good": 0.3565340909090909,
+        "intermediate": 0.35795454545454547
+      },
+      "task_id": "task_027",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 45,
+      "disagreement_rate": 0.6222222222222222,
+      "disagreements": 28,
+      "eligible_comparisons": 45,
+      "exact_output_disagreement_rate": 1.0,
+      "exact_output_disagreements": 2,
+      "exact_output_non_ties": 2,
+      "exact_output_overlap": 3,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.42361111111111116,
+        "good": 0.4288194444444445,
+        "intermediate": 0.43402777777777773
+      },
+      "task_id": "task_028",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 63,
+      "disagreement_rate": 0.49206349206349204,
+      "disagreements": 31,
+      "eligible_comparisons": 63,
+      "exact_output_disagreement_rate": 0.25,
+      "exact_output_disagreements": 1,
+      "exact_output_non_ties": 4,
+      "exact_output_overlap": 4,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.6412037037037037,
+        "good": 0.6666666666666666,
+        "intermediate": 0.6203703703703703
+      },
+      "task_id": "task_029",
+      "task_level_rubric_ties": 0
+    },
+    {
+      "comparisons": 51,
+      "disagreement_rate": 0.5490196078431373,
+      "disagreements": 28,
+      "eligible_comparisons": 51,
+      "exact_output_disagreement_rate": 0.3333333333333333,
+      "exact_output_disagreements": 1,
+      "exact_output_non_ties": 3,
+      "exact_output_overlap": 3,
+      "quality_level_mean_rubric_score": {
+        "excellent": 0.8218954248366015,
+        "good": 0.7924836601307192,
+        "intermediate": 0.8660130718954249
+      },
+      "task_id": "task_030",
+      "task_level_rubric_ties": 0
+    }
+  ]
+}

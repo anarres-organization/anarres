@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "purpose": "Map the qualities attorneys cite in optional preference comments and whether the task rubric represents those qualities.",
+  "factors": [
+    "legal_accuracy",
+    "coverage_and_completeness",
+    "source_grounding_and_citations",
+    "reasoning_and_judgment",
+    "prioritization_and_next_action",
+    "practical_usefulness",
+    "audience_and_tone",
+    "organization_and_style",
+    "concision_and_relevance",
+    "depth_or_verbosity",
+    "other"
+  ],
+  "rubric_coverage": [
+    "explicit",
+    "partial",
+    "absent",
+    "unclear"
+  ],
+  "confidence_levels": [
+    "high",
+    "medium",
+    "low"
+  ],
+  "output_contract": {
+    "task_id": "string copied from the input",
+    "comments": [
+      {
+        "annotation_id": "string copied from the input",
+        "primary_factor": "one allowed factor",
+        "secondary_factors": "zero or more allowed factors",
+        "rubric_coverage": "one allowed coverage label for the primary factor",
+        "evidence": "short phrase copied from the attorney comment",
+        "confidence": "high, medium, or low"
+      }
+    ]
+  }
+}

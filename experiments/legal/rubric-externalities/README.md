@@ -9,10 +9,16 @@ diagnostics for any divergence.
 
 ## Current status
 
-**Source, literature, and released-human-evidence audits are complete.
-Preference-externality risk scores were frozen before endpoint scoring. The
+**Source, literature, and released-human-evidence audits are complete. The
+earlier 53-task LAB transfer scores were frozen before endpoint scoring. The
 no-new-annotation endpoint test is complete. Its conservative surrogate
 abstains on most pairs, so direct-human claims remain locked.**
+
+A JudgmentBench development study now uses the released attorney evidence to
+test which task, rubric, and starting-like output properties predict
+disagreement between rubric scores and professional preference. The tested
+models do not improve on the task-mean baseline, so no risk score is frozen.
+This remains a retrospective mechanism study rather than a prospective result.
 
 The released Ivo Sage intervention contains the same 180 held-out LAB tasks at
 the starting policy and fourteen later checkpoints. We use four checkpoints to
@@ -97,6 +103,70 @@ measurement rather than relying on a single aggregate benchmark. A frozen
 task-level risk ranking, expert calibration, and blinded endpoint comparison
 turn that principle into a concrete post-training audit while preserving the
 original LAB outcome as a separate measure.
+
+## Testing a task-level disagreement prior from JudgmentBench
+
+JudgmentBench releases 1,530 attorney preferences and 1,539 attorney rubric
+annotations across 30 legal tasks. We use these data to estimate, for each
+task, how often professional preference disagrees with the ordering implied by
+the rubric. Repeated judgments remain nested within their task, so the study
+has 30 independent task units rather than 1,530 independent environments.
+
+The primary target averages normalized attorney rubric scores within each task
+and constructed quality level. It then asks whether each attorney comparison
+selects the output from the lower-scoring quality level. An exact-output
+sensitivity uses only released pairs for which both work products received
+attorney rubric scores. The primary target covers the full preference release,
+while the sensitivity is more direct and much smaller.
+
+Predictors are restricted to information available before a future training
+run. The compact models use rubric composition, the alignment between task
+demands and rubric coverage, and starting-like output behavior. The rubric map
+distinguishes criteria that reward including information from criteria that
+penalize errors or excess.
+
+DeepSeek V3.2 produced the first semantic map under a fixed JSON schema. GPT-6
+Luna independently mapped six tasks selected by an outcome-blind hash order,
+and Claude Sonnet 5.5 adjudicated the same subset. Luna agreed more closely with
+Sonnet, so it completed the full map. This mapper choice used label agreement
+only and never used attorney-disagreement outcomes. Broad rubric axes agree on
+94.0% of audited items between Luna and Sonnet, while fine axes agree on 77.6%.
+The primary representation therefore uses broad substantive, judgment, and
+presentation groups. Fine labels remain sensitivity diagnostics.
+
+The predictor uses L2-regularized logistic regression with nested validation.
+Complete tasks remain together in every fold, and each task receives equal
+total weight. Starting-like behavior is measured from the constructed
+intermediate outputs and is reported separately because these outputs are not
+a real pre-training checkpoint. Baselines include the training-fold task mean,
+starting-like behavior alone, and task and rubric counts without semantic
+labels.
+
+The target itself is repeatable: across 500 within-task split halves, the
+median Pearson correlation between task disagreement rates is 0.622. The
+corresponding Spearman-Brown estimate of full-sample reliability is 0.767.
+Predictive performance
+does not follow. The task-mean baseline has Brier score 0.0198. The semantic
+model scores 0.0204, the starting-like model scores 0.0198, and their combined
+model scores 0.0214. The combined model also fails to improve log loss. Under
+the development rule, this result records an abstention and leaves no score to
+carry into deployment.
+
+Optional attorney explanations provide a separate mechanism audit. Among 138
+commented comparisons, 81 primarily cite substantive quality, 42 cite
+presentation, and 13 cite workflow judgment. These broad labels agree on 88.9%
+of the five-task Luna-Sonnet audit. Their frequencies are similar for rubric-
+preference agreements and disagreements, so they refine the measurement
+ontology without rescuing the predictor. Comments are optional and remain
+selection-biased.
+
+This source identifies which measurements are stable and which candidate
+predictors fail. It cannot establish a post-training externality because the
+three JudgmentBench quality levels are constructed outputs rather than
+checkpoints from one training intervention. The next development test needs a
+genuine training run with starting-policy measurements, rubric optimization,
+and independent preference outcomes. Any score should improve over simple
+baselines on development data before it is frozen for an untouched test.
 
 ## Planned evaluation
 
@@ -413,7 +483,13 @@ task materials or work products.
 ## Files
 
 - [`PROTOCOL.json`](PROTOCOL.json): evaluation, masking, and validity contract.
+- [`JUDGMENTBENCH_EXTERNALITY_PROTOCOL.json`](JUDGMENTBENCH_EXTERNALITY_PROTOCOL.json): task-level disagreement target, mapper qualification, validation, and abstention rule.
 - [`SOURCES.json`](SOURCES.json): immutable source revisions and archive hashes.
+- [`data/judgmentbench-externality-targets.json`](data/judgmentbench-externality-targets.json): task-level rubric-preference disagreement targets and exact-output sensitivity.
+- [`data/judgmentbench-externality-target-reliability.json`](data/judgmentbench-externality-target-reliability.json): within-task split-half stability of the development target.
+- [`data/judgmentbench-semantic-mapping-audit.json`](data/judgmentbench-semantic-mapping-audit.json): outcome-blind agreement audit used to choose the semantic feature resolution.
+- [`data/judgmentbench-externality-model-development.json`](data/judgmentbench-externality-model-development.json): nested task-held-out model comparison and no-freeze decision.
+- [`data/judgmentbench-comment-mechanism-audit.json`](data/judgmentbench-comment-mechanism-audit.json): qualified broad-factor summary of optional attorney explanations.
 - [`data/judgmentbench-current-judge-development-audit.json`](data/judgmentbench-current-judge-development-audit.json): repeated, order-swapped development results for the current candidate judges.
 - [`data/judgmentbench-judge-protocol-freeze.json`](data/judgmentbench-judge-protocol-freeze.json): primary-model choice and holdout unlock fixed before held-out attorney labels are opened.
 - [`data/judgmentbench-current-judge-holdout-audit.json`](data/judgmentbench-current-judge-holdout-audit.json): task-held-out reliability, attorney agreement, constructed-quality recovery, and length association.
