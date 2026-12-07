@@ -66,13 +66,13 @@
 
   <!-- Forecasted outcome curves can rise or fall with budget. -->
   <path class="arrow" d="M1030 157H1060" marker-end="url(#arrowhead)"/>
-  <path class="axis" d="M1112 234V91M1112 164H1378"/>
-  <path d="M1112 164C1158 135 1198 118 1240 105S1324 80 1373 66" fill="none" stroke="#009e73" stroke-width="5"/>
-  <path d="M1112 164C1157 153 1198 146 1240 139S1325 126 1373 117" fill="none" stroke="#1572a1" stroke-width="4"/>
-  <path d="M1112 164C1158 172 1197 183 1240 194S1327 216 1373 231" fill="none" stroke="#d55e00" stroke-width="4"/>
-  <text class="small green" x="1402" y="69" text-anchor="end">gain</text>
-  <text class="small blue" x="1402" y="121" text-anchor="end">small gain</text>
-  <text class="small orange" x="1402" y="235" text-anchor="end">regression</text>
+  <path class="axis" d="M1112 234V91M1112 164H1334"/>
+  <path d="M1112 164C1158 135 1198 118 1238 105S1295 83 1324 72" fill="none" stroke="#009e73" stroke-width="5"/>
+  <path d="M1112 164C1157 153 1198 146 1238 139S1296 128 1324 122" fill="none" stroke="#1572a1" stroke-width="4"/>
+  <path d="M1112 164C1158 172 1197 183 1238 194S1298 216 1324 225" fill="none" stroke="#d55e00" stroke-width="4"/>
+  <text class="small green" x="1344" y="76">gain</text>
+  <text class="small blue" x="1344" y="126">small gain</text>
+  <text class="small orange" x="1344" y="229">regression</text>
   <text class="small muted" x="1245" y="259" text-anchor="middle">training budget</text>
   <text class="label ink" x="1245" y="293" text-anchor="middle">Choose or abstain</text>
   <text class="body muted" x="1245" y="319" text-anchor="middle">depending on uncertainty</text>
