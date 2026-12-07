@@ -48,6 +48,28 @@ class RicherFeatureTests(unittest.TestCase):
             model["metrics"]["task_mean"]["brier"],
         )
 
+    def test_public_stress_tests_do_not_establish_transfer(self) -> None:
+        freeze = json.loads(
+            (ROOT / "data" / "judgmentbench-public-stress-test-freeze.json").read_text()
+        )
+        results = json.loads(
+            (ROOT / "data" / "judgmentbench-public-stress-test-results.json").read_text()
+        )
+        self.assertEqual(len(freeze["frozen_task_rankings"]), 30)
+        exact = results["tests"]["exact_output_attorney_rubric_preference_disagreement"]
+        length = results["tests"]["attorney_length_intervention_flip_away_from_excellent"]
+        mixed = results["tests"]["mixed_quality_model_rubric_preference_disagreement"]
+        self.assertEqual(exact["comparisons"], 97)
+        self.assertEqual(exact["events"], 50)
+        self.assertEqual(length["comparisons"], 300)
+        self.assertEqual(length["events"], 121)
+        self.assertEqual(mixed["comparisons"], 1224)
+        for test in (exact, length, mixed):
+            self.assertLess(
+                test["top_20pct_event_capture"],
+                test["uninformative_top_20pct_capture"],
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

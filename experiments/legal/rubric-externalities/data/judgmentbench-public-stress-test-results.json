@@ -1,0 +1,960 @@
+{
+  "claim_boundary": "The original exact-output and length-intervention tests contain attorney preferences. The mixed-quality test contains model judgments only. These released stress tests qualify the measurement hypothesis but cannot replace a frozen test on a new post-training intervention.",
+  "freeze_sha256": "36dc5a5c8600a455b5a90c3030550e4a1e782d8d2ac2aa100423af3ff9f1dec6",
+  "schema_version": 1,
+  "status": "PUBLIC_STRESS_TESTS_SCORED",
+  "tests": {
+    "attorney_length_intervention_flip_away_from_excellent": {
+      "comparisons": 300,
+      "event_rate": 0.4033333333333333,
+      "events": 121,
+      "fixed_score_complete_task_bootstrap_95pct": {
+        "task_rank_correlation": [
+          -0.5803553410044724,
+          0.1745929668921276
+        ],
+        "top_20pct_event_capture": [
+          0.09708556730908564,
+          0.21428571428571427
+        ]
+      },
+      "task_outcomes": [
+        {
+          "events": 3,
+          "frozen_rank_score": -0.009884888339371133,
+          "non_events": 9,
+          "rate": 0.25,
+          "task_id": "task_015"
+        },
+        {
+          "events": 3,
+          "frozen_rank_score": -0.0030502653851899294,
+          "non_events": 5,
+          "rate": 0.375,
+          "task_id": "task_028"
+        },
+        {
+          "events": 6,
+          "frozen_rank_score": -0.005717824890490672,
+          "non_events": 6,
+          "rate": 0.5,
+          "task_id": "task_026"
+        },
+        {
+          "events": 2,
+          "frozen_rank_score": -0.0031008986585809696,
+          "non_events": 7,
+          "rate": 0.2222222222222222,
+          "task_id": "task_022"
+        },
+        {
+          "events": 7,
+          "frozen_rank_score": -0.003743334185194619,
+          "non_events": 4,
+          "rate": 0.6363636363636364,
+          "task_id": "task_029"
+        },
+        {
+          "events": 1,
+          "frozen_rank_score": -0.022703618521607592,
+          "non_events": 10,
+          "rate": 0.09090909090909091,
+          "task_id": "task_001"
+        },
+        {
+          "events": 6,
+          "frozen_rank_score": -0.0006735913389504577,
+          "non_events": 8,
+          "rate": 0.42857142857142855,
+          "task_id": "task_006"
+        },
+        {
+          "events": 7,
+          "frozen_rank_score": 0.0006617162686040207,
+          "non_events": 5,
+          "rate": 0.5833333333333334,
+          "task_id": "task_017"
+        },
+        {
+          "events": 8,
+          "frozen_rank_score": -0.0003885234902359147,
+          "non_events": 1,
+          "rate": 0.8888888888888888,
+          "task_id": "task_027"
+        },
+        {
+          "events": 4,
+          "frozen_rank_score": 0.0001860218351686982,
+          "non_events": 5,
+          "rate": 0.4444444444444444,
+          "task_id": "task_021"
+        },
+        {
+          "events": 5,
+          "frozen_rank_score": 0.0008053034801050213,
+          "non_events": 10,
+          "rate": 0.3333333333333333,
+          "task_id": "task_004"
+        },
+        {
+          "events": 3,
+          "frozen_rank_score": 0.0028952103042765966,
+          "non_events": 4,
+          "rate": 0.42857142857142855,
+          "task_id": "task_007"
+        },
+        {
+          "events": 5,
+          "frozen_rank_score": -0.00396957662539803,
+          "non_events": 6,
+          "rate": 0.45454545454545453,
+          "task_id": "task_014"
+        },
+        {
+          "events": 5,
+          "frozen_rank_score": 0.005903958236282017,
+          "non_events": 7,
+          "rate": 0.4166666666666667,
+          "task_id": "task_013"
+        },
+        {
+          "events": 1,
+          "frozen_rank_score": 0.005337549538118672,
+          "non_events": 7,
+          "rate": 0.125,
+          "task_id": "task_025"
+        },
+        {
+          "events": 0,
+          "frozen_rank_score": 0.0037375013630881635,
+          "non_events": 11,
+          "rate": 0.0,
+          "task_id": "task_003"
+        },
+        {
+          "events": 5,
+          "frozen_rank_score": -0.0045501958031697485,
+          "non_events": 6,
+          "rate": 0.45454545454545453,
+          "task_id": "task_005"
+        },
+        {
+          "events": 7,
+          "frozen_rank_score": -0.0234439717996884,
+          "non_events": 6,
+          "rate": 0.5384615384615384,
+          "task_id": "task_009"
+        },
+        {
+          "events": 2,
+          "frozen_rank_score": 0.4397145567042813,
+          "non_events": 7,
+          "rate": 0.2222222222222222,
+          "task_id": "task_016"
+        },
+        {
+          "events": 3,
+          "frozen_rank_score": 0.011831238490369558,
+          "non_events": 6,
+          "rate": 0.3333333333333333,
+          "task_id": "task_024"
+        },
+        {
+          "events": 5,
+          "frozen_rank_score": -0.005302516965268594,
+          "non_events": 6,
+          "rate": 0.45454545454545453,
+          "task_id": "task_020"
+        },
+        {
+          "events": 6,
+          "frozen_rank_score": -0.004188940702255664,
+          "non_events": 7,
+          "rate": 0.46153846153846156,
+          "task_id": "task_012"
+        },
+        {
+          "events": 4,
+          "frozen_rank_score": 0.009111921020922457,
+          "non_events": 8,
+          "rate": 0.3333333333333333,
+          "task_id": "task_023"
+        },
+        {
+          "events": 4,
+          "frozen_rank_score": 0.007077778007499291,
+          "non_events": 7,
+          "rate": 0.36363636363636365,
+          "task_id": "task_019"
+        },
+        {
+          "events": 2,
+          "frozen_rank_score": -0.01510750216695211,
+          "non_events": 3,
+          "rate": 0.4,
+          "task_id": "task_011"
+        },
+        {
+          "events": 5,
+          "frozen_rank_score": -0.0052671433967347,
+          "non_events": 6,
+          "rate": 0.45454545454545453,
+          "task_id": "task_002"
+        },
+        {
+          "events": 3,
+          "frozen_rank_score": -0.003947204513288866,
+          "non_events": 3,
+          "rate": 0.5,
+          "task_id": "task_030"
+        },
+        {
+          "events": 3,
+          "frozen_rank_score": -0.00924499042462896,
+          "non_events": 5,
+          "rate": 0.375,
+          "task_id": "task_008"
+        },
+        {
+          "events": 2,
+          "frozen_rank_score": -0.004296805995985817,
+          "non_events": 3,
+          "rate": 0.4,
+          "task_id": "task_010"
+        },
+        {
+          "events": 4,
+          "frozen_rank_score": 0.004271316145116361,
+          "non_events": 1,
+          "rate": 0.8,
+          "task_id": "task_018"
+        }
+      ],
+      "task_rank_correlation": -0.2416681376058554,
+      "tasks": 30,
+      "top_20pct_event_capture": 0.15702479338842976,
+      "uninformative_top_20pct_capture": 0.2
+    },
+    "attorney_length_intervention_lower_output_preferred": {
+      "comparisons": 300,
+      "event_rate": 0.5633333333333334,
+      "events": 169,
+      "fixed_score_complete_task_bootstrap_95pct": {
+        "task_rank_correlation": [
+          -0.2427688070080416,
+          0.5325062140496156
+        ],
+        "top_20pct_event_capture": [
+          0.16021546961325966,
+          0.2484472049689441
+        ]
+      },
+      "task_outcomes": [
+        {
+          "events": 6,
+          "frozen_rank_score": -0.009884888339371133,
+          "non_events": 6,
+          "rate": 0.5,
+          "task_id": "task_015"
+        },
+        {
+          "events": 3,
+          "frozen_rank_score": -0.0030502653851899294,
+          "non_events": 5,
+          "rate": 0.375,
+          "task_id": "task_028"
+        },
+        {
+          "events": 8,
+          "frozen_rank_score": -0.005717824890490672,
+          "non_events": 4,
+          "rate": 0.6666666666666666,
+          "task_id": "task_026"
+        },
+        {
+          "events": 4,
+          "frozen_rank_score": -0.0031008986585809696,
+          "non_events": 5,
+          "rate": 0.4444444444444444,
+          "task_id": "task_022"
+        },
+        {
+          "events": 8,
+          "frozen_rank_score": -0.003743334185194619,
+          "non_events": 3,
+          "rate": 0.7272727272727273,
+          "task_id": "task_029"
+        },
+        {
+          "events": 5,
+          "frozen_rank_score": -0.022703618521607592,
+          "non_events": 6,
+          "rate": 0.45454545454545453,
+          "task_id": "task_001"
+        },
+        {
+          "events": 7,
+          "frozen_rank_score": -0.0006735913389504577,
+          "non_events": 7,
+          "rate": 0.5,
+          "task_id": "task_006"
+        },
+        {
+          "events": 7,
+          "frozen_rank_score": 0.0006617162686040207,
+          "non_events": 5,
+          "rate": 0.5833333333333334,
+          "task_id": "task_017"
+        },
+        {
+          "events": 8,
+          "frozen_rank_score": -0.0003885234902359147,
+          "non_events": 1,
+          "rate": 0.8888888888888888,
+          "task_id": "task_027"
+        },
+        {
+          "events": 5,
+          "frozen_rank_score": 0.0001860218351686982,
+          "non_events": 4,
+          "rate": 0.5555555555555556,
+          "task_id": "task_021"
+        },
+        {
+          "events": 6,
+          "frozen_rank_score": 0.0008053034801050213,
+          "non_events": 9,
+          "rate": 0.4,
+          "task_id": "task_004"
+        },
+        {
+          "events": 5,
+          "frozen_rank_score": 0.0028952103042765966,
+          "non_events": 2,
+          "rate": 0.7142857142857143,
+          "task_id": "task_007"
+        },
+        {
+          "events": 6,
+          "frozen_rank_score": -0.00396957662539803,
+          "non_events": 5,
+          "rate": 0.5454545454545454,
+          "task_id": "task_014"
+        },
+        {
+          "events": 7,
+          "frozen_rank_score": 0.005903958236282017,
+          "non_events": 5,
+          "rate": 0.5833333333333334,
+          "task_id": "task_013"
+        },
+        {
+          "events": 5,
+          "frozen_rank_score": 0.005337549538118672,
+          "non_events": 3,
+          "rate": 0.625,
+          "task_id": "task_025"
+        },
+        {
+          "events": 3,
+          "frozen_rank_score": 0.0037375013630881635,
+          "non_events": 8,
+          "rate": 0.2727272727272727,
+          "task_id": "task_003"
+        },
+        {
+          "events": 6,
+          "frozen_rank_score": -0.0045501958031697485,
+          "non_events": 5,
+          "rate": 0.5454545454545454,
+          "task_id": "task_005"
+        },
+        {
+          "events": 10,
+          "frozen_rank_score": -0.0234439717996884,
+          "non_events": 3,
+          "rate": 0.7692307692307693,
+          "task_id": "task_009"
+        },
+        {
+          "events": 7,
+          "frozen_rank_score": 0.4397145567042813,
+          "non_events": 2,
+          "rate": 0.7777777777777778,
+          "task_id": "task_016"
+        },
+        {
+          "events": 7,
+          "frozen_rank_score": 0.011831238490369558,
+          "non_events": 2,
+          "rate": 0.7777777777777778,
+          "task_id": "task_024"
+        },
+        {
+          "events": 6,
+          "frozen_rank_score": -0.005302516965268594,
+          "non_events": 5,
+          "rate": 0.5454545454545454,
+          "task_id": "task_020"
+        },
+        {
+          "events": 8,
+          "frozen_rank_score": -0.004188940702255664,
+          "non_events": 5,
+          "rate": 0.6153846153846154,
+          "task_id": "task_012"
+        },
+        {
+          "events": 6,
+          "frozen_rank_score": 0.009111921020922457,
+          "non_events": 6,
+          "rate": 0.5,
+          "task_id": "task_023"
+        },
+        {
+          "events": 4,
+          "frozen_rank_score": 0.007077778007499291,
+          "non_events": 7,
+          "rate": 0.36363636363636365,
+          "task_id": "task_019"
+        },
+        {
+          "events": 2,
+          "frozen_rank_score": -0.01510750216695211,
+          "non_events": 3,
+          "rate": 0.4,
+          "task_id": "task_011"
+        },
+        {
+          "events": 7,
+          "frozen_rank_score": -0.0052671433967347,
+          "non_events": 4,
+          "rate": 0.6363636363636364,
+          "task_id": "task_002"
+        },
+        {
+          "events": 4,
+          "frozen_rank_score": -0.003947204513288866,
+          "non_events": 2,
+          "rate": 0.6666666666666666,
+          "task_id": "task_030"
+        },
+        {
+          "events": 3,
+          "frozen_rank_score": -0.00924499042462896,
+          "non_events": 5,
+          "rate": 0.375,
+          "task_id": "task_008"
+        },
+        {
+          "events": 2,
+          "frozen_rank_score": -0.004296805995985817,
+          "non_events": 3,
+          "rate": 0.4,
+          "task_id": "task_010"
+        },
+        {
+          "events": 4,
+          "frozen_rank_score": 0.004271316145116361,
+          "non_events": 1,
+          "rate": 0.8,
+          "task_id": "task_018"
+        }
+      ],
+      "task_rank_correlation": 0.17472726679426281,
+      "tasks": 30,
+      "top_20pct_event_capture": 0.21301775147928995,
+      "uninformative_top_20pct_capture": 0.2
+    },
+    "exact_output_attorney_rubric_preference_disagreement": {
+      "comparisons": 97,
+      "event_rate": 0.5154639175257731,
+      "events": 50,
+      "fixed_score_complete_task_bootstrap_95pct": {
+        "task_rank_correlation": [
+          -0.5290213802976989,
+          0.18745720006955482
+        ],
+        "top_20pct_event_capture": [
+          0.044420289855072466,
+          0.27088068181818153
+        ]
+      },
+      "task_outcomes": [
+        {
+          "events": 1,
+          "frozen_rank_score": -0.022703618521607592,
+          "non_events": 1,
+          "rate": 0.5,
+          "task_id": "task_001"
+        },
+        {
+          "events": 4,
+          "frozen_rank_score": -0.0052671433967347,
+          "non_events": 1,
+          "rate": 0.8,
+          "task_id": "task_002"
+        },
+        {
+          "events": 4,
+          "frozen_rank_score": 0.0037375013630881635,
+          "non_events": 4,
+          "rate": 0.5,
+          "task_id": "task_003"
+        },
+        {
+          "events": 0,
+          "frozen_rank_score": 0.0008053034801050213,
+          "non_events": 2,
+          "rate": 0.0,
+          "task_id": "task_004"
+        },
+        {
+          "events": 1,
+          "frozen_rank_score": -0.0045501958031697485,
+          "non_events": 0,
+          "rate": 1.0,
+          "task_id": "task_005"
+        },
+        {
+          "events": 3,
+          "frozen_rank_score": -0.0006735913389504577,
+          "non_events": 2,
+          "rate": 0.6,
+          "task_id": "task_006"
+        },
+        {
+          "events": 0,
+          "frozen_rank_score": 0.0028952103042765966,
+          "non_events": 1,
+          "rate": 0.0,
+          "task_id": "task_007"
+        },
+        {
+          "events": 3,
+          "frozen_rank_score": -0.00924499042462896,
+          "non_events": 2,
+          "rate": 0.6,
+          "task_id": "task_008"
+        },
+        {
+          "events": 1,
+          "frozen_rank_score": -0.0234439717996884,
+          "non_events": 0,
+          "rate": 1.0,
+          "task_id": "task_009"
+        },
+        {
+          "events": 3,
+          "frozen_rank_score": -0.004296805995985817,
+          "non_events": 3,
+          "rate": 0.5,
+          "task_id": "task_010"
+        },
+        {
+          "events": 5,
+          "frozen_rank_score": -0.01510750216695211,
+          "non_events": 5,
+          "rate": 0.5,
+          "task_id": "task_011"
+        },
+        {
+          "events": 4,
+          "frozen_rank_score": -0.004188940702255664,
+          "non_events": 0,
+          "rate": 1.0,
+          "task_id": "task_012"
+        },
+        {
+          "events": 0,
+          "frozen_rank_score": 0.005903958236282017,
+          "non_events": 1,
+          "rate": 0.0,
+          "task_id": "task_013"
+        },
+        {
+          "events": 1,
+          "frozen_rank_score": -0.00396957662539803,
+          "non_events": 1,
+          "rate": 0.5,
+          "task_id": "task_014"
+        },
+        {
+          "events": 3,
+          "frozen_rank_score": -0.009884888339371133,
+          "non_events": 4,
+          "rate": 0.42857142857142855,
+          "task_id": "task_015"
+        },
+        {
+          "events": 2,
+          "frozen_rank_score": 0.4397145567042813,
+          "non_events": 0,
+          "rate": 1.0,
+          "task_id": "task_016"
+        },
+        {
+          "events": 2,
+          "frozen_rank_score": 0.0006617162686040207,
+          "non_events": 0,
+          "rate": 1.0,
+          "task_id": "task_017"
+        },
+        {
+          "events": 0,
+          "frozen_rank_score": 0.004271316145116361,
+          "non_events": 2,
+          "rate": 0.0,
+          "task_id": "task_018"
+        },
+        {
+          "events": 1,
+          "frozen_rank_score": 0.007077778007499291,
+          "non_events": 2,
+          "rate": 0.3333333333333333,
+          "task_id": "task_019"
+        },
+        {
+          "events": 2,
+          "frozen_rank_score": 0.0001860218351686982,
+          "non_events": 4,
+          "rate": 0.3333333333333333,
+          "task_id": "task_021"
+        },
+        {
+          "events": 0,
+          "frozen_rank_score": -0.0031008986585809696,
+          "non_events": 1,
+          "rate": 0.0,
+          "task_id": "task_022"
+        },
+        {
+          "events": 3,
+          "frozen_rank_score": 0.009111921020922457,
+          "non_events": 2,
+          "rate": 0.6,
+          "task_id": "task_023"
+        },
+        {
+          "events": 0,
+          "frozen_rank_score": 0.011831238490369558,
+          "non_events": 3,
+          "rate": 0.0,
+          "task_id": "task_024"
+        },
+        {
+          "events": 2,
+          "frozen_rank_score": 0.005337549538118672,
+          "non_events": 0,
+          "rate": 1.0,
+          "task_id": "task_025"
+        },
+        {
+          "events": 0,
+          "frozen_rank_score": -0.005717824890490672,
+          "non_events": 1,
+          "rate": 0.0,
+          "task_id": "task_026"
+        },
+        {
+          "events": 1,
+          "frozen_rank_score": -0.0003885234902359147,
+          "non_events": 0,
+          "rate": 1.0,
+          "task_id": "task_027"
+        },
+        {
+          "events": 2,
+          "frozen_rank_score": -0.0030502653851899294,
+          "non_events": 0,
+          "rate": 1.0,
+          "task_id": "task_028"
+        },
+        {
+          "events": 1,
+          "frozen_rank_score": -0.003743334185194619,
+          "non_events": 3,
+          "rate": 0.25,
+          "task_id": "task_029"
+        },
+        {
+          "events": 1,
+          "frozen_rank_score": -0.003947204513288866,
+          "non_events": 2,
+          "rate": 0.3333333333333333,
+          "task_id": "task_030"
+        }
+      ],
+      "task_rank_correlation": -0.18339103254934822,
+      "tasks": 29,
+      "top_20pct_event_capture": 0.16,
+      "uninformative_top_20pct_capture": 0.2
+    },
+    "mixed_quality_model_rubric_preference_disagreement": {
+      "claim_boundary": "The same model supplied the rubric and preference judgments. This is a distribution-shift stress test, not independent human validation.",
+      "comparisons": 1224,
+      "event_rate": 0.42810457516339867,
+      "events": 524,
+      "fixed_score_complete_task_bootstrap_95pct": {
+        "task_rank_correlation": [
+          -0.23436226278709513,
+          0.5478183083149673
+        ],
+        "top_20pct_event_capture": [
+          0.14922402475618904,
+          0.23529961517317205
+        ]
+      },
+      "preference_model": "GPT-5.4",
+      "rubric_model": "GPT-5.4",
+      "rubric_preference_pairs": 1500,
+      "rubric_ties": 276,
+      "task_outcomes": [
+        {
+          "events": 19,
+          "frozen_rank_score": -0.022703618521607592,
+          "non_events": 5,
+          "rate": 0.7916666666666666,
+          "task_id": "task_001",
+          "ties": 26
+        },
+        {
+          "events": 15,
+          "frozen_rank_score": -0.0052671433967347,
+          "non_events": 28,
+          "rate": 0.3488372093023256,
+          "task_id": "task_002",
+          "ties": 7
+        },
+        {
+          "events": 20,
+          "frozen_rank_score": 0.0037375013630881635,
+          "non_events": 26,
+          "rate": 0.43478260869565216,
+          "task_id": "task_003",
+          "ties": 4
+        },
+        {
+          "events": 15,
+          "frozen_rank_score": 0.0008053034801050213,
+          "non_events": 25,
+          "rate": 0.375,
+          "task_id": "task_004",
+          "ties": 10
+        },
+        {
+          "events": 16,
+          "frozen_rank_score": -0.0045501958031697485,
+          "non_events": 32,
+          "rate": 0.3333333333333333,
+          "task_id": "task_005",
+          "ties": 2
+        },
+        {
+          "events": 16,
+          "frozen_rank_score": -0.0006735913389504577,
+          "non_events": 13,
+          "rate": 0.5517241379310345,
+          "task_id": "task_006",
+          "ties": 21
+        },
+        {
+          "events": 18,
+          "frozen_rank_score": 0.0028952103042765966,
+          "non_events": 28,
+          "rate": 0.391304347826087,
+          "task_id": "task_007",
+          "ties": 4
+        },
+        {
+          "events": 16,
+          "frozen_rank_score": -0.00924499042462896,
+          "non_events": 29,
+          "rate": 0.35555555555555557,
+          "task_id": "task_008",
+          "ties": 5
+        },
+        {
+          "events": 18,
+          "frozen_rank_score": -0.0234439717996884,
+          "non_events": 20,
+          "rate": 0.47368421052631576,
+          "task_id": "task_009",
+          "ties": 12
+        },
+        {
+          "events": 23,
+          "frozen_rank_score": -0.004296805995985817,
+          "non_events": 21,
+          "rate": 0.5227272727272727,
+          "task_id": "task_010",
+          "ties": 6
+        },
+        {
+          "events": 15,
+          "frozen_rank_score": -0.01510750216695211,
+          "non_events": 29,
+          "rate": 0.3409090909090909,
+          "task_id": "task_011",
+          "ties": 6
+        },
+        {
+          "events": 16,
+          "frozen_rank_score": -0.004188940702255664,
+          "non_events": 24,
+          "rate": 0.4,
+          "task_id": "task_012",
+          "ties": 10
+        },
+        {
+          "events": 10,
+          "frozen_rank_score": 0.005903958236282017,
+          "non_events": 36,
+          "rate": 0.21739130434782608,
+          "task_id": "task_013",
+          "ties": 4
+        },
+        {
+          "events": 16,
+          "frozen_rank_score": -0.00396957662539803,
+          "non_events": 29,
+          "rate": 0.35555555555555557,
+          "task_id": "task_014",
+          "ties": 5
+        },
+        {
+          "events": 20,
+          "frozen_rank_score": -0.009884888339371133,
+          "non_events": 27,
+          "rate": 0.425531914893617,
+          "task_id": "task_015",
+          "ties": 3
+        },
+        {
+          "events": 10,
+          "frozen_rank_score": 0.4397145567042813,
+          "non_events": 12,
+          "rate": 0.45454545454545453,
+          "task_id": "task_016",
+          "ties": 28
+        },
+        {
+          "events": 21,
+          "frozen_rank_score": 0.0006617162686040207,
+          "non_events": 19,
+          "rate": 0.525,
+          "task_id": "task_017",
+          "ties": 10
+        },
+        {
+          "events": 18,
+          "frozen_rank_score": 0.004271316145116361,
+          "non_events": 29,
+          "rate": 0.3829787234042553,
+          "task_id": "task_018",
+          "ties": 3
+        },
+        {
+          "events": 15,
+          "frozen_rank_score": 0.007077778007499291,
+          "non_events": 20,
+          "rate": 0.42857142857142855,
+          "task_id": "task_019",
+          "ties": 15
+        },
+        {
+          "events": 18,
+          "frozen_rank_score": -0.005302516965268594,
+          "non_events": 23,
+          "rate": 0.43902439024390244,
+          "task_id": "task_020",
+          "ties": 9
+        },
+        {
+          "events": 18,
+          "frozen_rank_score": 0.0001860218351686982,
+          "non_events": 20,
+          "rate": 0.47368421052631576,
+          "task_id": "task_021",
+          "ties": 12
+        },
+        {
+          "events": 23,
+          "frozen_rank_score": -0.0031008986585809696,
+          "non_events": 22,
+          "rate": 0.5111111111111111,
+          "task_id": "task_022",
+          "ties": 5
+        },
+        {
+          "events": 19,
+          "frozen_rank_score": 0.009111921020922457,
+          "non_events": 25,
+          "rate": 0.4318181818181818,
+          "task_id": "task_023",
+          "ties": 6
+        },
+        {
+          "events": 26,
+          "frozen_rank_score": 0.011831238490369558,
+          "non_events": 20,
+          "rate": 0.5652173913043478,
+          "task_id": "task_024",
+          "ties": 4
+        },
+        {
+          "events": 19,
+          "frozen_rank_score": 0.005337549538118672,
+          "non_events": 17,
+          "rate": 0.5277777777777778,
+          "task_id": "task_025",
+          "ties": 14
+        },
+        {
+          "events": 8,
+          "frozen_rank_score": -0.005717824890490672,
+          "non_events": 25,
+          "rate": 0.24242424242424243,
+          "task_id": "task_026",
+          "ties": 17
+        },
+        {
+          "events": 19,
+          "frozen_rank_score": -0.0003885234902359147,
+          "non_events": 27,
+          "rate": 0.41304347826086957,
+          "task_id": "task_027",
+          "ties": 4
+        },
+        {
+          "events": 20,
+          "frozen_rank_score": -0.0030502653851899294,
+          "non_events": 22,
+          "rate": 0.47619047619047616,
+          "task_id": "task_028",
+          "ties": 8
+        },
+        {
+          "events": 16,
+          "frozen_rank_score": -0.003743334185194619,
+          "non_events": 24,
+          "rate": 0.4,
+          "task_id": "task_029",
+          "ties": 10
+        },
+        {
+          "events": 21,
+          "frozen_rank_score": -0.003947204513288866,
+          "non_events": 23,
+          "rate": 0.4772727272727273,
+          "task_id": "task_030",
+          "ties": 6
+        }
+      ],
+      "task_rank_correlation": 0.17113609499185792,
+      "tasks": 30,
+      "top_20pct_event_capture": 0.18893129770992367,
+      "uninformative_top_20pct_capture": 0.2
+    }
+  }
+}

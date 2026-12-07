@@ -1,0 +1,164 @@
+{
+  "by_experience_group": {
+    "12-15": {
+      "attorneys": 7,
+      "comparisons": 231,
+      "disagreement_rate": 0.43722943722943725,
+      "disagreements": 101,
+      "tasks": 30
+    },
+    "16-19": {
+      "attorneys": 3,
+      "comparisons": 124,
+      "disagreement_rate": 0.41935483870967744,
+      "disagreements": 52,
+      "tasks": 26
+    },
+    "4-7": {
+      "attorneys": 14,
+      "comparisons": 315,
+      "disagreement_rate": 0.44126984126984126,
+      "disagreements": 139,
+      "tasks": 30
+    },
+    "8-11": {
+      "attorneys": 15,
+      "comparisons": 536,
+      "disagreement_rate": 0.503731343283582,
+      "disagreements": 270,
+      "tasks": 30
+    },
+    "<=3": {
+      "attorneys": 3,
+      "comparisons": 51,
+      "disagreement_rate": 0.37254901960784315,
+      "disagreements": 19,
+      "tasks": 14
+    },
+    ">=20": {
+      "attorneys": 7,
+      "comparisons": 238,
+      "disagreement_rate": 0.49159663865546216,
+      "disagreements": 117,
+      "tasks": 29
+    },
+    "Not reported": {
+      "attorneys": 2,
+      "comparisons": 18,
+      "disagreement_rate": 0.3888888888888889,
+      "disagreements": 7,
+      "tasks": 6
+    }
+  },
+  "by_organization_type": {
+    "AmLaw 100 firm": {
+      "attorneys": 6,
+      "comparisons": 119,
+      "disagreement_rate": 0.44537815126050423,
+      "disagreements": 53,
+      "tasks": 24
+    },
+    "AmLaw 200 firm": {
+      "attorneys": 5,
+      "comparisons": 49,
+      "disagreement_rate": 0.4897959183673469,
+      "disagreements": 24,
+      "tasks": 12
+    },
+    "Data Labeling Company": {
+      "attorneys": 40,
+      "comparisons": 1345,
+      "disagreement_rate": 0.46691449814126396,
+      "disagreements": 628,
+      "tasks": 30
+    }
+  },
+  "by_quality_pair": {
+    "good/excellent": {
+      "attorneys": 51,
+      "comparisons": 510,
+      "disagreement_rate": 0.492156862745098,
+      "disagreements": 251,
+      "tasks": 30
+    },
+    "intermediate/excellent": {
+      "attorneys": 51,
+      "comparisons": 493,
+      "disagreement_rate": 0.4543610547667343,
+      "disagreements": 224,
+      "tasks": 29
+    },
+    "intermediate/good": {
+      "attorneys": 51,
+      "comparisons": 510,
+      "disagreement_rate": 0.45098039215686275,
+      "disagreements": 230,
+      "tasks": 30
+    }
+  },
+  "by_title": {
+    "Attorney": {
+      "attorneys": 6,
+      "comparisons": 220,
+      "disagreement_rate": 0.4409090909090909,
+      "disagreements": 97,
+      "tasks": 29
+    },
+    "Counsel": {
+      "attorneys": 5,
+      "comparisons": 164,
+      "disagreement_rate": 0.4146341463414634,
+      "disagreements": 68,
+      "tasks": 29
+    },
+    "Junior Associate": {
+      "attorneys": 11,
+      "comparisons": 298,
+      "disagreement_rate": 0.47651006711409394,
+      "disagreements": 142,
+      "tasks": 30
+    },
+    "Not reported": {
+      "attorneys": 2,
+      "comparisons": 18,
+      "disagreement_rate": 0.3888888888888889,
+      "disagreements": 7,
+      "tasks": 6
+    },
+    "Other legal roles": {
+      "attorneys": 2,
+      "comparisons": 83,
+      "disagreement_rate": 0.5783132530120482,
+      "disagreements": 48,
+      "tasks": 22
+    },
+    "Partner": {
+      "attorneys": 6,
+      "comparisons": 144,
+      "disagreement_rate": 0.4930555555555556,
+      "disagreements": 71,
+      "tasks": 26
+    },
+    "Senior Associate": {
+      "attorneys": 19,
+      "comparisons": 586,
+      "disagreement_rate": 0.4641638225255973,
+      "disagreements": 272,
+      "tasks": 30
+    }
+  },
+  "claim_boundary": "Groups are descriptive and reuse the primary task-level rubric ordering. Repeated judgments remain nested within attorneys and tasks, group sizes differ, and no group comparison is a causal effect.",
+  "overall": {
+    "attorneys": 51,
+    "comparisons": 1513,
+    "complete_task_bootstrap_95pct": [
+      0.4159943217665615,
+      0.5143886618152695
+    ],
+    "disagreement_rate": 0.46596166556510243,
+    "disagreements": 705,
+    "tasks": 30
+  },
+  "schema_version": 1,
+  "status": "ATTORNEY_DISAGREEMENT_AUDIT_COMPLETE"
+}

@@ -173,6 +173,38 @@ The result suggests that starting failure density and judge uncertainty deserve
 a prospective test, while showing that they are not yet sufficient for a
 deployable probability score.
 
+We froze the resulting task ranking before scoring three additional public
+tests. The most direct test contains 97 non-tied output pairs with both attorney
+rubric scores and attorney preferences. Attorneys prefer the lower
+rubric-scored output in 50 comparisons. The frozen ranking captures 16.0% of
+these disagreements in its highest-risk 20% of tasks, below the uninformative
+20% reference.
+
+The 300-judgment length intervention provides a second attorney outcome. After
+the lower-quality answer is regenerated to be longer than the excellent answer,
+121 comparisons flip away from a previously preferred excellent answer. The
+frozen ranking captures 15.7% of those flips in its highest-risk 20%. Finally,
+the mixed-quality supplement supplies exact rubric and preference judgments on
+a new output distribution, but both signals come from GPT-5.4. Across its 1,224
+non-tied pairs, the frozen ranking captures 18.9% of disagreements in the top
+20% of tasks.
+
+None of these stress tests supports transfer of the development ranking. The
+attorney results are especially important: the aggregate target suggested a
+weak prioritization signal, while exact shared-output judgments and a separate
+preference intervention do not preserve it. The public evidence therefore
+narrows the next experiment to a genuine post-training run with rubric outcomes
+and independent attorney preferences on the same outputs.
+
+Attorney disagreement is not confined to one comparison or experience group.
+Across the original 1,513 eligible preferences, disagreement is 49.2% for
+good--excellent pairs, 45.4% for intermediate--excellent pairs, and 45.1% for
+intermediate--good pairs. Descriptive rates range from 41.9% to 50.4% across
+the reported experience bands containing at least three contributing
+attorneys. These comparisons do not identify causal differences between
+attorney groups, but they show that the measurement gap is not produced by one
+quality contrast or one seniority band.
+
 Optional attorney explanations provide a separate mechanism audit. Among 138
 commented comparisons, 81 primarily cite substantive quality, 42 cite
 presentation, and 13 cite workflow judgment. These broad labels agree on 88.9%
@@ -502,6 +534,22 @@ python scripts/fit_judgmentbench_externality_model.py \
   --profile richer \
   --features data/judgmentbench-richer-preoutcome-features.json \
   --output data/judgmentbench-richer-model-development.json
+python scripts/freeze_judgmentbench_public_stress_tests.py \
+  --model data/judgmentbench-richer-model-development.json \
+  --mixed-preferences /path/to/JudgmentBench/supplemental/mixed_quality/annotations_comparative_judgment.csv \
+  --mixed-rubrics /path/to/JudgmentBench/supplemental/mixed_quality/annotations_rubric.csv \
+  --length-annotations /path/to/JudgmentBench/followup/length_inversion/annotations.csv \
+  --output data/judgmentbench-public-stress-test-freeze.json
+python scripts/score_judgmentbench_public_stress_tests.py \
+  --freeze data/judgmentbench-public-stress-test-freeze.json \
+  --mixed-preferences /path/to/JudgmentBench/supplemental/mixed_quality/annotations_comparative_judgment.csv \
+  --mixed-rubrics /path/to/JudgmentBench/supplemental/mixed_quality/annotations_rubric.csv \
+  --length-annotations /path/to/JudgmentBench/followup/length_inversion/annotations.csv \
+  --original-targets data/judgmentbench-externality-targets.json \
+  --output data/judgmentbench-public-stress-test-results.json
+python scripts/audit_judgmentbench_attorney_disagreement.py \
+  --dataset-root /path/to/JudgmentBench \
+  --output data/judgmentbench-attorney-disagreement-audit.json
 python scripts/score_attorney_calibrated_surrogate.py \
   --run /path/to/append-only-lab-surrogate-run.jsonl \
   --freeze data/attorney-calibrated-surrogate-freeze.json \
@@ -518,6 +566,7 @@ task materials or work products.
 
 - [`PROTOCOL.json`](PROTOCOL.json): evaluation, masking, and validity contract.
 - [`JUDGMENTBENCH_EXTERNALITY_PROTOCOL.json`](JUDGMENTBENCH_EXTERNALITY_PROTOCOL.json): task-level disagreement target, mapper qualification, validation, and abstention rule.
+- [`PUBLIC_EVIDENCE_SATURATION.json`](PUBLIC_EVIDENCE_SATURATION.json): qualification audit of public legal sources with rubric or professional-preference evidence.
 - [`SOURCES.json`](SOURCES.json): immutable source revisions and archive hashes.
 - [`data/judgmentbench-externality-targets.json`](data/judgmentbench-externality-targets.json): task-level rubric-preference disagreement targets and exact-output sensitivity.
 - [`data/judgmentbench-externality-target-reliability.json`](data/judgmentbench-externality-target-reliability.json): within-task split-half stability of the development target.
@@ -525,6 +574,9 @@ task materials or work products.
 - [`data/judgmentbench-externality-model-development.json`](data/judgmentbench-externality-model-development.json): nested task-held-out model comparison and no-freeze decision.
 - [`data/judgmentbench-richer-preoutcome-features.json`](data/judgmentbench-richer-preoutcome-features.json): rubric geometry, repeated-output behavior, failure-density, effective-coverage, and judge-uncertainty measurements.
 - [`data/judgmentbench-richer-model-development.json`](data/judgmentbench-richer-model-development.json): task-held-out richer-measurement audit and retained no-freeze decision.
+- [`data/judgmentbench-public-stress-test-freeze.json`](data/judgmentbench-public-stress-test-freeze.json): frozen task ranking and disclosed pre-freeze exposure for the released supplemental tests.
+- [`data/judgmentbench-public-stress-test-results.json`](data/judgmentbench-public-stress-test-results.json): exact-output attorney, attorney length-intervention, and model-only mixed-quality transfer results.
+- [`data/judgmentbench-attorney-disagreement-audit.json`](data/judgmentbench-attorney-disagreement-audit.json): descriptive disagreement rates across quality pairs and attorney metadata groups.
 - [`data/judgmentbench-comment-mechanism-audit.json`](data/judgmentbench-comment-mechanism-audit.json): qualified broad-factor summary of optional attorney explanations.
 - [`data/judgmentbench-current-judge-development-audit.json`](data/judgmentbench-current-judge-development-audit.json): repeated, order-swapped development results for the current candidate judges.
 - [`data/judgmentbench-judge-protocol-freeze.json`](data/judgmentbench-judge-protocol-freeze.json): primary-model choice and holdout unlock fixed before held-out attorney labels are opened.

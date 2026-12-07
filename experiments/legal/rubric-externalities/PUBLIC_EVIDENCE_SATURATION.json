@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-07",
+  "status": "PUBLIC_DUAL_SIGNAL_SOURCE_SEARCH_COMPLETE",
+  "inclusion_rule": [
+    "publicly downloadable row-level data",
+    "open-ended legal work products",
+    "task-specific rubric results",
+    "attorney pairwise preferences on shared outputs",
+    "joinable task and output identifiers"
+  ],
+  "qualified_source": {
+    "name": "JudgmentBench",
+    "uri": "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
+    "reason": "The release contains attorney rubric scores and attorney comparative judgments on a shared pool of legal work products with joinable task and output identifiers."
+  },
+  "related_sources": [
+    {
+      "name": "LegalBench2",
+      "uri": "https://law.nus.edu.sg/trail/wp-content/uploads/sites/9/2026/09/Neel.pdf",
+      "public_signal": "expert-attorney pairwise preferences",
+      "qualification_result": "No public row-level release with task-specific rubric scores on the same outputs was located."
+    },
+    {
+      "name": "PRBench",
+      "uri": "https://huggingface.co/datasets/ScaleAI/PRBench",
+      "public_signal": "expert-authored tasks and detailed rubrics",
+      "qualification_result": "The public release does not contain attorney pairwise preferences on the scored outputs."
+    },
+    {
+      "name": "LexRubric",
+      "uri": "https://github.com/foggpoy/LexRubric",
+      "public_signal": "expert-written criteria and human validation of rubric judgments",
+      "qualification_result": "The release does not provide paired attorney preferences and rubric scores on shared outputs."
+    },
+    {
+      "name": "LP-Eval",
+      "uri": "https://arxiv.org/abs/2605.19815",
+      "public_signal": "two-expert annotations of generated legal propositions",
+      "qualification_result": "The source studies one legal proposition workflow and does not provide the required paired attorney preference protocol."
+    },
+    {
+      "name": "Legal oral-argument question data",
+      "uri": "https://huggingface.co/datasets/ai-law-society-lab/oral-args-data-and-results",
+      "public_signal": "human categorical annotations and pairwise preferences on generated questions",
+      "qualification_result": "The preference task is not paired with task-specific rubric scores on the same legal work products."
+    },
+    {
+      "name": "HyperIntervention",
+      "uri": "https://github.com/Hyperstitioncc/HyperIntervention",
+      "public_signal": "LAB rubric outcomes, trained outputs, and editor traces",
+      "qualification_result": "The release does not contain attorney preferences comparing starting and trained outputs."
+    }
+  ],
+  "judgmentbench_supplements": [
+    {
+      "name": "Mixed-quality evaluation",
+      "evidence": "1,500 exact-pair preferences and 3,000 rubric grades",
+      "boundary": "Both signals come from GPT-5.4 rather than attorneys."
+    },
+    {
+      "name": "Length-inversion follow-up",
+      "evidence": "300 matched judgments from 12 returning attorneys",
+      "boundary": "Human rubric scores were not recollected for the regenerated outputs."
+    }
+  ],
+  "conclusion": "JudgmentBench was the only public source located that met every dual-signal inclusion rule. Its exact-output overlap, attorney length intervention, and model-only mixed-quality supplement therefore define the available public stress tests."
+}

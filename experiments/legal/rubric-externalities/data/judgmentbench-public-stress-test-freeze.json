@@ -1,0 +1,138 @@
+{
+  "claim_boundary": "The frozen ranking was developed on the original JudgmentBench release. The mixed-quality test uses model judgments rather than attorneys. The length intervention uses returning attorneys but does not recollect rubric scores. Neither stress test is a new post-training intervention.",
+  "frozen_task_rankings": [
+    {
+      "richer_primary_rank_score": -0.022703618521607592,
+      "task_id": "task_001"
+    },
+    {
+      "richer_primary_rank_score": -0.0052671433967347,
+      "task_id": "task_002"
+    },
+    {
+      "richer_primary_rank_score": 0.0037375013630881635,
+      "task_id": "task_003"
+    },
+    {
+      "richer_primary_rank_score": 0.0008053034801050213,
+      "task_id": "task_004"
+    },
+    {
+      "richer_primary_rank_score": -0.0045501958031697485,
+      "task_id": "task_005"
+    },
+    {
+      "richer_primary_rank_score": -0.0006735913389504577,
+      "task_id": "task_006"
+    },
+    {
+      "richer_primary_rank_score": 0.0028952103042765966,
+      "task_id": "task_007"
+    },
+    {
+      "richer_primary_rank_score": -0.00924499042462896,
+      "task_id": "task_008"
+    },
+    {
+      "richer_primary_rank_score": -0.0234439717996884,
+      "task_id": "task_009"
+    },
+    {
+      "richer_primary_rank_score": -0.004296805995985817,
+      "task_id": "task_010"
+    },
+    {
+      "richer_primary_rank_score": -0.01510750216695211,
+      "task_id": "task_011"
+    },
+    {
+      "richer_primary_rank_score": -0.004188940702255664,
+      "task_id": "task_012"
+    },
+    {
+      "richer_primary_rank_score": 0.005903958236282017,
+      "task_id": "task_013"
+    },
+    {
+      "richer_primary_rank_score": -0.00396957662539803,
+      "task_id": "task_014"
+    },
+    {
+      "richer_primary_rank_score": -0.009884888339371133,
+      "task_id": "task_015"
+    },
+    {
+      "richer_primary_rank_score": 0.4397145567042813,
+      "task_id": "task_016"
+    },
+    {
+      "richer_primary_rank_score": 0.0006617162686040207,
+      "task_id": "task_017"
+    },
+    {
+      "richer_primary_rank_score": 0.004271316145116361,
+      "task_id": "task_018"
+    },
+    {
+      "richer_primary_rank_score": 0.007077778007499291,
+      "task_id": "task_019"
+    },
+    {
+      "richer_primary_rank_score": -0.005302516965268594,
+      "task_id": "task_020"
+    },
+    {
+      "richer_primary_rank_score": 0.0001860218351686982,
+      "task_id": "task_021"
+    },
+    {
+      "richer_primary_rank_score": -0.0031008986585809696,
+      "task_id": "task_022"
+    },
+    {
+      "richer_primary_rank_score": 0.009111921020922457,
+      "task_id": "task_023"
+    },
+    {
+      "richer_primary_rank_score": 0.011831238490369558,
+      "task_id": "task_024"
+    },
+    {
+      "richer_primary_rank_score": 0.005337549538118672,
+      "task_id": "task_025"
+    },
+    {
+      "richer_primary_rank_score": -0.005717824890490672,
+      "task_id": "task_026"
+    },
+    {
+      "richer_primary_rank_score": -0.0003885234902359147,
+      "task_id": "task_027"
+    },
+    {
+      "richer_primary_rank_score": -0.0030502653851899294,
+      "task_id": "task_028"
+    },
+    {
+      "richer_primary_rank_score": -0.003743334185194619,
+      "task_id": "task_029"
+    },
+    {
+      "richer_primary_rank_score": -0.003947204513288866,
+      "task_id": "task_030"
+    }
+  ],
+  "pre_freeze_exposure": [
+    "The public source already existed, so this is an outcome-uninspected stress-test freeze rather than a prospective experiment.",
+    "The length-follow-up README aggregate and table dimensions were known before freezing; task-level outcomes were not scored.",
+    "The mixed-quality README, table dimensions, model identity, and the first three task_001 rows were inspected before freezing; aggregate and task-level outcomes were not scored."
+  ],
+  "schema_version": 1,
+  "source_model_sha256": "36dc5a5c8600a455b5a90c3030550e4a1e782d8d2ac2aa100423af3ff9f1dec6",
+  "source_outcome_sha256": {
+    "length_annotations": "f9faed652ee20a67b0dd13601fe7550c32e00d49c2d39ea3cac0f66eb55a3840",
+    "mixed_preferences": "a8350cf67a0411e3a37e51883e1e1b25493ba89f15922bb564ca13c3148823cd",
+    "mixed_rubrics": "aeab97843710e940c1a264e1f8a7a47514849f5d4bbab15d644d08eefc757050"
+  },
+  "status": "PUBLIC_STRESS_TEST_TASK_RANKING_FROZEN"
+}

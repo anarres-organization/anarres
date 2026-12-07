@@ -104,6 +104,29 @@
     "decision": "ABSTAIN_NO_SCORE_FREEZE",
     "interpretation": "The richer coordinates suggest a task-prioritization signal but do not produce calibrated risk estimates. They therefore remain development measurements rather than a frozen predictor."
   },
+  "public_stress_tests": {
+    "freeze_status": "OUTCOME_UNINSPECTED_PUBLIC_STRESS_TEST_FREEZE",
+    "exact_output_attorney_test": {
+      "non_tied_pairs": 97,
+      "rubric_preference_disagreements": 50,
+      "task_rank_correlation": -0.18339103254934822,
+      "top_20pct_capture": 0.16
+    },
+    "attorney_length_intervention": {
+      "matched_judgments": 300,
+      "flips_away_from_excellent": 121,
+      "task_rank_correlation": -0.2416681376058554,
+      "top_20pct_capture": 0.15702479338842976
+    },
+    "mixed_quality_model_only_test": {
+      "non_tied_pairs": 1224,
+      "rubric_preference_disagreements": 524,
+      "task_rank_correlation": 0.17113609499185792,
+      "top_20pct_capture": 0.18893129770992367
+    },
+    "decision": "PUBLIC_TRANSFER_NOT_ESTABLISHED",
+    "interpretation": "The development ranking does not transfer to the more direct attorney outcomes or the independent model-only output distribution."
+  },
   "freeze_rule": "Freeze the feature schema, semantic mapper, model family, coefficients, and decision threshold before evaluating a score on a future post-training run. This development stage did not improve on the baselines, so no score is frozen.",
   "future_test": "Apply the frozen score to a new post-training intervention, then test whether high-risk tasks are enriched for rubric gains accompanied by losses in independent work-product preference."
 }
