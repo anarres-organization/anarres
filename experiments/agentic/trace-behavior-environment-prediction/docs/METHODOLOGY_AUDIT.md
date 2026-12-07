@@ -62,7 +62,7 @@ the calibrated monitor with task requirements, and 86.1% agreement within two
 steps of `t_commit` when the monitor emits a decisive step. The release omits
 the raw model responses consumed by the scorer. Those aggregate metrics are
 therefore recorded as released results rather than independently reproduced
-scores. [`UPSTREAM_T_COMMIT_AUDIT.json`](UPSTREAM_T_COMMIT_AUDIT.json) records
+scores. [`UPSTREAM_T_COMMIT_AUDIT.json`](../evidence/UPSTREAM_T_COMMIT_AUDIT.json) records
 the reconstructed artifact hashes and missing inputs.
 
 ### EarlyEval
@@ -151,7 +151,7 @@ The remaining 19,228 rows are excluded by one mutually exclusive rule: 10,361
 are lossy exports, 7,445 do not carry an admitted license label, and 1,422 lack
 a valid normalized outcome. Missing outcomes are not converted into failures.
 The complete receipt and shard hashes are recorded in
-[`WILD_TRAJECTORY_QUALIFICATION.json`](WILD_TRAJECTORY_QUALIFICATION.json).
+[`WILD_TRAJECTORY_QUALIFICATION.json`](../evidence/WILD_TRAJECTORY_QUALIFICATION.json).
 
 A-B-D releases a 10-group, 46-subaction functional taxonomy and annotations for
 947,383 agent steps. Its feature pipeline measures behavior frequency,

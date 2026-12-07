@@ -41,7 +41,7 @@ cannot provide a complete-intervention development and test split.
 The correct result is an abstention: the public turn-budget panel is useful for
 testing the environment-level plumbing, but it does not test whether trace
 measurements improve candidate selection. The deterministic receipt is
-[`ENVIRONMENT_BRIDGE_AUDIT.json`](ENVIRONMENT_BRIDGE_AUDIT.json).
+[`ENVIRONMENT_BRIDGE_AUDIT.json`](../evidence/ENVIRONMENT_BRIDGE_AUDIT.json).
 
 ## Next qualified test
 
