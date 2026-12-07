@@ -57,22 +57,20 @@ Scientific decisions add target affinity and acquisition cost. In [molecular des
 
 Together, the studies refine the original answer. Signal and coverage remain important, while target affinity, regression risk, measurement cost, and the distance from prior evidence determine whether those measurements justify action. No single scalar replaces the native structure of a legal matter, robot trajectory, code repository, or physical system.
 
-## Why synthetic data makes this urgent
+## Why useful experience remains scarce
 
-Synthetic data changes where scarcity appears. [Recent work](https://arxiv.org/abs/2505.17063) can generate reinforcement-learning tasks directly from a task definition, while [physical-AI systems](https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf) can produce large simulated datasets for robot training and testing. Generation expands the candidate pool; it does not reveal which experience will improve the current model or transfer to the intended target. Full training, careful evaluation, and trustworthy feedback remain expensive.
+Training data remains scarce where examples require expert judgment, physical interaction, or rare failure cases. Synthetic generation and simulation can expand supply: [recent work](https://arxiv.org/abs/2505.17063) generates reinforcement-learning tasks directly from a task definition, while [physical-AI systems](https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf) produce large simulated datasets for robot training and testing. These tools create more candidate experience, while full training, careful evaluation, and trustworthy feedback remain expensive.
 
 This changes how training experience should be valued. Dataset size, task difficulty, and surface realism describe an environment, but none determines its utility alone. The relevant quantity is the improvement an environment produces on the intended target at a fixed budget, together with the regressions, uncertainty, and failure modes introduced along the way.
 
 A reliable estimate of value could guide environment design and compute allocation. It also creates a learning loop: generate or collect candidate experience, qualify its feedback, measure it under the current model, forecast gains and regressions, train only when the evidence supports the run, and repeat as the model changes. Every cycle remeasures the environment because improvement changes which tasks remain informative.
 
-## The present boundary and the next test
+## The next test
 
-The current evidence supports environment decisions under explicit models, targets, budgets, and measurement definitions. The cross-domain record combines prospective successes and failures, analyses of completed studies, and frozen experiments whose training outcomes remain unopened. Measurement also has a real cost, and training variation can overwhelm small predicted differences. A universal score remains unsupported.
-
-The next decisive test is an independently constructed candidate set whose design does not depend on this measurement framework. Anarres should measure those environments without opening their downstream outcomes, freeze a ranking or abstention decision, and score it after matched runs complete. The test succeeds only if it improves the existing decision process after accounting for measurement cost and uncertainty.
+The next decisive test begins with candidate environments constructed independently of Anarres. We will measure them without opening their downstream outcomes, freeze a ranking or abstention decision, and score it after matched training runs complete. Success requires improving the existing environment decision after accounting for measurement cost, training variation, and uncertainty.
 
 Self-improving systems can now create more candidate experience than they can responsibly absorb. Their progress will depend on determining which experience is worth learning from, what it is likely to change, and when the available evidence is too weak to justify another training run.
 
 <footer class="anarres-article-footer" markdown>
-Anarres is an open-source research program for measuring and comparing training environments before committing the full training budget. Explore the [project](https://anarres.world/), [released evidence](https://github.com/anarres-organization/anarres#research-program), and [open-source toolkit](https://github.com/anarres-organization/anarres).
+Anarres is open source. Explore the [released studies](https://github.com/anarres-organization/anarres#research-program), then [run the toolkit](https://anarres.world/getting-started/) on a candidate environment.
 </footer>

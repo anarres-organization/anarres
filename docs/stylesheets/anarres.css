@@ -217,11 +217,13 @@
 }
 
 .anarres-article-header h1 {
+  color: var(--md-default-fg-color);
   font-size: clamp(2rem, 5.5vw, 3.2rem);
+  font-weight: 600;
   letter-spacing: -0.04em;
-  line-height: 1.04;
+  line-height: 1.06;
   margin: 0;
-  max-width: 17ch;
+  max-width: 21ch;
 }
 
 .anarres-article-header + h1 {
@@ -231,9 +233,10 @@
 .anarres-article-deck {
   color: color-mix(in srgb, var(--md-default-fg-color) 72%, transparent);
   font-size: clamp(1rem, 2.1vw, 1.2rem);
+  font-weight: 400;
   line-height: 1.45;
   margin: 0.85rem 0 1.35rem;
-  max-width: 35rem;
+  max-width: 38rem;
 }
 
 .anarres-article-meta {
@@ -267,6 +270,7 @@
 
 .anarres-research-article h2 {
   font-size: 1.35rem;
+  font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.25;
   margin: 2.5rem 0 0.85rem;
@@ -310,6 +314,11 @@
 }
 
 @media screen and (max-width: 60em) {
+  .md-content--post .anarres-research-article {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
   .anarres-article-figure {
     margin-left: 0;
     margin-right: 0;
@@ -320,7 +329,7 @@
   .md-content--post .anarres-research-article {
     font-size: 0.8rem;
     line-height: 1.68;
-    padding-top: 0.6rem;
+    padding: 0.9rem 1rem 2rem;
   }
 
   .anarres-article-header h1 {
