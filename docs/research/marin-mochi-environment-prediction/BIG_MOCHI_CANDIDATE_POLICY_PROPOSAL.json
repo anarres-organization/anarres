@@ -59,15 +59,13 @@
   "predictor": {
     "name": "Mochi probe model",
     "model_class": "compact structured predictor",
-    "role": "forecast target-level changes, regressions, looping, uncertainty, and candidate ordering when the advancement gate passes",
-    "candidate_construction_boundary": "Signal and coverage constructs one candidate mixture. Its observed win would support that construction rule but would not establish forecast accuracy.",
     "inputs": [
       "starting-policy success rate",
-      "within-group reward variation retained by the training admission rule per million generated tokens",
-      "share of prompt groups that contribute usable reward variation",
+      "admitted advantage mass per million generated tokens",
+      "effective prompt-group coverage",
       "generated tokens per scientifically valid attempt",
       "verifier and infrastructure validity",
-      "coverage of evaluation targets and capabilities that should not regress"
+      "target and protected-capability coverage"
     ],
     "evaluation": "complete-mixture holdouts over the seven V5 development mixtures",
     "baselines": [
@@ -130,7 +128,6 @@
     "qualify the starting checkpoint and common generation runtime",
     "freeze the pilot training contract, seeds, targets, and regression margins",
     "pass the 64-attempt canary",
-    "freeze predictor preprocessing, estimator, regularization, interval construction, and support calculation",
     "validate the Mochi probe model under complete-mixture holdouts",
     "bind a seed-variance estimate or schedule an independent baseline repeat",
     "pass the checkpoint-support gate or abstain"
