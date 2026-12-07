@@ -89,6 +89,9 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.hyperintervention = json.loads(
             (ROOT / "data" / "hyperintervention-audit.json").read_text()
         )
+        self.surrogate_freeze = json.loads(
+            (ROOT / "data" / "attorney-calibrated-surrogate-freeze.json").read_text()
+        )
 
     def test_direct_lab_review_is_next(self) -> None:
         self.assertIn("DIRECT_LAB_REVIEW_NEXT", self.protocol["status"])
@@ -146,6 +149,18 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         boundary = " ".join(self.hyperintervention["claim_boundary"]).lower()
         self.assertIn("not prospective", boundary)
         self.assertIn("not human preference", boundary)
+
+    def test_surrogate_rule_is_frozen_and_abstaining(self) -> None:
+        freeze = self.surrogate_freeze
+        self.assertEqual(freeze["status"], "ATTORNEY_CALIBRATED_SURROGATE_UNLOCKED")
+        self.assertEqual(freeze["expected_votes_per_axis"], 8)
+        self.assertEqual(freeze["run_contract"]["presentation_orders"], "both")
+        self.assertEqual(freeze["run_contract"]["repetitions"], 2)
+        self.assertEqual(freeze["run_contract"]["checkpoints"], ["step_70"])
+        self.assertIn("Abstain", freeze["aggregation"])
+        boundary = " ".join(freeze["claim_boundary"]).lower()
+        self.assertIn("not a new attorney judgment", boundary)
+        self.assertIn("cannot unlock", boundary)
 
     def test_predictive_endpoint_is_frozen_before_preference_scoring(self) -> None:
         extension = self.protocol["predictive_extension"]

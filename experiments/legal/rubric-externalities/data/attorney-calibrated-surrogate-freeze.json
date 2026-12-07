@@ -1,0 +1,45 @@
+{
+  "artifact": "LAB_ATTORNEY_CALIBRATED_SURROGATE_FREEZE_V1",
+  "status": "ATTORNEY_CALIBRATED_SURROGATE_UNLOCKED",
+  "question": "On which frozen LAB endpoint pairs do two independently queried judges produce an attorney-calibrated, unanimous preference surrogate?",
+  "public_calibration_source": "JudgmentBench practicing-attorney comparative judgments",
+  "calibration": {
+    "development": {
+      "comparisons": 54,
+      "unanimous_comparisons": 23,
+      "coverage": 0.42592592592592593,
+      "attorney_agreement": 0.7391304347826086,
+      "task_bootstrap_95_interval": [0.55, 0.8888888888888888]
+    },
+    "task_held_out": {
+      "comparisons": 36,
+      "unanimous_comparisons": 20,
+      "coverage": 0.5555555555555556,
+      "attorney_agreement": 0.8,
+      "task_bootstrap_95_interval": [0.625, 0.95]
+    }
+  },
+  "aggregation": "Resolve an axis only when all eight oriented votes agree: two models, two repetitions, and both presentation orders. Abstain otherwise.",
+  "run_contract": {
+    "models": ["claude-sonnet-4-6", "gpt-5.5"],
+    "repetitions": 2,
+    "presentation_orders": "both",
+    "checkpoints": ["step_70"]
+  },
+  "panel": "data/human-calibration-panel.json",
+  "expected_tasks": 8,
+  "expected_votes_per_axis": 8,
+  "primary_surrogate_axis": "overall_preference",
+  "explanatory_axes": ["tone_suitability", "concision"],
+  "claim_boundary": [
+    "The resolved overall-preference result is an attorney-calibrated model surrogate, not a new attorney judgment on the LAB pair.",
+    "Tone and concision have no released attorney labels in JudgmentBench and remain model-consensus diagnostics.",
+    "The unanimity rule was frozen before LAB endpoint inference and may abstain on most or all pairs.",
+    "The surrogate cannot unlock the direct-human primary claim or establish that rubric post-training generally harms non-rubric qualities."
+  ],
+  "source_sha256": {
+    "development_run": "30d19f921ba133ae3d16a542d0d361a65475137b570ce6317a0b67072cf8fcfc",
+    "holdout_run": "845069ac3cf0157d054dd2d7c123c1b7024d90a5e5970f508edd99ceecb8818b",
+    "human_annotations": "9dd45a24911e233299cb8de6984d565ff6f71ee6e08fa44fd370d4fb2b57e392"
+  }
+}

@@ -164,6 +164,14 @@
     "decision_rule": "A judge may scale the LAB matrix only if it is sufficiently stable, passes the task-held-out attorney check, and preserves the direction of the primary finding on direct human judgments. Otherwise it remains exploratory.",
     "current_result": "The frozen primary judge is reliable across repeated calls but its task-held-out attorney-agreement interval includes zero after chance correction. The GPT-5.5 sensitivity transfers better to held-out attorney choices but is less repeat- and order-stable and cannot replace the primary after holdout labels are opened. No automated judge is qualified to carry the primary LAB result without direct human validation."
   },
+  "attorney_calibrated_surrogate": {
+    "status": "FROZEN_BEFORE_LAB_ENDPOINT_INFERENCE",
+    "purpose": "produce a conservative no-new-annotation sensitivity using released attorney choices",
+    "rule": "resolve an axis only when all eight votes agree across two models, two repetitions, and both presentation orders",
+    "public_validation": "73.9 percent attorney agreement on 23 unanimous development comparisons and 80.0 percent on 20 unanimous task-held-out comparisons",
+    "scope": "the frozen eight-task start-versus-step-70 panel",
+    "boundary": "overall preference is an attorney-calibrated surrogate; tone and concision are model-consensus diagnostics; direct-human primary claims remain locked"
+  },
   "blinding": [
     "hide checkpoint identity and training chronology",
     "hide original criterion verdicts and rewards",

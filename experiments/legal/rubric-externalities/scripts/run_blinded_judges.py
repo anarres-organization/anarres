@@ -240,6 +240,7 @@ def build_comparisons(
     panel: dict,
     eligibility: dict,
     presentation_orders: str = "blinded",
+    checkpoints: tuple[str, ...] = CHECKPOINT_LABELS,
 ) -> list[dict]:
     eligible = {row["task_id"] for row in eligibility["tasks"] if row["primary_axis_eligible"]}
     outputs = {
@@ -257,7 +258,7 @@ def build_comparisons(
             )
             for label, path in ((label, outputs[label][task_id]) for label in CHECKPOINTS)
         }
-        for checkpoint in CHECKPOINT_LABELS:
+        for checkpoint in checkpoints:
             blinded_assignment = side_assignment(task_id, checkpoint)
             assignments = (
                 (blinded_assignment,)
@@ -460,6 +461,12 @@ def main() -> None:
     parser.add_argument("--repetitions", type=int, default=1)
     parser.add_argument("--limit", type=int)
     parser.add_argument(
+        "--checkpoints",
+        nargs="+",
+        choices=CHECKPOINT_LABELS,
+        default=list(CHECKPOINT_LABELS),
+    )
+    parser.add_argument(
         "--presentation-orders",
         choices=("blinded", "both"),
         default="blinded",
@@ -483,6 +490,7 @@ def main() -> None:
         panel,
         eligibility,
         presentation_orders=args.presentation_orders,
+        checkpoints=tuple(args.checkpoints),
     )
     if args.limit is not None:
         comparisons = comparisons[: args.limit]
@@ -492,6 +500,7 @@ def main() -> None:
         "models": args.models,
         "records": len(comparisons) * len(args.models) * args.repetitions,
         "requests": len(comparisons) * len(args.models) * args.repetitions * 2,
+        "checkpoints": args.checkpoints,
         "prompt_characters": {
             "min": min(prompt_lengths, default=0),
             "median": sorted(prompt_lengths)[len(prompt_lengths) // 2] if prompt_lengths else 0,
@@ -508,8 +517,24 @@ def main() -> None:
             "paid scoring is locked until expert review and judge calibration are recorded"
         )
     unlock = json.loads(args.unlock_file.read_text())
-    if unlock.get("status") != "MODEL_JUDGES_UNLOCKED":
+    allowed_statuses = {
+        "MODEL_JUDGES_UNLOCKED": "validated_model_judge",
+        "ATTORNEY_CALIBRATED_SURROGATE_UNLOCKED": "attorney_calibrated_surrogate",
+    }
+    if unlock.get("status") not in allowed_statuses:
         raise SystemExit("unlock record does not authorize model-judge scoring")
+    scoring_mode = allowed_statuses[unlock["status"]]
+    contract = unlock.get("run_contract")
+    if contract:
+        observed = {
+            "models": args.models,
+            "repetitions": args.repetitions,
+            "presentation_orders": args.presentation_orders,
+            "checkpoints": args.checkpoints,
+        }
+        if observed != contract:
+            raise SystemExit(f"run does not match frozen contract: {observed} != {contract}")
+    summary["scoring_mode"] = scoring_mode
 
     api_key = os.environ.get(args.api_key_env)
     if not api_key:
@@ -532,6 +557,8 @@ def main() -> None:
         for replicate in range(args.repetitions)
         if (comparison["comparison_id"], model, replicate) not in completed
     ]
+    for comparison in comparisons:
+        comparison["scoring_mode"] = scoring_mode
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         futures = {
             executor.submit(

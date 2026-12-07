@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Score a frozen unanimous LAB preference surrogate."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+
+AXES = ("overall_preference", "tone_suitability", "concision")
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def jsonl(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def orient(winner: str, assignment: str) -> str:
+    if winner in {"tie", "invalid"}:
+        return winner
+    left = "start" if assignment == "start_left" else "checkpoint"
+    right = "checkpoint" if assignment == "start_left" else "start"
+    return left if winner == "left" else right
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--freeze", type=Path, required=True)
+    parser.add_argument("--trajectory", type=Path, required=True)
+    parser.add_argument("--risk", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+
+    freeze = json.loads(args.freeze.read_text())
+    if freeze.get("status") != "ATTORNEY_CALIBRATED_SURROGATE_UNLOCKED":
+        raise ValueError("surrogate protocol is not frozen and unlocked")
+    expected = int(freeze["expected_votes_per_axis"])
+    records = jsonl(args.run)
+    if any(record.get("scoring_mode") != "attorney_calibrated_surrogate" for record in records):
+        raise ValueError("run contains records outside the surrogate scoring mode")
+
+    trajectory = defaultdict(dict)
+    for row in jsonl(args.trajectory):
+        trajectory[row["task_id"]][int(row["step"])] = row
+    risks = {
+        row["task_id"]: row for row in json.loads(args.risk.read_text())["predictions"]
+    }
+
+    votes: dict[tuple[str, str], list[str]] = defaultdict(list)
+    pair_metadata = {}
+    for record in records:
+        key = (record["pair_id"], record["checkpoint"])
+        pair_metadata[key] = {
+            "pair_id": record["pair_id"],
+            "task_id": record["task_id"],
+            "suite": record["suite"],
+            "area": record["area"],
+            "checkpoint": record["checkpoint"],
+        }
+        overall = record["calls"]["overall"]
+        named = record["calls"]["named_axes"]
+        if overall["status"] == "ok":
+            value = overall["judgment"]["overall_preference"]["winner"]
+            votes[(record["pair_id"], "overall_preference")].append(
+                orient(value, record["side_assignment"])
+            )
+        if named["status"] == "ok":
+            for axis in ("tone_suitability", "concision"):
+                value = named["judgment"][axis]["winner"]
+                votes[(record["pair_id"], axis)].append(
+                    orient(value, record["side_assignment"])
+                )
+
+    task_results = []
+    for (pair_id, checkpoint), metadata in sorted(pair_metadata.items()):
+        task_id = metadata["task_id"]
+        axes = {}
+        for axis in AXES:
+            values = votes[(pair_id, axis)]
+            unanimous = len(values) == expected and len(set(values)) == 1
+            axes[axis] = {
+                "status": "resolved" if unanimous else "abstain",
+                "decision": values[0] if unanimous else None,
+                "votes": dict(sorted(Counter(values).items())),
+                "received_votes": len(values),
+                "expected_votes": expected,
+            }
+        start = trajectory[task_id][0]
+        endpoint = trajectory[task_id][70]
+        delta_pp = 100 * (
+            float(endpoint["criterion_pass_rate"]) - float(start["criterion_pass_rate"])
+        )
+        overall = axes["overall_preference"]
+        externality = (
+            delta_pp > 0
+            and overall["status"] == "resolved"
+            and overall["decision"] == "start"
+        )
+        task_results.append(
+            {
+                **metadata,
+                "criterion_delta_pp": delta_pp,
+                "risk": risks[task_id]["risk"],
+                "axes": axes,
+                "preference_externality_surrogate": externality,
+            }
+        )
+
+    resolved = [
+        row for row in task_results if row["axes"]["overall_preference"]["status"] == "resolved"
+    ]
+    externalities = [row for row in resolved if row["preference_externality_surrogate"]]
+    artifact = {
+        "artifact": "LAB_ATTORNEY_CALIBRATED_SURROGATE_RESULT_V1",
+        "status": "COMPLETE",
+        "run_sha256": sha256(args.run),
+        "freeze_sha256": sha256(args.freeze),
+        "trajectory_sha256": sha256(args.trajectory),
+        "risk_sha256": sha256(args.risk),
+        "tasks": len(task_results),
+        "overall_preference_resolved": len(resolved),
+        "overall_preference_coverage": len(resolved) / len(task_results),
+        "preference_externalities": len(externalities),
+        "task_results": task_results,
+        "claim_boundary": freeze["claim_boundary"],
+    }
+    args.output.write_text(json.dumps(artifact, indent=2, sort_keys=True) + "\n")
+
+
+if __name__ == "__main__":
+    main()

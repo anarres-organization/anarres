@@ -247,6 +247,16 @@ $0.076$--$0.739$, but is less repeat-consistent (86.1%) and less order-consisten
 primary after the held-out labels are opened. No automated judge is therefore
 qualified to carry the main LAB result without the direct-human check.
 
+We therefore freeze a narrower no-new-annotation sensitivity rather than
+promoting either judge. It resolves a LAB comparison only when Sonnet and
+GPT-5.5 make the same choice in two repetitions and both presentation orders.
+This unanimous rule covers 23 of 54 JudgmentBench development comparisons and
+20 of 36 task-held-out comparisons. Agreement with the released attorney
+choice is 73.9% and 80.0%, respectively. We apply the rule to the frozen
+eight-task LAB endpoint panel and abstain everywhere else. Overall preference
+is reported as an attorney-calibrated surrogate, while tone and concision
+remain model-consensus diagnostics. Neither replaces direct legal judgment.
+
 This sequence also distinguishes our study from a recent multi-model LAB
 analysis. Its pairwise generative-reward-model tournament found that
 rubric post-training did not consistently improve final-work-product
@@ -378,6 +388,7 @@ task materials or work products.
 - [`data/judgmentbench-judge-protocol-freeze.json`](data/judgmentbench-judge-protocol-freeze.json): primary-model choice and holdout unlock fixed before held-out attorney labels are opened.
 - [`data/judgmentbench-current-judge-holdout-audit.json`](data/judgmentbench-current-judge-holdout-audit.json): task-held-out reliability, attorney agreement, constructed-quality recovery, and length association.
 - [`data/judgmentbench-released-human-evidence-audit.json`](data/judgmentbench-released-human-evidence-audit.json): attorney rubric/preference overlap and matched length-inversion evidence.
+- [`data/attorney-calibrated-surrogate-freeze.json`](data/attorney-calibrated-surrogate-freeze.json): unanimous, abstaining surrogate rule frozen before LAB endpoint inference.
 - [`data/hyperintervention-audit.json`](data/hyperintervention-audit.json): independent intervention outcomes, editor-process checks, and frozen risk-score transfer.
 - [`data/lab-regression-static-scorer.json`](data/lab-regression-static-scorer.json): previously frozen outcome-blind LAB regression scorer used without refitting.
 - [`data/panel.json`](data/panel.json): outcome-blind 60-task panel.
@@ -396,6 +407,7 @@ task materials or work products.
 - [`scripts/build_human_review_packet.py`](scripts/build_human_review_packet.py): local blinded review instrument.
 - [`scripts/audit_released_human_evidence.py`](scripts/audit_released_human_evidence.py): reproducible audit of released attorney supervision used before new review.
 - [`scripts/audit_hyperintervention.py`](scripts/audit_hyperintervention.py): reproducible audit of the independent HyperIntervention release.
+- [`scripts/score_attorney_calibrated_surrogate.py`](scripts/score_attorney_calibrated_surrogate.py): frozen unanimous-surrogate scorer for the LAB endpoint panel.
 - [`scripts/score_human_review_packet.py`](scripts/score_human_review_packet.py): role-aware scoring and human-human reliability for completed review packets.
 - [`scripts/freeze_preference_risk.py`](scripts/freeze_preference_risk.py): disjoint cross-outcome risk transfer.
 - [`scripts/freeze_human_calibration_panel.py`](scripts/freeze_human_calibration_panel.py): outcome-blind calibration subset builder.
