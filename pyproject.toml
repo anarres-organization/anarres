@@ -23,6 +23,7 @@ materials-test = [
   "scipy>=1.14",
 ]
 surrogate-test = [
+    "lightgbm>=4.6,<5",
     "scikit-learn>=1.6,<2",
 ]
 

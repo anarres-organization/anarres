@@ -17,12 +17,20 @@
     "after_8_observed_steps",
     "after_16_observed_steps"
   ],
+  "prediction_regimes": {
+    "new_task": "No outcome-labeled attempts from the held-out task are available to the predictor.",
+    "task_supported": "Outcome-labeled attempts from the held-out task may be used only inside an explicit support split.",
+    "reporting_rule": "Results from these regimes remain separate because they answer different deployment questions."
+  },
   "landmark_population": "attempts still active at the declared observed-step landmark",
   "post_hoc_sensitivity_analysis": "fractions of final trajectory length may be reported only as retrospective diagnostics because final length is unavailable during execution",
   "development_conditions": [
     "prevalence_only",
     "surface_and_possible_leakage_features",
     "predefined_structural_behavior_features",
+    "paper_aligned_boosted_tree_process_features",
+    "paper_aligned_boosted_tree_process_and_text_features",
+    "task_supported_process_classifier",
     "paper_based_state_transition_features",
     "surface_plus_sparse_state_transition_features",
     "discovered_behavior_features",

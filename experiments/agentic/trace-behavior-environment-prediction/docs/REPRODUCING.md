@@ -36,6 +36,38 @@ uv run --group surrogate-test python scripts/trace_study.py landmark-sweep \
   --output evidence/DEVELOPMENT_LANDMARK_SWEEP.json
 ```
 
+Run the richer new-task predictor at the eight-step landmark:
+
+```bash
+uv run --group surrogate-test python scripts/prefix_outcome_predictor.py \
+  --source-root /path/to/merged_trajectories \
+  --annotations /path/to/data/traj_data_v2_all89tasks.json \
+  --tasks /path/to/data/merged_tasks.json \
+  --regime zero-shot \
+  --split task \
+  --landmark-step 8 \
+  --output /tmp/anarres-prefix-outcome-task.json
+```
+
+Run the task-supported comparison at the released landmarks:
+
+```bash
+for step in 4 8 16; do
+  uv run --group surrogate-test python scripts/prefix_outcome_predictor.py \
+    --source-root /path/to/merged_trajectories \
+    --annotations /path/to/data/traj_data_v2_all89tasks.json \
+    --tasks /path/to/data/merged_tasks.json \
+    --regime task-support \
+    --landmark-step "$step" \
+    --output "/tmp/anarres-prefix-outcome-support-step${step}.json"
+done
+```
+
+The compact released values are in
+[`PREFIX_OUTCOME_PREDICTOR_V2.json`](../evidence/PREFIX_OUTCOME_PREDICTOR_V2.json).
+The full outputs remain temporary because they include per-task development
+results.
+
 ## Wild-Trajectory
 
 Use the four pinned Parquet files and the released behavior annotations:

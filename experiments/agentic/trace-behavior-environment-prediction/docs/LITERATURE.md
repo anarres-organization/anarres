@@ -1,7 +1,7 @@
 # Literature and design decisions
 
-This note records why each part of the study exists. The planned method remains
-unevaluated.
+This note records why each part of the study exists and what the released
+development evidence supports.
 
 ## Prefix outcome prediction
 
@@ -9,8 +9,47 @@ unevaluated.
 into labeled prefixes and predicts success or failure from behavioral, textual,
 and reference-solution features. Its released code fits transforms on training
 data and checks task and model separation. Anarres uses it as a direct baseline
-for prefix prediction. The current transparent feature set is not an EarlyEval
-reproduction; the released EarlyEval feature contract is substantially richer.
+for prefix prediction. Its reported results show that calibrated early outcome
+prediction can save 13% to 26% of execution cost while retaining 89% to 97%
+decision accuracy on its evaluated tasks. The current Anarres implementation
+adopts the transferable parts of its training procedure: every observed prefix,
+equal total weight per trajectory, a task-disjoint validation split, fold-local
+text transforms, boosted trees, and post-hoc calibration. It omits reference
+solutions and benchmark-specific parsers, so it is a paper-aligned baseline,
+not an EarlyEval reproduction.
+
+[Divergent Paths](https://arxiv.org/abs/2610.19614) learns a representation of
+paired actions and observations, then predicts an attempt's outcome using
+labeled examples from the same new task. The released Precog-RM code uses
+frozen text embeddings, a meta-learned transformer, and task-specific success
+and failure prototypes. It reports strong within-task discrimination and
+conservative early stopping, including a 10.1% reduction in training FLOPs in
+one agent-training experiment with comparable downstream performance.
+
+This information contract matters. Precog-RM is not a zero-shot predictor for
+an arbitrary unseen task: it receives labeled support attempts from that task.
+Its cross-domain ablations are also materially weaker than its supported
+within-task results. The Anarres development comparison therefore reports
+new-task prediction and task-supported prediction separately. A faithful
+Precog-RM reproduction remains the next learned-representation baseline.
+
+[Agentic Confidence Calibration](https://arxiv.org/abs/2601.15778) studies
+whole-trajectory confidence across eight benchmarks. It finds that observable
+process measurements can improve both calibration and discrimination, including
+out-of-domain evaluation. Its full-trajectory setting is useful for deciding
+whether a completed attempt should be trusted; it does not by itself establish
+live prefix prediction because completion length and later events are then
+available.
+
+[Testing-Driven Reliability Audit of Trajectory-Based Early Outcome
+Prediction](https://arxiv.org/abs/2609.25647) shows why calibration must be
+tested on the exact target system. Most agent/head pairs in its frozen audit do
+not show broad heterogeneity, but two target-specific pairs retain large
+calibration errors after prior correction and robustness checks. Its
+TerminalBench boundary test does not establish cross-benchmark replication.
+Anarres therefore calibrates inside each development fold, reports probability
+loss, and requires a target-specific abstention check before a predictor can
+stop an attempt or guide an environment decision.
 
 [Monitoring Web Agents Without Internal
 Signals](https://arxiv.org/abs/2609.02057) separates macro features computed
@@ -19,6 +58,9 @@ queries. Its macro features include repetition, loops, errors, action diversity,
 and reasoning length. It defines prefixes at observed execution steps and keeps
 all prefixes from one task in the same fold. Its cross-category evaluation
 motivates complete-group transfer tests rather than random trajectory splits.
+It also evaluates stopping rules at fixed false-alarm budgets. This is preferable
+to choosing a threshold from accuracy alone when stopping a useful attempt has
+a different cost from continuing a doomed one.
 
 ## Behavior and failure representations
 
@@ -113,3 +155,31 @@ selection.
 7. Report grouped uncertainty intervals, calibration, and abstention.
 8. Require an environment-level intervention test before claiming value for
    post-training selection or automated environment design.
+9. State whether labeled support attempts from the target task are available.
+   Keep that setting separate from new-task transfer.
+10. Treat early stopping as a decision problem with asymmetric costs. Binary
+    classification metrics are supporting evidence.
+11. Use executable restart values when the claim concerns where a failure became
+    irreversible; an outcome predictor alone cannot identify that point.
+
+## Recommended model ladder
+
+The literature supports a staged comparison rather than one universal trace
+model:
+
+1. **Outcome-rate baseline:** the training-fold outcome rate tests calibration
+   without trace inputs.
+2. **Observable process baseline:** boosted trees over actions, observations,
+   errors, repetition, checks, and fold-local text features test new-task
+   transfer at low cost.
+3. **Task-supported representation:** Precog-RM tests whether labeled attempts
+   from a new task are sufficient for useful early prediction.
+4. **Executable continuation value:** restart experiments test whether an
+   observed prefix changes the probability of eventual success.
+5. **Environment-effect model:** aggregate prediction-time traces by candidate
+   environment and test whether they improve ordering, regression forecasts,
+   or allocation regret on a held-out training intervention.
+
+Only the fifth stage answers the central Anarres question. Earlier stages test
+whether the trace representation is technically sound and identify the support
+needed to use it.
