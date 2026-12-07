@@ -293,12 +293,6 @@
   width: 100%;
 }
 
-.anarres-figure-scroll {
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
 .anarres-article-figure figcaption {
   color: color-mix(in srgb, var(--md-default-fg-color) 68%, transparent);
   font-size: 0.68rem;
@@ -331,9 +325,5 @@
 
   .anarres-article-header h1 {
     letter-spacing: -0.035em;
-  }
-
-  .anarres-article-framework .anarres-figure-scroll img {
-    min-width: 46rem;
   }
 }

@@ -28,13 +28,6 @@ An environment becomes valuable when it creates learning opportunities that the 
 
 These properties are policy-relative. A task that creates useful variation for one model may already be solved by another or remain beyond its reach. A training procedure can also discard apparent signal through loss masks, long responses, invalid rewards, or concentration on a small fraction of tasks. Environment value therefore belongs to a complete decision: the starting model, candidate experience, target, training procedure, and budget.
 
-<figure class="anarres-article-figure anarres-article-framework">
-  <div class="anarres-figure-scroll">
-    <img src="../../assets/research/environment-value-framework.svg" alt="A training-environment decision begins with a starting model, target, and budget. A pre-training probe measures validity, usable signal, coverage, target affinity, cost, and risk. These measurements support forecasts of gains and regressions or an abstention when uncertainty is too large." loading="lazy">
-  </div>
-  <figcaption>The decision structure is shared across domains, while each field supplies its own measurements, verifier, costs, and failure states.</figcaption>
-</figure>
-
 ## Measuring value before observing outcomes
 
 Anarres begins with repeated attempts from the unchanged starting model. The model remains fixed during these probes, so no reinforcement-learning update occurs. The resulting record shows what experience each candidate environment produces before training begins.
