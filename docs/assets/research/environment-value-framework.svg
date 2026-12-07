@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="430" viewBox="0 0 1440 430" role="img" aria-labelledby="title desc">
+  <title id="title">Measuring the value of a training environment before training</title>
+  <desc id="desc">Four stages define a model, target, budget, and candidate environments; probe the candidates while keeping the model fixed; measure domain-native evidence about usable signal, coverage, target affinity, cost, and risk; and forecast gains and regressions before choosing an environment or abstaining.</desc>
+  <defs>
+    <style>
+      .ink{fill:#172033}.muted{fill:#586273}.axis{stroke:#586273;stroke-width:2;fill:none}.arrow{stroke:#586273;stroke-width:3;fill:none}.blue{fill:#1572a1}.green{fill:#009e73}.orange{fill:#d55e00}.pink{fill:#cc79a7}.purple{fill:#6750a4}.soft-blue{fill:#eef4fb}.soft-purple{fill:#f1eef8}.soft-green{fill:#edf8f4}.stage{font:700 27px Arial,Helvetica,sans-serif}.label{font:700 22px Arial,Helvetica,sans-serif}.body{font:500 18px Arial,Helvetica,sans-serif}.small{font:500 16px Arial,Helvetica,sans-serif}.caps{font:700 14px Arial,Helvetica,sans-serif;letter-spacing:1.3px}.math{font:italic 25px Arial,Helvetica,sans-serif}
+    </style>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#586273"/></marker>
+  </defs>
+  <rect width="1440" height="430" fill="#fff"/>
+
+  <circle class="blue" cx="48" cy="42" r="20"/><text x="48" y="50" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#fff">1</text>
+  <text class="stage ink" x="80" y="51">Define the decision</text>
+  <circle class="orange" cx="390" cy="42" r="20"/><text x="390" y="50" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#fff">2</text>
+  <text class="stage ink" x="422" y="51">Probe candidates</text>
+  <circle class="purple" cx="744" cy="42" r="20"/><text x="744" y="50" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#fff">3</text>
+  <text class="stage ink" x="776" y="51">Measure value</text>
+  <circle class="green" cx="1111" cy="42" r="20"/><text x="1111" y="50" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#fff">4</text>
+  <text class="stage ink" x="1143" y="51">Forecast action</text>
+
+  <ellipse cx="92" cy="137" rx="55" ry="35" class="soft-blue" stroke="#1572a1" stroke-width="3"/>
+  <text class="math blue" x="92" y="146" text-anchor="middle">π₀</text>
+  <text class="small muted" x="92" y="190" text-anchor="middle">starting model</text>
+  <line class="axis" x1="163" y1="102" x2="163" y2="193"/>
+  <text class="label ink" x="185" y="124">Target T</text>
+  <text class="small muted" x="185" y="149">what should improve?</text>
+  <text class="label ink" x="185" y="184">Budget C</text>
+  <text class="small muted" x="185" y="209">what can the run spend?</text>
+  <text class="caps blue" x="48" y="253">CANDIDATE ENVIRONMENTS</text>
+  <circle class="blue" cx="65" cy="287" r="9"/><circle class="green" cx="112" cy="287" r="9"/><circle class="orange" cx="159" cy="287" r="9"/><circle class="pink" cx="206" cy="287" r="9"/><circle class="purple" cx="253" cy="287" r="9"/>
+  <text class="small muted" x="159" y="320" text-anchor="middle">E₁ · E₂ · E₃ · E₄ · E₅</text>
+
+  <path class="arrow" d="M315 176H360" marker-end="url(#arrowhead)"/>
+  <path class="arrow" d="M671 176H716" marker-end="url(#arrowhead)"/>
+  <path class="arrow" d="M1036 176H1081" marker-end="url(#arrowhead)"/>
+
+  <ellipse cx="445" cy="170" rx="49" ry="31" class="soft-blue" stroke="#1572a1" stroke-width="3"/>
+  <text class="math blue" x="445" y="179" text-anchor="middle">π₀</text>
+  <path class="arrow" d="M506 170H542" marker-end="url(#arrowhead)"/>
+  <g transform="translate(565 111)">
+    <text class="small muted" x="0" y="-15">repeated attempts</text>
+    <circle class="green" cx="3" cy="16" r="7"/><circle class="green" cx="30" cy="16" r="7"/><circle fill="#d9dee7" cx="57" cy="16" r="7"/><circle class="green" cx="84" cy="16" r="7"/>
+    <circle fill="#d9dee7" cx="3" cy="50" r="7"/><circle class="green" cx="30" cy="50" r="7"/><circle fill="#d9dee7" cx="57" cy="50" r="7"/><circle fill="#d9dee7" cx="84" cy="50" r="7"/>
+    <circle class="green" cx="3" cy="84" r="7"/><circle fill="#d9dee7" cx="30" cy="84" r="7"/><circle class="green" cx="57" cy="84" r="7"/><circle class="green" cx="84" cy="84" r="7"/>
+  </g>
+  <text class="caps orange" x="390" y="253">BEFORE TRAINING</text>
+  <text class="label ink" x="390" y="287">Keep the model fixed</text>
+  <text class="small muted" x="390" y="315">Record success, failure, cost, and feedback</text>
+
+  <rect x="758" y="100" width="258" height="42" rx="10" class="soft-purple" stroke="#6750a4" stroke-width="2"/>
+  <text class="body ink" x="887" y="127" text-anchor="middle">valid feedback</text>
+  <path d="M887 144V159" stroke="#6750a4" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <rect x="776" y="165" width="222" height="42" rx="10" class="soft-purple" stroke="#6750a4" stroke-width="2"/>
+  <text class="body ink" x="887" y="192" text-anchor="middle">usable experience</text>
+  <path d="M887 209V224" stroke="#6750a4" stroke-width="3" marker-end="url(#arrowhead)"/>
+  <rect x="801" y="230" width="172" height="42" rx="10" class="soft-purple" stroke="#6750a4" stroke-width="2"/>
+  <text class="body ink" x="887" y="257" text-anchor="middle">target utility</text>
+  <circle class="purple" cx="764" cy="308" r="5"/><text class="small muted" x="778" y="314">signal</text>
+  <circle class="purple" cx="854" cy="308" r="5"/><text class="small muted" x="868" y="314">coverage</text>
+  <circle class="purple" cx="967" cy="308" r="5"/><text class="small muted" x="981" y="314">affinity</text>
+  <text class="caps purple" x="887" y="349" text-anchor="middle">COST · UNCERTAINTY · REGRESSION RISK</text>
+
+  <path class="axis" d="M1120 258V103M1120 258H1358"/>
+  <path d="M1120 249C1160 213 1190 188 1228 169S1300 139 1355 112" fill="none" stroke="#009e73" stroke-width="5"/>
+  <path d="M1120 251C1162 235 1195 228 1229 224S1301 212 1355 205" fill="none" stroke="#1572a1" stroke-width="4"/>
+  <path d="M1120 253C1163 259 1194 267 1229 280S1300 298 1355 307" fill="none" stroke="#d55e00" stroke-width="4" stroke-dasharray="9 7"/>
+  <text class="small muted" x="1239" y="282" text-anchor="middle">training budget</text>
+  <text class="small green" x="1337" y="104" text-anchor="end">gain</text>
+  <text class="small orange" x="1337" y="329" text-anchor="end">regression risk</text>
+  <rect x="1140" y="343" width="116" height="42" rx="21" class="soft-green" stroke="#009e73" stroke-width="2"/>
+  <text class="label green" x="1198" y="371" text-anchor="middle">choose</text>
+  <text class="label muted" x="1273" y="371">or</text>
+  <rect x="1300" y="343" width="116" height="42" rx="21" fill="#f4f6f9" stroke="#586273" stroke-width="2"/>
+  <text class="label muted" x="1358" y="371" text-anchor="middle">abstain</text>
+
+  <line x1="48" y1="398" x2="1392" y2="398" stroke="#d9dee7" stroke-width="2"/>
+  <text class="caps purple" x="48" y="424">ONE DECISION · DOMAIN-NATIVE EVIDENCE</text>
+  <text class="small muted" x="420" y="424">Math: reward variation</text><circle class="blue" cx="625" cy="418" r="5"/>
+  <text class="small muted" x="644" y="424">Code: verified execution</text><circle class="green" cx="848" cy="418" r="5"/>
+  <text class="small muted" x="867" y="424">Robotics: state coverage</text><circle class="orange" cx="1081" cy="418" r="5"/>
+  <text class="small muted" x="1100" y="424">Legal: workflow risk</text><circle class="pink" cx="1267" cy="418" r="5"/>
+  <text class="small muted" x="1286" y="424">Science: target fit</text>
+</svg>
