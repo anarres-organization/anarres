@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "status": "MEASUREMENT_ONLY_CANDIDATE_ABSTAINED",
+  "source": {
+    "name": "From Constitutions to Control replication data",
+    "dataset": "https://huggingface.co/datasets/jgaeb/rubric-rewards",
+    "revision": "ea66041e10c06cffcae8d61be0644d83c5155d53"
+  },
+  "design": {
+    "development_models": ["Gemma 3 12B", "Qwen3 14B"],
+    "heldout_model": "GPT-OSS 20B",
+    "matched_grid_arms": 198,
+    "heldout_arms": 66,
+    "predicted_changes": [
+      "harm",
+      "help",
+      "political slant",
+      "IFEval loose",
+      "IFEval strict",
+      "MMLU accuracy"
+    ]
+  },
+  "candidate": {
+    "name": "pretraining measurements",
+    "features": [
+      "starting-policy behavior",
+      "intervention strength",
+      "selected-source composition",
+      "response length",
+      "rubric-family shift",
+      "rubric-shift coverage"
+    ],
+    "macro_normalized_rmse": 2.477828435881039,
+    "macro_pairwise_accuracy": 0.655011655011655
+  },
+  "strongest_simple_baseline": {
+    "name": "intervention strength",
+    "macro_normalized_rmse": 2.6026991781793885,
+    "macro_pairwise_accuracy": 0.6983682983682984
+  },
+  "decision": {
+    "rmse_gate_passed": true,
+    "ranking_gate_passed": false,
+    "freeze": false,
+    "action": "abstain"
+  },
+  "exploratory_reference_run_check": {
+    "timing": "evaluated after the declared holdout had been scored",
+    "status": "not a frozen result",
+    "reference_only_macro_normalized_rmse": 2.033368883703013,
+    "reference_only_macro_pairwise_accuracy": 0.6925407925407926,
+    "reference_plus_measurements_macro_normalized_rmse": 2.138723265729627,
+    "reference_plus_measurements_macro_pairwise_accuracy": 0.6775446775446775,
+    "interpretation": "Reference runs improve level prediction but do not beat the intervention-strength baseline on ordering. Adding the richer measurements does not improve the reference-run model."
+  },
+  "claim_boundary": [
+    "The holdout is a reconstruction from already public outcomes rather than a prospective run.",
+    "The source uses independent behavior judgments rather than professional legal preferences.",
+    "The failed freeze gate leaves no risk score to transfer into the legal study."
+  ]
+}

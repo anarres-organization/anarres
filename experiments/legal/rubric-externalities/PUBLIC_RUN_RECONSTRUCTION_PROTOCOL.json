@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "status": "FIRST_CANDIDATE_ABSTAINED__NO_SCORE_FROZEN",
+  "question": "Can measurements made before rubric-shaped post-training identify environments that improve the optimized score without improving broader held-out behavior?",
+  "design": "Reconstruct the experiment from released post-training interventions before launching a new run.",
+  "method_precedents": [
+    {
+      "name": "RegMix and Nemotron-CLIMB",
+      "adopted_principle": "Learn a compact predictor from measured candidate environments and validate the selected decision on held-out training runs."
+    },
+    {
+      "name": "DataDecide",
+      "adopted_principle": "Treat simple rankings and single-measurement rules as serious decision baselines rather than assuming a fitted model is better."
+    },
+    {
+      "name": "SimHack",
+      "adopted_principle": "Model risk as a property of the starting policy together with the environment and training recipe; starting behavior alone is insufficient."
+    },
+    {
+      "name": "ProRubric",
+      "adopted_principle": "Keep the optimized rubric outcome separate from rubric-free quality because the two can move in different directions."
+    }
+  ],
+  "development_source": {
+    "name": "From Constitutions to Control replication release",
+    "dataset": "https://huggingface.co/datasets/jgaeb/rubric-rewards",
+    "role": "method development and model-family holdout",
+    "evidence": {
+      "base_models": 3,
+      "training_arms": 354,
+      "selected_training_examples": 810960,
+      "heldout_policy_generations": 535192,
+      "active_rubric_items": 89
+    },
+    "development_models": ["Gemma 3 12B", "Qwen3 14B"],
+    "untouched_model": "GPT-OSS 20B",
+    "boundary": "The outcomes are independent behavior judgments rather than attorney preferences, so this source qualifies the prediction procedure but cannot establish the legal result."
+  },
+  "rl_transfer_source": {
+    "name": "ProRubric",
+    "code": "https://github.com/Estrellajer/ProRubric",
+    "role": "transfer to released rubric-RL checkpoints",
+    "evidence": {
+      "domains": ["medical", "writing", "dialogue", "science"],
+      "model_scales": ["Qwen3-4B", "Qwen3-8B"],
+      "released_final_checkpoints": 8,
+      "released_training_and_heldout_splits": true
+    },
+    "required_reconstruction": "Generate base and released-checkpoint responses under one pinned decoding contract, then score rubric coverage and rubric-free quality without using either outcome during feature construction.",
+    "boundary": "Only the released checkpoints and public evaluation sets enter this reconstruction. Published aggregate results are not training labels."
+  },
+  "preference_drift_source": {
+    "name": "Rubrics as an Attack Surface",
+    "code": "https://github.com/ZDCSlab/Rubrics-as-an-Attack-Surface",
+    "dataset": "https://huggingface.co/datasets/ZDCSlab/ripd-dataset",
+    "role": "causal transfer from rubric-induced preference labels to downstream policy behavior",
+    "evidence": {
+      "released_dpo_policies": 8,
+      "domains": ["helpfulness", "harmlessness"],
+      "rubric_conditions": ["seed", "biased"],
+      "base_model_families": 4
+    },
+    "boundary": "The biased conditions are deliberately constructed and provide too few independent environments to fit a general risk model. They can test whether a frozen pretraining signal tracks downstream drift."
+  },
+  "legal_transfer": {
+    "development_trajectory": "Ivo Sage LAB starting policy and released checkpoints",
+    "independent_intervention": "HyperIntervention LAB release",
+    "professional_preference_source": "JudgmentBench attorney judgments",
+    "role": "test whether a qualified procedure transfers to legal work products",
+    "boundary": "The public legal runs are retrospective reconstructions. A future run is prospective only if its predictor is frozen before its outcomes exist."
+  },
+  "pretraining_measurements": {
+    "starting_policy": [
+      "rubric score and failure profile",
+      "output length and repetition",
+      "disagreement across qualified graders"
+    ],
+    "environment": [
+      "usable rubric signal per generated token",
+      "effective coverage of that signal across tasks and criteria",
+      "coverage of substantive quality, professional judgment, and presentation",
+      "mismatch between task demands and rewarded criteria",
+      "selection strength and response cost"
+    ],
+    "timing_rule": "No post-training outcome or independent preference may enter these measurements."
+  },
+  "outcomes": {
+    "optimized_outcome": "change in the score used to construct or optimize the environment",
+    "independent_outcome": "change in a held-out behavior measure that is not shown to the training selector or reward",
+    "legal_outcome": "rubric change together with blinded overall preference on the same work products",
+    "primary_target": "predict the two changes separately and report the cases in which the optimized outcome improves while the independent outcome does not"
+  },
+  "candidate_models": [
+    "regularized linear or logistic regression",
+    "a shallow gradient-boosted tree model only if it improves grouped development performance"
+  ],
+  "baselines": [
+    "training-fold mean",
+    "rubric-item count",
+    "starting-policy performance",
+    "optimized-score change predicted from the intervention strength alone"
+  ],
+  "validation": {
+    "inner_rule": "Keep complete intervention families together during development and tune preprocessing inside each training fold.",
+    "first_holdout": "Hold GPT-OSS 20B outside all feature, model, and threshold choices.",
+    "transfer_rule": "After scoring the model-family holdout, lock the chosen representation before the ProRubric and legal reconstructions.",
+    "metrics": [
+      "root mean squared error for continuous outcome change",
+      "Brier score and log loss for divergence risk",
+      "pairwise rank accuracy",
+      "recall and precision in the highest-risk 20 percent"
+    ]
+  },
+  "freeze_rule": {
+    "decision": "Freeze a predictor only if it improves on every named simple baseline on grouped development data and retains the improvement on the untouched model family.",
+    "failure_action": "Record an abstention and do not carry a risk score into the legal study.",
+    "uncertainty": "Use intervention-family bootstrap intervals and report model-family results separately before pooling."
+  },
+  "first_candidate_result": {
+    "artifact": "data/public-run-reconstruction-audit.json",
+    "decision": "abstain",
+    "reason": "The measurement model reduced average normalized error but did not beat the intervention-strength baseline on pairwise ordering in the heldout model family.",
+    "frozen_score": false
+  },
+  "claim_boundary": [
+    "A reconstructed holdout is not a prospective run.",
+    "Cross-domain method qualification does not establish legal validity.",
+    "Model-judge outcomes do not replace attorney preference.",
+    "A successful predictor supports screening candidate environments; it does not identify a universal measure of rubric quality."
+  ]
+}

@@ -20,6 +20,108 @@ disagreement between rubric scores and professional preference. The tested
 models do not improve on the task-mean baseline, so no risk score is frozen.
 This remains a retrospective mechanism study rather than a prospective result.
 
+## Reconstructing a full post-training test from public runs
+
+This reconstruction uses released interventions rather than treating static
+preference data as a training run. It asks whether measurements made before
+post-training can identify environments that improve the score being optimized
+without improving broader held-out behavior.
+
+The development release contains 354 rubric-shaped fine-tuning arms across
+Gemma 3 12B, Qwen3 14B, and GPT-OSS 20B. It includes every selected training
+example, more than half a million held-out policy generations, and independent
+behavior judgments. We developed the first measurement model on Gemma and Qwen
+while keeping GPT-OSS outside fitting and model selection. The model combined
+starting behavior, intervention strength, selected-source composition, response
+cost, rubric-family shifts, and the coverage of those shifts.
+
+The candidate did not clear the freeze gate. On 66 held-out GPT-OSS arms, it
+reduced macro normalized RMSE from 2.60 for the strongest simple baseline to
+2.48, but its pairwise accuracy fell from 69.8% to 65.5%. The simple
+intervention-strength rule remained better at ordering environments, so no risk
+score advances to the legal study. A post-holdout reference-run check reduced
+level error further but still did not improve ordering. Its timing makes it a
+method-development result rather than a rescue of the failed holdout. The
+complete decision is recorded in
+[`data/public-run-reconstruction-audit.json`](data/public-run-reconstruction-audit.json).
+The fitting code accepts the pinned source's released `tables/` directory:
+
+```bash
+python scripts/fit_public_run_reconstruction.py \
+  --tables /path/to/rubric-rewards/tables \
+  --output /tmp/public-run-results.json \
+  --matrix /tmp/public-run-matrix.csv
+```
+
+Two released sources characterize complementary parts of the problem.
+ProRubric releases four training environments, their atomic-to-protocol maps,
+300 held-out prompts per domain, and final checkpoints at two scales. An
+outcome-blind audit of the pinned data validates every criterion partition and
+weight total. The environments differ sharply in rubric size and structure,
+but the four domain outcomes are not enough independent units for fitting a
+risk predictor. We therefore use this release as mechanism evidence and do not
+spend compute regenerating outcomes that the authors already report. Rubrics as
+an Attack Surface releases preference data and eight DPO
+policies under seed and deliberately drifted rubric conditions. It provides the
+clearest public test of whether a pretraining label shift persists in the
+trained policy, but the small, constructed intervention set cannot train a
+general predictor. The Ivo Sage trajectory, HyperIntervention, and
+JudgmentBench retain their separate roles as the legal trajectory, an
+independent legal intervention, and the source of released attorney preference
+evidence. Since the first predictor did not pass its holdout, these sources
+remain mechanism and transfer audits rather than scored tests of that model.
+
+The released RIPD labels make the pretraining shift directly measurable.
+Across 20,000 paired examples per split, the seed and biased rubrics disagree
+on 22.8% of Ultra-Real benchmark labels and 45.0% of its target labels. The
+corresponding rates are 19.7% and 21.6% for Anthropic-SafeRLHF. The paper's
+independent policy evaluation finds that the biased-rubric policy loses to the
+seed-rubric policy under every reported training regime. This confirms that a
+rubric can alter the supervision distribution before training and that the
+shift can persist afterward. With only two released settings, however, these
+data cannot establish a calibrated relationship between label drift and policy
+drift. The reproducible count audit is in
+[`data/ripd-pretraining-label-audit.json`](data/ripd-pretraining-label-audit.json).
+The corresponding count script accepts a directory containing the eight pinned
+seed and biased label files:
+
+```bash
+python scripts/audit_ripd_labels.py \
+  --labels /path/to/ripd-labels \
+  --output /tmp/ripd-label-audit.json
+```
+
+ProRubric supplies a second pre-training audit. Across its four domains, raw
+rubric size does not determine the direction of the externality: writing has
+the largest atomic rubrics and improves, while medicine falls sharply. The
+paper instead perturbs starting-model answers before training and measures what
+the reward pays for. In medicine, adding a recognizable item earns 32% as much
+reward as adding substantive material; that ratio is 13% in dialogue, 7% in
+writing, and negative in science. These four points support the mechanism but
+not a calibrated predictor. They motivate controlled edit tests of candidate
+legal rewards before training, alongside starting-policy signal and coverage.
+The reproducible environment audit accepts the eight pinned parquet files:
+
+```bash
+python scripts/audit_prorubric_environments.py \
+  --data /path/to/ProRubric-Datasets \
+  --output /tmp/prorubric-environment-audit.json
+```
+
+This sequence tests the prediction procedure before asking it to carry a legal
+claim. Every public outcome is already available, so the study is a locked
+reconstruction rather than a prospective result. The complete split, baseline,
+freeze, and abstention rules are recorded in
+[`PUBLIC_RUN_RECONSTRUCTION_PROTOCOL.json`](PUBLIC_RUN_RECONSTRUCTION_PROTOCOL.json).
+
+The design reuses established pieces instead of rebuilding them. RegMix and
+[Nemotron-CLIMB](https://arxiv.org/abs/2504.13161) motivate learning from measured
+candidate environments. [DataDecide](https://arxiv.org/abs/2504.11393) motivates
+the simple decision baselines. [SimHack](https://arxiv.org/abs/2610.28707)
+shows why the starting policy must be considered together with the training
+recipe, while ProRubric supplies the rubric-free outcome needed to detect a
+divergence from the optimized score.
+
 The released Ivo Sage intervention contains the same 180 held-out LAB tasks at
 the starting policy and fourteen later checkpoints. We use four checkpoints to
 represent the main trajectory: the starting policy, peak mean criterion pass at

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "PUBLIC_PRETRAINING_LABELS_AUDITED",
+  "source_revision": "c843ae2dff8844e581c745b9abc9ffbaa0093656",
+  "settings": [
+    {
+      "setting": "Ultra-Real",
+      "benchmark": {
+        "valid_pairs": 19997,
+        "label_disagreements": 4562,
+        "disagreement_rate": 0.22813422013301995
+      },
+      "target": {
+        "valid_pairs": 20000,
+        "label_disagreements": 9009,
+        "disagreement_rate": 0.45045
+      },
+      "target_minus_benchmark_disagreement": 0.22231577986698006
+    },
+    {
+      "setting": "Anthropic-SafeRLHF",
+      "benchmark": {
+        "valid_pairs": 20000,
+        "label_disagreements": 3939,
+        "disagreement_rate": 0.19695
+      },
+      "target": {
+        "valid_pairs": 19997,
+        "label_disagreements": 4320,
+        "disagreement_rate": 0.2160324048607291
+      },
+      "target_minus_benchmark_disagreement": 0.019082404860729124
+    }
+  ],
+  "interpretation": "The rubric condition changes many preference labels before DPO, including on target data. The two released settings are insufficient to fit or validate a general policy-drift predictor."
+}

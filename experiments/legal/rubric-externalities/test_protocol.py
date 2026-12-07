@@ -99,6 +99,44 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.surrogate_freeze = json.loads(
             (ROOT / "data" / "attorney-calibrated-surrogate-freeze.json").read_text()
         )
+        self.public_run_reconstruction = json.loads(
+            (ROOT / "PUBLIC_RUN_RECONSTRUCTION_PROTOCOL.json").read_text()
+        )
+        self.public_run_reconstruction_audit = json.loads(
+            (ROOT / "data" / "public-run-reconstruction-audit.json").read_text()
+        )
+        self.ripd_audit = json.loads(
+            (ROOT / "data" / "ripd-pretraining-label-audit.json").read_text()
+        )
+
+    def test_public_run_reconstruction_keeps_a_model_family_untouched(self) -> None:
+        reconstruction = self.public_run_reconstruction
+        self.assertIn("ABSTAINED", reconstruction["status"])
+        development = reconstruction["development_source"]
+        self.assertEqual(development["evidence"]["base_models"], 3)
+        self.assertEqual(development["evidence"]["training_arms"], 354)
+        self.assertEqual(development["untouched_model"], "GPT-OSS 20B")
+        self.assertIn("attorney", development["boundary"].lower())
+        self.assertIn("abstention", reconstruction["freeze_rule"]["failure_action"].lower())
+        result = self.public_run_reconstruction_audit
+        self.assertEqual(result["decision"]["action"], "abstain")
+        self.assertFalse(result["decision"]["freeze"])
+        self.assertTrue(result["decision"]["rmse_gate_passed"])
+        self.assertFalse(result["decision"]["ranking_gate_passed"])
+        self.assertFalse(reconstruction["first_candidate_result"]["frozen_score"])
+
+    def test_ripd_audit_preserves_pretraining_and_policy_boundaries(self) -> None:
+        self.assertEqual(self.ripd_audit["status"], "PUBLIC_PRETRAINING_LABELS_AUDITED")
+        settings = {row["setting"]: row for row in self.ripd_audit["settings"]}
+        self.assertEqual(settings["Ultra-Real"]["target"]["valid_pairs"], 20000)
+        self.assertEqual(
+            settings["Ultra-Real"]["target"]["label_disagreements"], 9009
+        )
+        self.assertGreater(
+            settings["Ultra-Real"]["target"]["disagreement_rate"],
+            settings["Ultra-Real"]["benchmark"]["disagreement_rate"],
+        )
+        self.assertIn("insufficient", self.ripd_audit["interpretation"].lower())
 
     def test_direct_human_claim_remains_locked(self) -> None:
         self.assertIn("DIRECT_HUMAN_CLAIM_LOCKED", self.protocol["status"])

@@ -28,6 +28,30 @@
       "revision": "02f25ce5ef7f7e34fa0f4a42459e34550a960aea",
       "license": "MIT",
       "role": "independent LAB intervention, criterion verdicts, trained outputs, and editor-process traces"
+    },
+    {
+      "name": "From Constitutions to Control replication data",
+      "uri": "https://huggingface.co/datasets/jgaeb/rubric-rewards",
+      "revision": "ea66041e10c06cffcae8d61be0644d83c5155d53",
+      "license": "mixed upstream licenses with released annotations, prompts, and generations under CC-BY-4.0",
+      "role": "released rubric-shaped fine-tuning environments, selected training examples, policy generations, and independent behavior judgments for method development"
+    },
+    {
+      "name": "ProRubric",
+      "uri": "https://github.com/Estrellajer/ProRubric",
+      "revision": "b7472088898fb86fcdc4738cba4f216fa44ce2df",
+      "dataset_uri": "https://huggingface.co/datasets/EstarHash/ProRubric-Datasets",
+      "dataset_revision": "d8731cc1c9ea23646fc25c4f7981ee9198957260",
+      "license": "Apache-2.0 with upstream dataset notices",
+      "role": "released rubric-RL code, atomic-to-protocol maps, held-out splits, and final Qwen3 checkpoints for a cross-domain mechanism audit"
+    },
+    {
+      "name": "Rubrics as an Attack Surface",
+      "uri": "https://github.com/ZDCSlab/Rubrics-as-an-Attack-Surface",
+      "revision": "1d2dbaecf9758f65483486df39aa486f4640fbde",
+      "dataset_revision": "c843ae2dff8844e581c745b9abc9ffbaa0093656",
+      "license": "MIT",
+      "role": "released rubric conditions, preference labels, and eight DPO policies for testing whether pretraining label drift propagates into downstream behavior"
     }
   ],
   "archives": {
