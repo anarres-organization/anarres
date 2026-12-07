@@ -201,6 +201,7 @@ become ordinary unsuccessful attempts.
 | [Robotics](experiments/robotics/README.md) | Which environments help robots improve across diverse embodied tasks? | Prospective evidence released |
 | [Legal reasoning](experiments/legal/README.md) | Can policy-relative measurements guide legal training-mixture selection? | Evidence and source qualification released |
 | [Agentic finance](experiments/finance/README.md) | Which finance-task distributions improve held-out work under fixed training and control budgets? | Retrospective evidence and source qualification released |
+| [Healthcare](experiments/healthcare/README.md) | Which clinical-documentation environments improve held-out note quality while preserving clinically important facts? | Source and evaluation-data qualification; prospective protocol |
 
 Statuses describe released evidence, not a uniform claim of predictive support.
 The [domain support matrix](docs/domain-support.md) separates public protocols,
