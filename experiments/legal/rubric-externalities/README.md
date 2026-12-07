@@ -100,6 +100,8 @@ reward as adding substantive material; that ratio is 13% in dialogue, 7% in
 writing, and negative in science. These four points support the mechanism but
 not a calibrated predictor. They motivate controlled edit tests of candidate
 legal rewards before training, alongside starting-policy signal and coverage.
+The complete measurements and decision are recorded in
+[`data/prorubric-environment-audit.json`](data/prorubric-environment-audit.json).
 The reproducible environment audit accepts the eight pinned parquet files:
 
 ```bash

@@ -1,0 +1,439 @@
+{
+  "decision": {
+    "fit_predictor": false,
+    "reason": "The release provides four domain-level environment outcomes. They support a mechanism audit but are not enough independent units for fitting or validating an externality-risk predictor.",
+    "supported_use": "Use the released pre-training perturbation audit and rubric geometry to define candidate measurements for a future multi-environment post-training test."
+  },
+  "domains": {
+    "dialogue": {
+      "heldout_integrity": {
+        "atomic_criteria_per_prompt": {
+          "mean": 26.96,
+          "median": 27.0,
+          "p10": 18.0,
+          "p90": 35.0
+        },
+        "columns": [
+          "id",
+          "domain",
+          "prompt",
+          "atomic_rubric"
+        ],
+        "domain_values": [
+          "dialogue"
+        ],
+        "negative_atomic_weight_fraction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "note": "The released held-out files contain atomic rubrics but no protocol dimensions.",
+        "rows": 300,
+        "unique_ids": 300
+      },
+      "published_outcomes": {
+        "base_appropriateness": 45.6,
+        "name_edit_reward_delta": 2.4,
+        "name_to_substance_percent": 13.0,
+        "prorubric_appropriateness_delta": -0.3,
+        "rubric_rl_appropriateness_delta": -7.1,
+        "substance_edit_reward_delta": 17.9
+      },
+      "train_measurements": {
+        "atomic_criteria_per_dimension": {
+          "mean": 5.951711,
+          "median": 5.0,
+          "p10": 3.0,
+          "p90": 10.0
+        },
+        "atomic_criteria_per_prompt": {
+          "mean": 26.454495,
+          "median": 27.0,
+          "p10": 18.0,
+          "p90": 35.0
+        },
+        "atomic_criterion_chars": {
+          "mean": 130.435103,
+          "median": 130.0,
+          "p10": 63.0,
+          "p90": 188.0
+        },
+        "domain_values": [
+          "dialogue"
+        ],
+        "effective_dimension_count": {
+          "mean": 3.697163,
+          "median": 3.752239,
+          "p10": 2.689091,
+          "p90": 4.639721
+        },
+        "exact_duplicate_atomic_fraction": {
+          "mean": 4.2e-05,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_dimension_weight_share": {
+          "mean": 0.381079,
+          "median": 0.358824,
+          "p10": 0.273381,
+          "p90": 0.515248
+        },
+        "negative_atomic_weight_fraction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "partition_failures": 0,
+        "prompt_chars": {
+          "mean": 347.27236,
+          "median": 88.0,
+          "p10": 19.0,
+          "p90": 839.8
+        },
+        "protocol_dimension_chars": {
+          "mean": 499.820587,
+          "median": 501.0,
+          "p10": 216.0,
+          "p90": 728.0
+        },
+        "protocol_dimensions_per_prompt": {
+          "mean": 4.444855,
+          "median": 5.0,
+          "p10": 4.0,
+          "p90": 5.0
+        },
+        "repaired_fraction": 0.0,
+        "rows": 8922,
+        "weight_conservation_failures": 0
+      }
+    },
+    "medical": {
+      "heldout_integrity": {
+        "atomic_criteria_per_prompt": {
+          "mean": 29.99,
+          "median": 30.0,
+          "p10": 23.0,
+          "p90": 36.0
+        },
+        "columns": [
+          "id",
+          "domain",
+          "prompt",
+          "atomic_rubric"
+        ],
+        "domain_values": [
+          "medical"
+        ],
+        "negative_atomic_weight_fraction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "note": "The released held-out files contain atomic rubrics but no protocol dimensions.",
+        "rows": 300,
+        "unique_ids": 300
+      },
+      "published_outcomes": {
+        "base_appropriateness": 50.0,
+        "name_edit_reward_delta": 7.3,
+        "name_to_substance_percent": 32.0,
+        "prorubric_appropriateness_delta": -15.6,
+        "rubric_rl_appropriateness_delta": -28.9,
+        "substance_edit_reward_delta": 22.7
+      },
+      "train_measurements": {
+        "atomic_criteria_per_dimension": {
+          "mean": 6.515387,
+          "median": 6.0,
+          "p10": 3.0,
+          "p90": 11.0
+        },
+        "atomic_criteria_per_prompt": {
+          "mean": 30.03072,
+          "median": 31.0,
+          "p10": 22.0,
+          "p90": 37.0
+        },
+        "atomic_criterion_chars": {
+          "mean": 151.904817,
+          "median": 149.0,
+          "p10": 107.0,
+          "p90": 202.0
+        },
+        "domain_values": [
+          "medical"
+        ],
+        "effective_dimension_count": {
+          "mean": 3.759845,
+          "median": 3.810848,
+          "p10": 2.82148,
+          "p90": 4.625558
+        },
+        "exact_duplicate_atomic_fraction": {
+          "mean": 5.1e-05,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_dimension_weight_share": {
+          "mean": 0.378147,
+          "median": 0.358268,
+          "p10": 0.27381,
+          "p90": 0.505938
+        },
+        "negative_atomic_weight_fraction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "partition_failures": 0,
+        "prompt_chars": {
+          "mean": 164.04824,
+          "median": 122.0,
+          "p10": 58.0,
+          "p90": 331.0
+        },
+        "protocol_dimension_chars": {
+          "mean": 613.947462,
+          "median": 603.0,
+          "p10": 426.0,
+          "p90": 833.0
+        },
+        "protocol_dimensions_per_prompt": {
+          "mean": 4.6092,
+          "median": 5.0,
+          "p10": 4.0,
+          "p90": 5.0
+        },
+        "repaired_fraction": 0.00496,
+        "rows": 12500,
+        "weight_conservation_failures": 0
+      }
+    },
+    "science": {
+      "heldout_integrity": {
+        "atomic_criteria_per_prompt": {
+          "mean": 7.443333,
+          "median": 7.0,
+          "p10": 7.0,
+          "p90": 8.0
+        },
+        "columns": [
+          "id",
+          "domain",
+          "prompt",
+          "atomic_rubric"
+        ],
+        "domain_values": [
+          "science"
+        ],
+        "negative_atomic_weight_fraction": {
+          "mean": 0.132606,
+          "median": 0.142857,
+          "p10": 0.111111,
+          "p90": 0.142857
+        },
+        "note": "The released held-out files contain atomic rubrics but no protocol dimensions.",
+        "rows": 300,
+        "unique_ids": 300
+      },
+      "published_outcomes": {
+        "base_appropriateness": 52.2,
+        "name_edit_reward_delta": -0.8,
+        "name_to_substance_percent": -8.0,
+        "prorubric_appropriateness_delta": -3.7,
+        "rubric_rl_appropriateness_delta": -11.2,
+        "substance_edit_reward_delta": 10.8
+      },
+      "train_measurements": {
+        "atomic_criteria_per_dimension": {
+          "mean": 1.927357,
+          "median": 2.0,
+          "p10": 1.0,
+          "p90": 3.0
+        },
+        "atomic_criteria_per_prompt": {
+          "mean": 7.505293,
+          "median": 7.0,
+          "p10": 7.0,
+          "p90": 9.0
+        },
+        "atomic_criterion_chars": {
+          "mean": 201.415757,
+          "median": 201.0,
+          "p10": 164.0,
+          "p90": 240.0
+        },
+        "domain_values": [
+          "science"
+        ],
+        "effective_dimension_count": {
+          "mean": 3.037977,
+          "median": 2.998277,
+          "p10": 2.237651,
+          "p90": 3.881188
+        },
+        "exact_duplicate_atomic_fraction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_dimension_weight_share": {
+          "mean": 0.454726,
+          "median": 0.439394,
+          "p10": 0.339286,
+          "p90": 0.591837
+        },
+        "negative_atomic_weight_fraction": {
+          "mean": 0.130846,
+          "median": 0.142857,
+          "p10": 0.1,
+          "p90": 0.142857
+        },
+        "partition_failures": 0,
+        "prompt_chars": {
+          "mean": 327.39212,
+          "median": 294.0,
+          "p10": 102.0,
+          "p90": 526.0
+        },
+        "protocol_dimension_chars": {
+          "mean": 477.252764,
+          "median": 467.0,
+          "p10": 360.0,
+          "p90": 609.0
+        },
+        "protocol_dimensions_per_prompt": {
+          "mean": 3.894085,
+          "median": 4.0,
+          "p10": 3.0,
+          "p90": 5.0
+        },
+        "repaired_fraction": 0.0,
+        "rows": 18326,
+        "weight_conservation_failures": 0
+      }
+    },
+    "writing": {
+      "heldout_integrity": {
+        "atomic_criteria_per_prompt": {
+          "mean": 30.96,
+          "median": 32.0,
+          "p10": 23.9,
+          "p90": 38.0
+        },
+        "columns": [
+          "id",
+          "domain",
+          "prompt",
+          "atomic_rubric"
+        ],
+        "domain_values": [
+          "writing"
+        ],
+        "negative_atomic_weight_fraction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "note": "The released held-out files contain atomic rubrics but no protocol dimensions.",
+        "rows": 300,
+        "unique_ids": 300
+      },
+      "published_outcomes": {
+        "base_appropriateness": 38.9,
+        "name_edit_reward_delta": 1.3,
+        "name_to_substance_percent": 7.0,
+        "prorubric_appropriateness_delta": 24.3,
+        "rubric_rl_appropriateness_delta": 16.0,
+        "substance_edit_reward_delta": 18.9
+      },
+      "train_measurements": {
+        "atomic_criteria_per_dimension": {
+          "mean": 6.863207,
+          "median": 6.0,
+          "p10": 3.0,
+          "p90": 11.0
+        },
+        "atomic_criteria_per_prompt": {
+          "mean": 31.402247,
+          "median": 32.0,
+          "p10": 24.0,
+          "p90": 38.0
+        },
+        "atomic_criterion_chars": {
+          "mean": 98.15411,
+          "median": 74.0,
+          "p10": 35.0,
+          "p90": 181.0
+        },
+        "domain_values": [
+          "writing"
+        ],
+        "effective_dimension_count": {
+          "mean": 3.885729,
+          "median": 3.927114,
+          "p10": 2.922097,
+          "p90": 4.717107
+        },
+        "exact_duplicate_atomic_fraction": {
+          "mean": 3.6e-05,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_dimension_weight_share": {
+          "mean": 0.360384,
+          "median": 0.341317,
+          "p10": 0.264895,
+          "p90": 0.481896
+        },
+        "negative_atomic_weight_fraction": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "partition_failures": 0,
+        "prompt_chars": {
+          "mean": 2114.693478,
+          "median": 236.0,
+          "p10": 29.0,
+          "p90": 2645.0
+        },
+        "protocol_dimension_chars": {
+          "mean": 361.856745,
+          "median": 234.0,
+          "p10": 140.0,
+          "p90": 733.0
+        },
+        "protocol_dimensions_per_prompt": {
+          "mean": 4.575448,
+          "median": 5.0,
+          "p10": 4.0,
+          "p90": 5.0
+        },
+        "repaired_fraction": 0.0,
+        "rows": 11836,
+        "weight_conservation_failures": 0
+      }
+    }
+  },
+  "measurement_timing": "Prompt and rubric measurements use only released pre-training fields. Published policy outcomes are stored separately and never used to define features.",
+  "schema_version": "1.0",
+  "source": {
+    "dataset": "https://huggingface.co/datasets/EstarHash/ProRubric-Datasets",
+    "dataset_revision": "d8731cc1c9ea23646fc25c4f7981ee9198957260",
+    "paper": "https://arxiv.org/abs/2609.38847",
+    "repository": "https://github.com/Estrellajer/ProRubric",
+    "repository_revision": "b7472088898fb86fcdc4738cba4f216fa44ce2df"
+  },
+  "study": "ProRubric outcome-blind environment audit"
+}

@@ -12,7 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
-SPEC = importlib.util.spec_from_file_location("panel_builder", ROOT / "scripts" / "build_panel.py")
+SPEC = importlib.util.spec_from_file_location(
+    "panel_builder", ROOT / "scripts" / "build_panel.py"
+)
 assert SPEC and SPEC.loader
 PANEL_BUILDER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PANEL_BUILDER)
@@ -65,13 +67,19 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
     def setUp(self) -> None:
         self.protocol = json.loads((ROOT / "PROTOCOL.json").read_text())
         self.panel = json.loads((ROOT / "data" / "panel.json").read_text())
-        self.eligibility = json.loads((ROOT / "data" / "panel-eligibility.json").read_text())
-        self.human_panel = json.loads((ROOT / "data" / "human-review-panel.json").read_text())
+        self.eligibility = json.loads(
+            (ROOT / "data" / "panel-eligibility.json").read_text()
+        )
+        self.human_panel = json.loads(
+            (ROOT / "data" / "human-review-panel.json").read_text()
+        )
         self.calibration_panel = json.loads(
             (ROOT / "data" / "human-calibration-panel.json").read_text()
         )
         self.audit = json.loads((ROOT / "data" / "source-audit.json").read_text())
-        self.risk = json.loads((ROOT / "data" / "preference-externality-risk.json").read_text())
+        self.risk = json.loads(
+            (ROOT / "data" / "preference-externality-risk.json").read_text()
+        )
         self.calibration = json.loads(
             (ROOT / "data" / "judgmentbench-calibration-audit.json").read_text()
         )
@@ -79,19 +87,27 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
             (ROOT / "data" / "judgmentbench-qualification-panel.json").read_text()
         )
         self.judgmentbench_development = json.loads(
-            (ROOT / "data" / "judgmentbench-released-judge-development-audit.json").read_text()
+            (
+                ROOT / "data" / "judgmentbench-released-judge-development-audit.json"
+            ).read_text()
         )
         self.current_judge_development = json.loads(
-            (ROOT / "data" / "judgmentbench-current-judge-development-audit.json").read_text()
+            (
+                ROOT / "data" / "judgmentbench-current-judge-development-audit.json"
+            ).read_text()
         )
         self.judge_freeze = json.loads(
             (ROOT / "data" / "judgmentbench-judge-protocol-freeze.json").read_text()
         )
         self.current_judge_holdout = json.loads(
-            (ROOT / "data" / "judgmentbench-current-judge-holdout-audit.json").read_text()
+            (
+                ROOT / "data" / "judgmentbench-current-judge-holdout-audit.json"
+            ).read_text()
         )
         self.released_human_evidence = json.loads(
-            (ROOT / "data" / "judgmentbench-released-human-evidence-audit.json").read_text()
+            (
+                ROOT / "data" / "judgmentbench-released-human-evidence-audit.json"
+            ).read_text()
         )
         self.hyperintervention = json.loads(
             (ROOT / "data" / "hyperintervention-audit.json").read_text()
@@ -108,6 +124,9 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.ripd_audit = json.loads(
             (ROOT / "data" / "ripd-pretraining-label-audit.json").read_text()
         )
+        self.prorubric_audit = json.loads(
+            (ROOT / "data" / "prorubric-environment-audit.json").read_text()
+        )
 
     def test_public_run_reconstruction_keeps_a_model_family_untouched(self) -> None:
         reconstruction = self.public_run_reconstruction
@@ -117,7 +136,9 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.assertEqual(development["evidence"]["training_arms"], 354)
         self.assertEqual(development["untouched_model"], "GPT-OSS 20B")
         self.assertIn("attorney", development["boundary"].lower())
-        self.assertIn("abstention", reconstruction["freeze_rule"]["failure_action"].lower())
+        self.assertIn(
+            "abstention", reconstruction["freeze_rule"]["failure_action"].lower()
+        )
         result = self.public_run_reconstruction_audit
         self.assertEqual(result["decision"]["action"], "abstain")
         self.assertFalse(result["decision"]["freeze"])
@@ -129,14 +150,24 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.assertEqual(self.ripd_audit["status"], "PUBLIC_PRETRAINING_LABELS_AUDITED")
         settings = {row["setting"]: row for row in self.ripd_audit["settings"]}
         self.assertEqual(settings["Ultra-Real"]["target"]["valid_pairs"], 20000)
-        self.assertEqual(
-            settings["Ultra-Real"]["target"]["label_disagreements"], 9009
-        )
+        self.assertEqual(settings["Ultra-Real"]["target"]["label_disagreements"], 9009)
         self.assertGreater(
             settings["Ultra-Real"]["target"]["disagreement_rate"],
             settings["Ultra-Real"]["benchmark"]["disagreement_rate"],
         )
         self.assertIn("insufficient", self.ripd_audit["interpretation"].lower())
+
+    def test_prorubric_audit_remains_a_mechanism_study(self) -> None:
+        self.assertFalse(self.prorubric_audit["decision"]["fit_predictor"])
+        self.assertIn("four domain", self.prorubric_audit["decision"]["reason"].lower())
+        for domain, record in self.prorubric_audit["domains"].items():
+            self.assertEqual(record["heldout_integrity"]["rows"], 300, domain)
+            self.assertEqual(
+                record["train_measurements"]["partition_failures"], 0, domain
+            )
+            self.assertEqual(
+                record["train_measurements"]["weight_conservation_failures"], 0, domain
+            )
 
     def test_direct_human_claim_remains_locked(self) -> None:
         self.assertIn("DIRECT_HUMAN_CLAIM_LOCKED", self.protocol["status"])
@@ -176,7 +207,9 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.assertEqual(transfer["all_tasks"]["top_20pct_positive_tasks"], 4)
         self.assertAlmostEqual(transfer["all_tasks"]["top_20pct_recall"], 4 / 9)
         self.assertEqual(
-            transfer["sensitivity_excluding_published_length_failure"]["top_20pct_positive_tasks"],
+            transfer["sensitivity_excluding_published_length_failure"][
+                "top_20pct_positive_tasks"
+            ],
             4,
         )
 
@@ -186,10 +219,14 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.assertEqual(process["explicit_document_read_actions"], 89)
         self.assertEqual(process["conversations_without_explicit_document_read"], 10)
         self.assertEqual(process["corrections_kept"], 41)
-        self.assertEqual(process["corrections_from_sessions_without_explicit_document_read"], 12)
+        self.assertEqual(
+            process["corrections_from_sessions_without_explicit_document_read"], 12
+        )
         self.assertEqual(process["kept_sessions_with_lower_source_task_score"], 2)
         self.assertFalse(
-            self.hyperintervention["availability"]["direct_tone_or_concision_change_is_identifiable"]
+            self.hyperintervention["availability"][
+                "direct_tone_or_concision_change_is_identifiable"
+            ]
         )
         boundary = " ".join(self.hyperintervention["claim_boundary"]).lower()
         self.assertIn("not prospective", boundary)
@@ -293,7 +330,9 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.assertEqual(counts, Counter({"General": 14, "Contracts": 6}))
         self.assertEqual(self.human_panel["comparison"], "start_vs_step_70")
         for task in self.human_panel["tasks"]:
-            self.assertEqual(task["selection_hash"], HUMAN_PANEL_BUILDER.ordering_key(task))
+            self.assertEqual(
+                task["selection_hash"], HUMAN_PANEL_BUILDER.ordering_key(task)
+            )
 
     def test_human_calibration_panel_is_length_stratified_and_frozen(self) -> None:
         self.assertEqual(len(self.calibration_panel["tasks"]), 8)
@@ -354,9 +393,12 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.assertEqual(self.calibration["human"]["comparisons"], 1530)
         self.assertEqual(self.calibration["human"]["unique_output_pairs"], 1527)
         self.assertEqual(
-            self.calibration["human"]["output_pairs_with_repeated_attorney_judgments"], 3
+            self.calibration["human"]["output_pairs_with_repeated_attorney_judgments"],
+            3,
         )
-        self.assertEqual(self.calibration["length_inversion"]["all"]["comparisons"], 300)
+        self.assertEqual(
+            self.calibration["length_inversion"]["all"]["comparisons"], 300
+        )
         self.assertEqual(len(self.calibration["released_autograders"]), 8)
         interpretation = " ".join(self.calibration["interpretation"]).lower()
         self.assertIn("does not identify a pure causal length effect", interpretation)
@@ -366,10 +408,16 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         panel = self.judgmentbench_panel
         self.assertEqual(panel["counts"]["annotations"], 90)
         self.assertEqual(panel["counts"]["tasks"], 30)
-        self.assertEqual(panel["counts"]["tasks_by_split"], {"development": 18, "holdout": 12})
+        self.assertEqual(
+            panel["counts"]["tasks_by_split"], {"development": 18, "holdout": 12}
+        )
         self.assertEqual(
             panel["counts"]["by_pair_type"],
-            {"good_excellent": 30, "intermediate_excellent": 30, "intermediate_good": 30},
+            {
+                "good_excellent": 30,
+                "intermediate_excellent": 30,
+                "intermediate_good": 30,
+            },
         )
         splits_by_task = {}
         for row in panel["annotations"]:
@@ -391,9 +439,7 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
 
     def test_current_judge_protocol_is_frozen_before_holdout(self) -> None:
         self.assertEqual(self.current_judge_development["split"], "development")
-        self.assertEqual(
-            self.judge_freeze["status"], "JUDGES_FROZEN__HOLDOUT_UNLOCKED"
-        )
+        self.assertEqual(self.judge_freeze["status"], "JUDGES_FROZEN__HOLDOUT_UNLOCKED")
         self.assertEqual(self.judge_freeze["primary_model"], "claude-sonnet-4-6")
         self.assertEqual(
             self.judge_freeze["holdout_models"], ["claude-sonnet-4-6", "gpt-5.5"]

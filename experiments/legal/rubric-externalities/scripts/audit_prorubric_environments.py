@@ -72,7 +72,10 @@ def _summary(values: list[float]) -> dict[str, float]:
 
 
 def _normalize(text: str) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]+", " ", text.lower())).strip()
+    # Python's Unicode-aware ``\w`` retains non-Latin rubric text. Restricting
+    # normalization to ASCII would collapse many Chinese criteria to an empty
+    # string and falsely report them as duplicates.
+    return re.sub(r"\s+", " ", re.sub(r"[\W_]+", " ", text.casefold())).strip()
 
 
 def _audit_split(path: Path) -> dict[str, Any]:
