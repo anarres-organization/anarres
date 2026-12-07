@@ -1,8 +1,8 @@
 # Can agent traces predict which training environments will help?
 
 **Status:** development study. Two public trace datasets have passed the source
-checks, and the first comparisons are released. The current trace measurements
-do not yet transfer reliably enough to guide a new training decision.
+checks, and the first comparisons are released. The current predictors do not
+yet transfer reliably enough to guide a new training decision.
 
 An agent trace is the record of what a model did while solving a task: its tool
 calls, actions, observations, errors, and checks. This project tests whether
@@ -71,12 +71,22 @@ licenses, and hashes used by this study.
 
 ## What we found
 
-The current trace measurements capture real patterns, but those patterns do not
-yet transfer consistently to unfamiliar tasks, models, and datasets.
+Whether a trace can predict success depends on what information is available.
+The literature supports two distinct settings:
+
+- **New-task prediction:** forecast an unfamiliar task without labeled attempts
+  from that task.
+- **Task-supported prediction:** use labeled attempts from the new task to learn
+  which action and observation patterns distinguish success from failure there.
+
+The second setting is easier and has produced strong published results. The
+first is the setting needed when Anarres measures a completely new environment.
+Our present evidence is not yet strong enough for that use.
 
 | Test | Result | Decision |
 | --- | --- | --- |
-| New tasks in *Failure as a Process* | Adding repetition, editing, checking, and recovery measurements made success forecasts worse. | Do not advance this approach. |
+| New tasks in *Failure as a Process* | A paper-aligned boosted-tree predictor using every observed prefix, richer process measurements, and fold-local text features did not beat the training-fold outcome rate. At step 8, its log loss was 0.665 versus 0.631 for that baseline. | Do not use this predictor for new-task decisions. |
+| Labeled attempts from the same task | With at least three successes and three failures per task, the behavior condition reached 0.583 mean AUROC at step 8 across 40 tasks. | Evidence of task-specific signal, but too weak for deployment. |
 | New models or harnesses in the same dataset | A few comparisons improved slightly, but the gains were small or inconsistent. | Treat as system-specific evidence only. |
 | New sources in *Wild-Trajectory* | Pass/fail forecasts did not improve reliably. | Do not claim transfer across datasets. |
 | Partial-credit outcomes in *Wild-Trajectory* | Prediction improved when entire sources were left out, but worsened when entire task types were left out. | The pattern is tied to particular sources and is not yet general. |
@@ -89,9 +99,15 @@ in [`evidence/`](evidence/).
 
 ## What comes next
 
-The next test must compare multiple training environments that differ in a
+The next trace-prediction test should reproduce a learned representation under
+the setting where it is known to work: multiple labeled attempts from an unseen
+task. It must then remove that support progressively to determine whether the
+representation transfers to a new task, model, and harness. This separates a
+real reproduction from the harder Anarres requirement.
+
+The final test must compare multiple training environments that differ in a
 controlled way. For each candidate, the starting model will attempt repeated
-tasks before training changes the model. We will then compare two forecasts:
+tasks before training changes the model. We will compare two forecasts:
 
 1. a baseline using existing Anarres measurements, and
 2. the same forecast with trace measurements added.

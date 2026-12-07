@@ -36,6 +36,30 @@
       "role": "prefix-outcome prediction baseline"
     },
     {
+      "id": "precog_rm",
+      "name": "Divergent Paths: Outcome-Predictive Process Rewards for Agentic Tasks",
+      "url": "https://github.com/alexgill321/precog-rm",
+      "revision": "6dab52861df38d3f47ea490f2064e7cff9664421",
+      "license": "MIT",
+      "role": "learned trace representation and within-task support baseline"
+    },
+    {
+      "id": "early_outcome_reliability_audit",
+      "name": "Testing-Driven Reliability Audit of Trajectory-Based Early Outcome Prediction for LLM Agents",
+      "url": "https://arxiv.org/abs/2609.25647",
+      "revision": "arXiv:2609.25647",
+      "license": "public paper; code and data require separate qualification",
+      "role": "calibration-transfer and abstention audit"
+    },
+    {
+      "id": "agentic_confidence_calibration",
+      "name": "Agentic Confidence Calibration",
+      "url": "https://arxiv.org/abs/2601.15778",
+      "revision": "arXiv:2601.15778",
+      "license": "public paper; code and data require separate qualification",
+      "role": "trajectory-level calibration baseline"
+    },
+    {
       "id": "mast",
       "name": "Why Do Multi-Agent LLM Systems Fail?",
       "url": "https://github.com/multi-agent-systems-failure-taxonomy/MAST",

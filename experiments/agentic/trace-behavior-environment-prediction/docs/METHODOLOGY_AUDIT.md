@@ -82,6 +82,45 @@ baseline, not a reproduction of EarlyEval. A later comparison must either run
 the released EarlyEval pipeline on a compatible source or implement and test a
 clearly named adapter for the same feature contract.
 
+The v2 predictor implements the transferable training contract more closely.
+It expands every trajectory into observed prefixes, gives each trajectory equal
+total weight, fits text transforms inside each training fold, uses a separate
+task-disjoint validation split, and calibrates predictions before evaluation.
+It does not use reference solutions or benchmark-specific feature parsers.
+
+At the eight-step landmark, 1,569 attempts remain active. Under complete-task
+holdout, the behavior-and-text condition has log loss 0.665, compared with
+0.631 for the training-fold outcome rate. The behavior-only and surface
+conditions are also worse on log loss. Richer features therefore do not solve
+new-task transfer on this source.
+
+### Precog-RM
+
+Audited code revision:
+`6dab52861df38d3f47ea490f2064e7cff9664421`.
+
+[Divergent Paths](https://arxiv.org/abs/2610.19614) evaluates a different
+information regime. Precog-RM learns a shared action-observation encoder, then
+uses labeled success and failure attempts from each new task as support. The
+released model compares query prefixes with task-specific prototypes. Its
+strongest results therefore do not establish prediction on an unseen task with
+no labeled attempts.
+
+The Anarres support comparison keeps the information boundary explicit. It
+includes tasks with at least three successful and three failed attempts and
+fits the outcome-dependent classifier only within each task fold. At step 8,
+the behavior condition reaches 0.583 mean AUROC across 40 tasks. The result is
+above chance but much weaker than the released Precog-RM setting. Adding
+TF-IDF text features lowers the mean to 0.567. At step 4, text helps; at step
+16, both conditions weaken. These landmarks contain different surviving
+attempts and eligible tasks, so the comparison is not a learning curve.
+
+This identifies a concrete next experiment: reproduce Precog-RM with its
+released representation and support protocol before modifying the architecture.
+If that succeeds, remove support attempts progressively and measure the point at
+which task transfer fails. A larger generic language embedding is not treated
+as a substitute for this representation-learning test.
+
 ### Observable trajectory monitoring
 
 [Monitoring Web Agents Without Internal
@@ -262,6 +301,10 @@ therefore uses an unweighted sparse classifier and evaluates probability loss.
   on this source.
 - The richer state-transition representation captures model- and
   scaffold-specific signal but does not transfer to unseen tasks.
+- A paper-aligned boosted-tree predictor with richer process and text features
+  also fails to improve new-task log loss on this source.
+- Labeled attempts from the same task contain modest outcome-predictive signal,
+  but the released baseline is not yet useful enough for stopping or selection.
 - The generic cross-source representation carries partial-credit signal across
   sources but not task types, and it does not improve binary calibration.
 - The result does not test discovered behaviors, continuation value, or
@@ -271,19 +314,21 @@ therefore uses an unweighted sparse classifier and evaluates probability loss.
 
 The next work should reduce uncertainty in this order:
 
-1. Complete the customer-support candidate-learning experiment, or qualify
+1. Reproduce Precog-RM on a released supported-task benchmark using its pinned
+   representation and evaluation contract.
+2. Sweep the number of support attempts and add complete model, harness, and
+   task-family holdouts. Report calibration and stopping cost, not AUROC alone.
+3. Complete the customer-support candidate-learning experiment, or qualify
    another matched intervention with candidate-specific prediction-time traces.
-2. Use one or more completed decisions for development and keep one training
-   decision untouched for the final comparison.
-3. Freeze the existing, trace-only, and existing-plus-trace conditions before
-   the untouched outcomes open.
-4. Score candidate ordering, allocation regret, localized regression
+4. Freeze the existing, trace-only, and existing-plus-trace conditions before
+   the untouched training outcomes open.
+5. Score candidate ordering, allocation regret, localized regression
    calibration, uncertainty coverage, measurement cost, and abstention.
 
 Regenerating the unavailable `t_commit` oracle responses remains a reproduction
 task. It does not block the cross-source transfer test because its target is a
 descriptive failure boundary rather than the attempt outcome.
 
-Repeated black-box Micro features, LLM-discovered behaviors, inverse reward
-models, and restart experiments remain useful extensions. They are not the next
-bet until the cheaper released baselines and source-transfer test are complete.
+Repeated black-box features, LLM-discovered behaviors, inverse reward models,
+and restart experiments remain useful extensions. They are not substitutes for
+the supported-task reproduction or the held-out training intervention.

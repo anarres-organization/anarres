@@ -32,6 +32,9 @@ starting point for new readers.
   adds released labels for behavior categories.
 - [`BEHAVIOR_SCORE_CONTRACT.json`](BEHAVIOR_SCORE_CONTRACT.json) records how
   those trace measurements are computed and evaluated.
+- [`PREFIX_OUTCOME_PREDICTOR_V2.json`](PREFIX_OUTCOME_PREDICTOR_V2.json)
+  summarizes the paper-aligned new-task predictor and the task-supported
+  comparison at fixed observed-step landmarks.
 
 ## Environment bridge
 
