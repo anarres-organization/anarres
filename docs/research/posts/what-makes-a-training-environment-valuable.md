@@ -65,12 +65,12 @@ This changes how training experience should be valued. Dataset size, task diffic
 
 A reliable estimate of value could guide environment design and compute allocation. It also creates a learning loop: generate or collect candidate experience, qualify its feedback, measure it under the current model, forecast gains and regressions, train only when the evidence supports the run, and repeat as the model changes. Every cycle remeasures the environment because improvement changes which tasks remain informative.
 
-## The next test
+## What comes next
 
 The next decisive test begins with candidate environments constructed independently of Anarres. We will measure them without opening their downstream outcomes, freeze a ranking or abstention decision, and score it after matched training runs complete. Success requires improving the existing environment decision after accounting for measurement cost, training variation, and uncertainty.
 
 Self-improving systems can now create more candidate experience than they can responsibly absorb. Their progress will depend on determining which experience is worth learning from, what it is likely to change, and when the available evidence is too weak to justify another training run.
 
 <footer class="anarres-article-footer" markdown>
-Anarres is open source. Explore the [released studies](https://github.com/anarres-organization/anarres#research-program), then [run the toolkit](https://anarres.world/getting-started/) on a candidate environment.
+Explore the [released studies](https://github.com/anarres-organization/anarres#research-program), [run the toolkit](https://anarres.world/getting-started/) on a candidate environment, or [propose a prospective study](https://github.com/anarres-organization/anarres/issues/new?template=experiment-proposal.yml).
 </footer>
