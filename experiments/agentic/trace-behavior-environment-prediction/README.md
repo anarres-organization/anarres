@@ -1,8 +1,9 @@
 # Can agent traces predict which training environments will help?
 
 **Status:** development study. Two public trace datasets have passed the source
-checks, and the first comparisons are released. The current predictors do not
-yet transfer reliably enough to guide a new training decision.
+checks, the released Precog-RM summaries have been reproduced, and the first
+source-trace candidate path is qualified. No trace-enriched environment has
+yet passed a prospective training test.
 
 An agent trace is the record of what a model did while solving a task: its tool
 calls, actions, observations, errors, and checks. This project tests whether
@@ -99,18 +100,24 @@ in [`evidence/`](evidence/).
 
 ## What comes next
 
-The next trace-prediction test should reproduce a learned representation under
-the setting where it is known to work: multiple labeled attempts from an unseen
-task. It must then remove that support progressively to determine whether the
-representation transfers to a new task, model, and harness. This separates a
-real reproduction from the harder Anarres requirement.
+The released Precog-RM aggregation path now reproduces its within-task,
+few-shot, transfer, prefix-gating, and GRPO summaries from the authors' shipped
+outputs. This qualifies it as an optional task-supported representation
+baseline. It does not show that the representation transfers without labeled
+support or predicts which environment will improve a model.
 
-The final test must compare multiple training environments that differ in a
-controlled way. For each candidate, the starting model will attempt repeated
-tasks before training changes the model. We will compare two forecasts:
+The next test compares multiple size-matched training environments that differ
+only in task membership. For each candidate, the starting model attempts
+repeated tasks before training changes the model. The portable comparison uses:
 
-1. a baseline using existing Anarres measurements, and
-2. the same forecast with trace measurements added.
+1. static task information,
+2. starting-model readiness,
+3. starting-model readiness plus observable trajectory coverage, and
+4. the option not to train.
+
+Learned trace representations, model internals, gradients, or executable
+restarts can be added when the source supports them. None is required for the
+portable condition.
 
 Predictions will be written before training outcomes are opened. The comparison
 will score candidate ordering, the cost of choosing the wrong environment,
@@ -143,6 +150,7 @@ open-ended self-improvement system is reliable or safe.
 | [`SOURCES.json`](SOURCES.json) | Public source revisions, licenses, and file hashes |
 | [`docs/METHODOLOGY_AUDIT.md`](docs/METHODOLOGY_AUDIT.md) | Detailed design choices and checks against the source papers |
 | [`docs/LITERATURE.md`](docs/LITERATURE.md) | Prior work that informed the experiment |
+| [`docs/PREDICTOR_SELECTION.md`](docs/PREDICTOR_SELECTION.md) | Which trace and data-valuation methods enter the next environment comparison |
 | [`docs/ENVIRONMENT_BRIDGE_AUDIT.md`](docs/ENVIRONMENT_BRIDGE_AUDIT.md) | Why the current public environment panels cannot support the final test |
 | [`docs/REPRODUCING.md`](docs/REPRODUCING.md) | Commands for rebuilding the released evidence |
 | [`evidence/`](evidence/) | Data checks, numerical results, and audit records |

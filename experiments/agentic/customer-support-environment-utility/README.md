@@ -382,18 +382,33 @@ python scripts/measure_starting_agent.py \
   --output starting-agent-measurement.json
 ```
 
-Build a draft, size-matched candidate panel from a complete development
-measurement:
+Measure the released training trajectories without reading held-out tasks or
+outcomes:
+
+```bash
+python scripts/measure_source_trajectories.py \
+  --checkout /path/to/STATE-Bench \
+  --revision 5644b1838d96bc4483da29642d058ecaa6f80f7f \
+  --output source-trace-measurement.json
+```
+
+This records observable tool calls, tool transitions, returned statuses,
+previews, confirmations, and explicit tool failures. It does not call a model
+or infer whether a task succeeded.
+
+Build a draft, size-matched candidate panel from a complete starting-agent
+measurement and the released source trajectories:
 
 ```bash
 python scripts/build_candidate_plan.py \
   --measurement starting-agent-measurement.json \
+  --source-traces source-trace-measurement.json \
   --protocol PROTOCOL.json \
   --candidate-size 50 \
   --output candidate-plan.json
 ```
 
-The draft contains four transparent choices:
+The draft contains five transparent choices:
 
 - source-proportional hash sampling
 - global deterministic random sampling
@@ -401,6 +416,9 @@ The draft contains four transparent choices:
   retaining source-proportional task-family quotas
 - policy-relative selection, which prioritizes completion-signal density while
   retaining the same quotas.
+- trace-enriched selection, which begins with the strongest policy-relative
+  task in each family and then adds tasks that cover new observable tool-use
+  behavior.
 
 The command fails when measurements are incomplete, a task family has no
 mixed-outcome task, token accounting is missing, or two construction rules
@@ -438,7 +456,7 @@ python scripts/prepare_arm_manifest.py \
   --output /path/to/policy-relative/ARM_MANIFEST.json
 ```
 
-After all five arms finish the complete 50-task, five-run evaluation, open the
+After all six arms finish the complete 50-task, five-run evaluation, open the
 result files only to verify identities, hashes, and completeness. This gate
 does not compute scientific aggregates:
 
@@ -453,10 +471,11 @@ python scripts/gate_candidate_results.py \
   --arm deterministic_random=/path/to/random \
   --arm static_difficulty=/path/to/static-difficulty \
   --arm policy_relative=/path/to/policy-relative \
+  --arm trace_enriched=/path/to/trace-enriched \
   --output release-gate.json
 ```
 
-Score only after that gate passes, using the same five `--arm` arguments:
+Score only after that gate passes, using the same six `--arm` arguments:
 
 ```bash
 python scripts/score_candidate_results.py \
@@ -469,6 +488,7 @@ python scripts/score_candidate_results.py \
   --arm deterministic_random=/path/to/random \
   --arm static_difficulty=/path/to/static-difficulty \
   --arm policy_relative=/path/to/policy-relative \
+  --arm trace_enriched=/path/to/trace-enriched \
   --output results.json
 ```
 

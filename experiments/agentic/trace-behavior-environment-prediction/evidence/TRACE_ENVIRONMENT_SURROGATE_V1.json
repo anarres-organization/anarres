@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "study_id": "trace_environment_surrogate_v1",
+  "status": "SOURCE_TRACE_MEASUREMENT_QUALIFIED__PROSPECTIVE_OUTCOMES_UNOPENED",
+  "decision_target": [
+    "candidate_pairwise_ordering",
+    "allocation_regret_including_no_training",
+    "target_level_regression_risk",
+    "uncertainty_and_abstention"
+  ],
+  "portable_condition": {
+    "name": "starting_policy_readiness_plus_observable_behavior_coverage",
+    "requires_model_internals": false,
+    "requires_external_model_service": false,
+    "requires_gpu": false
+  },
+  "state_bench_source_trace_qualification": {
+    "revision": "5644b1838d96bc4483da29642d058ecaa6f80f7f",
+    "domain": "customer_support",
+    "training_trajectory_count": 100,
+    "tool_call_count": 716,
+    "unique_tool_count": 11,
+    "behavior_token_count": 144,
+    "preview_call_count": 168,
+    "confirmed_mutation_count": 118,
+    "explicit_failed_tool_call_count": 8,
+    "held_out_task_definitions_read": false,
+    "held_out_outcomes_opened": false,
+    "reproduced_measurement_sha256": "445dfeb43f07f64ee2afc7772e7c8e5408e20f0fa9a7f75299c43bac38336390"
+  },
+  "precog_rm_qualification": {
+    "revision": "6dab52861df38d3f47ea490f2064e7cff9664421",
+    "path": "authors_shipped_per_task_outputs_and_run_logs",
+    "reproduced": [
+      "within_task_separability_table",
+      "few_shot_support_table",
+      "cross_model_and_cross_benchmark_generalization",
+      "architecture_and_readout_ablations",
+      "prefix_gating_summary",
+      "grpo_flops_and_pass_at_1_summary"
+    ],
+    "conservative_grpo_result": {
+      "rolling_threshold": 0.8,
+      "minimum_completion": 4,
+      "flops_saved_percent_mean": 10.1,
+      "pass_at_1_percent_mean": 35.6,
+      "baseline_pass_at_1_percent_mean": 35.0
+    },
+    "decision": "qualified_as_optional_task_supported_representation_baseline"
+  },
+  "methods_not_promoted_to_portable_default": [
+    {
+      "method": "process_reward_model",
+      "reason": "step correctness is not an environment-effect estimate"
+    },
+    {
+      "method": "hidden_state_probe",
+      "reason": "requires model-specific internal access"
+    },
+    {
+      "method": "executable_prefix_value",
+      "reason": "requires exact intermediate-state reconstruction and repeated continuation"
+    },
+    {
+      "method": "forward_or_gradient_data_valuation",
+      "reason": "requires a qualified starting-model and target execution path"
+    }
+  ],
+  "next_gate": "Freeze a complete starting-model measurement and compare the trace-enriched candidate with matched baselines under one learning and evaluation contract."
+}
