@@ -239,13 +239,12 @@ in separate artifacts. The replay does not claim a numeric prediction: the
 surrogate policy was frozen after the outcome existed, so this is a
 retrospective test of abstention behavior rather than prospective evidence.
 
-## Mochi chronological prediction replay
+## Mochi carry-forward baseline
 
-The same public campaign contains a stronger retrospective test. Marin
+The same public campaign supports a post hoc carry-forward baseline. Marin
 reported S1 before it launched S2. Both runs start from Mochi SFT step 400407,
-use exact-loop FTPO, and evaluate the same 128-task pilot. A simple rule can
-therefore be applied at the boundary between them: transfer the count changes
-from the latest completed matching intervention.
+use exact-loop FTPO, and evaluate the same 128-task pilot. The baseline copies
+the aggregate count changes from S1 to S2.
 
 S1 changed the aggregate pilot by `+5` exact loops and `-8` full-credit
 answers. Those changes are the prediction; S2's step-zero counts remain hidden
@@ -254,17 +253,17 @@ correct answers. S2 ended with 11 loops and 66 correct answers. The loop change
 is predicted exactly, the correctness change is within one of 128 examples,
 and retaining the starting policy has zero observed allocation regret.
 
-This is a chronological reconstruction, not a forecast issued in November.
-The rule was written after both outcomes were public, and S1 and S2 differ in
-training data, update count, and evaluation token budget. The aggregate result
-is nevertheless materially stronger than a no-change baseline, which misses
-the five added loops and nine lost correct answers.
+This baseline uses no Anarres starting-checkpoint measurements. It was written
+after both outcomes were public, and S1 and S2 differ in training data, update
+count, and evaluation token budget. It is therefore development evidence, not
+a forecast issued before S2. A no-change baseline misses the five added loops
+and nine lost correct answers.
 
 The replay also records the limitation. S1's published math summary was flat,
 so it predicts no math-specific change. S2 instead lost four of 64 math answers
-and added one loop. The public aggregate history was enough to predict that the
-run should not replace its initializer, but not enough to localize the
-regression. Family-level starting traces are the next required input.
+and added one loop. Under this baseline, the aggregate prediction would retain
+the initializer, but it does not localize the regression. Family-level starting
+traces are the next required input.
 
 An earlier support check reaches the same risk direction without using S1.
 Relative to three successful two-update regimes from Marin's Dr. Doom
