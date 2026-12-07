@@ -50,6 +50,44 @@ MODEL_FEATURES = {
         "presentation_gap",
     ],
 }
+RICHER_MODEL_FEATURES = {
+    "task_mean": [],
+    "counts": ["transactional", "log_rubric_item_count"],
+    "starting_proxy": [
+        "starting_proxy_rubric_score",
+        "starting_proxy_missing_required_content",
+        "starting_proxy_penalty_points",
+        "starting_proxy_log_word_count",
+        "starting_proxy_repeated_4gram_fraction",
+        "starting_proxy_organization_marker_rate",
+    ],
+    "rubric_geometry": [
+        "rubric_task_demand_coverage",
+        "rubric_weight_effective_coverage",
+        "rubric_professional_judgment_weight_share",
+        "rubric_compound_criterion_weight_share",
+    ],
+    "behavior_distribution": [
+        "starting_proxy_word_count_cv",
+        "starting_proxy_organization_marker_sd",
+        "starting_proxy_pairwise_lexical_divergence",
+    ],
+    "anarres_failure": [
+        "starting_log1p_failure_density",
+        "starting_failure_coverage",
+    ],
+    "anarres_failure_uncertainty": [
+        "starting_log1p_failure_density",
+        "starting_failure_coverage",
+        "starting_log1p_autograder_between_judge_sd",
+    ],
+    "richer_primary": [
+        "starting_log1p_failure_density",
+        "starting_failure_coverage",
+        "starting_log1p_autograder_between_judge_sd",
+        "rubric_task_demand_coverage",
+    ],
+}
 LAMBDA_GRID = (0.01, 0.1, 1.0, 10.0, 100.0)
 
 
@@ -216,15 +254,17 @@ def _feature_matrix(tasks: list[dict[str, Any]], names: list[str]) -> np.ndarray
 def cross_validate(
     tasks: list[dict[str, Any]],
     repeats: int = 20,
+    model_features: dict[str, list[str]] | None = None,
 ) -> dict[str, Any]:
+    model_features = MODEL_FEATURES if model_features is None else model_features
     y = np.asarray([task["target"]["disagreement_rate"] for task in tasks])
     disagreements = np.asarray([task["target"]["disagreements"] for task in tasks])
     categories = [task["task_category"] for task in tasks]
-    prediction_sum = {name: np.zeros(len(tasks)) for name in MODEL_FEATURES}
-    prediction_count = {name: np.zeros(len(tasks)) for name in MODEL_FEATURES}
-    rank_score_sum = {name: np.zeros(len(tasks)) for name in MODEL_FEATURES}
+    prediction_sum = {name: np.zeros(len(tasks)) for name in model_features}
+    prediction_count = {name: np.zeros(len(tasks)) for name in model_features}
+    rank_score_sum = {name: np.zeros(len(tasks)) for name in model_features}
     penalties: dict[str, Counter[float]] = {
-        name: Counter() for name in MODEL_FEATURES if MODEL_FEATURES[name]
+        name: Counter() for name in model_features if model_features[name]
     }
     all_indices = np.arange(len(tasks))
 
@@ -234,7 +274,7 @@ def cross_validate(
             test_array = np.array(test, dtype=int)
             train = np.setdiff1d(all_indices, test_array)
             train_categories = [categories[index] for index in train]
-            for model_name, feature_names in MODEL_FEATURES.items():
+            for model_name, feature_names in model_features.items():
                 matrix = _feature_matrix(tasks, feature_names)
                 penalty = _select_penalty(
                     matrix[train],
@@ -249,11 +289,11 @@ def cross_validate(
                 prediction_count[model_name][test_array] += 1
                 rank_score_sum[model_name][test_array] += prediction - y[train].mean()
 
-    predictions = {name: prediction_sum[name] / prediction_count[name] for name in MODEL_FEATURES}
-    rank_scores = {name: rank_score_sum[name] / prediction_count[name] for name in MODEL_FEATURES}
+    predictions = {name: prediction_sum[name] / prediction_count[name] for name in model_features}
+    rank_scores = {name: rank_score_sum[name] / prediction_count[name] for name in model_features}
     metrics = {
         name: _metrics(y, disagreements, predictions[name], rank_scores[name])
-        for name in MODEL_FEATURES
+        for name in model_features
     }
     return {
         "metrics": metrics,
@@ -270,6 +310,8 @@ def _bootstrap_intervals(
     tasks: list[dict[str, Any]],
     predictions: dict[str, np.ndarray],
     rank_scores: dict[str, np.ndarray],
+    candidate_name: str,
+    baseline_names: tuple[str, ...],
     samples: int = 2000,
 ) -> dict[str, Any]:
     y = np.asarray([task["target"]["disagreement_rate"] for task in tasks])
@@ -289,19 +331,12 @@ def _bootstrap_intervals(
                 rank_scores[name][indices],
             ).items():
                 values[name][metric].append(value)
-        candidate = predictions["semantic_plus_starting_proxy"]
-        deltas["candidate_minus_task_mean_brier"].append(
-            _brier(y[indices], candidate[indices])
-            - _brier(y[indices], predictions["task_mean"][indices])
-        )
-        deltas["candidate_minus_counts_brier"].append(
-            _brier(y[indices], candidate[indices])
-            - _brier(y[indices], predictions["counts"][indices])
-        )
-        deltas["candidate_minus_starting_proxy_brier"].append(
-            _brier(y[indices], candidate[indices])
-            - _brier(y[indices], predictions["starting_proxy"][indices])
-        )
+        candidate = predictions[candidate_name]
+        for baseline_name in baseline_names:
+            deltas[f"candidate_minus_{baseline_name}_brier"].append(
+                _brier(y[indices], candidate[indices])
+                - _brier(y[indices], predictions[baseline_name][indices])
+            )
 
     def interval(items: list[float]) -> list[float]:
         return [float(np.quantile(items, 0.025)), float(np.quantile(items, 0.975))]
@@ -317,25 +352,30 @@ def _bootstrap_intervals(
     }
 
 
-def build_result(features_path: Path) -> dict[str, Any]:
+def build_result(features_path: Path, profile: str = "standard") -> dict[str, Any]:
     source = json.loads(features_path.read_text(encoding="utf-8"))
     tasks = source["tasks"]
-    evaluation = cross_validate(tasks)
+    if profile == "richer":
+        model_features = RICHER_MODEL_FEATURES
+        candidate_name = "richer_primary"
+        baseline_names = ("task_mean", "counts", "starting_proxy")
+    else:
+        model_features = MODEL_FEATURES
+        candidate_name = "semantic_plus_starting_proxy"
+        baseline_names = ("task_mean", "counts", "starting_proxy")
+    evaluation = cross_validate(tasks, model_features=model_features)
     bootstrap = _bootstrap_intervals(
         tasks,
         evaluation["predictions"],
         evaluation["rank_scores"],
+        candidate_name,
+        baseline_names,
     )
     metrics = evaluation["metrics"]
-    candidate = metrics["semantic_plus_starting_proxy"]
-    candidate_wins = (
-        candidate["brier"] < metrics["task_mean"]["brier"]
-        and candidate["brier"] < metrics["counts"]["brier"]
-        and candidate["brier"] < metrics["starting_proxy"]["brier"]
-        and candidate["log_loss"] < metrics["task_mean"]["log_loss"]
-        and candidate["log_loss"] < metrics["counts"]["log_loss"]
-        and candidate["log_loss"] < metrics["starting_proxy"]["log_loss"]
-    )
+    candidate = metrics[candidate_name]
+    candidate_wins = all(
+        candidate["brier"] < metrics[name]["brier"] for name in baseline_names
+    ) and all(candidate["log_loss"] < metrics[name]["log_loss"] for name in baseline_names)
     return {
         "schema_version": 1,
         "status": "RETROSPECTIVE_MODEL_DEVELOPMENT_COMPLETE",
@@ -347,7 +387,10 @@ def build_result(features_path: Path) -> dict[str, Any]:
             "task_weighting": "equal weight per legal task",
             "bootstrap": "2,000 complete-task resamples of fixed out-of-fold predictions",
         },
-        "models": {name: features for name, features in MODEL_FEATURES.items()},
+        "profile": profile,
+        "candidate_model": candidate_name,
+        "baseline_models": list(baseline_names),
+        "models": {name: features for name, features in model_features.items()},
         "metrics": metrics,
         **bootstrap,
         "penalty_selection_counts": evaluation["penalty_selection_counts"],
@@ -362,11 +405,11 @@ def build_result(features_path: Path) -> dict[str, Any]:
                 "observed_disagreement_rate": task["target"]["disagreement_rate"],
                 **{
                     f"{name}_prediction": float(evaluation["predictions"][name][index])
-                    for name in MODEL_FEATURES
+                    for name in model_features
                 },
                 **{
                     f"{name}_rank_score": float(evaluation["rank_scores"][name][index])
-                    for name in MODEL_FEATURES
+                    for name in model_features
                 },
             }
             for index, task in enumerate(tasks)
@@ -383,8 +426,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--features", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--profile", choices=("standard", "richer"), default="standard")
     args = parser.parse_args()
-    result = build_result(args.features)
+    result = build_result(args.features, profile=args.profile)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(result, indent=2, sort_keys=True) + "\n",

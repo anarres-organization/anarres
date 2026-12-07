@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "RETROSPECTIVE_MODEL_DEVELOPMENT_COMPLETE_ABSTAIN",
+  "status": "RICHER_RETROSPECTIVE_MODEL_DEVELOPMENT_COMPLETE_ABSTAIN",
   "research_question": "Can task, rubric, and starting-output measurements identify legal tasks where rubric scores and attorney preference disagree?",
   "independent_unit": "legal task",
   "development_source": {
@@ -82,6 +82,27 @@
     "semantic_plus_starting_proxy_brier": 0.0213780758796406,
     "decision": "ABSTAIN_NO_SCORE_FREEZE",
     "interpretation": "The released source supports mechanism development but does not support a calibrated pre-training task-risk score."
+  },
+  "richer_measurement_test": {
+    "motivation": "Adapt Anarres signal-density, effective-coverage, and uncertainty measurements to repeated starting-like legal outputs without using attorney preference outcomes.",
+    "outcome_blind_inputs": [
+      "task and rubric structure",
+      "constructed intermediate outputs",
+      "rubric scores from eight released autograders",
+      "the qualified semantic map"
+    ],
+    "coordinates": [
+      "autograder failure density",
+      "effective failure coverage across rubric items",
+      "between-judge uncertainty",
+      "rubric coverage of task demands"
+    ],
+    "richer_primary_brier": 0.025084886555379,
+    "richer_primary_log_loss": 0.7133184539710953,
+    "richer_primary_task_rank_correlation": 0.3922572056756853,
+    "richer_primary_top_20pct_capture": 0.2453900709219858,
+    "decision": "ABSTAIN_NO_SCORE_FREEZE",
+    "interpretation": "The richer coordinates suggest a task-prioritization signal but do not produce calibrated risk estimates. They therefore remain development measurements rather than a frozen predictor."
   },
   "freeze_rule": "Freeze the feature schema, semantic mapper, model family, coefficients, and decision threshold before evaluating a score on a future post-training run. This development stage did not improve on the baselines, so no score is frozen.",
   "future_test": "Apply the frozen score to a new post-training intervention, then test whether high-risk tasks are enriched for rubric gains accompanied by losses in independent work-product preference."

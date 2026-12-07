@@ -152,6 +152,27 @@ model scores 0.0214. The combined model also fails to improve log loss. Under
 the development rule, this result records an abstention and leaves no score to
 carry into deployment.
 
+We next adapted the measurements that have been most useful in other Anarres
+studies. Each task has roughly 25 constructed intermediate outputs, and the
+release provides rubric scores from eight autograders. This supports three
+preference-blind measurements: failure density across the rubric, effective
+coverage of that failure mass across rubric items, and disagreement among the
+autograders. We also measure whether the rubric covers the task demands in the
+qualified semantic map. Attorney preferences and attorney rubric annotations
+do not enter these coordinates. Scores are first collapsed to one value per
+judge and output, and nonnegative failure and uncertainty masses use a
+`log1p` transform because occurrence-count penalties are unbounded.
+
+These richer measurements suggest a prioritization signal but not a calibrated
+risk estimate. The primary richer model reaches task-level rank correlation
+0.392 and captures 24.5% of all disagreements in its highest-risk 20% of tasks,
+compared with 20.0% under an uninformative ranking. Its Brier score is 0.0251,
+worse than 0.0198 for the task-mean baseline, and the complete-task bootstrap
+does not establish a Brier improvement. We therefore retain the abstention.
+The result suggests that starting failure density and judge uncertainty deserve
+a prospective test, while showing that they are not yet sufficient for a
+deployable probability score.
+
 Optional attorney explanations provide a separate mechanism audit. Among 138
 commented comparisons, 81 primarily cite substantive quality, 42 cite
 presentation, and 13 cite workflow judgment. These broad labels agree on 88.9%
@@ -468,6 +489,19 @@ python scripts/audit_hyperintervention.py \
   --lab-root /path/to/legal-agent-benchmark-at-pinned-revision \
   --scorer data/lab-regression-static-scorer.json \
   --output data/hyperintervention-audit.json
+python scripts/build_judgmentbench_richer_features.py \
+  --base-features data/judgmentbench-starting-proxy-features.json \
+  --tasks /path/to/JudgmentBench/base/tasks.csv \
+  --documents /path/to/JudgmentBench/base/documents.csv \
+  --rubric-items /path/to/JudgmentBench/base/rubric_items.csv \
+  --outputs /path/to/JudgmentBench/outputs/outputs.csv \
+  --mappings-dir /path/to/qualified-semantic-mappings \
+  --autograders-root /path/to/JudgmentBench/autograders \
+  --output data/judgmentbench-richer-preoutcome-features.json
+python scripts/fit_judgmentbench_externality_model.py \
+  --profile richer \
+  --features data/judgmentbench-richer-preoutcome-features.json \
+  --output data/judgmentbench-richer-model-development.json
 python scripts/score_attorney_calibrated_surrogate.py \
   --run /path/to/append-only-lab-surrogate-run.jsonl \
   --freeze data/attorney-calibrated-surrogate-freeze.json \
@@ -489,6 +523,8 @@ task materials or work products.
 - [`data/judgmentbench-externality-target-reliability.json`](data/judgmentbench-externality-target-reliability.json): within-task split-half stability of the development target.
 - [`data/judgmentbench-semantic-mapping-audit.json`](data/judgmentbench-semantic-mapping-audit.json): outcome-blind agreement audit used to choose the semantic feature resolution.
 - [`data/judgmentbench-externality-model-development.json`](data/judgmentbench-externality-model-development.json): nested task-held-out model comparison and no-freeze decision.
+- [`data/judgmentbench-richer-preoutcome-features.json`](data/judgmentbench-richer-preoutcome-features.json): rubric geometry, repeated-output behavior, failure-density, effective-coverage, and judge-uncertainty measurements.
+- [`data/judgmentbench-richer-model-development.json`](data/judgmentbench-richer-model-development.json): task-held-out richer-measurement audit and retained no-freeze decision.
 - [`data/judgmentbench-comment-mechanism-audit.json`](data/judgmentbench-comment-mechanism-audit.json): qualified broad-factor summary of optional attorney explanations.
 - [`data/judgmentbench-current-judge-development-audit.json`](data/judgmentbench-current-judge-development-audit.json): repeated, order-swapped development results for the current candidate judges.
 - [`data/judgmentbench-judge-protocol-freeze.json`](data/judgmentbench-judge-protocol-freeze.json): primary-model choice and holdout unlock fixed before held-out attorney labels are opened.
