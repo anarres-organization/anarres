@@ -213,6 +213,7 @@
   max-width: 42rem;
 }
 
+.md-content__inner > header.md-typeset > h2#research-program,
 .md-content__inner > header.md-typeset > h2#latest-research {
   color: color-mix(in srgb, var(--md-default-fg-color) 66%, transparent);
   font-size: 0.68rem;
@@ -220,6 +221,46 @@
   letter-spacing: 0.08em;
   margin: 0;
   text-transform: uppercase;
+}
+
+.anarres-research-program {
+  border-bottom: 1px solid color-mix(in srgb, var(--md-default-fg-color) 18%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--md-default-fg-color) 18%, transparent);
+  display: grid;
+  gap: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0.75rem 0 2.75rem;
+}
+
+.anarres-research-program > section {
+  min-width: 0;
+  padding: 1.35rem 1.35rem 1.4rem 0;
+}
+
+.anarres-research-program > section + section {
+  border-left: 1px solid color-mix(in srgb, var(--md-default-fg-color) 14%, transparent);
+  padding-left: 1.35rem;
+}
+
+.anarres-research-program h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  margin: 0 0 0.6rem;
+}
+
+.anarres-research-program p {
+  color: color-mix(in srgb, var(--md-default-fg-color) 74%, transparent);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  margin: 0 0 0.75rem;
+}
+
+.anarres-research-program p:last-child {
+  font-size: 0.7rem;
+  font-weight: 500;
+  margin-bottom: 0;
 }
 
 .anarres-research-entry {
@@ -274,6 +315,21 @@
 
   .anarres-research-entry {
     padding-top: 1.35rem;
+  }
+
+  .anarres-research-program {
+    display: block;
+    margin-bottom: 2.2rem;
+  }
+
+  .anarres-research-program > section {
+    padding: 1.15rem 0;
+  }
+
+  .anarres-research-program > section + section {
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--md-default-fg-color) 14%, transparent);
+    padding-left: 0;
   }
 }
 
