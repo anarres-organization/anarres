@@ -218,12 +218,12 @@
 
 .anarres-article-header h1 {
   color: var(--md-default-fg-color);
-  font-size: clamp(2rem, 5.5vw, 3.2rem);
+  font-size: clamp(1.8rem, 4vw, 2.2rem);
   font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.06;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
   margin: 0;
-  max-width: 21ch;
+  max-width: 22ch;
 }
 
 .anarres-article-header + h1 {
@@ -333,6 +333,6 @@
   }
 
   .anarres-article-header h1 {
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
   }
 }
