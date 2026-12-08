@@ -8,5 +8,3 @@ hide:
 # Research
 
 Anarres studies how training environments change downstream learning. Our research notes connect the questions behind the project to released experiments, including the results that worked and the failures that define where each method stops.
-
-## Latest research

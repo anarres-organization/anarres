@@ -213,18 +213,9 @@
   max-width: 42rem;
 }
 
-.md-content__inner > header.md-typeset > h2#latest-research {
-  color: color-mix(in srgb, var(--md-default-fg-color) 66%, transparent);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  margin: 0;
-  text-transform: uppercase;
-}
-
 .anarres-research-entry {
   border-top: 1px solid color-mix(in srgb, var(--md-default-fg-color) 18%, transparent);
-  margin-top: 0.75rem;
+  margin-top: 0;
   padding: 1.65rem 0 2rem;
 }
 
@@ -236,7 +227,7 @@
 }
 
 .anarres-research-entry__content h2 {
-  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.2;

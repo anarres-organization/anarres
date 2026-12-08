@@ -58,7 +58,7 @@ plugins:
       pagination: false
 
 extra_css:
-  - stylesheets/anarres.css?v=20261207-10
+  - stylesheets/anarres.css?v=20261207-11
 
 markdown_extensions:
   - abbr
