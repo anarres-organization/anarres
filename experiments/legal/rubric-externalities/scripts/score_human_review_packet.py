@@ -96,6 +96,7 @@ def score(responses: list[dict], comparisons: list[dict]) -> dict:
     if len(packet_ids) != 1 or None in packet_ids:
         raise ValueError("All responses must record the same packet_id")
     reviewers = []
+    ignored_general_reader_overall_choices = 0
     oriented_by_reviewer: dict[str, dict[str, dict[str, str | None]]] = {}
     for response in responses:
         if response.get("status") != "completed":
@@ -129,6 +130,10 @@ def score(responses: list[dict], comparisons: list[dict]) -> dict:
                 choice = judgment.get(axis)
                 if choice not in VALID_CHOICES:
                     raise ValueError(f"Missing or invalid {axis} for {comparison_id}")
+                if axis == "overall_preference" and role == "general_reader":
+                    if choice != "invalid":
+                        ignored_general_reader_overall_choices += 1
+                    choice = "invalid"
                 axis_values[axis] = orient(choice, source["side_assignment"])
             if (
                 response.get("schema_version", 1) >= 2
@@ -213,14 +218,29 @@ def score(responses: list[dict], comparisons: list[dict]) -> dict:
         "schema_version": 2,
         "status": "DIRECT_HUMAN_REVIEW_SCORED",
         "reviewers": reviewers,
+        "reviewer_judgments": [
+            {
+                "reviewer_code": row["reviewer_code"],
+                "reviewer_role": row["reviewer_role"],
+                "judgments": [
+                    {"pair_id": pair_id, **axes}
+                    for pair_id, axes in sorted(oriented_by_reviewer[row["reviewer_code"]].items())
+                ],
+            }
+            for row in reviewers
+        ],
         "axes": axis_reports,
         "pairwise_reviewer_agreement": agreement,
+        "audit": {
+            "ignored_general_reader_overall_choices": (ignored_general_reader_overall_choices)
+        },
         "interpretation": {
             "tone_and_concision": "Reported across all careful readers.",
             "overall_preference": (
                 "The primary overall-preference summary uses reviewers with legal training or "
                 "practice experience. A practicing-professional-only sensitivity is reported "
-                "separately; general readers normally record overall preference as cannot assess."
+                "separately. General-reader overall choices are excluded regardless of the "
+                "stored response, while their tone and concision judgments remain eligible."
             ),
             "aggregation": (
                 "The task-balanced macro-average is primary so tasks with more reviews do not "

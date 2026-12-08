@@ -128,7 +128,24 @@ class ReviewPacketTest(unittest.TestCase):
             ],
             1.0,
         )
-        self.assertEqual(result["pairwise_reviewer_agreement"][0]["raw_agreement"], 1.0)
+        self.assertEqual(
+            result["axes"]["overall_preference"]["all_reviewers"]["pooled"]["counts"],
+            {"checkpoint": 1, "invalid": 1},
+        )
+        self.assertIsNone(result["pairwise_reviewer_agreement"][0]["raw_agreement"])
+        self.assertEqual(result["audit"]["ignored_general_reader_overall_choices"], 1)
+        self.assertEqual(
+            result["reviewer_judgments"][1]["judgments"][0]["overall_preference"],
+            "invalid",
+        )
+
+    def test_general_reader_role_is_forced_out_of_overall_preference(self) -> None:
+        self.assertIn("Select a reviewer role first.", self.rendered)
+        self.assertIn("setGeneralReaderOverall", self.rendered)
+        self.assertIn(
+            "General readers must choose Cannot assess for overall preference",
+            self.rendered,
+        )
 
 
 if __name__ == "__main__":
