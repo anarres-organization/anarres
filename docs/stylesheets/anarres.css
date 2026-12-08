@@ -218,7 +218,7 @@
 
 .anarres-article-header h1 {
   color: var(--md-default-fg-color);
-  font-size: clamp(1.8rem, 4vw, 2.2rem);
+  font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.08;
