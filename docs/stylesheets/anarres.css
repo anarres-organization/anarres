@@ -291,7 +291,7 @@
 .anarres-article-header h1 {
   color: var(--md-default-fg-color);
   font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 400;
+  font-weight: 300;
   letter-spacing: -0.035em;
   line-height: 1.08;
   margin: 0;
@@ -304,7 +304,7 @@
 
 .anarres-article-deck {
   color: color-mix(in srgb, var(--md-default-fg-color) 72%, transparent);
-  font-size: clamp(1rem, 2.1vw, 1.2rem);
+  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
   font-weight: 400;
   line-height: 1.45;
   margin: 0.85rem 0 1.35rem;
