@@ -1,0 +1,69 @@
+{
+  "artifact": "JUDGMENTBENCH_REWARD_MODEL_QUALIFICATION_RESULT_V1",
+  "status": "QUALIFICATION_GATE_NOT_CLEARED",
+  "protocol": "JUDGMENTBENCH_REWARD_MODEL_PROTOCOL.json",
+  "evaluation": {
+    "tasks": 6,
+    "comparisons": 282,
+    "task_ids": [
+      "task_002",
+      "task_007",
+      "task_010",
+      "task_012",
+      "task_017",
+      "task_022"
+    ]
+  },
+  "seed_results": {
+    "42": {
+      "attorney_agreement": 0.5886524822695035,
+      "task_bootstrap_95_interval": [
+        0.4982456140350877,
+        0.6731391585760518
+      ],
+      "cohens_kappa": 0.19013666072489593,
+      "longer_output_selected": 0.6914893617021277
+    },
+    "77": {
+      "attorney_agreement": 0.6418439716312057,
+      "task_bootstrap_95_interval": [
+        0.5192307692307693,
+        0.7463768115942029
+      ],
+      "cohens_kappa": 0.28691602824094925,
+      "longer_output_selected": 0.7730496453900709
+    }
+  },
+  "two_seed_result": {
+    "mean_attorney_agreement": 0.6152482269503546,
+    "task_bootstrap_95_interval": [
+      0.5359477124183006,
+      0.6899641577060932
+    ],
+    "same_pairwise_decision_rate": 0.6560283687943262
+  },
+  "strongest_released_autograder": {
+    "model": "claude_opus_4_8",
+    "attorney_agreement": 0.6382978723404256,
+    "correct_comparisons": 180,
+    "comparisons": 282
+  },
+  "advance_rule": {
+    "two_seed_gap_to_strongest_released_autograder": -0.023049645390070927,
+    "not_worse_than_strongest_released_autograder": false,
+    "positive_kappa_in_both_seeds": true,
+    "unmodified_backbone_comparison": "not required after the released-autograder condition failed",
+    "decision": "do_not_advance"
+  },
+  "holdout": {
+    "tasks": 12,
+    "labels_opened": false,
+    "status": "SEALED"
+  },
+  "interpretation": [
+    "One seed slightly exceeds the released-autograder point estimate, but the prespecified two-seed mean does not.",
+    "The two seeds make the same pairwise decision on 65.6% of comparisons, leaving substantial seed sensitivity.",
+    "Both seeds select the longer output more often than chance, so length remains an important diagnostic for future evaluator development.",
+    "The evaluator is not authorized for scoring new LAB outputs under the frozen protocol."
+  ]
+}

@@ -20,14 +20,17 @@ disagreement between rubric scores and professional preference. The tested
 models do not improve on the task-mean baseline, so no risk score is frozen.
 This remains a retrospective mechanism study rather than a prospective result.
 
-We next qualify an open preference evaluator using the released attorney
-comparisons. A Qwen3.5-9B reward model is fit on complete development tasks and
-evaluated on different legal tasks. The model advances only if it improves on
-its unmodified backbone and the strongest released autograder before the
-held-out tasks are scored. If qualified, it will support repeated
-starting-policy measurements without replacing the final independent review.
-The split, model revision, training recipe, and stopping rules are fixed in
-[`JUDGMENTBENCH_REWARD_MODEL_PROTOCOL.json`](JUDGMENTBENCH_REWARD_MODEL_PROTOCOL.json).
+The open preference-evaluator qualification is also complete. A Qwen3.5-9B
+reward model was fit on 12 complete development tasks and evaluated on 282
+attorney comparisons from six different legal tasks. Its two-seed mean
+agreement was 61.5%, compared with 63.8% for the strongest released autograder
+on the same comparisons. The seeds agreed with each other on only 65.6% of
+pairwise decisions. The frozen gate therefore does not clear, the twelve-task
+holdout remains sealed, and the evaluator will not score new LAB outputs. The
+protocol and complete decision are recorded in
+[`JUDGMENTBENCH_REWARD_MODEL_PROTOCOL.json`](JUDGMENTBENCH_REWARD_MODEL_PROTOCOL.json)
+and
+[`data/judgmentbench-reward-model-qualification-result.json`](data/judgmentbench-reward-model-qualification-result.json).
 
 ## Reconstructing a full post-training test from public runs
 
