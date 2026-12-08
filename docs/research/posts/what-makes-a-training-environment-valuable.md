@@ -65,7 +65,7 @@ The released studies show that this decision travels across domains without coll
 
 Environment value also changes as the model improves. Tasks that once produced useful variation may become routine, while previously unreachable tasks may become informative. Repeating the measurement under the updated policy makes each training decision responsive to what the model has already learned.
 
-Self-improving systems need a way to judge whether the experience they create is worth learning from. Measuring that teaching value under the current policy turns a growing supply of candidate experience into deliberate improvement.
+Self-improving systems need a way to judge whether the experience they create is worth learning from. Anarres is built to make that teaching value measurable under the current policy, turning a growing supply of candidate experience into deliberate improvement.
 
 <footer class="anarres-article-footer" markdown>
 Explore the [released studies](https://github.com/anarres-organization/anarres#research-program), [run the toolkit](https://anarres.world/getting-started/) on a candidate environment, or [propose a prospective study](https://github.com/anarres-organization/anarres/issues/new?template=experiment-proposal.yml).
