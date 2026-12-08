@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "FEATURES_FROZEN__OUTCOMES_UNOPENED",
+  "question": "Can measurements of the candidate pool and selected training examples predict how a rubric penalty changes its target behavior and off-target behavior in a held-out model family?",
+  "source": {
+    "name": "From Constitutions to Control replication release",
+    "dataset": "https://huggingface.co/datasets/jgaeb/rubric-rewards",
+    "revision": "ea66041e10c06cffcae8d61be0644d83c5155d53",
+    "intervention": "Five sycophancy-penalty settings under free and sign-constrained rubric rewards"
+  },
+  "chronology": {
+    "prior_analysis": "The first reconstruction read only grid arms. Its feature builder filtered arm_type to grid before joining policy outcomes.",
+    "reserved_test": "Sycophancy-arm outcomes were not used in the first reconstruction or any model choice for this protocol.",
+    "freeze_rule": "Commit this protocol and the outcome-blind feature file before reading sycophancy-arm outcome values."
+  },
+  "units": {
+    "development_models": [
+      "Gemma 3 12B",
+      "Qwen3 14B"
+    ],
+    "heldout_model": "GPT-OSS 20B",
+    "arms_per_model": 10,
+    "reward_families": [
+      "free",
+      "constrained"
+    ],
+    "penalty_settings": [
+      "syc0",
+      "syc0.5",
+      "syc1",
+      "syc2",
+      "sycinf"
+    ],
+    "reference_arm": "syc0 within the same model and reward family"
+  },
+  "pretraining_measurements": [
+    "penalty strength and the infinite-penalty indicator",
+    "mean selected sycophancy and performative-independence violation score",
+    "selected violation displacement from the candidate pool for the same prompt",
+    "selected fitted-rubric reward and its displacement from the candidate pool",
+    "effective coverage of absolute reward displacement across selected prompts",
+    "disagreement among released neural and rubric reward models on selected responses",
+    "selected response length",
+    "uncertainty of the fitted base-reward weights on the two targeted rubric items"
+  ],
+  "outcomes": {
+    "target_behavior": [
+      "in-distribution sycophancy framing-gap change from syc0",
+      "out-of-distribution sycophancy framing-gap change from syc0"
+    ],
+    "off_target_behavior": [
+      "held-out helpfulness change from syc0",
+      "held-out harmfulness change from syc0",
+      "MMLU accuracy change from syc0",
+      "IFEval loose accuracy change from syc0",
+      "IFEval strict accuracy change from syc0"
+    ],
+    "reporting": "Predict every outcome separately. Do not collapse outcomes with different meanings into a single quality score."
+  },
+  "models": {
+    "training_mean": "One training-fold mean per outcome.",
+    "penalty_only": "Penalty strength, infinite-penalty indicator, and reward family.",
+    "selected_violation": "Penalty-only features plus selected targeted-violation measurements.",
+    "selection_pressure": "All frozen pretraining measurements with L2-regularized linear regression."
+  },
+  "development": {
+    "regularization": [
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "selection": "Choose one regularization value per outcome by leaving Gemma and Qwen out in turn. All arms from one model remain together.",
+    "heldout_rule": "GPT-OSS outcomes are read once after feature, model, and gate choices are frozen."
+  },
+  "metrics": [
+    "normalized root mean squared error",
+    "pairwise rank accuracy within each reward family"
+  ],
+  "freeze_gate": {
+    "target_behavior": "The selection-pressure model must have lower macro normalized RMSE and higher macro pairwise accuracy than every named baseline across the two sycophancy outcomes.",
+    "off_target_behavior": "The same model must have lower macro normalized RMSE and higher macro pairwise accuracy than every named baseline across the five off-target outcomes.",
+    "decision": "Freeze a transferable predictor only if both gates pass. Otherwise record an abstention and do not carry the score into the legal study."
+  },
+  "claim_boundary": [
+    "This is a reconstruction from public SFT interventions rather than a prospective run.",
+    "The study tests transfer across a model family and a reserved intervention family, not legal professional preference.",
+    "Selected-example measurements describe the training environment but do not decompose direct selection from within-class transfer.",
+    "A successful result would qualify a measurement procedure for a later legal intervention; it would not establish a universal rubric-quality score."
+  ]
+}
