@@ -206,6 +206,17 @@ Statuses describe released evidence, not a uniform claim of predictive support.
 The [domain support matrix](docs/domain-support.md) separates public protocols,
 runnable adapters, and downstream validation.
 
+The flagship mathematics release also provides a compact, CPU-only view of one
+prospective decision and its full evidence boundary:
+
+```bash
+python experiments/mathematics/environment-utility/scripts/inspect_release.py
+```
+
+The report traces candidate measurements to frozen predictions, observed
+decisions, allocation regret, probe cost, and the failed composition-transfer
+test without rerunning training.
+
 ## Develop
 
 The reference environment-processing path is CPU-only. Repository development
