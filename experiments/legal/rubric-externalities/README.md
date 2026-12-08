@@ -636,6 +636,27 @@ python scripts/score_judgmentbench_qualification_panel.py \
 python scripts/build_judgmentbench_context.py \
   --dataset-root /path/to/JudgmentBench \
   --output /path/to/retrieved-context.json
+python scripts/build_judgmentbench_reward_data.py \
+  --protocol JUDGMENTBENCH_REWARD_MODEL_PROTOCOL.json \
+  --tasks /path/to/JudgmentBench/base/tasks.csv \
+  --outputs /path/to/JudgmentBench/outputs/outputs.csv \
+  --annotations /path/to/JudgmentBench/human/annotations_comparative_judgment.csv \
+  --context /path/to/retrieved-context.json \
+  --output-dir /path/to/reward-data
+python scripts/train_judgmentbench_reward_model.py \
+  --protocol JUDGMENTBENCH_REWARD_MODEL_PROTOCOL.json \
+  --fit /path/to/reward-data/fit.jsonl \
+  --qualification /path/to/reward-data/qualification.jsonl \
+  --output-dir /path/to/reward-model \
+  --seed 42 \
+  --execute
+python scripts/score_judgmentbench_reward_model.py \
+  --protocol JUDGMENTBENCH_REWARD_MODEL_PROTOCOL.json \
+  --data /path/to/reward-data/qualification.jsonl \
+  --annotations /path/to/JudgmentBench/human/annotations_comparative_judgment.csv \
+  --adapter /path/to/reward-model \
+  --output /path/to/reward-model-score.json \
+  --execute
 python scripts/run_judgmentbench_candidate_judges.py \
   --panel data/judgmentbench-qualification-panel.json \
   --tasks /path/to/JudgmentBench/base/tasks.csv \
@@ -760,6 +781,9 @@ task materials or work products.
 - [`scripts/audit_judgmentbench.py`](scripts/audit_judgmentbench.py): public calibration audit.
 - [`scripts/freeze_judgmentbench_qualification_panel.py`](scripts/freeze_judgmentbench_qualification_panel.py): outcome-blind public qualification panel builder.
 - [`scripts/score_judgmentbench_qualification_panel.py`](scripts/score_judgmentbench_qualification_panel.py): task-clustered released-judge scorer with a holdout lock.
+- [`scripts/build_judgmentbench_reward_data.py`](scripts/build_judgmentbench_reward_data.py): task-disjoint attorney-preference dataset builder.
+- [`scripts/train_judgmentbench_reward_model.py`](scripts/train_judgmentbench_reward_model.py): frozen QLoRA reward-model trainer.
+- [`scripts/score_judgmentbench_reward_model.py`](scripts/score_judgmentbench_reward_model.py): task-clustered reward-model qualification scorer.
 - [`scripts/run_blinded_judges.py`](scripts/run_blinded_judges.py): stage-gated model-judge runner.
 - [`test_protocol.py`](test_protocol.py): chronology and integrity checks.
 - [`test_review_packet.py`](test_review_packet.py): blinding and review-order checks.
