@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_STUDY_DESIGN__NO_CLAIM_BEARING_OUTCOMES",
+  "study_id": "legal-real-world-utility-v1",
+  "question": "Which candidate legal environment will produce the greatest improvement in lawyer-reviewed work on untouched matter families at a fixed training budget, and where might it cause a regression?",
+  "estimand": {
+    "unit": "candidate environment by training seed",
+    "utility": "Change from the common starting policy in blinded professional review on untouched matter families.",
+    "budget": "Matched generated-token and optimizer-update budget, with measurement and review cost reported separately.",
+    "primary_outcome": "Professional work-product preference after task verification.",
+    "secondary_outcomes": [
+      "substantive legal error",
+      "professional judgment",
+      "usefulness",
+      "revision burden",
+      "tone suitability",
+      "concision without loss",
+      "source-native benchmark score"
+    ]
+  },
+  "workflow_construction": {
+    "initial_scope": "One real legal workflow with defined decisions, source materials, and deliverables.",
+    "matter_families": "Related matters that vary legally important facts, authority, or client goals.",
+    "protected_split": "Complete matter families remain untouched until the predictor, evaluator, and decision rule are frozen.",
+    "task_verification": "Verify required inputs, requested deliverables, source use, and output integrity before quality judgment. Invalid comparisons are excluded rather than scored as poor quality."
+  },
+  "candidate_environments": [
+    {
+      "name": "source_native_rubric",
+      "role": "strong native control"
+    },
+    {
+      "name": "quality_axis_balanced",
+      "role": "coverage control across substance, judgment, and presentation"
+    },
+    {
+      "name": "policy_measured",
+      "role": "candidate selected from starting-policy measurements"
+    }
+  ],
+  "matched_contract": [
+    "starting policy",
+    "trainer and loss",
+    "training budget",
+    "sampling contract",
+    "checkpoint schedule",
+    "held-out matter panel",
+    "professional-review protocol"
+  ],
+  "pretraining_measurements": [
+    "usable rubric signal per generated token",
+    "effective task coverage",
+    "workflow-decision coverage",
+    "reward association with tone, concision, and professional preference",
+    "trait-association coverage and concentration",
+    "missing-input and invalid-deliverable rates",
+    "generated cost",
+    "measurement disagreement and uncertainty"
+  ],
+  "prediction": {
+    "outputs": [
+      "professional utility by candidate and budget",
+      "predictive interval and support status",
+      "matter-family regression risk",
+      "environment selection or abstention"
+    ],
+    "development_partition": "Complete matter families assigned before model fitting.",
+    "prospective_partition": "Untouched matter families and all their variants.",
+    "freeze": "Feature definitions, fitted model, candidate identities, predicted outcomes, uncertainty, and decision rule are hashed before prospective outcomes are opened."
+  },
+  "baselines": [
+    "training-fold mean",
+    "starting performance",
+    "rubric score",
+    "rubric size and criterion composition",
+    "output length",
+    "uniform mixture",
+    "source-native mixture",
+    "fixed environment selected on development families"
+  ],
+  "evaluation": {
+    "prediction_metrics": [
+      "professional-utility error",
+      "pairwise environment rank accuracy",
+      "predictive interval coverage"
+    ],
+    "decision_metrics": [
+      "allocation regret",
+      "best-environment decision accuracy",
+      "professional utility reached per total research cost"
+    ],
+    "regression_metrics": [
+      "ROC AUC",
+      "average precision",
+      "Brier score",
+      "recall in the highest-risk 20 percent of matter families"
+    ],
+    "uncertainty": "Resample training seeds and matter families at their actual level. Repeated generations and reviewer calls remain nested observations.",
+    "cost": "Charge qualification, probes, training, evaluation, expert review, failures, and evaluator inference separately."
+  },
+  "decision_rule": {
+    "select": "Select only when the predicted advantage over both strong controls exceeds training and reviewer uncertainty and the candidate passes all regression guardrails.",
+    "abstain": "Retain a control or request another measurement when support is weak, predicted margins are small, or reviewers do not resolve enough comparisons.",
+    "regression_guardrail": "Freeze a material family-regression threshold before training. One aggregate gain cannot override a guardrail failure."
+  },
+  "evaluator_qualification": {
+    "primary": "Blinded practicing-lawyer comparison on the same verified work products.",
+    "surrogate": "A model evaluator may reduce review cost only after task-family-held-out qualification against professional preferences. It remains a secondary outcome.",
+    "bias_checks": [
+      "presentation order",
+      "repeat consistency",
+      "output length",
+      "rubric-score leakage",
+      "workflow and matter-family coverage"
+    ]
+  },
+  "benchmark_reduction": {
+    "timing": "Only after the broad development evaluation is complete.",
+    "objective": "Find the smallest subset that preserves environment ranking, regression findings, and uncertainty decisions.",
+    "qualification": "Freeze the subset on development matters and test it on untouched matter families.",
+    "failure": "A small benchmark that changes the training decision or misses a material regression does not qualify."
+  },
+  "claim_boundary": [
+    "Benchmark improvement is not treated as professional utility.",
+    "One workflow does not establish transfer across legal practice.",
+    "A retrospective reconstruction cannot be relabeled as a prospective result.",
+    "No real-world predictability claim is made until the untouched matter-family test is scored."
+  ]
+}

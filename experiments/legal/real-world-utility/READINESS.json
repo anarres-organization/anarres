@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "NOT_READY_FOR_PROSPECTIVE_LAUNCH",
+  "study_id": "legal-real-world-utility-v1",
+  "gates": [
+    {
+      "gate": "matched_training_interventions",
+      "status": "missing",
+      "evidence": "No admitted public source contains multiple matched legal training environments and professional judgments on their untouched outputs."
+    },
+    {
+      "gate": "professional_endpoint",
+      "status": "partially_qualified",
+      "evidence": "JudgmentBench supplies task-held-out attorney preferences, while the current model surrogate reaches 71.9 percent agreement on its held-out panel. Direct expert review remains required for the primary endpoint."
+    },
+    {
+      "gate": "starting_policy_measurements",
+      "status": "method_ready_runtime_pending",
+      "evidence": "Signal, coverage, cost, validity, and trait-association measurements are specified. A new workflow must retain the candidate work products needed for non-rubric readouts."
+    },
+    {
+      "gate": "task_verification",
+      "status": "method_ready",
+      "evidence": "Required matter materials and deliverables are checked before quality scoring, following the separation between task validity and outcome judgment."
+    },
+    {
+      "gate": "protected_matter_families",
+      "status": "design_ready_panel_missing",
+      "evidence": "The split and freeze rules are specified, but no claim-bearing workflow or matter-family panel has been selected."
+    },
+    {
+      "gate": "strong_baselines_and_abstention",
+      "status": "ready",
+      "evidence": "The protocol includes source-native, uniform, fixed-environment, starting-performance, rubric, and length baselines with a support-aware abstention rule."
+    },
+    {
+      "gate": "cost_accounting",
+      "status": "ready",
+      "evidence": "Probe, training, evaluation, expert-review, failure, and evaluator-inference costs are charged separately."
+    }
+  ],
+  "admissible_next_inputs": [
+    "One selected workflow with a practitioner-reviewed decision and deliverable map.",
+    "A historical run retaining candidate work products, rewards, checkpoints, and untouched professional outcomes.",
+    "A new matched intervention with at least three candidate environments and multiple training seeds."
+  ],
+  "launch_rule": "Launch only after matched interventions, a direct professional endpoint, and protected matter families are all ready. Otherwise continue source qualification or method development without opening a prospective claim."
+}

@@ -13,9 +13,10 @@ This program asks:
 
 | Decision | Public test | Result |
 | --- | --- | --- |
+| Predict real-world legal utility | [Real-world utility protocol](real-world-utility/README.md) | The estimand, candidate environments, protected matter-family split, professional endpoint, baselines, uncertainty, and abstention rule are frozen. The prospective launch remains blocked on matched interventions and direct professional review. |
 | Select a training mixture | [Prospective SylloGym panel](environment-selection/README.md) | A frozen policy-response rule selected the observed best of three mixtures. Its advantage was too small and uncertain to justify replacing the controls, so the rule abstained. |
 | Flag regression risk | [LAB learning dynamics](lab-learning-dynamics/README.md) | Task and workflow structure predicted later regressions in held-out practice areas with 0.648 ROC AUC and captured 37.0% of regressions in the highest-risk 20% of tasks. |
-| Audit rubric externalities | [LAB rubric externalities](rubric-externalities/README.md) | Source qualification finds that tone and concision are almost absent from the released LAB criteria. A frozen blinded-comparison protocol is prepared to test whether those qualities change across continued training. Independent scoring has not started. |
+| Audit rubric externalities | [LAB rubric externalities](rubric-externalities/README.md) | Released attorney judgments establish rubric-preference disagreement. LAB supplies one limited concision case and a consistent reward-length association, while the current pre-run externality predictor abstains. |
 | Qualify a frontier legal workflow | [LAB workflow intake](lab-workflow-intake/README.md) | A model-agnostic intake validates practice areas, matter documents, deliverables, and criterion-level review structure before model responses or outcomes are read. |
 | Pin a LAB runtime | [LAB execution contract](lab-workflow-intake/EXECUTION_CONTRACT.md) | A versioned record binds the starting policy, agent harness, judge harness, outcome semantics, accounting, and protected outcomes without starting execution. |
 
