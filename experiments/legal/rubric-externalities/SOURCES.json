@@ -23,6 +23,13 @@
       "role": "public attorney-preference, released-autograder, and length-sensitivity calibration source"
     },
     {
+      "name": "Qwen3.5-9B",
+      "uri": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "license": "Apache-2.0",
+      "role": "open backbone for the task-held-out attorney-preference reward-model experiment"
+    },
+    {
       "name": "HyperIntervention",
       "uri": "https://github.com/Hyperstitioncc/HyperIntervention",
       "revision": "02f25ce5ef7f7e34fa0f4a42459e34550a960aea",

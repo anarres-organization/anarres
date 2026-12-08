@@ -20,6 +20,15 @@ disagreement between rubric scores and professional preference. The tested
 models do not improve on the task-mean baseline, so no risk score is frozen.
 This remains a retrospective mechanism study rather than a prospective result.
 
+We next qualify an open preference evaluator using the released attorney
+comparisons. A Qwen3.5-9B reward model is fit on complete development tasks and
+evaluated on different legal tasks. The model advances only if it improves on
+its unmodified backbone and the strongest released autograder before the
+held-out tasks are scored. If qualified, it will support repeated
+starting-policy measurements without replacing the final independent review.
+The split, model revision, training recipe, and stopping rules are fixed in
+[`JUDGMENTBENCH_REWARD_MODEL_PROTOCOL.json`](JUDGMENTBENCH_REWARD_MODEL_PROTOCOL.json).
+
 ## Reconstructing a full post-training test from public runs
 
 This reconstruction uses released interventions rather than treating static

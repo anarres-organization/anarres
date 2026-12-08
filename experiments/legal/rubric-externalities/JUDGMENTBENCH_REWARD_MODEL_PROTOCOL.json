@@ -1,0 +1,103 @@
+{
+  "artifact": "JUDGMENTBENCH_REWARD_MODEL_PROTOCOL_V1",
+  "status": "FROZEN_PENDING_EXECUTION",
+  "question": "Can a compact open reward model trained on attorney comparisons recover professional preference on entirely new legal tasks?",
+  "evidence_boundary": [
+    "This experiment qualifies a preference evaluator. It does not predict a post-training externality by itself.",
+    "The 1,530 comparisons are nested within 30 tasks. Tasks, rather than comparisons, define every split.",
+    "The released labels contain one attorney choice per comparison and do not represent consensus judgments."
+  ],
+  "source": {
+    "dataset": "judgmentbench/JudgmentBench",
+    "revision": "e4ae23e37c50065d4740b35bf7643616b709e436",
+    "license": "MIT",
+    "sha256": {
+      "tasks.csv": "96d32a709796b476d8b493f6e2448bc22bce670a0949188e78aceb1f2e9a5903",
+      "outputs.csv": "05c6b5219e12790c453b77d95fa86ed01c713323721bab2ff147febc943d49e5",
+      "annotations_comparative_judgment.csv": "9dd45a24911e233299cb8de6984d565ff6f71ee6e08fa44fd370d4fb2b57e392"
+    }
+  },
+  "task_split": {
+    "source": "data/judgmentbench-qualification-panel.json",
+    "source_sha256": "04db5f56198ab593857dc26e7daa4b9097a5e8bb4581287f3cd747da2150be0e",
+    "fit_tasks": [
+      "task_004",
+      "task_009",
+      "task_011",
+      "task_013",
+      "task_014",
+      "task_016",
+      "task_018",
+      "task_019",
+      "task_024",
+      "task_026",
+      "task_029",
+      "task_030"
+    ],
+    "qualification_tasks": [
+      "task_002",
+      "task_007",
+      "task_010",
+      "task_012",
+      "task_017",
+      "task_022"
+    ],
+    "holdout_tasks": [
+      "task_001",
+      "task_003",
+      "task_005",
+      "task_006",
+      "task_008",
+      "task_015",
+      "task_020",
+      "task_021",
+      "task_023",
+      "task_025",
+      "task_027",
+      "task_028"
+    ],
+    "selection_note": "The outer development and holdout split was already frozen. Within development, the three lowest SHA-256 task hashes per task category under the prefix judgmentbench-reward-v1 form the qualification set."
+  },
+  "inputs": {
+    "candidate_context": "task prompt plus the same pinned top-10 retrieved document chunks used by the candidate-judge audit",
+    "rubric_visible": false,
+    "reason": "The target is professional preference beyond explicit rubric scoring. The attorney comparison protocol did not ask reviewers to apply the task rubric."
+  },
+  "model": {
+    "base": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "license": "Apache-2.0",
+    "objective": "pairwise Bradley-Terry loss over one scalar score per candidate output",
+    "implementation": "Hugging Face TRL RewardTrainer with a trainable scalar score head",
+    "adaptation": "QLoRA",
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "learning_rate": 0.0001,
+    "epochs": 1,
+    "global_pair_batch_size": 32,
+    "maximum_sequence_tokens_per_candidate": 16384,
+    "center_rewards_coefficient": 0.01,
+    "seeds": [42, 77]
+  },
+  "qualification": {
+    "comparators": [
+      "the unmodified Qwen/Qwen3.5-9B backbone under the same scalar-scoring interface",
+      "the strongest released JudgmentBench autograder on the same qualification tasks"
+    ],
+    "metrics": [
+      "attorney agreement",
+      "Cohen's kappa",
+      "task-bootstrap intervals",
+      "agreement by quality contrast",
+      "association with output length"
+    ],
+    "advance_rule": "Advance only if the two-seed mean improves attorney agreement over the unmodified backbone and is not worse than the strongest released autograder on the same tasks. Cohen's kappa must be positive. No holdout label may enter this decision."
+  },
+  "holdout": {
+    "procedure": "Refit both seeds on all 18 development tasks without changing the recipe. Average their scalar scores and evaluate once on all comparisons from the 12 held-out tasks.",
+    "direct_comparison_panel": "Report the previously frozen 36-comparison panel separately for direct comparison with GPT-5.5.",
+    "success_rule": "The evaluator is qualified only if it exceeds the strongest released autograder on the full task-held-out set and exceeds GPT-5.5's 71.875% agreement on the frozen 36-comparison panel. Report task-bootstrap intervals and do not treat nested comparisons as independent tasks."
+  },
+  "next_use": "A qualified evaluator may score repeated LAB starting-policy outputs. Rubric signal and attorney-calibrated preference disagreement would then become separate pre-training measurements for externality prediction."
+}
