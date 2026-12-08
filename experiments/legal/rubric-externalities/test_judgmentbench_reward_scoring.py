@@ -29,6 +29,13 @@ class RewardScoringTest(unittest.TestCase):
         self.assertEqual(model.config.pad_token_id, 7)
         self.assertEqual(model.config.text_config.pad_token_id, 7)
 
+    def test_reward_text_matches_trl_eos_handling(self) -> None:
+        self.assertEqual(MODULE.reward_text("prompt", "answer", "<eos>"), "promptanswer<eos>")
+        self.assertEqual(
+            MODULE.reward_text("prompt", "answer<eos>", "<eos>"),
+            "promptanswer<eos>",
+        )
+
     def test_summary_uses_option_orientation_and_task_bootstrap(self) -> None:
         annotations = {
             "a1": {

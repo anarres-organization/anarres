@@ -30,9 +30,21 @@ def sha256(path: Path) -> str:
 def set_padding_token(model: object, pad_token_id: int) -> None:
     """Set padding on both ordinary and composite model configurations."""
     model.config.pad_token_id = pad_token_id
-    text_config = getattr(model.config, "text_config", None)
+    get_text_config = getattr(model.config, "get_text_config", None)
+    text_config = (
+        get_text_config()
+        if get_text_config is not None
+        else getattr(model.config, "text_config", None)
+    )
     if text_config is not None:
         text_config.pad_token_id = pad_token_id
+
+
+def reward_text(prompt: str, response: str, eos_token: str) -> str:
+    """Match TRL's non-conversational reward-model preprocessing."""
+    if not response.endswith(eos_token):
+        response += eos_token
+    return prompt + response
 
 
 def percentile(values: list[float], probability: float) -> float:
@@ -227,7 +239,9 @@ def main() -> None:
     candidates = []
     for row in data:
         for side in ("chosen", "rejected"):
-            candidates.append((row, side, row["prompt"] + row[side]))
+            candidates.append(
+                (row, side, reward_text(row["prompt"], row[side], tokenizer.eos_token))
+            )
     rewards = []
     for start in range(0, len(candidates), args.batch_size):
         batch = candidates[start : start + args.batch_size]
