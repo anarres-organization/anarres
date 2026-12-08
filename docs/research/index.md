@@ -7,4 +7,6 @@ hide:
 
 # Research
 
-Anarres studies how training environments change downstream learning. These articles explain the questions behind the released experiments, the evidence that currently supports them, and the boundaries that remain.
+Anarres studies how training environments change downstream learning. Our research notes connect the questions behind the project to released experiments, including the results that worked and the failures that define where each method stops.
+
+## Latest research
