@@ -1,10 +1,16 @@
 ---
 title: Research
-description: Research notes from Anarres on measuring and comparing training environments.
+description: Research from Anarres on measuring which training environments help models improve.
 hide:
+  - navigation
   - toc
+  - footer
 ---
 
-# Research
+<div class="anarres-research-hero" markdown>
+<p class="anarres-research-kicker">Research at Anarres</p>
 
-Anarres studies how training environments change downstream learning. These articles explain the questions behind the released experiments, the evidence that currently supports them, and the boundaries that remain.
+# Choosing what self-improving systems should learn from
+
+Anarres studies how training environments shape downstream learning. We measure candidate experience under the starting policy and test whether those measurements forecast gains and regressions. Each report includes the failures that define where its method stops working.
+</div>
