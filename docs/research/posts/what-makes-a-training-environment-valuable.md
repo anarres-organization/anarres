@@ -10,7 +10,7 @@ hide:
   - toc
 ---
 
-The scarce resource in model training is useful experience: data that is valid, informative for the current model, aligned with the intended target, and worth its training cost. Synthetic generation can now produce mathematical problems, code tasks, simulated robot trajectories, proof attempts, and candidate scientific structures faster than teams can train on and evaluate them. Greater supply therefore makes the selection problem more important.
+The scarce resource in model training is useful experience: data that the current model can learn from and that improves the intended target at a reasonable cost. Synthetic generation can now produce mathematical problems, code tasks, simulated robot trajectories, proof attempts, and candidate scientific structures faster than teams can train on and evaluate them. Greater supply therefore makes the selection problem more important.
 
 <!-- more -->
 
@@ -24,9 +24,9 @@ Anarres is an open research program built around that decision. It measures how 
 
 Environment qualification establishes whether training experience is usable. Tasks must execute, rewards must reflect the intended objective, and infrastructure failures must remain separate from model failures. Qualification creates an eligible set. Choosing among those candidates requires evidence about which environment will teach a particular model most effectively.
 
-An environment becomes valuable when it creates learning opportunities that the current model can use, distributes them across the behaviors that matter, and connects them to the intended target at an acceptable cost. Five properties shape that value: valid tasks and feedback, usable signal under the starting model, coverage across relevant cases, affinity with the target, and a benefit large enough to exceed training cost, uncertainty, and regression risk.
+An environment becomes valuable when it creates learning opportunities that the current model can use and distributes them across the behaviors that matter. Those opportunities must also connect to the intended target strongly enough to justify the training cost. Valid feedback is necessary, but it cannot rescue an environment whose signal is too narrow or whose expected gain is smaller than the uncertainty around it.
 
-These properties are policy-relative. A task that creates useful variation for one model may already be solved by another or remain beyond its reach. A training procedure can also discard apparent signal through loss masks, long responses, invalid rewards, or concentration on a small fraction of tasks. Environment value therefore belongs to a complete decision: the starting model, candidate experience, target, training procedure, and budget.
+Environment value is policy-relative. A task that creates useful variation for one model may already be solved by another or remain beyond its reach. The training procedure can also discard apparent signal through masking or concentrate it within a small fraction of tasks. The value of an environment therefore depends on the model being trained and the outcome the run is meant to improve.
 
 ## Measuring value before observing outcomes
 
@@ -34,7 +34,7 @@ Anarres begins with repeated attempts from the unchanged starting model. The mod
 
 The measurements remain native to each domain. Mathematical reinforcement learning can measure how much learning signal survives per generated token and how broadly that signal is distributed across prompts. Coding requires executable correctness, repository context, and tool reliability. Robotics depends on state coverage, task success, and embodiment. Legal work requires workflow and practice-area resolution. Scientific environments require target-specific validity and acquisition cost. The decision process is shared, while the measurements remain specific to the work being evaluated.
 
-The procedure is prospective, meaning that the prediction is fixed before the corresponding training outcomes are opened. We qualify candidates, measure them under the starting model, freeze a forecast or abstention decision, and score it only after matched training runs are complete. This ordering matters because a retrospective fit can explain an observed result without predicting a new one.
+The procedure is prospective, meaning that the prediction is fixed before the corresponding training outcomes are opened. Candidate identities and starting-model measurements are recorded before matched training begins. The forecast is scored only after those runs are complete. This ordering matters because a retrospective fit can explain an observed result without predicting a new one.
 
 ## From one study to a cross-domain program
 
@@ -55,23 +55,17 @@ The same separation appears in consequential workflows. A released [legal-agent 
 
 Scientific decisions add target affinity and acquisition cost. In [molecular design](https://github.com/anarres-organization/anarres/tree/main/experiments/ai-for-science/molecular-design), a frozen graph-aware forecast correctly ordered two replay banks at all three budgets, yet the prespecified decision rule abstained because the observed margins were small relative to uncertainty. Frozen acquisition rules subsequently transferred across independent antibody and protein panels while leaving a smaller set of exploration-favorable landscapes unresolved. In [materials science](https://github.com/anarres-organization/anarres/tree/main/experiments/ai-for-science/materials-science), prospectively frozen selectors missed their best candidates when they extrapolated beyond the range covered by the development environments. These outcomes make evidence-range checks and abstention integral to the method.
 
-Together, the studies refine the original answer. Signal and coverage remain important, while target affinity, regression risk, measurement cost, and the distance from prior evidence determine whether those measurements justify action. Each representation must preserve the native structure of a legal matter, robot trajectory, code repository, or physical system.
+## Choosing what to learn from
 
-## From measurement to a learning loop
+Across these studies, environment value reflects the teaching value of the experience for a particular model and target. Scale and surface difficulty describe the environment, while observed learning opportunities reveal what the model can use. A valuable environment produces meaningful improvement at a cost that makes the training run worthwhile.
 
-The studies turn environment value into a recurring decision that changes with the model. [Synthetic generation](https://arxiv.org/abs/2505.17063) can create reinforcement-learning tasks directly from a task definition, and [physical-AI systems](https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf) can produce large simulated datasets for robot training and testing. These tools expand the supply of candidate experience, while full training, careful evaluation, and trustworthy feedback remain expensive.
+This distinction becomes more important as the supply of candidate experience grows. [Synthetic generation](https://arxiv.org/abs/2505.17063) can create reinforcement-learning tasks from a task definition, and [physical-AI systems](https://research.nvidia.com/labs/cosmos-lab/cosmos-simulation/) can produce simulated experience for robot training. Training and trustworthy evaluation remain expensive. As available tasks outpace training budgets, choosing among them becomes more consequential.
 
-The growing supply changes how training experience should be valued. Dataset size, task difficulty, and surface realism describe an environment, but none determines its utility alone. The relevant quantity is the improvement an environment produces on the intended target at a fixed budget, together with the regressions, uncertainty, and failure modes introduced along the way.
+The released studies show that this decision travels across domains without collapsing their differences. Each setting retains its own measurements and baselines, while the central question remains the same. Predictions can fail when a new candidate lies beyond the evidence used to build them, and small forecast margins can disappear within training variation. In those cases, the sound decision is to abstain.
 
-A reliable estimate of value could guide environment design and compute allocation. It also creates a learning loop: generate or collect candidate experience, qualify its feedback, measure it under the current model, forecast gains and regressions, train only when the evidence supports the run, and repeat as the model changes. Every cycle remeasures the environment because improvement changes which tasks remain informative.
+Environment value also changes as the model improves. Tasks that once produced useful variation may become routine, while previously unreachable tasks may become informative. Repeating the measurement under the updated policy makes each training decision responsive to what the model has already learned.
 
-## The present boundary
-
-Across prospective and retrospective studies, Anarres has evaluated candidate sets beyond the original mathematical design, including public coding studies, robot datasets, molecular acquisition panels, legal mixtures, and atomistic environments. The same decision workflow can be applied across these domains, while the useful measurements and strongest baselines remain specific to each setting. The studies also expose failures when a selector extrapolates beyond its development evidence or when predicted differences are small relative to training variation.
-
-The next decisive test is whether the shared workflow can improve a new environment decision beyond the strongest domain-native rule. That test must charge measurement cost, compare complete learning outcomes, and allow abstention when the evidence is weak.
-
-Self-improving systems can now create more candidate experience than they can responsibly absorb. Their progress will depend on determining which experience is worth learning from, what it is likely to change, and when the available evidence is too weak to justify another training run.
+Self-improving systems need a way to judge whether the experience they create is worth learning from. Measuring that teaching value under the current policy turns a growing supply of candidate experience into deliberate improvement.
 
 <footer class="anarres-article-footer" markdown>
 Explore the [released studies](https://github.com/anarres-organization/anarres#research-program), [run the toolkit](https://anarres.world/getting-started/) on a candidate environment, or [propose a prospective study](https://github.com/anarres-organization/anarres/issues/new?template=experiment-proposal.yml).
