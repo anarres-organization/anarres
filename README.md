@@ -153,7 +153,7 @@ portable records and do not require a domain runtime:
 | Connect a native environment to an adapter | `anarres init <directory> ...` | A pinned `anarres.toml` source manifest |
 | Inspect a native environment and its adapter | `anarres inspect <environment>` | Native format, source identity, adapter readiness, and missing requirements |
 | Measure a source under the starting policy | `anarres probe <environment> ...` | A shared probe-run or domain-native profile input |
-| Find invalid, unusable, or comparison-ready measurements | `anarres qualify <environment-or-probe>` | Source checks or measurement status counts |
+| Find invalid, unusable, or comparison-ready evidence | `anarres qualify <environment-or-evidence>` | Source checks, measurement status counts, or behavioral-pressure diagnostics |
 | Create a portable environment record | `anarres measure <input> --output <record>` | Coordinates, provenance, costs, and a content digest |
 | Compare a candidate panel | `anarres design <record-a> <record-b>` | Compatibility checks and candidate coordinate ranges |
 | Check a record before using it | `anarres validate <record>` | Structural, semantic, and integrity results |
@@ -172,6 +172,12 @@ The adapter preserves each study's measurements, units, failure states, and
 costs rather than replacing them with one universal model. See
 [Install domain workflows](docs/adapters.md) for the supported adapters and
 their first useful commands.
+
+Qualification can also audit whether reinforcement favors a monitored behavior
+under the current policy. The [behavioral-pressure guide](docs/behavioral-pressure.md)
+shows how to pin and validate trait detectors, condition on context, retain
+negative controls, and keep these diagnostics separate from predictions of
+post-training behavior.
 
 ## How it works
 
