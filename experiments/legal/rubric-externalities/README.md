@@ -553,6 +553,30 @@ formatting qualities are not described as non-rubric because LAB evaluates
 them more often. Results remain separate by reviewer, judge, and axis, with
 disagreement and invalid comparisons reported directly.
 
+## From observed externalities to training mechanism
+
+The current study asks whether a change that is favorable under the original
+rubric transfers to independently assessed qualities, and whether that gap can
+be anticipated from information available before training. It does not infer
+the training mechanism from rubric coverage or reward correlation alone.
+
+Trait Selection Decomposition provides a useful boundary for that
+interpretation. It shows that a behavior can become more common even when
+rollouts exhibiting it do not receive greater reinforcement on average. The
+change can reflect direct selection for the behavior, transfer from updates to
+other behaviors, or reward differences within the same coarse behavior class.
+The result makes a rubric--trait association informative but insufficient for
+explaining why tone, concision, or professional preference changes.
+
+Applying that decomposition requires information absent from the released LAB
+run: trait labels on training rollouts, the coefficients actually used by the
+optimizer, per-rollout training gradients, and gradients of the same traits on
+a fixed readout set. A future instrumented run could retain those quantities
+and separate direct selection on a communication trait from within-class
+transfer. Without them, the present study remains a prospective outcome test:
+it measures whether the externality occurs and whether it can be predicted,
+while leaving its gradient-level cause unresolved.
+
 ## Decision rule and claim boundary
 
 The analysis compares each later checkpoint with the starting policy and
@@ -751,3 +775,4 @@ the original LAB score as a separate outcome.
 - [Chasing the Tail](https://arxiv.org/abs/2509.21500)
 - [Reward Hacking in Rubric-Based Reinforcement Learning](https://arxiv.org/abs/2605.12474)
 - [Scoring Higher, Answering Worse](https://arxiv.org/abs/2609.38847)
+- [Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](https://arxiv.org/abs/2612.04323)
