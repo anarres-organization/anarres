@@ -27,6 +27,14 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def set_padding_token(model: object, pad_token_id: int) -> None:
+    """Set padding on both ordinary and composite model configurations."""
+    model.config.pad_token_id = pad_token_id
+    text_config = getattr(model.config, "text_config", None)
+    if text_config is not None:
+        text_config.pad_token_id = pad_token_id
+
+
 def percentile(values: list[float], probability: float) -> float:
     ordered = sorted(values)
     index = round((len(ordered) - 1) * probability)
@@ -211,9 +219,9 @@ def main() -> None:
         quantization_config=quantization,
         device_map="auto",
     )
-    model.config.pad_token_id = tokenizer.pad_token_id
     if args.adapter:
         model = PeftModel.from_pretrained(model, args.adapter)
+    set_padding_token(model, tokenizer.pad_token_id)
     model.eval()
 
     candidates = []

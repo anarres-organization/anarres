@@ -6,6 +6,7 @@ from __future__ import annotations
 import importlib.util
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent
 SPEC = importlib.util.spec_from_file_location(
@@ -17,6 +18,17 @@ SPEC.loader.exec_module(MODULE)
 
 
 class RewardScoringTest(unittest.TestCase):
+    def test_padding_token_updates_composite_text_config(self) -> None:
+        model = SimpleNamespace(
+            config=SimpleNamespace(
+                pad_token_id=None,
+                text_config=SimpleNamespace(pad_token_id=None),
+            )
+        )
+        MODULE.set_padding_token(model, 7)
+        self.assertEqual(model.config.pad_token_id, 7)
+        self.assertEqual(model.config.text_config.pad_token_id, 7)
+
     def test_summary_uses_option_orientation_and_task_bootstrap(self) -> None:
         annotations = {
             "a1": {
