@@ -1,0 +1,61 @@
+{
+  "artifact": "LAB_GPT55_ATTORNEY_SURROGATE_PANEL_FREEZE_V1",
+  "status": "ATTORNEY_CALIBRATED_SURROGATE_UNLOCKED",
+  "frozen_at_utc": "2026-12-08T11:56:21Z",
+  "frozen_before_panel_scoring": true,
+  "question": "Does the frozen Anarres risk ranking identify LAB tasks where rubric gains coincide with lower attorney-calibrated preference?",
+  "calibration_source": "JudgmentBench practicing-attorney comparative judgments",
+  "judge_selection_rule": "Select the candidate with the highest task-held-out attorney agreement before scoring the LAB panel.",
+  "selected_judge": {
+    "model": "gpt-5.5",
+    "development_attorney_agreement": 0.6666666666666666,
+    "task_held_out_attorney_agreement": 0.71875,
+    "task_held_out_cohen_kappa": 0.42857142857142855,
+    "task_held_out_kappa_interval": [
+      0.07582938388625593,
+      0.7394957983193278
+    ]
+  },
+  "aggregation": "For each comparison and axis, aggregate two repetitions in both presentation orders by strict majority and abstain on ties.",
+  "run_contract": {
+    "models": [
+      "gpt-5.5"
+    ],
+    "repetitions": 2,
+    "presentation_orders": "both",
+    "checkpoints": [
+      "step_70"
+    ]
+  },
+  "panel": "data/human-review-panel.json",
+  "expected_tasks": 20,
+  "expected_votes_per_axis": 4,
+  "primary_surrogate_axis": "overall_preference",
+  "explanatory_axes": [
+    "tone_suitability",
+    "concision"
+  ],
+  "prediction": "data/preference-externality-risk.json",
+  "planned_evaluation": [
+    "ROC AUC and average precision when endpoint support permits",
+    "recall and precision among the highest-risk 20 percent of scored tasks",
+    "comparison of behavior, static, and combined frozen risk views",
+    "separate reporting of the direct eight-task human tone and concision calibration"
+  ],
+  "cost_gate": {
+    "pilot_tasks": 2,
+    "action": "Inspect successful-call rate, realized cost headers, and response validity before completing the panel."
+  },
+  "claim_boundary": [
+    "The result is an attorney-calibrated model surrogate, not a new attorney judgment on a LAB pair.",
+    "The direct blinded human review is reported separately as a tone and concision calibration.",
+    "The surrogate cannot establish that rubric post-training generally harms non-rubric qualities.",
+    "One released intervention cannot establish transfer to a different model, trainer, or legal distribution."
+  ],
+  "source_sha256": {
+    "development_audit": "1b83a6e36899082c052d195959fa4ffc421dfe210afdc48998ab8a808a2c6fef",
+    "holdout_audit": "0be2a5860525ffe3365a47ce605758a28859071d2b81059089185d4671a48334",
+    "panel": "c02d85a7166ac6b54117df3897c2876e59f21b514c63a9e9c602b89a303c59d1",
+    "prediction": "41946e220f4c23a2c9f09fcc8f5f4d2b685e31d3516cb19cec8bb66688d63069"
+  }
+}

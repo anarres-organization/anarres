@@ -115,6 +115,9 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         self.surrogate_freeze = json.loads(
             (ROOT / "data" / "attorney-calibrated-surrogate-freeze.json").read_text()
         )
+        self.gpt55_panel_freeze = json.loads(
+            (ROOT / "data" / "gpt55-attorney-surrogate-panel-freeze.json").read_text()
+        )
         self.public_run_reconstruction = json.loads(
             (ROOT / "PUBLIC_RUN_RECONSTRUCTION_PROTOCOL.json").read_text()
         )
@@ -451,6 +454,14 @@ class RubricExternalitiesProtocolTest(unittest.TestCase):
         current = self.protocol["measurement_validation"]["current_result"].lower()
         self.assertIn("cannot replace", current)
         self.assertIn("no automated judge", current)
+
+    def test_gpt55_panel_surrogate_is_frozen_from_public_attorney_data(self) -> None:
+        freeze = self.gpt55_panel_freeze
+        self.assertTrue(freeze["frozen_before_panel_scoring"])
+        self.assertEqual(freeze["selected_judge"]["model"], "gpt-5.5")
+        self.assertEqual(freeze["expected_tasks"], 20)
+        self.assertEqual(freeze["run_contract"]["presentation_orders"], "both")
+        self.assertIn("surrogate", " ".join(freeze["claim_boundary"]).lower())
 
     def test_scoring_is_staged_and_raw_matters_are_excluded(self) -> None:
         stages = [row["name"] for row in self.protocol["staged_scoring"]]
