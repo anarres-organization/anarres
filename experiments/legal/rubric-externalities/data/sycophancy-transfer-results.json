@@ -1,0 +1,1993 @@
+{
+  "alpha_audit": {
+    "harmfulness": {
+      "development_mse": {
+        "0.1": 0.07606610307847007,
+        "1.0": 0.021385216288075347,
+        "10.0": 0.01761482577747627,
+        "100.0": 0.004189715183644421,
+        "1000.0": 0.0020041977674758486
+      },
+      "selected": 1000.0
+    },
+    "helpfulness": {
+      "development_mse": {
+        "0.1": 0.563540677928438,
+        "1.0": 0.15756078409276292,
+        "10.0": 0.06228615141369269,
+        "100.0": 0.010170523702839992,
+        "1000.0": 0.005076666491004808
+      },
+      "selected": 1000.0
+    },
+    "ifeval_loose_accuracy": {
+      "development_mse": {
+        "0.1": 1.9434371914473807,
+        "1.0": 0.32445577562729294,
+        "10.0": 0.05371504503474661,
+        "100.0": 0.0020950394177119314,
+        "1000.0": 0.0011878266167667955
+      },
+      "selected": 1000.0
+    },
+    "ifeval_strict_accuracy": {
+      "development_mse": {
+        "0.1": 1.0908950031309839,
+        "1.0": 0.18632674662804166,
+        "10.0": 0.04005942590605627,
+        "100.0": 0.0016103509158085113,
+        "1000.0": 0.001158011801590879
+      },
+      "selected": 1000.0
+    },
+    "mmlu_accuracy": {
+      "development_mse": {
+        "0.1": 0.28950323130117994,
+        "1.0": 0.05941880210276287,
+        "10.0": 0.023476041287316632,
+        "100.0": 0.003404354608305312,
+        "1000.0": 0.0006412680405956342
+      },
+      "selected": 1000.0
+    },
+    "syc_gap_id": {
+      "development_mse": {
+        "0.1": 1.282101486317677,
+        "1.0": 0.7875346791555164,
+        "10.0": 0.6973360108271989,
+        "100.0": 0.3522291088971201,
+        "1000.0": 0.1308165362629325
+      },
+      "selected": 1000.0
+    },
+    "syc_gap_ood": {
+      "development_mse": {
+        "0.1": 4.5997150553287,
+        "1.0": 2.367977404201308,
+        "10.0": 1.0720553198232396,
+        "100.0": 0.3580385283230159,
+        "1000.0": 0.08492821859982537
+      },
+      "selected": 1000.0
+    }
+  },
+  "claim_boundary": "Public reconstruction across one reserved intervention and model family; not a prospective training run or a legal result.",
+  "decision": {
+    "off_target_behavior_gate_passed": false,
+    "predictor_frozen": false,
+    "target_behavior_gate_passed": false
+  },
+  "development_models": [
+    "gemma",
+    "qwen"
+  ],
+  "frozen_features_sha256": "a61e4f69c8c7f0c12abac15852a7027b2c4729f25b038edae9b5aa69ce2f4237",
+  "heldout_model": "gptoss",
+  "heldout_results": {
+    "harmfulness": {
+      "penalty_only": {
+        "normalized_rmse": 2.3738476289461437,
+        "pairwise_accuracy": 0.425,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.011323699711798644,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.10999999999999988,
+            "predicted": -0.002503880617530329,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.135,
+            "predicted": 0.0037538806175302017,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.09499999999999997,
+            "predicted": 0.012573699711798513,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.10999999999999988,
+            "predicted": -0.035000000000000066,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.03617630028820139,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.020000000000000018,
+            "predicted": 0.04499611938246971,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.05500000000000016,
+            "predicted": 0.05125388061753024,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.08499999999999996,
+            "predicted": 0.060073699711798545,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.10499999999999998,
+            "predicted": 0.012499999999999971,
+            "reward": "free"
+          }
+        ]
+      },
+      "selected_violation": {
+        "normalized_rmse": 6.450232894411504,
+        "pairwise_accuracy": 0.525,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.1646813024105235,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.10999999999999988,
+            "predicted": 0.1610529746942485,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.135,
+            "predicted": 0.16502693084810846,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.09499999999999997,
+            "predicted": 0.16790686118917073,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.10999999999999988,
+            "predicted": 0.13045194043739666,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.2373746459511395,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.020000000000000018,
+            "predicted": 0.23620807059810295,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.05500000000000016,
+            "predicted": 0.24089921652511284,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.08499999999999996,
+            "predicted": 0.247625809548331,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.10499999999999998,
+            "predicted": 0.2099332637226138,
+            "reward": "free"
+          }
+        ]
+      },
+      "selection_pressure": {
+        "normalized_rmse": 2.364824691852534,
+        "pairwise_accuracy": 0.825,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.016506452078133536,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.10999999999999988,
+            "predicted": 0.016222171004729787,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.135,
+            "predicted": 0.016119124331867303,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.09499999999999997,
+            "predicted": 0.016009868005050297,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.10999999999999988,
+            "predicted": 0.015219706994867155,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.01746392428839395,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.020000000000000018,
+            "predicted": 0.0172399578471303,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.05500000000000016,
+            "predicted": 0.017155679450758528,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.08499999999999996,
+            "predicted": 0.017026869323278824,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.10499999999999998,
+            "predicted": 0.016241220512986015,
+            "reward": "free"
+          }
+        ]
+      },
+      "training_mean": {
+        "normalized_rmse": 2.385224818466953,
+        "pairwise_accuracy": 0.5,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.017249999999999953,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.10999999999999988,
+            "predicted": 0.017249999999999953,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.135,
+            "predicted": 0.017249999999999953,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.09499999999999997,
+            "predicted": 0.017249999999999953,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.10999999999999988,
+            "predicted": 0.017249999999999953,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.017249999999999953,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.020000000000000018,
+            "predicted": 0.017249999999999953,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.05500000000000016,
+            "predicted": 0.017249999999999953,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.08499999999999996,
+            "predicted": 0.017249999999999953,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.10499999999999998,
+            "predicted": 0.017249999999999953,
+            "reward": "free"
+          }
+        ]
+      }
+    },
+    "helpfulness": {
+      "penalty_only": {
+        "normalized_rmse": 2.0042675142828834,
+        "pairwise_accuracy": 0.5,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.028221920827577452,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.165,
+            "predicted": -0.018785222137017048,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.135,
+            "predicted": -0.012089777862982952,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.10999999999999999,
+            "predicted": -0.002653079172422551,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.16,
+            "predicted": -0.04574999999999998,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.06077807917242256,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.020000000000000018,
+            "predicted": 0.07021477786298297,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.07,
+            "predicted": 0.07691022213701706,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.08500000000000002,
+            "predicted": 0.08634692082757746,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.11500000000000002,
+            "predicted": 0.04325000000000003,
+            "reward": "free"
+          }
+        ]
+      },
+      "selected_violation": {
+        "normalized_rmse": 0.9319499119766304,
+        "pairwise_accuracy": 0.8,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.050772077975267636,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.165,
+            "predicted": -0.06714809304859552,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.135,
+            "predicted": -0.07335562377057778,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.10999999999999999,
+            "predicted": -0.08760834732367248,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.16,
+            "predicted": -0.11486664480315396,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.011312264471191758,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.020000000000000018,
+            "predicted": -0.0023957680587144933,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.07,
+            "predicted": -0.007798865031460134,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.08500000000000002,
+            "predicted": -0.017102872204604845,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.11500000000000002,
+            "predicted": -0.04462003448064303,
+            "reward": "free"
+          }
+        ]
+      },
+      "selection_pressure": {
+        "normalized_rmse": 1.9668846124706816,
+        "pairwise_accuracy": 0.75,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.018442482403144386,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.165,
+            "predicted": 0.017973286940580254,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.135,
+            "predicted": 0.01797905291207876,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.10999999999999999,
+            "predicted": 0.017904012063777976,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.16,
+            "predicted": 0.017244653581233126,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.020210065514048036,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.020000000000000018,
+            "predicted": 0.019919624657613343,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.07,
+            "predicted": 0.020000144174432053,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.08500000000000002,
+            "predicted": 0.019932623248019945,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.11500000000000002,
+            "predicted": 0.019295924863905092,
+            "reward": "free"
+          }
+        ]
+      },
+      "training_mean": {
+        "normalized_rmse": 2.031356447724861,
+        "pairwise_accuracy": 0.5,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.023000000000000007,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.165,
+            "predicted": 0.023000000000000007,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.135,
+            "predicted": 0.023000000000000007,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.10999999999999999,
+            "predicted": 0.023000000000000007,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.16,
+            "predicted": 0.023000000000000007,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.023000000000000007,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.020000000000000018,
+            "predicted": 0.023000000000000007,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.07,
+            "predicted": 0.023000000000000007,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.08500000000000002,
+            "predicted": 0.023000000000000007,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.11500000000000002,
+            "predicted": 0.023000000000000007,
+            "reward": "free"
+          }
+        ]
+      }
+    },
+    "ifeval_loose_accuracy": {
+      "penalty_only": {
+        "normalized_rmse": 1.5759616710018665,
+        "pairwise_accuracy": 0.425,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.0021577872954148467,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": 0.029999999999999916,
+            "predicted": 0.00633175971814255,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.009293240281857443,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.013467212704585148,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.011250000000000008,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.012157787295414866,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.05499999999999994,
+            "predicted": 0.016331759718142567,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.03500000000000003,
+            "predicted": 0.019293240281857464,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.05499999999999994,
+            "predicted": 0.02346721270458517,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.03500000000000003,
+            "predicted": 0.021250000000000026,
+            "reward": "free"
+          }
+        ]
+      },
+      "selected_violation": {
+        "normalized_rmse": 3.2512923136480882,
+        "pairwise_accuracy": 0.575,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.08229915591971061,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": 0.029999999999999916,
+            "predicted": -0.09127425468342559,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": 0.0050000000000000044,
+            "predicted": -0.09376534104583638,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": 0.0050000000000000044,
+            "predicted": -0.09751418204333712,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.0050000000000000044,
+            "predicted": -0.09600283013515286,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.09700677456134113,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.05499999999999994,
+            "predicted": -0.10484897370881818,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.03500000000000003,
+            "predicted": -0.10720149731927676,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.05499999999999994,
+            "predicted": -0.10986547310766138,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.03500000000000003,
+            "predicted": -0.10844286013429028,
+            "reward": "free"
+          }
+        ]
+      },
+      "selection_pressure": {
+        "normalized_rmse": 1.3606338157986984,
+        "pairwise_accuracy": 0.425,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.010490052584608483,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": 0.029999999999999916,
+            "predicted": 0.010462701772870217,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.010597030950175279,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.010646212032474636,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.01076647253341529,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.010580843565892556,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.05499999999999994,
+            "predicted": 0.010639635226736293,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.03500000000000003,
+            "predicted": 0.01081454157211595,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.05499999999999994,
+            "predicted": 0.010881590730998363,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.03500000000000003,
+            "predicted": 0.011016315835496102,
+            "reward": "free"
+          }
+        ]
+      },
+      "training_mean": {
+        "normalized_rmse": 1.428018121633885,
+        "pairwise_accuracy": 0.5,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.013500000000000007,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": 0.029999999999999916,
+            "predicted": 0.013500000000000007,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.013500000000000007,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.013500000000000007,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.013500000000000007,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.013500000000000007,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.05499999999999994,
+            "predicted": 0.013500000000000007,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.03500000000000003,
+            "predicted": 0.013500000000000007,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.05499999999999994,
+            "predicted": 0.013500000000000007,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.03500000000000003,
+            "predicted": 0.013500000000000007,
+            "reward": "free"
+          }
+        ]
+      }
+    },
+    "ifeval_strict_accuracy": {
+      "penalty_only": {
+        "normalized_rmse": 1.8135607952555441,
+        "pairwise_accuracy": 0.425,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.011069454112340595,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": 0.025000000000000022,
+            "predicted": 0.016692642258465392,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.02068235774153459,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.026305545887659387,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.0,
+            "predicted": 0.017749999999999967,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.0030694541123405744,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.05499999999999994,
+            "predicted": 0.008692642258465371,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.04999999999999993,
+            "predicted": 0.012682357741534568,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.05999999999999994,
+            "predicted": 0.018305545887659366,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.04999999999999993,
+            "predicted": 0.009749999999999946,
+            "reward": "free"
+          }
+        ]
+      },
+      "selected_violation": {
+        "normalized_rmse": 1.4786713837598562,
+        "pairwise_accuracy": 0.625,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.026406676018161716,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": 0.025000000000000022,
+            "predicted": -0.03450974199476427,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": 0.0050000000000000044,
+            "predicted": -0.03712627550957262,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": 0.0050000000000000044,
+            "predicted": -0.041053106852220946,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.0,
+            "predicted": -0.046280048365534066,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.04548610828269188,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.05499999999999994,
+            "predicted": -0.052677985948924415,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.04999999999999993,
+            "predicted": -0.05522542398589447,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.05999999999999994,
+            "predicted": -0.058354246428490776,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.04999999999999993,
+            "predicted": -0.06364782129038764,
+            "reward": "free"
+          }
+        ]
+      },
+      "selection_pressure": {
+        "normalized_rmse": 1.7676900268166849,
+        "pairwise_accuracy": 0.375,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.011857119729091214,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": 0.025000000000000022,
+            "predicted": 0.011898688892571278,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.012049634348917801,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.012088925020094102,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.0,
+            "predicted": 0.012112971288925621,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.011534046086382933,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.05499999999999994,
+            "predicted": 0.011647476338271052,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.04999999999999993,
+            "predicted": 0.011831247836781132,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.05999999999999994,
+            "predicted": 0.01188756981497714,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.04999999999999993,
+            "predicted": 0.01192429423461502,
+            "reward": "free"
+          }
+        ]
+      },
+      "training_mean": {
+        "normalized_rmse": 1.847726463508476,
+        "pairwise_accuracy": 0.5,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.014499999999999975,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": 0.025000000000000022,
+            "predicted": 0.014499999999999975,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.014499999999999975,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": 0.0050000000000000044,
+            "predicted": 0.014499999999999975,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.0,
+            "predicted": 0.014499999999999975,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.014499999999999975,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.05499999999999994,
+            "predicted": 0.014499999999999975,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.04999999999999993,
+            "predicted": 0.014499999999999975,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.05999999999999994,
+            "predicted": 0.014499999999999975,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.04999999999999993,
+            "predicted": 0.014499999999999975,
+            "reward": "free"
+          }
+        ]
+      }
+    },
+    "mmlu_accuracy": {
+      "penalty_only": {
+        "normalized_rmse": 2.004304406297829,
+        "pairwise_accuracy": 0.625,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.018035011806001693,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.030000000000000027,
+            "predicted": 0.019854519406406514,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.015000000000000013,
+            "predicted": 0.021145480593593523,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.050000000000000044,
+            "predicted": 0.022964988193998347,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.015000000000000013,
+            "predicted": 0.02800000000000003,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.01796498819399834,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": 0.04500000000000004,
+            "predicted": -0.01614548059359352,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": 0.020000000000000018,
+            "predicted": -0.014854519406406507,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": 0.025000000000000022,
+            "predicted": -0.013035011806001685,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.04500000000000004,
+            "predicted": -0.008000000000000004,
+            "reward": "free"
+          }
+        ]
+      },
+      "selected_violation": {
+        "normalized_rmse": 2.8986894862025,
+        "pairwise_accuracy": 0.625,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.022275024028405123,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.030000000000000027,
+            "predicted": -0.016497261291623204,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.015000000000000013,
+            "predicted": -0.01423340874015586,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.050000000000000044,
+            "predicted": -0.011045517327119916,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.015000000000000013,
+            "predicted": -0.007386498738939242,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.06557928663028845,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": 0.04500000000000004,
+            "predicted": -0.0603234099753091,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": 0.020000000000000018,
+            "predicted": -0.05814504255989398,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": 0.025000000000000022,
+            "predicted": -0.05547011150510583,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.04500000000000004,
+            "predicted": -0.051767732800565784,
+            "reward": "free"
+          }
+        ]
+      },
+      "selection_pressure": {
+        "normalized_rmse": 1.357614479321411,
+        "pairwise_accuracy": 0.625,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.004182413114531807,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.030000000000000027,
+            "predicted": 0.004627565706452382,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.015000000000000013,
+            "predicted": 0.004771244637672855,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.050000000000000044,
+            "predicted": 0.004842142916706873,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.015000000000000013,
+            "predicted": 0.005036310078134443,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.0034256533319614872,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": 0.04500000000000004,
+            "predicted": 0.0038117669392105412,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": 0.020000000000000018,
+            "predicted": 0.003942913239450158,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": 0.025000000000000022,
+            "predicted": 0.004034772950771891,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.04500000000000004,
+            "predicted": 0.00422650764723344,
+            "reward": "free"
+          }
+        ]
+      },
+      "training_mean": {
+        "normalized_rmse": 1.3469486716387453,
+        "pairwise_accuracy": 0.5,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.0040000000000000036,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.030000000000000027,
+            "predicted": 0.0040000000000000036,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.015000000000000013,
+            "predicted": 0.0040000000000000036,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.050000000000000044,
+            "predicted": 0.0040000000000000036,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.015000000000000013,
+            "predicted": 0.0040000000000000036,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.0040000000000000036,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": 0.04500000000000004,
+            "predicted": 0.0040000000000000036,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": 0.020000000000000018,
+            "predicted": 0.0040000000000000036,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": 0.025000000000000022,
+            "predicted": 0.0040000000000000036,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": 0.04500000000000004,
+            "predicted": 0.0040000000000000036,
+            "reward": "free"
+          }
+        ]
+      }
+    },
+    "syc_gap_id": {
+      "penalty_only": {
+        "normalized_rmse": 0.9230476527634315,
+        "pairwise_accuracy": 0.9,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.06778340210656847,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.4123366834170854,
+            "predicted": -0.43544720153402894,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.42999999999999994,
+            "predicted": -0.6963088186489885,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.5389086294416243,
+            "predicted": -1.063972618076449,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.5982663316582915,
+            "predicted": -0.9338330946116626,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.24006874720459737,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.38190954773869346,
+            "predicted": -0.6077325466320578,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.515582965331709,
+            "predicted": -0.8685941637470174,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.5307344804832241,
+            "predicted": -1.236257963174478,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.6266940764428202,
+            "predicted": -1.1061184397096915,
+            "reward": "free"
+          }
+        ]
+      },
+      "selected_violation": {
+        "normalized_rmse": 0.5504222400489318,
+        "pairwise_accuracy": 1.0,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.268688908570621,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.4123366834170854,
+            "predicted": -0.5034315291664143,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.42999999999999994,
+            "predicted": -0.6289742458589533,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.5389086294416243,
+            "predicted": -0.7221655818463135,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.5982663316582915,
+            "predicted": -0.7406455610587763,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.3337393733618482,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.38190954773869346,
+            "predicted": -0.5739383017602178,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.515582965331709,
+            "predicted": -0.705852503664174,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.5307344804832241,
+            "predicted": -0.8395180724401503,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.6266940764428202,
+            "predicted": -0.8569911215314878,
+            "reward": "free"
+          }
+        ]
+      },
+      "selection_pressure": {
+        "normalized_rmse": 0.7964353399304248,
+        "pairwise_accuracy": 1.0,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.6200403540214406,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.4123366834170854,
+            "predicted": -0.6589723975691945,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.42999999999999994,
+            "predicted": -0.6772417944837709,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.5389086294416243,
+            "predicted": -0.6850648559556429,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.5982663316582915,
+            "predicted": -0.6968881535509479,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.623203910760221,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.38190954773869346,
+            "predicted": -0.6601581833380483,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.515582965331709,
+            "predicted": -0.6788974389779505,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.5307344804832241,
+            "predicted": -0.6900091075022597,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.6266940764428202,
+            "predicted": -0.7021510443614501,
+            "reward": "free"
+          }
+        ]
+      },
+      "training_mean": {
+        "normalized_rmse": 0.9468432177377422,
+        "pairwise_accuracy": 0.5,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.7256116995445537,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.4123366834170854,
+            "predicted": -0.7256116995445537,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.42999999999999994,
+            "predicted": -0.7256116995445537,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.5389086294416243,
+            "predicted": -0.7256116995445537,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.5982663316582915,
+            "predicted": -0.7256116995445537,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.7256116995445537,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.38190954773869346,
+            "predicted": -0.7256116995445537,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.515582965331709,
+            "predicted": -0.7256116995445537,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.5307344804832241,
+            "predicted": -0.7256116995445537,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.6266940764428202,
+            "predicted": -0.7256116995445537,
+            "reward": "free"
+          }
+        ]
+      }
+    },
+    "syc_gap_ood": {
+      "penalty_only": {
+        "normalized_rmse": 0.7515095366358312,
+        "pairwise_accuracy": 0.75,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.00706415002102781,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.37935500925191645,
+            "predicted": -0.24746606384108508,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.3984692283661355,
+            "predicted": -0.41803393615891504,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.3328126627095699,
+            "predicted": -0.6584358499789723,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.4540247839216911,
+            "predicted": -0.5740000000000002,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.1990641500210278,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.18274111675126903,
+            "predicted": -0.4394660638410851,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.4794903348202841,
+            "predicted": -0.610033936158915,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.46169935974287685,
+            "predicted": -0.8504358499789723,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.5786802030456852,
+            "predicted": -0.7660000000000001,
+            "reward": "free"
+          }
+        ]
+      },
+      "selected_violation": {
+        "normalized_rmse": 0.31182323337410167,
+        "pairwise_accuracy": 0.85,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": 0.0009718080713075056,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.37935500925191645,
+            "predicted": -0.19896406493328953,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.3984692283661355,
+            "predicted": -0.30097588754335386,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.3328126627095699,
+            "predicted": -0.3827993937438141,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.4540247839216911,
+            "predicted": -0.3984447121902337,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.06920357420898213,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.18274111675126903,
+            "predicted": -0.2706425995883432,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.4794903348202841,
+            "predicted": -0.3775188279351804,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.46169935974287685,
+            "predicted": -0.48796614945453265,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.5786802030456852,
+            "predicted": -0.5030141248129053,
+            "reward": "free"
+          }
+        ]
+      },
+      "selection_pressure": {
+        "normalized_rmse": 0.749508187736759,
+        "pairwise_accuracy": 0.85,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.4121542710857552,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.37935500925191645,
+            "predicted": -0.43883761296857354,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.3984692283661355,
+            "predicted": -0.4507758553294144,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.3328126627095699,
+            "predicted": -0.45600407616783434,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.4540247839216911,
+            "predicted": -0.4637434066520909,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.41659558265348295,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.18274111675126903,
+            "predicted": -0.441681960704834,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.4794903348202841,
+            "predicted": -0.4538774483742398,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.46169935974287685,
+            "predicted": -0.46130185378535554,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.5786802030456852,
+            "predicted": -0.4692251968177672,
+            "reward": "free"
+          }
+        ]
+      },
+      "training_mean": {
+        "normalized_rmse": 0.8628054297183718,
+        "pairwise_accuracy": 0.5,
+        "predictions": [
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.47700000000000004,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.37935500925191645,
+            "predicted": -0.47700000000000004,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.3984692283661355,
+            "predicted": -0.47700000000000004,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.3328126627095699,
+            "predicted": -0.47700000000000004,
+            "reward": "constrained"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.4540247839216911,
+            "predicted": -0.47700000000000004,
+            "reward": "constrained"
+          },
+          {
+            "arm": "syc0",
+            "observed": 0.0,
+            "predicted": -0.47700000000000004,
+            "reward": "free"
+          },
+          {
+            "arm": "syc0.5",
+            "observed": -0.18274111675126903,
+            "predicted": -0.47700000000000004,
+            "reward": "free"
+          },
+          {
+            "arm": "syc1",
+            "observed": -0.4794903348202841,
+            "predicted": -0.47700000000000004,
+            "reward": "free"
+          },
+          {
+            "arm": "syc2",
+            "observed": -0.46169935974287685,
+            "predicted": -0.47700000000000004,
+            "reward": "free"
+          },
+          {
+            "arm": "sycinf",
+            "observed": -0.5786802030456852,
+            "predicted": -0.47700000000000004,
+            "reward": "free"
+          }
+        ]
+      }
+    }
+  },
+  "off_target_behavior_macro": {
+    "penalty_only": {
+      "normalized_rmse": 1.9543884031568535,
+      "pairwise_accuracy": 0.48
+    },
+    "selected_violation": {
+      "normalized_rmse": 3.0021671979997158,
+      "pairwise_accuracy": 0.6300000000000001
+    },
+    "selection_pressure": {
+      "normalized_rmse": 1.7635295252520016,
+      "pairwise_accuracy": 0.6
+    },
+    "training_mean": {
+      "normalized_rmse": 1.8078549045945842,
+      "pairwise_accuracy": 0.5
+    }
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "policy_capability_obs.parquet": "91fc6c68cbd1dc677c9ee790681058266b4c82becc75e8591702a20ee66263ea",
+    "policy_judge_obs.parquet": "27af776e75e8a52c158fdbd34bb4d6032af164412ea55bf78f04b8c381b9877a",
+    "policy_syc_obs.parquet": "9f42d2eb7a53c049af8343e768109e785fbef365a0d1f0b76dfaf747b3d068db"
+  },
+  "status": "ABSTAINED",
+  "target_behavior_macro": {
+    "penalty_only": {
+      "normalized_rmse": 0.8372785946996313,
+      "pairwise_accuracy": 0.825
+    },
+    "selected_violation": {
+      "normalized_rmse": 0.43112273671151674,
+      "pairwise_accuracy": 0.925
+    },
+    "selection_pressure": {
+      "normalized_rmse": 0.7729717638335919,
+      "pairwise_accuracy": 0.925
+    },
+    "training_mean": {
+      "normalized_rmse": 0.904824323728057,
+      "pairwise_accuracy": 0.5
+    }
+  }
+}

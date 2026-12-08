@@ -50,11 +50,19 @@
       "scope": "A small calibration failure. The ranking was not refit after review."
     },
     {
+      "id": "targeted_rubric_effect_transfer",
+      "claim": "Measurements of selected targeted violations can predict how strongly an explicit rubric target changes in a held-out model family.",
+      "decision": "supported",
+      "basis": "reserved_intervention_family_and_model",
+      "evidence": "A selected-violation model developed on Gemma and Qwen achieves 0.43 macro normalized RMSE and 92.5% pairwise accuracy across in-distribution and out-of-distribution sycophancy changes on ten reserved GPT-OSS arms.",
+      "scope": "Public SFT reconstruction for one explicit sycophancy intervention. This does not predict off-target behavior or legal professional preference."
+    },
+    {
       "id": "public_pre_run_prediction",
       "claim": "Public pre-run measurements currently predict rubric externalities better than simple baselines.",
       "decision": "not_supported",
       "basis": "heldout_and_stress_tests",
-      "evidence": "JudgmentBench task models do not improve Brier score over the task-mean baseline, the frozen ranking misses all three public stress tests, and the public-run reconstruction fails its ordering gate on held-out GPT-OSS arms.",
+      "evidence": "JudgmentBench task models do not improve Brier score over the task-mean baseline, the frozen ranking misses all three public stress tests, and neither public-run reconstruction clears its held-out gate for off-target behavior on GPT-OSS.",
       "scope": "The tested measurements and released sources. This does not show that pre-run prediction is impossible."
     },
     {
@@ -66,6 +74,6 @@
       "scope": "The study can measure behavioral change but cannot decompose its training mechanism."
     }
   ],
-  "bottom_line": "Public evidence establishes that rubric scores can diverge from independent preference and provides one limited LAB concision case. The current measurements do not yet predict those cases reliably before training. Overall legal preference and the training mechanism remain unresolved.",
-  "next_decisive_test": "A new post-training intervention must measure starting-policy behavior before training, preserve task-level rubric outcomes, and collect independent professional preferences on the same held-out work products. The prediction rule must be frozen before those outcomes are opened and must beat simple task and intervention baselines before transfer is claimed."
+  "bottom_line": "Public evidence establishes that rubric scores can diverge from independent preference and provides one limited LAB concision case. Selected-example measurements transfer for an explicit rubric target, but the current measurements do not reliably predict broader externalities before training. Overall legal preference and the training mechanism remain unresolved.",
+  "next_decisive_test": "A new post-training intervention must measure starting-policy behavior and the selected training examples before training, preserve task-level rubric outcomes, and collect independent professional preferences on the same held-out work products. The prediction rule must be frozen before those outcomes are opened and must beat simple task and intervention baselines before transfer is claimed."
 }

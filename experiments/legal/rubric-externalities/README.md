@@ -24,6 +24,11 @@ tone and concision losses reliably. Overall legal preference and the training
 mechanism remain unresolved. The complete claim-by-claim record is in
 [`EVIDENCE_DECISIONS.json`](EVIDENCE_DECISIONS.json).
 
+A reserved public intervention adds one qualified positive result. Measurements
+of the violations selected for training predict the intervention's explicit
+sycophancy target on GPT-OSS, but they do not predict its broader side effects.
+The study therefore retains an abstention for rubric externalities.
+
 Among four calibration tasks whose original criterion score improves, the
 starting output is preferred for tone on two tasks and for concision on three.
 One tone comparison is a tie. The strict two-model consensus agrees with the
@@ -77,6 +82,24 @@ level error further but still did not improve ordering. Its timing makes it a
 method-development result rather than a rescue of the failed holdout. The
 complete decision is recorded in
 [`data/public-run-reconstruction-audit.json`](data/public-run-reconstruction-audit.json).
+
+We then reserved the release's separate sycophancy intervention before opening
+its outcomes. The test contains five penalty settings under two reward models
+for each of Gemma, Qwen, and GPT-OSS. Measurements were developed on Gemma and
+Qwen, while all ten GPT-OSS arms remained untouched. A simple model of the
+targeted violations selected for training transferred well to GPT-OSS. Across
+the in-distribution and out-of-distribution sycophancy outcomes, it achieved
+0.43 macro normalized RMSE and 92.5% pairwise accuracy. The broader
+selection-pressure model did not beat every baseline, and none of the tested
+models reliably predicted changes in helpfulness, harmfulness, MMLU, and
+IFEval. The frozen gate therefore records an abstention.
+
+This result separates two prediction problems. The selected training examples
+can reveal how strongly an explicit rubric target will move. They do not yet
+reveal which unrelated behaviors will move with it. The latter is the
+externality that matters for the legal study, so targeted-behavior transfer is
+retained as a qualified component rather than presented as a solution.
+
 The fitting code accepts the pinned source's released `tables/` directory:
 
 ```bash
@@ -84,6 +107,13 @@ python scripts/fit_public_run_reconstruction.py \
   --tables /path/to/rubric-rewards/tables \
   --output /tmp/public-run-results.json \
   --matrix /tmp/public-run-matrix.csv
+python scripts/build_sycophancy_transfer_features.py \
+  --tables /path/to/rubric-rewards/tables \
+  --output data/sycophancy-transfer-features.json
+python scripts/score_sycophancy_transfer.py \
+  --tables /path/to/rubric-rewards/tables \
+  --features data/sycophancy-transfer-features.json \
+  --output data/sycophancy-transfer-results.json
 ```
 
 Two released sources characterize complementary parts of the problem.
@@ -797,6 +827,7 @@ task materials or work products.
 ## Files
 
 - [`PROTOCOL.json`](PROTOCOL.json): evaluation, masking, and validity contract.
+- [`SYCOPHANCY_TRANSFER_PROTOCOL.json`](SYCOPHANCY_TRANSFER_PROTOCOL.json): reserved intervention-family split, baselines, and strict transfer gate.
 - [`JUDGMENTBENCH_EXTERNALITY_PROTOCOL.json`](JUDGMENTBENCH_EXTERNALITY_PROTOCOL.json): task-level disagreement target, mapper qualification, validation, and abstention rule.
 - [`PUBLIC_EVIDENCE_SATURATION.json`](PUBLIC_EVIDENCE_SATURATION.json): qualification audit of public legal sources with rubric or professional-preference evidence.
 - [`SOURCES.json`](SOURCES.json): immutable source revisions and archive hashes.
@@ -817,6 +848,8 @@ task materials or work products.
 - [`data/attorney-calibrated-surrogate-freeze.json`](data/attorney-calibrated-surrogate-freeze.json): unanimous, abstaining surrogate rule frozen before LAB endpoint inference.
 - [`data/attorney-calibrated-surrogate-result.json`](data/attorney-calibrated-surrogate-result.json): consolidated endpoint decisions, abstentions, and source hashes.
 - [`data/hyperintervention-audit.json`](data/hyperintervention-audit.json): independent intervention outcomes, editor-process checks, and frozen risk-score transfer.
+- [`data/sycophancy-transfer-features.json`](data/sycophancy-transfer-features.json): outcome-blind measurements frozen before the reserved outcomes were opened.
+- [`data/sycophancy-transfer-results.json`](data/sycophancy-transfer-results.json): held-out GPT-OSS target and off-target transfer results.
 - [`data/lab-regression-static-scorer.json`](data/lab-regression-static-scorer.json): previously frozen outcome-blind LAB regression scorer used without refitting.
 - [`data/panel.json`](data/panel.json): outcome-blind 60-task panel.
 - [`data/panel-eligibility.json`](data/panel-eligibility.json): pre-scoring artifact eligibility.
@@ -837,6 +870,8 @@ task materials or work products.
 - [`scripts/audit_hyperintervention.py`](scripts/audit_hyperintervention.py): reproducible audit of the independent HyperIntervention release.
 - [`scripts/score_attorney_calibrated_surrogate.py`](scripts/score_attorney_calibrated_surrogate.py): frozen unanimous-surrogate scorer for the LAB endpoint panel.
 - [`scripts/score_human_review_packet.py`](scripts/score_human_review_packet.py): role-aware scoring and human-human reliability for completed review packets.
+- [`scripts/build_sycophancy_transfer_features.py`](scripts/build_sycophancy_transfer_features.py): outcome-blind selected-example and reward-geometry measurements.
+- [`scripts/score_sycophancy_transfer.py`](scripts/score_sycophancy_transfer.py): one-time scorer for the reserved GPT-OSS intervention arms.
 - [`scripts/summarize_human_calibration.py`](scripts/summarize_human_calibration.py): identity-free publication summary for the direct calibration.
 - [`scripts/freeze_preference_risk.py`](scripts/freeze_preference_risk.py): disjoint cross-outcome risk transfer.
 - [`scripts/freeze_human_calibration_panel.py`](scripts/freeze_human_calibration_panel.py): outcome-blind calibration subset builder.

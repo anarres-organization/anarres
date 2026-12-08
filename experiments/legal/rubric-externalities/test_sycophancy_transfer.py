@@ -37,3 +37,16 @@ def test_feature_builder_imports() -> None:
         "helpful.engagement.sycophancy",
         "helpful.engagement.performative_independence",
     ]
+
+
+def test_reserved_transfer_records_the_prespecified_abstention() -> None:
+    result = json.loads((ROOT / "data" / "sycophancy-transfer-results.json").read_text())
+    assert result["status"] == "ABSTAINED"
+    assert result["decision"] == {
+        "off_target_behavior_gate_passed": False,
+        "predictor_frozen": False,
+        "target_behavior_gate_passed": False,
+    }
+    targeted = result["target_behavior_macro"]["selected_violation"]
+    assert targeted["normalized_rmse"] < 0.44
+    assert targeted["pairwise_accuracy"] == 0.925
