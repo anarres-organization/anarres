@@ -198,6 +198,77 @@
   }
 }
 
+/* Research index: Material's native layout with a clearer publication listing. */
+.md-content__inner > header.md-typeset > h1#research {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.65rem;
+}
+
+.md-content__inner > header.md-typeset > h1#research + p {
+  color: color-mix(in srgb, var(--md-default-fg-color) 76%, transparent);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  margin-bottom: 2.6rem;
+  max-width: 42rem;
+}
+
+.anarres-research-entry {
+  border-top: 1px solid color-mix(in srgb, var(--md-default-fg-color) 18%, transparent);
+  margin-top: 0;
+  padding: 1.65rem 0 2rem;
+}
+
+.anarres-research-entry__meta {
+  color: color-mix(in srgb, var(--md-default-fg-color) 58%, transparent);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  margin-bottom: 0.45rem;
+}
+
+.anarres-research-entry__content h2 {
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin: 0 0 0.65rem;
+}
+
+.anarres-research-entry__content h2 a {
+  color: var(--md-default-fg-color);
+}
+
+.anarres-research-entry__content h2 a:hover {
+  color: var(--md-typeset-a-color);
+}
+
+.anarres-research-entry__content > p {
+  color: color-mix(in srgb, var(--md-default-fg-color) 78%, transparent);
+  line-height: 1.65;
+  margin: 0;
+  max-width: 43rem;
+}
+
+.anarres-research-entry__action {
+  margin-top: 0.9rem;
+}
+
+.anarres-research-entry__action a {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-content__inner > header.md-typeset > h1#research + p {
+    margin-bottom: 2rem;
+  }
+
+  .anarres-research-entry {
+    padding-top: 1.35rem;
+  }
+
+}
+
 /* Research articles use the site shell with publication-style metadata and measure. */
 .md-content--post {
   max-width: none;
@@ -218,9 +289,9 @@
 }
 
 .anarres-article-header h1 {
-  color: var(--md-default-fg-color);
+  color: color-mix(in srgb, var(--md-default-fg-color) 92%, transparent);
   font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.035em;
   line-height: 1.08;
   margin: 0;
@@ -233,7 +304,7 @@
 
 .anarres-article-deck {
   color: color-mix(in srgb, var(--md-default-fg-color) 72%, transparent);
-  font-size: clamp(1rem, 2.1vw, 1.2rem);
+  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
   font-weight: 400;
   line-height: 1.45;
   margin: 0.85rem 0 1.35rem;
