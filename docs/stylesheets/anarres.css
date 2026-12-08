@@ -32,6 +32,21 @@
   margin-left: 0.55rem;
 }
 
+.md-header__site-name {
+  color: inherit;
+  display: block;
+}
+
+.md-header__site-name:hover {
+  color: inherit;
+}
+
+.md-header__site-name:focus-visible {
+  border-radius: 0.1rem;
+  outline: 2px solid currentcolor;
+  outline-offset: 0.15rem;
+}
+
 .anarres-home-title {
   align-items: center;
   display: flex;
