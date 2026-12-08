@@ -211,6 +211,7 @@ def main() -> None:
         quantization_config=quantization,
         device_map="auto",
     )
+    model.config.pad_token_id = tokenizer.pad_token_id
     if args.adapter:
         model = PeftModel.from_pretrained(model, args.adapter)
     model.eval()
