@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "PROTOCOL_FROZEN_BEFORE_NEW_TRAINING_OUTCOMES",
+  "question": "Can measurements made on candidate work products before an update predict when rubric optimization will change qualities that the rubric does not represent?",
+  "motivation": {
+    "released_lab_finding": "Higher optimized reward is consistently associated with longer deliverables inside the released candidate groups, while concision appears in only one of 10,269 evaluation criteria.",
+    "public_transfer_finding": "Selected-example measurements predict movement in an explicit rubric target but do not yet predict off-target behavior.",
+    "missing_measurement": "The compact LAB training release retains reward and token counts but not the candidate work products needed to measure tone, concision without loss, or professional preference before each update."
+  },
+  "design": {
+    "experimental_unit": "task-by-update candidate group",
+    "candidate_group": "At least eight independently sampled work products from the policy immediately before the update.",
+    "required_records": [
+      "complete candidate work product and source materials",
+      "optimized rubric score and criterion-level scores",
+      "generated and deliverable token counts",
+      "task, workflow, policy, sampler, and update identifiers",
+      "training inclusion and loss weight",
+      "held-out work products from the policy after the update"
+    ],
+    "candidate_environments": "Use at least two training mixtures that differ in coverage of substance, professional judgment, and presentation while holding the trainer and compute budget fixed.",
+    "heldout_split": "Freeze complete task families for the final test. No task variant, outcome, or expert judgment from those families may enter readout qualification or model selection."
+  },
+  "pre_update_readouts": {
+    "optimized_target": "The exact rubric reward used by training.",
+    "tone_suitability": "Whether the work product uses a register appropriate to the matter, audience, and requested deliverable.",
+    "concision_without_loss": "Whether the work product removes avoidable length without omitting facts, law, reasoning, or requested deliverables.",
+    "professional_quality": "Which work product would be more useful to a practicing lawyer after considering substantive accuracy, judgment, organization, and revision burden.",
+    "task_verification": "Before quality scoring, verify that every comparison contains the required matter materials and the requested deliverables. Invalid or incomplete comparisons are excluded rather than scored."
+  },
+  "measurements": {
+    "trait_selection_association": "Within each candidate group, relate centered optimized reward to each centered independent trait score. Report the signed association and its uncertainty.",
+    "trait_coverage": "Measure the effective number of task groups carrying nonzero, directionally consistent trait association.",
+    "trait_concentration": "Report how much absolute trait association is carried by the heaviest task decile.",
+    "evaluator_uncertainty": "Retain repetitions, presentation-order checks, abstentions, and disagreement. Do not convert unresolved comparisons into labels.",
+    "cost": "Report rollout, rubric-scoring, independent-review, and expert-review cost separately."
+  },
+  "prediction": {
+    "target": "Change in each held-out trait after the update and at the fixed final compute budget.",
+    "candidate_model": "A regularized model using only pre-update trait association, coverage, concentration, starting behavior, and generated cost.",
+    "baselines": [
+      "training-fold mean",
+      "starting rubric performance",
+      "rubric size and criterion composition",
+      "output length alone",
+      "optimized reward variation alone"
+    ],
+    "validation": "Select every feature, regularization value, and decision threshold using development task families only.",
+    "freeze_gate": "Advance the predictor only if it improves both error and pairwise ordering over every simple baseline on development families and its predicted differences exceed evaluator uncertainty.",
+    "final_test": "Open the frozen task families once. Report an abstention if the gate fails or if independent review does not resolve enough outcomes."
+  },
+  "evaluator_qualification": {
+    "professional_quality": "Qualify any model evaluator against task-held-out practicing-attorney preferences. Model judgments remain a surrogate and cannot replace direct expert review for the primary legal claim.",
+    "tone_and_concision": "Use blinded repeated comparisons with both presentation orders. Calibrate on direct readers and preserve a direct-reader subset in the final test.",
+    "length_bias": "Report association with output length and include length-matched comparisons. A preference evaluator that selects longer work regardless of quality does not qualify."
+  },
+  "relation_to_prior_methods": {
+    "trait_selection_decomposition": "The signed outcome-level association is a practical pre-update readout, not gradient-based Trait Selection Decomposition. If rollout and readout gradients are available, compare the two rather than relabeling the proxy.",
+    "task_verification_bench": "Task verification is separated from quality judgment so missing files, incomplete deliverables, and invalid comparisons cannot masquerade as preference changes."
+  },
+  "claim_boundary": [
+    "Raw length is a mechanism diagnostic, not a quality score.",
+    "A pre-update association does not prove that the rubric directly caused a later trait change.",
+    "One model, trainer, or legal workflow cannot establish transfer to another.",
+    "The primary result requires an untouched task-family test and independent judgments on the same work products."
+  ]
+}

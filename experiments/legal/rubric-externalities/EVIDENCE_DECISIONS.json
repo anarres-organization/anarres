@@ -66,6 +66,14 @@
       "scope": "The tested measurements and released sources. This does not show that pre-run prediction is impossible."
     },
     {
+      "id": "lab_reward_length_selection",
+      "claim": "Within the released LAB training groups, higher optimized reward is associated with longer work products.",
+      "decision": "supported",
+      "basis": "released_training_rollout_groups",
+      "evidence": "Across 198 task-by-round groups with reward and length variation, the mean within-group correlation between reward and log deliverable tokens is 0.190. The round-clustered 95% interval is 0.153 to 0.227, 72.2% of group correlations are positive, and all 15 released round means are positive.",
+      "scope": "A selection-pressure diagnostic from rollout outcomes. Length is not a quality score, and the association does not establish that reward caused the endpoint length increase or reduced legal quality."
+    },
+    {
       "id": "lab_selection_mechanism",
       "claim": "The observed LAB tradeoff arose through direct rubric selection rather than transfer from other rewarded behavior.",
       "decision": "mechanism_not_identified",
@@ -74,6 +82,6 @@
       "scope": "The study can measure behavioral change but cannot decompose its training mechanism."
     }
   ],
-  "bottom_line": "Public evidence establishes that rubric scores can diverge from independent preference and provides one limited LAB concision case. Selected-example measurements transfer for an explicit rubric target, but the current measurements do not reliably predict broader externalities before training. Overall legal preference and the training mechanism remain unresolved.",
-  "next_decisive_test": "A new post-training intervention must measure starting-policy behavior and the selected training examples before training, preserve task-level rubric outcomes, and collect independent professional preferences on the same held-out work products. The prediction rule must be frozen before those outcomes are opened and must beat simple task and intervention baselines before transfer is claimed."
+  "bottom_line": "Public evidence establishes that rubric scores can diverge from independent preference and provides one limited LAB concision case. The released training groups show that higher reward consistently favored longer work products. Selected-example measurements transfer for an explicit rubric target, but the current measurements do not reliably predict broader externalities before training. Overall legal preference and the training mechanism remain unresolved.",
+  "next_decisive_test": "A new post-training intervention must preserve the candidate work products and measure the intended target, tone, concision, and professional preference before each update. It must retain task-level rubric outcomes and collect independent preferences on the same held-out work products. The prediction rule must be frozen before those outcomes are opened and must beat simple task and intervention baselines before transfer is claimed."
 }

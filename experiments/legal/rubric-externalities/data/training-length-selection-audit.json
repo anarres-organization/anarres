@@ -1,0 +1,295 @@
+{
+  "by_round": [
+    {
+      "fraction_positive_correlations": 0.8333333333333334,
+      "fraction_top_reward_longer_than_group_mean": 0.6666666666666666,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.5637667585163126,
+      "mean_reward_log_length_correlation": 0.20378231032106453,
+      "mean_top_reward_to_group_mean_length_ratio": 0.9898059870057243,
+      "median_reward_log_length_correlation": 0.2916166121325585,
+      "median_top_reward_to_group_mean_length_ratio": 1.0071825747621628,
+      "reward_and_length_variable_groups": 12,
+      "round": "round_000",
+      "run": "run_16x16_v6"
+    },
+    {
+      "fraction_positive_correlations": 0.6666666666666666,
+      "fraction_top_reward_longer_than_group_mean": 0.6666666666666666,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.5544067822416704,
+      "mean_reward_log_length_correlation": 0.15181301232153152,
+      "mean_top_reward_to_group_mean_length_ratio": 1.0545576081549421,
+      "median_reward_log_length_correlation": 0.09423254292606241,
+      "median_top_reward_to_group_mean_length_ratio": 1.0183732481850356,
+      "reward_and_length_variable_groups": 12,
+      "round": "round_001",
+      "run": "run_16x16_v6"
+    },
+    {
+      "fraction_positive_correlations": 0.5714285714285714,
+      "fraction_top_reward_longer_than_group_mean": 0.5714285714285714,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.5285500397913007,
+      "mean_reward_log_length_correlation": 0.07406905393583714,
+      "mean_top_reward_to_group_mean_length_ratio": 1.0282926317741787,
+      "median_reward_log_length_correlation": 0.14738817150950279,
+      "median_top_reward_to_group_mean_length_ratio": 1.0114092568454802,
+      "reward_and_length_variable_groups": 14,
+      "round": "round_002",
+      "run": "run_16x16_v6"
+    },
+    {
+      "fraction_positive_correlations": 0.9166666666666666,
+      "fraction_top_reward_longer_than_group_mean": 0.75,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.5903762491276204,
+      "mean_reward_log_length_correlation": 0.24153514791878294,
+      "mean_top_reward_to_group_mean_length_ratio": 1.0266975866516224,
+      "median_reward_log_length_correlation": 0.22010273313706416,
+      "median_top_reward_to_group_mean_length_ratio": 1.0340891681669455,
+      "reward_and_length_variable_groups": 12,
+      "round": "round_003",
+      "run": "run_16x16_v6"
+    },
+    {
+      "fraction_positive_correlations": 0.6666666666666666,
+      "fraction_top_reward_longer_than_group_mean": 0.4444444444444444,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.5710141789907776,
+      "mean_reward_log_length_correlation": 0.15441132960462234,
+      "mean_top_reward_to_group_mean_length_ratio": 1.0281332221262687,
+      "median_reward_log_length_correlation": 0.11555448726534187,
+      "median_top_reward_to_group_mean_length_ratio": 0.9883495675424955,
+      "reward_and_length_variable_groups": 9,
+      "round": "round_004",
+      "run": "run_16x16_v6"
+    },
+    {
+      "fraction_positive_correlations": 0.7142857142857143,
+      "fraction_top_reward_longer_than_group_mean": 0.7857142857142857,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.5819566418168902,
+      "mean_reward_log_length_correlation": 0.1682048464304564,
+      "mean_top_reward_to_group_mean_length_ratio": 1.027882824890835,
+      "median_reward_log_length_correlation": 0.1625202468354778,
+      "median_top_reward_to_group_mean_length_ratio": 1.02279051942934,
+      "reward_and_length_variable_groups": 14,
+      "round": "round_000",
+      "run": "run_16x8_v12"
+    },
+    {
+      "fraction_positive_correlations": 0.8,
+      "fraction_top_reward_longer_than_group_mean": 0.6666666666666666,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.5912192177750575,
+      "mean_reward_log_length_correlation": 0.19446981132914848,
+      "mean_top_reward_to_group_mean_length_ratio": 1.0113240778705168,
+      "median_reward_log_length_correlation": 0.1666880460470675,
+      "median_top_reward_to_group_mean_length_ratio": 1.0176630850705604,
+      "reward_and_length_variable_groups": 15,
+      "round": "round_001",
+      "run": "run_16x8_v12"
+    },
+    {
+      "fraction_positive_correlations": 0.5384615384615384,
+      "fraction_top_reward_longer_than_group_mean": 0.6153846153846154,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.5629603890473456,
+      "mean_reward_log_length_correlation": 0.12947186242480696,
+      "mean_top_reward_to_group_mean_length_ratio": 1.0294384776955534,
+      "median_reward_log_length_correlation": 0.15661370281037518,
+      "median_top_reward_to_group_mean_length_ratio": 1.021129559979207,
+      "reward_and_length_variable_groups": 13,
+      "round": "round_002",
+      "run": "run_16x8_v12"
+    },
+    {
+      "fraction_positive_correlations": 0.7142857142857143,
+      "fraction_top_reward_longer_than_group_mean": 0.7857142857142857,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.6349088081230938,
+      "mean_reward_log_length_correlation": 0.31639523525897734,
+      "mean_top_reward_to_group_mean_length_ratio": 1.1170914534703342,
+      "median_reward_log_length_correlation": 0.3273643035345681,
+      "median_top_reward_to_group_mean_length_ratio": 1.0278154748348973,
+      "reward_and_length_variable_groups": 14,
+      "round": "round_003",
+      "run": "run_16x8_v12"
+    },
+    {
+      "fraction_positive_correlations": 0.7692307692307693,
+      "fraction_top_reward_longer_than_group_mean": 0.6923076923076923,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.5393377428671546,
+      "mean_reward_log_length_correlation": 0.16172429482173245,
+      "mean_top_reward_to_group_mean_length_ratio": 1.031199025856037,
+      "median_reward_log_length_correlation": 0.2725932341135794,
+      "median_top_reward_to_group_mean_length_ratio": 1.0281266603798254,
+      "reward_and_length_variable_groups": 13,
+      "round": "round_004",
+      "run": "run_16x8_v12"
+    },
+    {
+      "fraction_positive_correlations": 0.6428571428571429,
+      "fraction_top_reward_longer_than_group_mean": 0.5714285714285714,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.535748075251181,
+      "mean_reward_log_length_correlation": 0.09858370835760269,
+      "mean_top_reward_to_group_mean_length_ratio": 1.008331025689726,
+      "median_reward_log_length_correlation": 0.0946400297067764,
+      "median_top_reward_to_group_mean_length_ratio": 1.0095867574930322,
+      "reward_and_length_variable_groups": 14,
+      "round": "round_000",
+      "run": "run_16x8_v13"
+    },
+    {
+      "fraction_positive_correlations": 0.7857142857142857,
+      "fraction_top_reward_longer_than_group_mean": 0.7142857142857143,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.6001034547463119,
+      "mean_reward_log_length_correlation": 0.29272041727668313,
+      "mean_top_reward_to_group_mean_length_ratio": 1.0561069265827927,
+      "median_reward_log_length_correlation": 0.2425556983373744,
+      "median_top_reward_to_group_mean_length_ratio": 1.0448767479290175,
+      "reward_and_length_variable_groups": 14,
+      "round": "round_001",
+      "run": "run_16x8_v13"
+    },
+    {
+      "fraction_positive_correlations": 0.8125,
+      "fraction_top_reward_longer_than_group_mean": 0.5,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.5413601444851445,
+      "mean_reward_log_length_correlation": 0.14729176734580857,
+      "mean_top_reward_to_group_mean_length_ratio": 1.0050023516587583,
+      "median_reward_log_length_correlation": 0.15724193449377877,
+      "median_top_reward_to_group_mean_length_ratio": 0.9960901301783526,
+      "reward_and_length_variable_groups": 16,
+      "round": "round_002",
+      "run": "run_16x8_v13"
+    },
+    {
+      "fraction_positive_correlations": 0.8571428571428571,
+      "fraction_top_reward_longer_than_group_mean": 0.8571428571428571,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.6428192330443883,
+      "mean_reward_log_length_correlation": 0.3275035440733712,
+      "mean_top_reward_to_group_mean_length_ratio": 1.089195173357352,
+      "median_reward_log_length_correlation": 0.46604022281622737,
+      "median_top_reward_to_group_mean_length_ratio": 1.0629897542684241,
+      "reward_and_length_variable_groups": 14,
+      "round": "round_003",
+      "run": "run_16x8_v13"
+    },
+    {
+      "fraction_positive_correlations": 0.5,
+      "fraction_top_reward_longer_than_group_mean": 0.5833333333333334,
+      "groups": 16,
+      "mean_pairwise_reward_length_concordance": 0.5629134445801113,
+      "mean_reward_log_length_correlation": 0.1734113425811691,
+      "mean_top_reward_to_group_mean_length_ratio": 1.0118622842226743,
+      "median_reward_log_length_correlation": 0.0029773213384040043,
+      "median_top_reward_to_group_mean_length_ratio": 1.0284473991893393,
+      "reward_and_length_variable_groups": 12,
+      "round": "round_004",
+      "run": "run_16x8_v13"
+    }
+  ],
+  "by_run_segment": {
+    "run_16x16_v6": {
+      "fraction_positive_correlations": 0.7288135593220338,
+      "fraction_top_reward_longer_than_group_mean": 0.6271186440677966,
+      "groups": 80,
+      "mean_pairwise_reward_length_concordance": 0.5600241635020753,
+      "mean_reward_log_length_correlation": 0.16258024353016728,
+      "mean_top_reward_to_group_mean_length_ratio": 1.025458136029193,
+      "median_reward_log_length_correlation": 0.1925366787308937,
+      "median_top_reward_to_group_mean_length_ratio": 1.0101941414557178,
+      "reward_and_length_variable_groups": 59
+    },
+    "run_16x8_v12": {
+      "fraction_positive_correlations": 0.7101449275362319,
+      "fraction_top_reward_longer_than_group_mean": 0.7101449275362319,
+      "groups": 80,
+      "mean_pairwise_reward_length_concordance": 0.5831055113141178,
+      "mean_reward_log_length_correlation": 0.1954637443158596,
+      "mean_top_reward_to_group_mean_length_ratio": 1.0433012842215188,
+      "median_reward_log_length_correlation": 0.22944038466166858,
+      "median_top_reward_to_group_mean_length_ratio": 1.0221728332450795,
+      "reward_and_length_variable_groups": 69
+    },
+    "run_16x8_v13": {
+      "fraction_positive_correlations": 0.7285714285714285,
+      "fraction_top_reward_longer_than_group_mean": 0.6428571428571429,
+      "groups": 80,
+      "mean_pairwise_reward_length_concordance": 0.5759730618472854,
+      "mean_reward_log_length_correlation": 0.2071558823487738,
+      "mean_top_reward_to_group_mean_length_ratio": 1.0339035542290058,
+      "median_reward_log_length_correlation": 0.19267879114245784,
+      "median_top_reward_to_group_mean_length_ratio": 1.0170969587149439,
+      "reward_and_length_variable_groups": 70
+    }
+  },
+  "heldout_work_product_length": {
+    "length_by_checkpoint": {
+      "start": {
+        "mean_words": 9165.6713,
+        "median_words": 7736
+      },
+      "step_40": {
+        "fraction_longer_than_start": 0.6224,
+        "mean_words": 9734.0839,
+        "median_paired_ratio_to_start": 1.0555,
+        "median_words": 8215
+      },
+      "step_65": {
+        "fraction_longer_than_start": 0.8601,
+        "mean_words": 11370.5245,
+        "median_paired_ratio_to_start": 1.2331,
+        "median_words": 9985
+      },
+      "step_70": {
+        "fraction_longer_than_start": 0.9161,
+        "mean_words": 11974.6783,
+        "median_paired_ratio_to_start": 1.2907,
+        "median_words": 10149
+      }
+    },
+    "strict_subset_tasks": 143
+  },
+  "interpretation": "Higher optimized reward is consistently associated with longer deliverables inside the released candidate groups. This is a direct selection-pressure diagnostic, but length is not a quality judgment and the association does not by itself identify a causal mechanism.",
+  "method": {
+    "primary_statistic": "Pearson correlation between optimized reward and log one plus deliverable tokens within each rollout group",
+    "secondary_checks": [
+      "length of the top-reward rollout relative to its group mean",
+      "pairwise concordance between reward and deliverable length"
+    ],
+    "uncertainty": "Percentile interval from 20,000 bootstrap resamples of the 15 released training rounds",
+    "unit": "task-by-training-round rollout group"
+  },
+  "overall": {
+    "fraction_positive_correlations": 0.7222222222222222,
+    "fraction_top_reward_longer_than_group_mean": 0.6616161616161617,
+    "groups": 240,
+    "mean_pairwise_reward_length_concordance": 0.5737061629121544,
+    "mean_reward_log_length_correlation": 0.18979870954792094,
+    "mean_top_reward_to_group_mean_length_ratio": 1.034661956732513,
+    "median_reward_log_length_correlation": 0.19378427418912264,
+    "median_top_reward_to_group_mean_length_ratio": 1.0182496690668228,
+    "reward_and_length_variable_groups": 198,
+    "round_cluster_bootstrap_95_interval": [
+      0.15339932748037602,
+      0.2271634439863382
+    ],
+    "rounds": 15,
+    "rounds_with_positive_mean_correlation": 15
+  },
+  "question": "Within released LAB rollout groups, did higher optimized reward favor longer work products?",
+  "schema_version": 1,
+  "source_sha256": {
+    "heldout_length_audit": "1566ec466d3d7bb0a9572f4f713b37bf19b85619b5ea55c717c1126eba8b1888",
+    "training_outcomes_and_configs": "0cc4532b4850e854050a398924130c7cc88e5059ed62610fa382baa20a61d358"
+  },
+  "status": "COMPLETE_ASSOCIATION_AUDIT"
+}

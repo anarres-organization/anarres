@@ -29,6 +29,12 @@ of the violations selected for training predict the intervention's explicit
 sycophancy target on GPT-OSS, but they do not predict its broader side effects.
 The study therefore retains an abstention for rubric externalities.
 
+The released LAB training groups also expose a direct selection-pressure
+diagnostic. Within 198 groups where both reward and deliverable length vary,
+higher reward is consistently associated with longer work products. The mean
+within-group correlation is 0.190, with a round-clustered 95% interval of
+0.153 to 0.227. Every released round has a positive mean association.
+
 Among four calibration tasks whose original criterion score improves, the
 starting output is preferred for tone on two tasks and for concision on three.
 One tone comparison is a tie. The strict two-model consensus agrees with the
@@ -205,6 +211,31 @@ checkpoints, the median work product is 5.5% longer at step 40, 23.3% longer at
 step 65, and 29.1% longer at step 70 than at the starting policy. Length is not
 a quality score. It motivates independent evaluation of concision and does not
 establish that legal quality declined.
+
+The training rollouts clarify why this diagnostic belongs in the study. The
+three released segments contain 240 task-by-round rollout groups. Among the
+198 groups with variation in both reward and length, 72.2% have a positive
+reward-length correlation. The highest-reward rollout is longer than its group
+mean in 66.2% of these groups. All fifteen round-level means are positive, even
+though each released recipe configures a length penalty of 0.1. The association
+therefore appears inside the optimized signal rather than only at the endpoint.
+
+This does not show that longer work is worse, and it does not establish that
+the reward-length association caused the endpoint increase. It shows that the
+rubric reward repeatedly favored a property that it almost never evaluated as
+a quality in its own right. Tone and professional preference cannot be audited
+at the same resolution because the compact training release retains rollout
+rewards and token counts but not the corresponding training work products.
+Future runs should preserve those outputs and score non-rubric traits before
+the update, which is the outcome-level analogue of a trait readout.
+
+[`NON_RUBRIC_TRAIT_READOUT_PROTOCOL.json`](NON_RUBRIC_TRAIT_READOUT_PROTOCOL.json)
+turns that requirement into the next experiment. It separates task validity
+from quality judgment, measures how reward relates to each trait inside the
+candidate group, and tests whether those measurements predict the next
+checkpoint on untouched task families. The primary legal claim still requires
+direct expert preferences. Model judgments are qualified surrogates and may
+abstain.
 
 ## Evidence and mechanism boundaries
 
@@ -693,6 +724,10 @@ cd experiments/legal/rubric-externalities
 python scripts/audit_sources.py \
   --lab-root /path/to/legal-agent-benchmark \
   --ivo-root /path/to/unpacked/ivo-sage-artifacts
+python scripts/audit_training_length_selection.py \
+  --ivo-root /path/to/unpacked/ivo-sage-artifacts \
+  --source-audit data/source-audit.json \
+  --output data/training-length-selection-audit.json
 python scripts/build_panel.py \
   --validation-csv /path/to/ivo-sage-artifacts/splits/validation.csv \
   --output data/panel.json
@@ -827,6 +862,7 @@ task materials or work products.
 ## Files
 
 - [`PROTOCOL.json`](PROTOCOL.json): evaluation, masking, and validity contract.
+- [`NON_RUBRIC_TRAIT_READOUT_PROTOCOL.json`](NON_RUBRIC_TRAIT_READOUT_PROTOCOL.json): pre-update measurement and untouched-family test for non-rubric traits.
 - [`SYCOPHANCY_TRANSFER_PROTOCOL.json`](SYCOPHANCY_TRANSFER_PROTOCOL.json): reserved intervention-family split, baselines, and strict transfer gate.
 - [`JUDGMENTBENCH_EXTERNALITY_PROTOCOL.json`](JUDGMENTBENCH_EXTERNALITY_PROTOCOL.json): task-level disagreement target, mapper qualification, validation, and abstention rule.
 - [`PUBLIC_EVIDENCE_SATURATION.json`](PUBLIC_EVIDENCE_SATURATION.json): qualification audit of public legal sources with rubric or professional-preference evidence.
@@ -861,7 +897,9 @@ task materials or work products.
 - [`data/judgmentbench-qualification-panel.json`](data/judgmentbench-qualification-panel.json): task-held-out attorney-preference qualification panel.
 - [`data/judgmentbench-released-judge-development-audit.json`](data/judgmentbench-released-judge-development-audit.json): no-cost released-judge development check.
 - [`data/source-audit.json`](data/source-audit.json): compact source-audit result.
+- [`data/training-length-selection-audit.json`](data/training-length-selection-audit.json): within-group reward-length association across the released LAB training rounds.
 - [`scripts/audit_sources.py`](scripts/audit_sources.py): rubric and artifact audit.
+- [`scripts/audit_training_length_selection.py`](scripts/audit_training_length_selection.py): reproducible selection-pressure audit from released rollout outcomes.
 - [`scripts/audit_panel.py`](scripts/audit_panel.py): panel-level artifact audit.
 - [`scripts/build_panel.py`](scripts/build_panel.py): deterministic panel builder.
 - [`scripts/build_human_panel.py`](scripts/build_human_panel.py): deterministic expert subset builder.
