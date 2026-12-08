@@ -59,6 +59,20 @@
       "dataset_revision": "c843ae2dff8844e581c745b9abc9ffbaa0093656",
       "license": "MIT",
       "role": "released rubric conditions, preference labels, and eight DPO policies for testing whether pretraining label drift propagates into downstream behavior"
+    },
+    {
+      "name": "Trait Selection Decomposition",
+      "uri": "https://arxiv.org/abs/2612.04323",
+      "revision": "arXiv:2612.04323v1",
+      "license": "source documentation",
+      "role": "mechanism boundary for distinguishing direct selection from within-class transfer during reinforcement learning"
+    },
+    {
+      "name": "Task Verification Bench methodology",
+      "uri": "https://github.com/delphik-ai/task-verification-bench/blob/a66429a3c43125fd0b6b693bd93504a0db032f20/METHODOLOGY.md",
+      "revision": "a66429a3c43125fd0b6b693bd93504a0db032f20",
+      "license": "CC-BY-4.0",
+      "role": "evidence standard for separating candidate failures, supported findings, unresolved cases, and exclusions"
     }
   ],
   "archives": {

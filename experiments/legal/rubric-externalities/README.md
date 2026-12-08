@@ -14,6 +14,16 @@ earlier 53-task LAB transfer scores were frozen before endpoint scoring. The
 no-new-annotation endpoint test and an eight-task blinded general-reader
 calibration are complete. Overall legal preference remains unmeasured.**
 
+The public-evidence exploration is now complete under an explicit decision
+record. Released attorney judgments establish that rubric scores and
+professional preference can disagree on the same work products. The LAB
+calibration provides one narrower case in which criterion pass improves while
+both a blinded reader and the strict model consensus prefer the starting
+output's concision. The current risk ranking does not predict the observed
+tone and concision losses reliably. Overall legal preference and the training
+mechanism remain unresolved. The complete claim-by-claim record is in
+[`EVIDENCE_DECISIONS.json`](EVIDENCE_DECISIONS.json).
+
 Among four calibration tasks whose original criterion score improves, the
 starting output is preferred for tone on two tasks and for concision on three.
 One tone comparison is a tie. The strict two-model consensus agrees with the
@@ -165,6 +175,25 @@ checkpoints, the median work product is 5.5% longer at step 40, 23.3% longer at
 step 65, and 29.1% longer at step 70 than at the starting policy. Length is not
 a quality score. It motivates independent evaluation of concision and does not
 establish that legal quality declined.
+
+## Evidence and mechanism boundaries
+
+[Task Verification Bench](https://github.com/delphik-ai/task-verification-bench/blob/a66429a3c43125fd0b6b693bd93504a0db032f20/METHODOLOGY.md)
+provides the evidence standard used for the final claim audit. A suspected
+failure remains a candidate until a released record or a blinded comparison
+shows the failure directly. Unsupported cases remain unresolved rather than
+being counted as negative outcomes. Applied here, a missing tone criterion is
+a risk measurement. It becomes an observed externality only when criterion
+performance improves and an independent comparison favors the starting output
+on tone.
+
+[Trait Selection Decomposition](https://arxiv.org/abs/2612.04323) provides a
+separate mechanism boundary. It distinguishes direct selection for a measured
+trait from changes transferred within classes of behavior by using per-rollout
+training gradients and trait-readout gradients. The public LAB release does
+not contain that instrumentation. This study can measure a behavioral tradeoff
+and test whether it was predicted, but it cannot attribute the tradeoff to
+direct rubric selection or transfer.
 
 ## Frozen predictive test
 

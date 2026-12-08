@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "status": "PUBLIC_EVIDENCE_EXPLORATION_COMPLETE",
+  "question": "Can measurements available before continued training identify legal tasks that improve on explicit rubrics while losing independent work-product preference?",
+  "decision_rule": {
+    "supported": "The released record directly measures the claimed relationship under the stated scope.",
+    "not_supported": "A declared test was run and did not clear its prespecified comparison or freeze rule.",
+    "unresolved": "The available record lacks the independent outcome or intervention needed to decide the claim.",
+    "mechanism_not_identified": "An outcome is measured, but the released record lacks the training information required to attribute its cause."
+  },
+  "decisions": [
+    {
+      "id": "rubric_preference_disagreement",
+      "claim": "Rubric scores and professional preference can disagree on the same legal work products.",
+      "decision": "supported",
+      "basis": "released_record",
+      "evidence": "JudgmentBench contains 97 non-tied comparisons with attorney rubric scores on both outputs and a separate attorney preference. The preference selects the lower rubric-scored output in 50 comparisons.",
+      "scope": "Descriptive evidence from released JudgmentBench tasks. The rubric and preference judgments come from separate attorney assignments."
+    },
+    {
+      "id": "lab_concision_case",
+      "claim": "Rubric gains in the released LAB trajectory can coincide with a less concise work product.",
+      "decision": "supported",
+      "basis": "released_run_plus_blinded_review",
+      "evidence": "The strict two-model consensus and one blinded general reader both favor the starting output for concision on one task whose original criterion pass rate improves by 0.54 percentage points.",
+      "scope": "One task in an eight-task calibration. This is an observed case, not a population estimate or a claim about legal accuracy."
+    },
+    {
+      "id": "lab_general_presentation_effect",
+      "claim": "Rubric post-training generally worsens tone or concision in the released LAB run.",
+      "decision": "unresolved",
+      "basis": "insufficient_independent_units",
+      "evidence": "One general reader finds starting-output advantages on some rubric-gain tasks, while the automated consensus resolves no tone comparisons and only three concision comparisons.",
+      "scope": "The current review is too small and lacks repeated independent reviewers for a general rate claim."
+    },
+    {
+      "id": "lab_overall_preference_effect",
+      "claim": "Rubric gains in the released LAB run reduce overall professional preference.",
+      "decision": "unresolved",
+      "basis": "missing_primary_outcome",
+      "evidence": "The attorney-calibrated automated rule resolves no overall-preference comparison among the four rubric-gain tasks. Direct legal preference on the LAB outputs remains unmeasured.",
+      "scope": "No negative or positive conclusion follows from the unresolved comparisons."
+    },
+    {
+      "id": "lab_frozen_risk_ranking",
+      "claim": "The frozen task-level risk ranking predicts the observed LAB tone and concision losses.",
+      "decision": "not_supported",
+      "basis": "frozen_calibration_test",
+      "evidence": "Within the eight-task calibration, the frozen top-20-percent risk set captures one of three concision losses and neither of two tone losses among rubric-gain tasks.",
+      "scope": "A small calibration failure. The ranking was not refit after review."
+    },
+    {
+      "id": "public_pre_run_prediction",
+      "claim": "Public pre-run measurements currently predict rubric externalities better than simple baselines.",
+      "decision": "not_supported",
+      "basis": "heldout_and_stress_tests",
+      "evidence": "JudgmentBench task models do not improve Brier score over the task-mean baseline, the frozen ranking misses all three public stress tests, and the public-run reconstruction fails its ordering gate on held-out GPT-OSS arms.",
+      "scope": "The tested measurements and released sources. This does not show that pre-run prediction is impossible."
+    },
+    {
+      "id": "lab_selection_mechanism",
+      "claim": "The observed LAB tradeoff arose through direct rubric selection rather than transfer from other rewarded behavior.",
+      "decision": "mechanism_not_identified",
+      "basis": "missing_training_instrumentation",
+      "evidence": "The public LAB release does not provide the per-rollout training gradients and trait-readout gradients required for Trait Selection Decomposition.",
+      "scope": "The study can measure behavioral change but cannot decompose its training mechanism."
+    }
+  ],
+  "bottom_line": "Public evidence establishes that rubric scores can diverge from independent preference and provides one limited LAB concision case. The current measurements do not yet predict those cases reliably before training. Overall legal preference and the training mechanism remain unresolved.",
+  "next_decisive_test": "A new post-training intervention must measure starting-policy behavior before training, preserve task-level rubric outcomes, and collect independent professional preferences on the same held-out work products. The prediction rule must be frozen before those outcomes are opened and must beat simple task and intervention baselines before transfer is claimed."
+}
