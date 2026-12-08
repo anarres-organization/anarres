@@ -57,13 +57,11 @@ Scientific decisions add target affinity and acquisition cost. In [molecular des
 
 ## Choosing what to learn from
 
-Across these studies, environment value is the teaching value of experience for a particular model and target. Dataset size and apparent difficulty describe the available tasks, but they do not show whether the current model can learn from them. That experience becomes valuable when the resulting improvement is large enough to justify the cost of training.
+Across these studies, environment value is the teaching value of experience for a particular model and target. Dataset size and apparent difficulty describe the available tasks, but they do not show whether the current model can learn from them. That experience becomes valuable when the resulting improvement is large enough to justify the cost of training. Value also changes as the model improves: tasks that once produced useful variation may become routine, while previously unreachable tasks may become informative. Repeating the measurement under the updated policy keeps each decision responsive to what the model has learned.
 
-This distinction becomes more important as the supply of candidate experience grows. [Synthetic generation](https://arxiv.org/abs/2505.17063) can create reinforcement-learning tasks from a task definition, and [physical-AI systems](https://research.nvidia.com/labs/cosmos-lab/cosmos-simulation/) can produce simulated experience for robot training. Training and trustworthy evaluation remain expensive. As available tasks outpace training budgets, choosing among them becomes more consequential.
+Measuring this value becomes more important as the supply of candidate experience grows. [Synthetic generation](https://arxiv.org/abs/2505.17063) can create reinforcement-learning tasks from a task definition, and [physical-AI systems](https://research.nvidia.com/labs/cosmos-lab/cosmos-simulation/) can produce simulated experience for robot training. Training and trustworthy evaluation remain expensive. As available tasks outpace training budgets, choosing among them becomes more consequential.
 
 The released studies show that this decision travels across domains without collapsing their differences. Each setting retains its own measurements and baselines, while the central question remains the same. Predictions can fail when a new candidate lies beyond the evidence used to build them, and small forecast margins can disappear within training variation. In those cases, the sound decision is to abstain.
-
-Environment value also changes as the model improves. Tasks that once produced useful variation may become routine, while previously unreachable tasks may become informative. Repeating the measurement under the updated policy makes each training decision responsive to what the model has already learned.
 
 Self-improving systems need a way to judge whether the experience they create is worth learning from. Anarres is built to measure that teaching value so each training decision reflects what the system is ready to learn next.
 
