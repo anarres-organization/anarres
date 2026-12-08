@@ -24,6 +24,13 @@ assert SCORE_SPEC and SCORE_SPEC.loader
 SCORE_REVIEW = importlib.util.module_from_spec(SCORE_SPEC)
 SCORE_SPEC.loader.exec_module(SCORE_REVIEW)
 
+SUMMARY_SPEC = importlib.util.spec_from_file_location(
+    "summarize_review", ROOT / "scripts" / "summarize_human_calibration.py"
+)
+assert SUMMARY_SPEC and SUMMARY_SPEC.loader
+SUMMARY_REVIEW = importlib.util.module_from_spec(SUMMARY_SPEC)
+SUMMARY_SPEC.loader.exec_module(SUMMARY_REVIEW)
+
 
 class ReviewPacketTest(unittest.TestCase):
     def setUp(self) -> None:
@@ -145,6 +152,51 @@ class ReviewPacketTest(unittest.TestCase):
         self.assertIn(
             "General readers must choose Cannot assess for overall preference",
             self.rendered,
+        )
+
+    def test_public_calibration_summary_excludes_reviewer_identity(self) -> None:
+        score = {
+            "reviewer_judgments": [
+                {
+                    "reviewer_code": "private-code",
+                    "reviewer_role": "general_reader",
+                    "judgments": [
+                        {
+                            "pair_id": "pair",
+                            "tone_suitability": "start",
+                            "concision": "start",
+                        }
+                    ],
+                }
+            ]
+        }
+        surrogate = {
+            "task_results": [
+                {
+                    "pair_id": "pair",
+                    "task_id": "area/task",
+                    "criterion_delta_pp": 1.0,
+                    "axes": {"concision": {"decision": "start"}},
+                }
+            ]
+        }
+        risk = {
+            "predictions": [
+                {"task_id": "area/task", "risk": {"combined": 0.8}},
+                {"task_id": "other/task", "risk": {"combined": 0.2}},
+            ]
+        }
+        result = SUMMARY_REVIEW.summarize(score, surrogate, risk)
+        self.assertNotIn("private-code", json.dumps(result))
+        self.assertEqual(
+            result["axis_summary"]["concision"]["rubric_gain_tasks"][
+                "starting_output_preferred"
+            ],
+            1,
+        )
+        self.assertEqual(
+            result["strict_consensus_concision_agreement"],
+            {"comparable_tasks": 1, "agreements": 1},
         )
 
 

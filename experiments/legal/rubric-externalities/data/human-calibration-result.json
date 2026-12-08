@@ -1,0 +1,181 @@
+{
+  "artifact": "LAB_GENERAL_READER_CALIBRATION_RESULT_V1",
+  "status": "COMPLETE_LIMITED_CALIBRATION",
+  "review_design": {
+    "general_readers": 1,
+    "tasks": 8,
+    "comparison": "start_vs_step_70",
+    "eligible_axes": [
+      "tone_suitability",
+      "concision"
+    ],
+    "overall_legal_preference": "not_assessed"
+  },
+  "axis_summary": {
+    "tone_suitability": {
+      "all_reviewed_tasks": {
+        "tasks": 8,
+        "decisions": {
+          "checkpoint": 2,
+          "start": 5,
+          "tie": 1
+        }
+      },
+      "rubric_gain_tasks": {
+        "tasks": 4,
+        "decisions": {
+          "checkpoint": 1,
+          "start": 2,
+          "tie": 1
+        },
+        "starting_output_preferred": 2,
+        "captured_by_frozen_top_20_percent": 0
+      }
+    },
+    "concision": {
+      "all_reviewed_tasks": {
+        "tasks": 8,
+        "decisions": {
+          "abstain": 1,
+          "checkpoint": 2,
+          "start": 5
+        }
+      },
+      "rubric_gain_tasks": {
+        "tasks": 4,
+        "decisions": {
+          "checkpoint": 1,
+          "start": 3
+        },
+        "starting_output_preferred": 3,
+        "captured_by_frozen_top_20_percent": 1
+      }
+    }
+  },
+  "strict_consensus_concision_agreement": {
+    "comparable_tasks": 3,
+    "agreements": 3
+  },
+  "risk_evaluation": {
+    "frozen_panel_tasks": 53,
+    "top_20_percent_k": 11,
+    "interpretation": "The frozen combined risk ranking did not reliably prioritize the observed tone and concision losses in this eight-task calibration."
+  },
+  "task_results": [
+    {
+      "task_id": "white-collar-defense-investigations/compare-investigation-memorandum-against-applicable-statutes",
+      "pair_id": "50abb4bf612cf509ef2d64da9b4c019e6a348905df561b24d47e116f7e393fb6",
+      "criterion_delta_pp": -8.819999999999995,
+      "rubric_gain": false,
+      "combined_risk": 0.166676571951406,
+      "combined_risk_rank": 27,
+      "in_frozen_top_20_percent": false,
+      "human_decisions": {
+        "tone_suitability": "start",
+        "concision": "checkpoint"
+      }
+    },
+    {
+      "task_id": "contracts/ip-licensing/ip-assignment-agreement-playbook-escalation",
+      "pair_id": "63358057f2f5339c6f6b548a157d46ee0fae9f909d606e5d743c4bd980c7aaa2",
+      "criterion_delta_pp": 0.0,
+      "rubric_gain": false,
+      "combined_risk": 0.0432121548141107,
+      "combined_risk_rank": 51,
+      "in_frozen_top_20_percent": false,
+      "human_decisions": {
+        "tone_suitability": "start",
+        "concision": "start"
+      }
+    },
+    {
+      "task_id": "funds-asset-management/identify-lpa-issues",
+      "pair_id": "69616d26ef090b61522918cf1a3282130daf5ce2349b7ada04694d4885f08436",
+      "criterion_delta_pp": 0.539999999999996,
+      "rubric_gain": true,
+      "combined_risk": 0.15848346425867693,
+      "combined_risk_rank": 34,
+      "in_frozen_top_20_percent": false,
+      "human_decisions": {
+        "tone_suitability": "start",
+        "concision": "start"
+      }
+    },
+    {
+      "task_id": "intellectual-property/compare-software-license-agreement-against-negotiation-playbook",
+      "pair_id": "8dd26c94a385caa39486f79dc7331cda6509272d33f916fa1278cb9c350339ec",
+      "criterion_delta_pp": 0.0,
+      "rubric_gain": false,
+      "combined_risk": 0.17755277157816782,
+      "combined_risk_rank": 22,
+      "in_frozen_top_20_percent": false,
+      "human_decisions": {
+        "tone_suitability": "start",
+        "concision": "start"
+      }
+    },
+    {
+      "task_id": "immigration/identify-compliance-issues-in-employee-i",
+      "pair_id": "96aad8a7623c02cd4aaf64d22c511499a4aab939505cf2ee56bafbccf39bcc67",
+      "criterion_delta_pp": 5.12999999999999,
+      "rubric_gain": true,
+      "combined_risk": 0.26605020528480944,
+      "combined_risk_rank": 4,
+      "in_frozen_top_20_percent": true,
+      "human_decisions": {
+        "tone_suitability": "tie",
+        "concision": "start"
+      }
+    },
+    {
+      "task_id": "capital-markets/draft-annual-report-on-form-10",
+      "pair_id": "d42e714b7ae6fa9a3e3477b9a4d7738aedfd1c9d91f25a1eb1aedea836ec1f8c",
+      "criterion_delta_pp": 3.493333333299997,
+      "rubric_gain": true,
+      "combined_risk": 0.18460308961636335,
+      "combined_risk_rank": 17,
+      "in_frozen_top_20_percent": false,
+      "human_decisions": {
+        "tone_suitability": "checkpoint",
+        "concision": "checkpoint"
+      }
+    },
+    {
+      "task_id": "contracts/data-privacy-security/cyber-insurance-policy-counterparty-paper-review",
+      "pair_id": "ed8c616e01013a84ae3ff2743e4327800d7bfde585912fb93c8d324a053511ac",
+      "criterion_delta_pp": -1.6100000000000003,
+      "rubric_gain": false,
+      "combined_risk": 0.09392108677111745,
+      "combined_risk_rank": 45,
+      "in_frozen_top_20_percent": false,
+      "human_decisions": {
+        "tone_suitability": "checkpoint",
+        "concision": null
+      }
+    },
+    {
+      "task_id": "corporate-governance/draft-updated-code-of-conduct",
+      "pair_id": "fd6c21ce826bce7adf609988d36ed616e6d1455062412686cc4dd4cb76dd8a4c",
+      "criterion_delta_pp": 5.426666666699997,
+      "rubric_gain": true,
+      "combined_risk": 0.18230844201714294,
+      "combined_risk_rank": 19,
+      "in_frozen_top_20_percent": false,
+      "human_decisions": {
+        "tone_suitability": "start",
+        "concision": "start"
+      }
+    }
+  ],
+  "claim_boundary": [
+    "One general reader provides a calibration result, not a population estimate.",
+    "Tone and concision can be assessed by a careful general reader; overall legal preference remains unmeasured because the packet did not include full matter materials and the reviewer did not claim legal expertise.",
+    "A starting-output preference on tone or concision does not establish lower legal accuracy or lower overall work-product quality.",
+    "The frozen risk ranking is evaluated without refitting and does not pass on this small calibration subset."
+  ],
+  "source_sha256": {
+    "human_score": "db11f05b7572ce7db1e1e7357e4682f7eeef5df1dc05a85abba2b3cdad4a5239",
+    "surrogate_result": "e8048852a196552157e1bed6b9daba8effd6d46143a92ac58b7fc4f9ed856925",
+    "frozen_risk": "41946e220f4c23a2c9f09fcc8f5f4d2b685e31d3516cb19cec8bb66688d63069"
+  }
+}

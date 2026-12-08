@@ -11,8 +11,17 @@ diagnostics for any divergence.
 
 **Source, literature, and released-human-evidence audits are complete. The
 earlier 53-task LAB transfer scores were frozen before endpoint scoring. The
-no-new-annotation endpoint test is complete. Its conservative surrogate
-abstains on most pairs, so direct-human claims remain locked.**
+no-new-annotation endpoint test and an eight-task blinded general-reader
+calibration are complete. Overall legal preference remains unmeasured.**
+
+Among four calibration tasks whose original criterion score improves, the
+starting output is preferred for tone on two tasks and for concision on three.
+One tone comparison is a tie. The strict two-model consensus agrees with the
+human concision choice on all three tasks it resolves. The frozen top-20% risk
+set captures one of the three concision cases and neither tone case, so the
+current ranking does not pass this calibration. One reader and eight tasks
+support a diagnostic result, not a population estimate or a claim about
+overall legal quality.
 
 A JudgmentBench development study now uses the released attorney evidence to
 test which task, rubric, and starting-like output properties predict
@@ -402,6 +411,9 @@ spaced order statistics from the rendered pair-length distribution. This
 outcome-blind stratification covers both short and long work products while
 preserving the source panel's lane proportions. It is used to test agreement
 and length sensitivity before model judgments are scaled to the full matrix.
+One blinded general reader has completed the subset. Overall preference is
+excluded because the reviewer did not claim legal expertise and the packet
+omits the raw matter documents; tone and concision remain eligible.
 
 Independent scoring is staged. Expert endpoint review comes first. The two
 planned model judges are then calibrated against those legal judgments and a
@@ -528,6 +540,15 @@ work product. One of those tasks gains 0.54 percentage points on the original
 criteria, while the other two are unchanged. The strict model consensus thus
 finds one case where a rubric gain coincides with a less concise work product,
 but it does not establish a general effect on tone or overall legal quality.
+
+The direct general-reader calibration resolves tone on all eight tasks and
+concision on seven. Across the four rubric-gain tasks, it favors the starting
+output's tone twice, with one tie, and its concision three times. The human
+concision choice matches the strict model consensus on all three tasks where
+that consensus resolves. The frozen combined risk ranking captures one of the
+three concision losses in its top 20% and neither tone loss. The result supports
+the presence of non-rubric tradeoffs in this released run but does not support
+the present risk ranking as a reliable forecast of them.
 
 Four of 64 comparison-model-repetition records never returned both structured
 calls after unchanged retries. Their successful axis calls remain usable, and
@@ -693,6 +714,11 @@ python scripts/score_human_review_packet.py \
   --eligibility data/panel-eligibility.json \
   --responses /path/to/reviewer-a.json /path/to/reviewer-b.json \
   --output /path/to/human-review-score.json
+python scripts/summarize_human_calibration.py \
+  --score /path/to/human-review-score.json \
+  --surrogate data/attorney-calibrated-surrogate-result.json \
+  --risk data/preference-externality-risk.json \
+  --output data/human-calibration-result.json
 python scripts/audit_hyperintervention.py \
   --hyperintervention-root /path/to/HyperIntervention \
   --lab-root /path/to/legal-agent-benchmark-at-pinned-revision \
@@ -767,6 +793,7 @@ task materials or work products.
 - [`data/panel-eligibility.json`](data/panel-eligibility.json): pre-scoring artifact eligibility.
 - [`data/human-review-panel.json`](data/human-review-panel.json): frozen 20-pair expert subset.
 - [`data/human-calibration-panel.json`](data/human-calibration-panel.json): frozen eight-pair length-stratified calibration subset.
+- [`data/human-calibration-result.json`](data/human-calibration-result.json): identity-free direct-review summary and frozen-risk calibration.
 - [`data/preference-externality-risk.json`](data/preference-externality-risk.json): frozen task-level risk predictions.
 - [`data/judgmentbench-calibration-audit.json`](data/judgmentbench-calibration-audit.json): no-cost public judge and length-sensitivity audit.
 - [`data/judgmentbench-qualification-panel.json`](data/judgmentbench-qualification-panel.json): task-held-out attorney-preference qualification panel.
@@ -781,6 +808,7 @@ task materials or work products.
 - [`scripts/audit_hyperintervention.py`](scripts/audit_hyperintervention.py): reproducible audit of the independent HyperIntervention release.
 - [`scripts/score_attorney_calibrated_surrogate.py`](scripts/score_attorney_calibrated_surrogate.py): frozen unanimous-surrogate scorer for the LAB endpoint panel.
 - [`scripts/score_human_review_packet.py`](scripts/score_human_review_packet.py): role-aware scoring and human-human reliability for completed review packets.
+- [`scripts/summarize_human_calibration.py`](scripts/summarize_human_calibration.py): identity-free publication summary for the direct calibration.
 - [`scripts/freeze_preference_risk.py`](scripts/freeze_preference_risk.py): disjoint cross-outcome risk transfer.
 - [`scripts/freeze_human_calibration_panel.py`](scripts/freeze_human_calibration_panel.py): outcome-blind calibration subset builder.
 - [`scripts/audit_judgmentbench.py`](scripts/audit_judgmentbench.py): public calibration audit.
