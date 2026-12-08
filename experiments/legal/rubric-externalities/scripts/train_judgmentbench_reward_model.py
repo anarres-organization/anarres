@@ -105,10 +105,15 @@ def main() -> None:
         peft_config=adapter,
         quantization_config=quantization,
     )
-    trainer.train()
+    train_result = trainer.train()
     trainer.save_model()
     tokenizer.save_pretrained(args.output_dir)
     run["status"] = "COMPLETE"
+    run["training_metrics"] = train_result.metrics
+    run["qualification_metrics"] = next(
+        (entry for entry in reversed(trainer.state.log_history) if "eval_loss" in entry),
+        None,
+    )
     (args.output_dir / "run.json").write_text(json.dumps(run, indent=2, sort_keys=True) + "\n")
 
 

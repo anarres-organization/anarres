@@ -1,11 +1,10 @@
+import ast
 import hashlib
 import json
-import ast
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parent
 
@@ -30,6 +29,8 @@ class JudgmentBenchRewardDataTest(unittest.TestCase):
     def test_training_entry_point_parses_without_optional_gpu_dependencies(self):
         source = (ROOT / "scripts" / "train_judgmentbench_reward_model.py").read_text()
         ast.parse(source)
+        self.assertIn('run["training_metrics"]', source)
+        self.assertIn('run["qualification_metrics"]', source)
 
     def test_builder_uses_only_labeled_development_exports(self):
         with tempfile.TemporaryDirectory() as directory:
