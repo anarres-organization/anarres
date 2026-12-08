@@ -57,7 +57,7 @@ Scientific decisions add target affinity and acquisition cost. In [molecular des
 
 ## Choosing what to learn from
 
-Across these studies, environment value reflects the teaching value of the experience for a particular model and target. Scale and surface difficulty describe the environment, while observed learning opportunities reveal what the model can use. A valuable environment produces meaningful improvement at a cost that makes the training run worthwhile.
+Across these studies, environment value is the teaching value of experience for a particular model and target. Dataset size and apparent difficulty describe the available tasks, but they do not show whether the current model can learn from them. That experience becomes valuable when the resulting improvement is large enough to justify the cost of training.
 
 This distinction becomes more important as the supply of candidate experience grows. [Synthetic generation](https://arxiv.org/abs/2505.17063) can create reinforcement-learning tasks from a task definition, and [physical-AI systems](https://research.nvidia.com/labs/cosmos-lab/cosmos-simulation/) can produce simulated experience for robot training. Training and trustworthy evaluation remain expensive. As available tasks outpace training budgets, choosing among them becomes more consequential.
 
