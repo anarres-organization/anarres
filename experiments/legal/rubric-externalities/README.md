@@ -26,8 +26,10 @@ attorney comparisons from six different legal tasks. Its two-seed mean
 agreement was 61.5%, compared with 63.8% for the strongest released autograder
 on the same comparisons. The seeds agreed with each other on only 65.6% of
 pairwise decisions. The frozen gate therefore does not clear, the twelve-task
-holdout remains sealed, and the evaluator will not score new LAB outputs. The
-protocol and complete decision are recorded in
+outer set is not scored by this model, and the evaluator will not score new LAB
+outputs. Those outer-task labels were previously used in the separate candidate-
+judge study but did not enter this reward model's training or qualification
+decision. The protocol and complete decision are recorded in
 [`JUDGMENTBENCH_REWARD_MODEL_PROTOCOL.json`](JUDGMENTBENCH_REWARD_MODEL_PROTOCOL.json)
 and
 [`data/judgmentbench-reward-model-qualification-result.json`](data/judgmentbench-reward-model-qualification-result.json).

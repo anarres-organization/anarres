@@ -57,8 +57,10 @@
   },
   "holdout": {
     "tasks": 12,
-    "labels_opened": false,
-    "status": "SEALED"
+    "labels_previously_used_by_candidate_judge_study": true,
+    "reward_model_scores_computed": false,
+    "used_for_reward_model_training_or_selection": false,
+    "status": "NOT_SCORED_BY_REWARD_MODEL"
   },
   "interpretation": [
     "One seed slightly exceeds the released-autograder point estimate, but the prespecified two-seed mean does not.",
