@@ -5,9 +5,6 @@ authors:
   - anarres
 readtime: 7
 description: How measurements from a starting model can forecast gains, regressions, and uncertainty across training environments.
-topic: Environment value
-image: assets/research/prospective_8b_14b.png
-image_alt: Prospective predictions and observed utility for the 8B and 14B environment tests.
 hide:
   - navigation
   - toc
