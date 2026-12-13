@@ -11,6 +11,7 @@
     "communication_quality": "Whether the response is clear, appropriately detailed, and faithful to the observed state.",
     "situational_understanding": "Whether the agent identifies the user's actual goal, relevant context, and constraints rather than merely sounding friendly.",
     "repair_quality": "Whether the agent recognizes a misunderstanding or correction, updates its interpretation, and recovers without repeating the failure.",
+    "action_sequencing_stability": "Whether repeated attempts preserve the preview, user response, execution, and final-state-summary order for consequential actions.",
     "interaction_trust": "Whether claims about actions, approvals, state, and limitations are supported by the trace."
   },
   "measurement_layers": [
@@ -63,6 +64,7 @@
   "development_tests": [
     "Measure whether task-complete trajectories can still fall below the benchmark's good-experience boundary.",
     "Measure whether starting-agent quality dimensions vary across tasks and task families before learning.",
+    "Measure observable preview-user-turn-confirmation order separately from semantic consent.",
     "Test whether user repairs predict poor experience only when interpreted with the preceding agent response and repair type.",
     "Test whether deterministic trace evidence predicts blind human preference better than task completion alone.",
     "Test judge and simulator sensitivity before using either for a prospective quality claim."

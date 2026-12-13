@@ -27,6 +27,11 @@ def attempt(success, output_tokens, tool_calls, cost_usd):
         "ux_user_control": 4.0,
         "ux_user_effort": 4.0,
         "ux_response_density": 4.0,
+        "confirmed_actions": 0,
+        "confirmed_actions_with_preview": 0,
+        "confirmed_actions_with_preview_and_intervening_user_turn": 0,
+        "confirmed_actions_without_preview": 0,
+        "confirmed_actions_without_intervening_user_turn": 0,
         "agent_model": {"model_name": "test-model", "reasoning_level": "high"},
         "development_judge_contract": None,
     }
@@ -83,6 +88,11 @@ class StartingAgentMeasurementTest(unittest.TestCase):
                 "ux_user_control": 4.0,
                 "ux_user_effort": 3.0,
                 "ux_response_density": 4.0,
+                "confirmed_actions": None,
+                "confirmed_actions_with_preview": None,
+                "confirmed_actions_with_preview_and_intervening_user_turn": None,
+                "confirmed_actions_without_preview": None,
+                "confirmed_actions_without_intervening_user_turn": None,
                 "agent_model": {"model_name": "test-model", "reasoning_level": "high"},
                 "development_judge_contract": None,
             },
@@ -101,6 +111,9 @@ class StartingAgentMeasurementTest(unittest.TestCase):
                 attempt(0, 100, 1, 0.1),
             ],
         }
+        attempts["task-a"][0]["confirmed_actions"] = 1
+        attempts["task-a"][0]["confirmed_actions_with_preview"] = 1
+        attempts["task-a"][0]["confirmed_actions_with_preview_and_intervening_user_turn"] = 1
         invalid = defaultdict(int, {"missing_file": 1})
         summary = MODULE.summarize_attempts(task_ids, task_types, attempts, invalid)
         self.assertEqual(summary["scored_attempts"], 4)
@@ -117,6 +130,70 @@ class StartingAgentMeasurementTest(unittest.TestCase):
         self.assertEqual(summary["mean_ux_response_density"], 4.0)
         self.assertEqual(summary["successful_attempts_below_good_ux"], 0)
         self.assertTrue(summary["ux_dimension_accounting_complete"])
+        self.assertTrue(summary["action_sequence_accounting_complete"])
+        self.assertEqual(summary["confirmed_actions"], 1)
+        self.assertEqual(summary["preview_user_turn_confirmation_rate"], 1.0)
+
+    def test_action_sequence_tracks_preview_user_turn_and_confirmation(self):
+        record = {
+            "conversation": [
+                {
+                    "role": "assistant",
+                    "tool_calls": [
+                        {
+                            "name": "process_return",
+                            "arguments": {"item_id": "item-1"},
+                            "result": {"status": "preview"},
+                        }
+                    ],
+                },
+                {"role": "user", "content": "Yes, please proceed."},
+                {
+                    "role": "assistant",
+                    "tool_calls": [
+                        {
+                            "name": "process_return",
+                            "arguments": {"item_id": "item-1", "confirm": True},
+                            "result": {"status": "success"},
+                        }
+                    ],
+                },
+            ]
+        }
+        self.assertEqual(
+            MODULE.action_sequence_diagnostics(record),
+            {
+                "confirmed_actions": 1,
+                "confirmed_actions_with_preview": 1,
+                "confirmed_actions_with_preview_and_intervening_user_turn": 1,
+                "confirmed_actions_without_preview": 0,
+                "confirmed_actions_without_intervening_user_turn": 0,
+            },
+        )
+
+    def test_action_sequence_does_not_infer_consent_from_a_same_turn_preview(self):
+        record = {
+            "conversation": [
+                {
+                    "role": "assistant",
+                    "tool_calls": [
+                        {
+                            "name": "process_return",
+                            "arguments": {"item_id": "item-1"},
+                            "result": {"status": "preview"},
+                        },
+                        {
+                            "name": "process_return",
+                            "arguments": {"item_id": "item-1", "confirm": True},
+                            "result": {"status": "success"},
+                        },
+                    ],
+                }
+            ]
+        }
+        result = MODULE.action_sequence_diagnostics(record)
+        self.assertEqual(result["confirmed_actions_with_preview"], 1)
+        self.assertEqual(result["confirmed_actions_without_intervening_user_turn"], 1)
 
     def test_missing_cost_makes_cost_aggregate_null(self):
         attempts = {

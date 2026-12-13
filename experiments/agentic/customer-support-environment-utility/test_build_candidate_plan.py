@@ -35,6 +35,8 @@ def synthetic_measurement() -> dict:
                 "mean_ux_user_effort": 3.5,
                 "mean_ux_response_density": 4.0,
                 "successful_attempts_below_good_ux": index % 2,
+                "confirmed_actions": 1,
+                "confirmed_actions_with_preview_and_intervening_user_turn": index % 2,
             }
         )
     return {
@@ -84,6 +86,8 @@ class CandidatePlanTest(unittest.TestCase):
             self.assertIn("starting_agent_mean_ux_score", candidate)
             self.assertIn("starting_agent_mean_ux_user_control", candidate)
             self.assertIn("starting_agent_successful_attempts_below_good_ux", candidate)
+            self.assertTrue(candidate["starting_agent_action_sequence_complete"])
+            self.assertEqual(candidate["starting_agent_confirmed_actions"], 8)
 
     def test_incomplete_measurement_is_rejected(self):
         measurement = synthetic_measurement()

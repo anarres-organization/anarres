@@ -80,7 +80,9 @@ final outcome inaccurately. The starting-agent measurement therefore retains
 STATE-Bench user control, user effort, and response density as separate
 dimensions rather than only reporting their weighted average. It also counts
 task-complete attempts that remain below the benchmark rubric's boundary for
-good experience.
+good experience. A deterministic sequencing diagnostic separately measures
+whether confirmed actions follow a matching preview and an intervening user
+turn. It does not treat the user turn itself as proof of valid consent.
 
 [`EXPERIENCE_QUALITY_PROTOCOL.json`](EXPERIENCE_QUALITY_PROTOCOL.json) defines
 the broader validation path. Deterministic state and tool evidence remain the
