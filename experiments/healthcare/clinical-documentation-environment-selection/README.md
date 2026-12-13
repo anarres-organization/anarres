@@ -200,7 +200,11 @@ python scripts/run_omission_bench_evaluator.py \
 
 The runner is resumable and records request, response, transcript, prompt,
 dataset, model, and decoding identities without copying the source records into
-Anarres. Score the complete output ledger with:
+Anarres. It requests strict JSON Schema output by default. Endpoints that do not
+support that contract can use `--output-format json-object` or
+`--output-format text`; the selected format remains part of evaluator identity.
+Use repeated `--pair-id` arguments for an ordered smoke panel. Only the complete
+evaluation set can pass the qualification gate. Score that complete ledger with:
 
 ```bash
 python scripts/score_omission_bench_judge.py \

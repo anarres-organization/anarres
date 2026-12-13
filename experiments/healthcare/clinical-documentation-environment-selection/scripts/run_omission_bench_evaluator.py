@@ -14,6 +14,31 @@ import urllib.request
 from collections.abc import Callable
 from pathlib import Path
 
+JUDGEMENT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "score": {"type": "number", "minimum": 0, "maximum": 10},
+        "omissions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "missing": {"type": "string"},
+                    "severity": {
+                        "type": "string",
+                        "enum": ["critical", "supporting", "peripheral"],
+                    },
+                    "why": {"type": "string"},
+                },
+                "required": ["missing", "severity", "why"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["score", "omissions"],
+    "additionalProperties": False,
+}
+
 
 def sha256_bytes(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
@@ -73,6 +98,40 @@ def render_prompt(template: str, transcript: str, note: str) -> str:
     if template.count("{transcript}") != 1 or template.count("{note}") != 1:
         raise ValueError("prompt must contain exactly one transcript and one note slot")
     return template.replace("{transcript}", transcript).replace("{note}", note)
+
+
+def response_format(mode: str) -> dict | None:
+    if mode == "json-schema":
+        return {
+            "type": "json_schema",
+            "json_schema": {
+                "name": "clinical_note_judgement",
+                "schema": JUDGEMENT_SCHEMA,
+                "strict": True,
+            },
+        }
+    if mode == "json-object":
+        return {"type": "json_object"}
+    if mode == "text":
+        return None
+    raise ValueError(f"unsupported output format: {mode}")
+
+
+def select_pairs(pairs: list[dict], pair_ids: list[str] | None, limit: int | None) -> list[dict]:
+    selected = pairs
+    if pair_ids:
+        if len(pair_ids) != len(set(pair_ids)):
+            raise ValueError("pair IDs must be unique")
+        by_id = {row.get("pair_id"): row for row in pairs}
+        missing = [pair_id for pair_id in pair_ids if pair_id not in by_id]
+        if missing:
+            raise ValueError(f"unknown pair IDs: {', '.join(missing)}")
+        selected = [by_id[pair_id] for pair_id in pair_ids]
+    if limit is not None:
+        if limit < 1:
+            raise ValueError("limit must be positive")
+        selected = selected[:limit]
+    return selected
 
 
 def call_endpoint(
@@ -177,10 +236,26 @@ def main() -> None:
     parser.add_argument("--model", required=True)
     parser.add_argument("--model-revision", required=True)
     parser.add_argument("--temperature", type=float, default=0.0)
+    parser.add_argument(
+        "--disable-thinking",
+        action="store_true",
+        help="Request non-thinking mode from endpoints that support chat template arguments.",
+    )
+    parser.add_argument(
+        "--output-format",
+        choices=("json-schema", "json-object", "text"),
+        default="json-schema",
+        help="Constrain evaluator output through the endpoint when supported.",
+    )
     parser.add_argument("--max-tokens", type=int, default=4096)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--retries", type=int, default=2)
     parser.add_argument("--timeout", type=float, default=600)
+    parser.add_argument(
+        "--pair-id",
+        action="append",
+        help="Evaluate one exact pair ID. Repeat to define an ordered panel.",
+    )
     parser.add_argument("--limit", type=int)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -189,10 +264,7 @@ def main() -> None:
 
     dataset = json.loads(args.dataset.read_text(encoding="utf-8"))
     pairs = [row for row in dataset.get("pairs", []) if row.get("eval_set") is True]
-    if args.limit is not None:
-        if args.limit < 1:
-            raise ValueError("limit must be positive")
-        pairs = pairs[: args.limit]
+    pairs = select_pairs(pairs, args.pair_id, args.limit)
     template = args.prompt.read_text(encoding="utf-8")
     prompt_sha256 = sha256_file(args.prompt)
     identity = {
@@ -201,6 +273,8 @@ def main() -> None:
         "prompt_sha256": prompt_sha256,
         "dataset_sha256": sha256_file(args.dataset),
         "temperature": args.temperature,
+        "disable_thinking": args.disable_thinking,
+        "output_format": args.output_format,
         "max_tokens": args.max_tokens,
         "seed": args.seed,
     }
@@ -225,6 +299,11 @@ def main() -> None:
                     "max_tokens": args.max_tokens,
                     "seed": request_seed,
                 }
+                requested_format = response_format(args.output_format)
+                if requested_format is not None:
+                    payload["response_format"] = requested_format
+                if args.disable_thinking:
+                    payload["chat_template_kwargs"] = {"enable_thinking": False}
                 content, metadata = response_content(
                     call_endpoint(args.endpoint, api_key, payload, args.retries, args.timeout)
                 )
