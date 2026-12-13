@@ -33,6 +33,24 @@
       "study_boundary": "benchmark qualification measures evaluator behavior on verified synthetic and public-derived pairs; it does not establish clinical validity"
     },
     {
+      "id": "vafa_2025_feedback_to_checklists",
+      "url": "https://aclanthology.org/2025.emnlp-industry.104/",
+      "use": "structured criteria derived from clinician feedback and criterion-level evaluator comparison",
+      "study_boundary": "checklists improve review structure but still require representative clinician validation"
+    },
+    {
+      "id": "zeschick_2026_cross_paradigm_audit",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13737126/",
+      "use": "criterion-level agreement, evaluator bias checks, and decision-impact analysis when automatic judges replace expert panels",
+      "study_boundary": "agreement on one corpus or evaluation format does not transfer across clinical tasks or judging paradigms"
+    },
+    {
+      "id": "primock57_released_human_evaluation",
+      "url": "https://aclanthology.org/2022.acl-long.394/",
+      "use": "five-clinician post-edit records, correction time, critical omissions, and incorrect statements across 57 mock encounters",
+      "study_boundary": "mock primary-care encounters do not establish clinical effectiveness or specialty generalization"
+    },
+    {
       "id": "qwen3_8_27b_model_card",
       "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
       "use": "claim-bearing starting-model identity, license, non-thinking mode, sampling parameters, and tokenizer contract",

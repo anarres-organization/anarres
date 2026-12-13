@@ -1,9 +1,10 @@
 # Clinical-documentation environment selection
 
 **Status:** source and evaluation-data qualification, deterministic rendering,
-exact-token materialization, starting-model measurement, model-qualification,
-and prospective scoring paths are implemented. Evaluator calibration and the
-starting-model run remain. No candidate training outcomes have been opened.
+exact-token materialization, starting-model measurement, model qualification,
+automatic-evaluator qualification, clinician-agreement scoring, and
+prospective scoring paths are implemented. The evaluator and starting-model
+runs remain. No candidate training outcomes have been opened.
 
 This study asks whether starting-model measurements can select a
 clinical-documentation training environment before matched post-training. It
@@ -13,8 +14,9 @@ that will regress after training.
 The first panel combines two complementary public sources. MTS-Dialog provides
 section-level dialogue-to-note examples. ACI-Bench provides complete synthetic
 encounters and visit notes. PriMock57 is reserved as an external mock-primary-
-care target once its local checkout and audio or transcript contract are
-qualified. Source records remain outside this repository.
+care target. Its 57 notes, 114 speaker transcripts, and 1,425 clinician
+post-edit records are qualified for transcript-based external evaluation.
+Source records remain outside this repository.
 
 ## Outcomes
 
@@ -31,6 +33,11 @@ The study reports four outcome families:
 4. **Regressions:** candidate-minus-starting-model changes by source, note
    section, encounter length, transcript condition, and clinically important
    fact type.
+
+Correction time, critical omissions, critical incorrect statements, and
+clinician acceptance remain visible beside benchmark scores. These endpoints
+measure whether a candidate reduces review work without hiding clinically
+important failures.
 
 No aggregate score can erase a critical-fact regression. Medication, dose,
 allergy, diagnosis, and plan failures remain visible even when average quality
@@ -176,6 +183,46 @@ clean twins in its evaluation set. Report omission and commission
 discrimination separately, and report absolute omission detection beside the
 clean-note false-alarm rate. The benchmark is evaluator qualification data; it
 must never enter candidate training.
+
+Score one frozen evaluator after its complete output ledger exists:
+
+```bash
+python scripts/score_omission_bench_judge.py \
+  --dataset /path/to/OmissionBench/pairs/dataset_v2.json \
+  --evaluator-outputs /path/to/evaluator-outputs.jsonl \
+  --protocol OMISSION_BENCH_SCORING_PROTOCOL.json \
+  --output /tmp/clinical-documentation-omission-qualification.json
+```
+
+Passing this gate only makes the evaluator eligible for clinician comparison.
+It does not make the evaluator a substitute for clinicians.
+
+## External clinician comparison
+
+The pinned PriMock57 release supports an external comparison against clinician
+post-edits and correction times. Its audio files use Git LFS, but the qualified
+transcript path does not require materialized audio. Reproduce the audit with:
+
+```bash
+python scripts/audit_primock57.py \
+  --repository /path/to/primock57 \
+  --output /tmp/clinical-documentation-primock57-qualification.json
+```
+
+After clinician labels are adjudicated and automatic scores are frozen, run:
+
+```bash
+python scripts/score_clinician_judge_agreement.py \
+  --clinician-consensus /path/to/clinician-consensus.jsonl \
+  --automatic-scores /path/to/automatic-scores.jsonl \
+  --protocol CLINICIAN_JUDGE_AGREEMENT_PROTOCOL.json \
+  --output /tmp/clinical-documentation-clinician-agreement.json
+```
+
+The gate tests critical-omission sensitivity, critical-commission sensitivity,
+clean-note specificity, and all-pass balanced accuracy. Per-dimension
+agreement and the relationship with correction time remain separate
+diagnostics. A failed gate blocks the evaluator from candidate selection.
 
 ## Candidate construction
 

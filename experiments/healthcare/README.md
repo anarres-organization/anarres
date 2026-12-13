@@ -18,9 +18,10 @@ benchmark performance, overall note quality, correction burden, and
 clinically important regressions separate.
 
 The project currently releases source and evaluation-data qualification,
-starting-model measurement and scoring code, and a prospective study protocol.
-It does not release a trained clinical model or evidence that one candidate
-environment is best.
+starting-model measurement and scoring code, automatic-evaluator and
+clinician-agreement gates, and a prospective study protocol. It does not
+release a trained clinical model or evidence that one candidate environment is
+best.
 
 ## Scope
 

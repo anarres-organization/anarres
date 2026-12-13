@@ -50,7 +50,8 @@
       "license": "CC-BY-4.0",
       "role": ["external_validity_target"],
       "expected_encounters": 57,
-      "qualification_status": "PINNED__LOCAL_LAYOUT_AUDIT_PENDING",
+      "qualification_status": "QUALIFIED_FOR_EXTERNAL_TRANSCRIPT_EVALUATION",
+      "qualification_artifact": "PRIMOCK57_QUALIFICATION.json",
       "citation": "https://aclanthology.org/2022.acl-short.65"
     },
     {
