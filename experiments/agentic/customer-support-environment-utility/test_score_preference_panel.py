@@ -114,6 +114,15 @@ class ScorePreferencePanelTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wrong panel hash"):
             MODULE.score(panel, manifest, reviews)
 
+    def test_requires_three_complete_diagnostic_reviews(self):
+        panel, manifest, reviews = self.fixtures()
+        with self.assertRaisesRegex(ValueError, "at least three"):
+            MODULE.score(panel, manifest, reviews[:2])
+
+        reviews[0]["judgments"][0]["evidence"] = ""
+        with self.assertRaisesRegex(ValueError, "no evidence"):
+            MODULE.score(panel, manifest, reviews)
+
 
 if __name__ == "__main__":
     unittest.main()
