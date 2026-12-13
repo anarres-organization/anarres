@@ -15,6 +15,7 @@ ALLOWED = {
     "pending_numerical_extraction",
     "excluded_unverified_release",
     "context_only",
+    "mechanism_audit",
     "superseded_overlapping_experiments",
 }
 
@@ -29,7 +30,11 @@ def validate() -> dict:
     for source in sources:
         assert source["title"].strip()
         assert source["status"] in ALLOWED
-        if source["status"] in {"included", "superseded_overlapping_experiments"}:
+        if source["status"] in {
+            "included",
+            "mechanism_audit",
+            "superseded_overlapping_experiments",
+        }:
             assert source.get("use")
             assert source.get("license")
             if source["status"] == "superseded_overlapping_experiments":

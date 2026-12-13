@@ -1,6 +1,6 @@
 {
   "artifact": "materials_retrospective_source_audit_v1",
-  "updated": "2026-11-09",
+  "updated": "2026-12-13",
   "eligibility_rule": {
     "matched_cost_arms": true,
     "numerical_arm_outcomes": true,
@@ -83,6 +83,29 @@
         "The wider-stride environment spans about ten times more AIMD frames, so the comparison matches final DFT-label and training budgets rather than reference-trajectory generation cost.",
         "The release contains one trained model per arm and does not support seed-level variance estimates.",
         "Energy and force remain separate panels because their units and training weights differ."
+      ]
+    },
+    {
+      "id": "haenseroth_dressler_2026_reference_free_certification",
+      "title": "Reference-free certification of machine-learning interatomic potentials",
+      "authors": [
+        "Jonas Hänseroth",
+        "Christian Dreßler"
+      ],
+      "arxiv": "https://arxiv.org/abs/2610.00585v1",
+      "data": "https://doi.org/10.5281/zenodo.22731106",
+      "data_version": "v1",
+      "data_archive": "fine_tuning_study.zip",
+      "data_archive_bytes": 280581906,
+      "data_archive_md5": "592f77b33f66614a51b30411ed8f1931",
+      "software": "https://github.com/jhaens/pescert",
+      "software_archive_md5": "7f1b75410be0662c149de4afd2aef509",
+      "license": "CC-BY-4.0 data deposit; MIT pescert software",
+      "status": "mechanism_audit",
+      "use": "One released fine-tuning series compares in-domain energy and force error, out-of-domain error, fourteen reference-free physical certificates, a vacancy-migration path, and molecular-dynamics viability. The naive arm has the lowest in-domain force error among the three fine-tuned models, yet its certificate collapses and its molecular-dynamics trajectory becomes non-finite.",
+      "exclusions": [
+        "The three fine-tuning methods change the adaptation contract rather than the candidate environment, so they do not enter the environment-selection predictor.",
+        "The release contains one trained model per arm and does not estimate training-seed variation."
       ]
     },
     {
