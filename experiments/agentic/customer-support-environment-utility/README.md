@@ -114,9 +114,12 @@ python scripts/build_preference_panel.py \
 
 The builder selects within-task pairs by content hash, separately for pairs
 with the same completion outcome and pairs with different completion outcomes.
-Benchmark UX scores do not select the comparisons. The blinded panel contains
-the conversation and observed state changes, while the separate manifest keeps
-the hashes and completion labels needed for analysis.
+Benchmark UX scores do not select the comparisons. By default, a deterministic
+10% subset is repeated with left and right reversed and re-interleaved, allowing
+the same reviewer's order sensitivity to be measured without exposing which
+comparisons repeat. The blinded panel contains the conversation and observed
+state changes, while the separate manifest keeps the hashes, repeat mapping,
+and completion labels needed for analysis.
 
 ## External completed-run risk check
 
