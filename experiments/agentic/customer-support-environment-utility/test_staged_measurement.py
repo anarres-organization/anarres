@@ -32,6 +32,16 @@ CONTEXT_SPEC.loader.exec_module(CONTEXT)
 
 
 class StagedMeasurementTest(unittest.TestCase):
+    def test_installed_gateway_runner_bootstraps_checkout_imports(self):
+        source = (ROOT / "execution/state_bench_extension/anarres_gateway_run_batch.py").read_text(
+            encoding="utf-8"
+        )
+        bootstrap = source.index("sys.path.insert(0, str(CHECKOUT_ROOT))")
+        local_import = source.index(
+            "from clients.anarres_gateway_client import AnarresChatCompletionsClient"
+        )
+        self.assertLess(bootstrap, local_import)
+
     def test_zero_cost_accounting_requires_an_exact_locked_model(self):
         self.assertEqual(
             CONTEXT.resolve_response_cost(
