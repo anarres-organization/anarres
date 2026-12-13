@@ -71,6 +71,25 @@ would support prediction within this source, agent, learning operator, and cost
 profile. It would not establish transfer to private workflows, other agent
 families, voice interaction, or parameter-updating training.
 
+## Interaction quality
+
+Task completion is necessary, but it does not establish that an interaction was
+good for the customer. An agent can reach the required state while forcing the
+user to correct its interpretation, acting before approval, or describing the
+final outcome inaccurately. The starting-agent measurement therefore retains
+STATE-Bench user control, user effort, and response density as separate
+dimensions rather than only reporting their weighted average. It also counts
+task-complete attempts that remain below the benchmark rubric's boundary for
+good experience.
+
+[`EXPERIENCE_QUALITY_PROTOCOL.json`](EXPERIENCE_QUALITY_PROTOCOL.json) defines
+the broader validation path. Deterministic state and tool evidence remain the
+first diagnostic layer. Benchmark experience scores provide a separate view,
+while blind human preference is required before making a claim about perceived
+interaction quality. Completion and experience will be reported as distinct
+outcomes so an apparent gain cannot hide a regression in user control, effort,
+repair, or trust.
+
 ## External completed-run risk check
 
 The [tau2-bench hidden-run audit](external-checks/tau2-hidden-run-risk/README.md)

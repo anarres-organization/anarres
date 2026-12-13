@@ -340,6 +340,7 @@ def main() -> None:
         "response_cost_cap_usd": arguments.batch_cost_cap_usd,
         "response_cost_within_cap": cost_within_cap,
         "request_accounting": accounting,
+        "model_calls_made": accounting["requests"],
         "records": records,
         "stdout_sha256": RUNNER.sha256(batch_dir / "runner.stdout.log"),
         "stderr_sha256": RUNNER.sha256(batch_dir / "runner.stderr.log"),

@@ -131,6 +131,15 @@ def read_scored_attempt(
         "state_requirements_met": optional_binary(score_record, "state_requirements_met"),
         "task_requirements_met": optional_binary(score_record, "task_requirements_met"),
         "ux_score": numeric_field(score_record, "ux_score", "ux_quality", "ux_score"),
+        "ux_user_control": numeric_field(
+            score_record, "ux_user_control", "ux_quality", "user_control"
+        ),
+        "ux_user_effort": numeric_field(
+            score_record, "ux_user_effort", "ux_quality", "user_effort"
+        ),
+        "ux_response_density": numeric_field(
+            score_record, "ux_response_density", "ux_quality", "response_density"
+        ),
         "agent_model": agent_model_identity(record),
         "development_judge_contract": judge_contract,
     }, None
@@ -186,6 +195,13 @@ def summarize_attempts(
     task_pass_state_fail = 0
     ux_scores = []
     ux_complete = True
+    ux_dimension_values = {
+        "ux_user_control": [],
+        "ux_user_effort": [],
+        "ux_response_density": [],
+    }
+    ux_dimensions_complete = True
+    successful_attempts_below_good_ux = 0
 
     for task_id in task_ids:
         rows = attempts.get(task_id, [])
@@ -207,6 +223,8 @@ def summarize_attempts(
         task_tool_errors = [row["tool_errors"] for row in rows]
         task_redundant_calls = [row["redundant_calls"] for row in rows]
         task_costs = [row["cost_usd"] for row in rows]
+        task_ux_scores = [row["ux_score"] for row in rows]
+        task_ux_dimensions = {name: [row[name] for row in rows] for name in ux_dimension_values}
         task_input_complete = bool(rows) and all(value is not None for value in task_input_tokens)
         task_output_complete = bool(rows) and all(value is not None for value in task_output_tokens)
         task_tools_complete = bool(rows) and all(value is not None for value in task_tool_calls)
@@ -253,6 +271,14 @@ def summarize_attempts(
                 ux_complete = False
             else:
                 ux_scores.append(row["ux_score"])
+                successful_attempts_below_good_ux += int(
+                    row["success"] == 1 and row["ux_score"] < 4.0
+                )
+            for name, values in ux_dimension_values.items():
+                if row[name] is None:
+                    ux_dimensions_complete = False
+                else:
+                    values.append(row[name])
 
         per_task.append(
             {
@@ -294,6 +320,27 @@ def summarize_attempts(
                     if task_cost_complete
                     else None
                 ),
+                "mean_ux_score": (
+                    sum(value for value in task_ux_scores if value is not None) / count
+                    if count and all(value is not None for value in task_ux_scores)
+                    else None
+                ),
+                **{
+                    f"mean_{name}": (
+                        sum(value for value in values if value is not None) / count
+                        if count and all(value is not None for value in values)
+                        else None
+                    )
+                    for name, values in task_ux_dimensions.items()
+                },
+                "successful_attempts_below_good_ux": sum(
+                    int(
+                        row["success"] == 1
+                        and row["ux_score"] is not None
+                        and row["ux_score"] < 4.0
+                    )
+                    for row in rows
+                ),
             }
         )
 
@@ -308,6 +355,7 @@ def summarize_attempts(
     cost_complete = cost_complete and scored_attempts > 0
     state_task_pairs_complete = state_task_pairs_complete and scored_attempts > 0
     ux_complete = ux_complete and scored_attempts > 0
+    ux_dimensions_complete = ux_dimensions_complete and scored_attempts > 0
     effective_coverage = (
         (total_mass * total_mass) / (len(task_ids) * squared_mass)
         if squared_mass > 0 and task_ids
@@ -349,6 +397,7 @@ def summarize_attempts(
         "trajectory_cost_accounting_complete": cost_complete,
         "state_task_pair_accounting_complete": state_task_pairs_complete,
         "ux_accounting_complete": ux_complete,
+        "ux_dimension_accounting_complete": ux_dimensions_complete,
         "total_input_tokens": total_input_tokens if input_tokens_complete else None,
         "total_output_tokens": total_output_tokens if output_tokens_complete else None,
         "total_tool_calls": total_tool_calls if tool_calls_complete else None,
@@ -358,6 +407,13 @@ def summarize_attempts(
         "state_pass_task_fail_count": (state_pass_task_fail if state_task_pairs_complete else None),
         "task_pass_state_fail_count": (task_pass_state_fail if state_task_pairs_complete else None),
         "mean_ux_score": sum(ux_scores) / len(ux_scores) if ux_complete else None,
+        **{
+            f"mean_{name}": sum(values) / len(values) if ux_dimensions_complete else None
+            for name, values in ux_dimension_values.items()
+        },
+        "successful_attempts_below_good_ux": (
+            successful_attempts_below_good_ux if ux_complete else None
+        ),
         "task_family_summary": family_summary,
         "per_task": per_task,
     }
@@ -476,6 +532,15 @@ def measure(
             ),
             "completion_signal_effective_task_coverage": (
                 "Effective sample size of completion advantage mass divided by the 100 train tasks."
+            ),
+            "experience_quality_dimensions": (
+                "STATE-Bench user control, user effort, and response-density judgments are "
+                "retained separately. They diagnose the benchmark interaction and are not "
+                "treated as direct measurements of human satisfaction."
+            ),
+            "successful_attempts_below_good_ux": (
+                "Count of task-complete attempts with UX score below 4.0, the benchmark "
+                "rubric's lower boundary for good behavior."
             ),
         },
         "summary": summary,

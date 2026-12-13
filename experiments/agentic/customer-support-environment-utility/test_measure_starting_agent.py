@@ -24,6 +24,9 @@ def attempt(success, output_tokens, tool_calls, cost_usd):
         "state_requirements_met": success,
         "task_requirements_met": success,
         "ux_score": 4.0,
+        "ux_user_control": 4.0,
+        "ux_user_effort": 4.0,
+        "ux_response_density": 4.0,
         "agent_model": {"model_name": "test-model", "reasoning_level": "high"},
         "development_judge_contract": None,
     }
@@ -51,6 +54,9 @@ class StartingAgentMeasurementTest(unittest.TestCase):
                         "state_requirements_met": 1,
                         "task_requirements_met": 0,
                         "ux_score": 3.5,
+                        "ux_user_control": 4,
+                        "ux_user_effort": 3,
+                        "ux_response_density": 4,
                         "agent_model": {
                             "model_name": "test-model",
                             "reasoning_level": "high",
@@ -74,6 +80,9 @@ class StartingAgentMeasurementTest(unittest.TestCase):
                 "state_requirements_met": 1,
                 "task_requirements_met": 0,
                 "ux_score": 3.5,
+                "ux_user_control": 4.0,
+                "ux_user_effort": 3.0,
+                "ux_response_density": 4.0,
                 "agent_model": {"model_name": "test-model", "reasoning_level": "high"},
                 "development_judge_contract": None,
             },
@@ -103,6 +112,11 @@ class StartingAgentMeasurementTest(unittest.TestCase):
             summary["completion_signal_density_per_million_output_tokens"], 5000.0
         )
         self.assertAlmostEqual(summary["completion_signal_effective_task_coverage"], 0.5)
+        self.assertEqual(summary["mean_ux_user_control"], 4.0)
+        self.assertEqual(summary["mean_ux_user_effort"], 4.0)
+        self.assertEqual(summary["mean_ux_response_density"], 4.0)
+        self.assertEqual(summary["successful_attempts_below_good_ux"], 0)
+        self.assertTrue(summary["ux_dimension_accounting_complete"])
 
     def test_missing_cost_makes_cost_aggregate_null(self):
         attempts = {

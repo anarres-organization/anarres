@@ -193,6 +193,10 @@ class StagedMeasurementTest(unittest.TestCase):
             self.assertEqual(summary["status"], "incomplete")
             self.assertIsNone(summary["response_cost_usd"])
 
+    def test_executed_ledger_uses_request_count_for_model_calls(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('"model_calls_made": accounting["requests"]', source)
+
 
 if __name__ == "__main__":
     unittest.main()
