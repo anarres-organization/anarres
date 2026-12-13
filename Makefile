@@ -41,6 +41,7 @@ test:
 	$(PYTHON) -m unittest discover -s packages/vulnerability/tests -p 'test_*.py'
 	$(PYTHON) -m unittest discover -s experiments/agentic/coding-environment-selection/tests -p 'test_*.py'
 	$(PYTHON) -m unittest discover -s experiments/healthcare/clinical-documentation-environment-selection/tests -p 'test_*.py'
+	$(PYTHON) -m unittest discover -s experiments/agentic/trace-behavior-environment-prediction/tests -p 'test_*.py'
 	$(PYTHON) -m unittest discover -s tests/integration -p 'test_*.py'
 
 schemas:

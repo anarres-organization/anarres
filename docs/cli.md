@@ -338,7 +338,7 @@ when its study defines and validates that decision rule.
 | --- | --- | --- |
 | `init` | Connect native files to an installed adapter | Native environment directory |
 | `inspect` | Show the source format and available adapter operations | Environment directory or `anarres.toml` |
-| `qualify` | Check a native source or measured evidence | Environment source, probe run, policy-probe input, or profile input |
+| `qualify` | Check a native source or measured evidence | Environment source, probe run, policy-probe input, profile input, or behavioral-pressure input |
 | `probe` | Measure a qualified source under a pinned starting policy | Environment directory or `anarres.toml` |
 | `measure` | Normalize evidence into a content-addressed record | Probe-run directory, policy-probe input, or profile input |
 | `design` | Compare candidates and audit panel compatibility | Two or more manifests or profiles of one type |
@@ -509,6 +509,21 @@ anarres qualify examples/environment-processing/probe.json --json
 anarres design .anarres/candidates/*.json --json
 ```
 
+### Audit behavioral pressure
+
+`qualify` also accepts a pinned behavioral-pressure input:
+
+```bash
+anarres qualify examples/behavioral-pressure/pressure-input.json
+```
+
+The report compares pooled reinforcement gaps with group-conditioned
+associations, shows detector reference-set performance, and preserves
+unresolved labels and infrastructure failures. It is diagnostic only. A gap
+does not establish that training will increase a trait. See the
+[behavioral-pressure guide](behavioral-pressure.md) for the input contract and
+interpretation boundary.
+
 Structured data is written to standard output. Errors are written to standard
 error. Successful commands exit with status 0. Invalid input, incompatible
 candidate panels, failed validation, and write failures exit nonzero. The CLI
@@ -526,6 +541,10 @@ Cross-domain profiles use:
 
 - [`environment-profile-input.v1`](https://github.com/anarres-organization/anarres/blob/main/schemas/environments/environment-profile-input.v1.schema.json)
 - [`environment-profile.v1`](https://github.com/anarres-organization/anarres/blob/main/schemas/environments/environment-profile.v1.schema.json)
+
+Behavioral-pressure audits use:
+
+- [`behavioral-pressure-input.v1`](https://github.com/anarres-organization/anarres/blob/main/schemas/evaluation/behavioral-pressure-input.v1.schema.json)
 
 Installed adapters describe their compatibility with:
 
