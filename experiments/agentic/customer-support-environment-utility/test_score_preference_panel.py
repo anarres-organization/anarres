@@ -54,6 +54,7 @@ class ScorePreferencePanelTest(unittest.TestCase):
                 "packet_id": "panel",
                 "panel_sha256": MODULE.digest(panel),
                 "reviewer_code": code,
+                "reviewer_experience": "general_customer",
                 "status": "completed",
                 "judgments": [
                     {
@@ -62,6 +63,9 @@ class ScorePreferencePanelTest(unittest.TestCase):
                         "overall_locked": True,
                         "diagnostic_reasons": ["task_resolution"],
                         "primary_reason": "task_resolution",
+                        "preference_strength": "clear",
+                        "confidence": "high",
+                        "evidence": "The left interaction resolves the task.",
                     },
                     {
                         "pair_id": "repeat",
@@ -69,6 +73,9 @@ class ScorePreferencePanelTest(unittest.TestCase):
                         "overall_locked": True,
                         "diagnostic_reasons": ["task_resolution"],
                         "primary_reason": "task_resolution",
+                        "preference_strength": "clear",
+                        "confidence": "high",
+                        "evidence": "The right interaction resolves the task.",
                     },
                 ],
             }
@@ -93,6 +100,8 @@ class ScorePreferencePanelTest(unittest.TestCase):
         self.assertEqual(result["length_diagnostic"]["preferred_shorter"], 2)
         self.assertEqual(result["length_diagnostic"]["preferred_longer"], 1)
         self.assertEqual(result["diagnostic_reason_counts"]["task_resolution"], 6)
+        self.assertEqual(result["reviewer_experience_counts"]["general_customer"], 3)
+        self.assertEqual(result["automated_judge_gate"]["status"], "LOCKED")
         self.assertEqual(len(result["reviewer_level"]), 3)
 
     def test_rejects_duplicate_reviewers_and_wrong_panel(self):

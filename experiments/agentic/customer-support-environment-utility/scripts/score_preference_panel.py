@@ -10,6 +10,8 @@ from collections import Counter
 from pathlib import Path
 
 CHOICES = ("left", "tie", "right", "unresolved")
+STRENGTHS = ("slight", "clear", "strong", "not_applicable")
+CONFIDENCE = ("low", "medium", "high")
 
 
 def canonical_json(value: object) -> str:
@@ -38,12 +40,16 @@ def validate_inputs(panel: dict, manifest: dict, reviews: list[dict]) -> None:
     manifest_ids = [str(pair["pair_id"]) for pair in manifest.get("pairs", [])]
     if not panel_ids or panel_ids != manifest_ids:
         raise ValueError("panel and manifest pair order differ")
+    if len(reviews) < 3:
+        raise ValueError("at least three completed reviews are required")
     reviewer_codes = set()
     for review in reviews:
         code = str(review.get("reviewer_code", "")).strip()
         if not code or code in reviewer_codes:
             raise ValueError("reviewer codes must be non-empty and unique")
         reviewer_codes.add(code)
+        if not str(review.get("reviewer_experience", "")).strip():
+            raise ValueError(f"review {code} has no reviewer experience category")
         if review.get("status") != "completed":
             raise ValueError(f"review {code} is not complete")
         if review.get("packet_id") != panel.get("panel_id"):
@@ -61,6 +67,14 @@ def validate_inputs(panel: dict, manifest: dict, reviews: list[dict]) -> None:
                 raise ValueError(f"review {code} has an invalid choice for {pair_id}")
             if not row.get("overall_locked"):
                 raise ValueError(f"review {code} did not lock preference for {pair_id}")
+            if row.get("preference_strength") not in STRENGTHS:
+                raise ValueError(f"review {code} has invalid preference strength for {pair_id}")
+            if not str(row.get("primary_reason", "")).strip():
+                raise ValueError(f"review {code} has no primary reason for {pair_id}")
+            if row.get("confidence") not in CONFIDENCE:
+                raise ValueError(f"review {code} has invalid confidence for {pair_id}")
+            if not str(row.get("evidence", "")).strip():
+                raise ValueError(f"review {code} has no evidence for {pair_id}")
 
 
 def fleiss_kappa(counts: list[Counter[str]], reviewers: int) -> float | None:
@@ -134,6 +148,9 @@ def score(panel: dict, manifest: dict, reviews: list[dict]) -> dict:
     length = Counter()
     reason_counts = Counter()
     primary_counts = Counter()
+    strength_counts = Counter()
+    confidence_counts = Counter()
+    experience_counts = Counter(str(review["reviewer_experience"]) for review in reviews)
     reviewer_level = []
     for code, rows in judgments.items():
         reviewer_row = {"reviewer_sha256": hashlib.sha256(code.encode()).hexdigest(), "pairs": []}
@@ -148,6 +165,8 @@ def score(panel: dict, manifest: dict, reviews: list[dict]) -> dict:
                 reason_counts[str(reason)] += 1
             if row.get("primary_reason"):
                 primary_counts[str(row["primary_reason"])] += 1
+            strength_counts[str(row["preference_strength"])] += 1
+            confidence_counts[str(row["confidence"])] += 1
             record = manifest_by_id[pair_id]
             if record.get("repeat_of_pair_id"):
                 continue
@@ -178,6 +197,11 @@ def score(panel: dict, manifest: dict, reviews: list[dict]) -> dict:
                 else:
                     length["equal_length"] += 1
         reviewer_row["pairs"].sort(key=lambda value: value["pair_id"])
+        reviewer_row["reviewer_experience"] = next(
+            str(review["reviewer_experience"])
+            for review in reviews
+            if str(review["reviewer_code"]) == code
+        )
         reviewer_level.append(reviewer_row)
 
     assessable_reversals = reversal["consistent"] + reversal["inconsistent"]
@@ -239,12 +263,22 @@ def score(panel: dict, manifest: dict, reviews: list[dict]) -> dict:
         },
         "diagnostic_reason_counts": dict(sorted(reason_counts.items())),
         "primary_reason_counts": dict(sorted(primary_counts.items())),
+        "preference_strength_counts": dict(sorted(strength_counts.items())),
+        "confidence_counts": dict(sorted(confidence_counts.items())),
+        "reviewer_experience_counts": dict(sorted(experience_counts.items())),
         "pair_distributions": pair_results,
         "reviewer_level": sorted(reviewer_level, key=lambda value: value["reviewer_sha256"]),
         "claim_boundary": (
             "This calibration describes the supplied reviewers and frozen panel. "
             "It does not establish deployment satisfaction or authorize an automated judge."
         ),
+        "automated_judge_gate": {
+            "status": "LOCKED",
+            "reason": (
+                "Human calibration results require interpretation; this scorer does not "
+                "authorize an automated judge."
+            ),
+        },
     }
 
 
