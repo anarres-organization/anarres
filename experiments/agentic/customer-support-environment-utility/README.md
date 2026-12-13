@@ -71,6 +71,53 @@ would support prediction within this source, agent, learning operator, and cost
 profile. It would not establish transfer to private workflows, other agent
 families, voice interaction, or parameter-updating training.
 
+## Interaction quality
+
+Task completion is necessary, but it does not establish that an interaction was
+good for the customer. An agent can reach the required state while forcing the
+user to correct its interpretation, acting before approval, or describing the
+final outcome inaccurately. The starting-agent measurement therefore retains
+STATE-Bench user control, user effort, and response density as separate
+dimensions rather than only reporting their weighted average. It also counts
+task-complete attempts that remain below the benchmark rubric's boundary for
+good experience. A deterministic sequencing diagnostic separately measures
+whether confirmed actions follow a matching preview and an intervening user
+turn. It does not treat the user turn itself as proof of valid consent.
+
+[`EXPERIENCE_QUALITY_PROTOCOL.json`](EXPERIENCE_QUALITY_PROTOCOL.json) defines
+the broader validation path. Deterministic state and tool evidence remain the
+first diagnostic layer. Benchmark experience scores provide a separate view,
+while blind human preference is required before making a claim about perceived
+interaction quality. Completion and experience will be reported as distinct
+outcomes so an apparent gain cannot hide a regression in user control, effort,
+repair, or trust.
+
+[`PREFERENCE_EVALUATION_PROTOCOL.json`](PREFERENCE_EVALUATION_PROTOCOL.json)
+specifies that human endpoint. Reviewers compare two complete interactions for
+the same task and starting state without seeing the model, environment, or
+benchmark outcome labels. They first record overall customer preference, then
+identify whether understanding, resolution, control, effort, repair,
+communication, or trust affected the choice. Ties and unresolved comparisons
+remain valid outcomes. Automated judges remain locked until they are calibrated
+against this panel in both presentation orders.
+
+The development panel can be rendered from repeated training-side trajectories
+without opening held-out tasks:
+
+```bash
+python scripts/build_preference_panel.py \
+  /path/to/training-side-trajectories \
+  --measurement-plan /path/to/MEASUREMENT_PLAN.json \
+  --panel-output /tmp/customer-support-preference-panel.json \
+  --manifest-output /tmp/customer-support-preference-manifest.json
+```
+
+The builder selects within-task pairs by content hash, separately for pairs
+with the same completion outcome and pairs with different completion outcomes.
+Benchmark UX scores do not select the comparisons. The blinded panel contains
+the conversation and observed state changes, while the separate manifest keeps
+the hashes and completion labels needed for analysis.
+
 ## External completed-run risk check
 
 The [tau2-bench hidden-run audit](external-checks/tau2-hidden-run-risk/README.md)
@@ -267,6 +314,26 @@ above the declared cap, incomplete scoring, infrastructure errors, or an
 internally contradictory task-requirements judgment. The command never repairs
 a judge output and never opens a held-out task. Increase `--batch-index` only
 after reviewing the preceding ledger.
+
+A fixed-contract policy that reaches its execution-round limit is a terminal
+task failure rather than an infrastructure failure. It contributes a zero to
+completion but receives no invented state, UX, or judge score. Provider,
+environment, and scoring failures remain invalid attempts. The original batch
+ledger stays unchanged; a separate sidecar records the reviewed classification:
+
+```bash
+python scripts/adjudicate_policy_failures.py \
+  --measurement-plan /path/to/MEASUREMENT_PLAN.json \
+  --batch-ledger /path/to/batch-01/BATCH_LEDGER.json \
+  --trajectories /path/to/trajectories \
+  --output /path/to/batch-01/BATCH_ADJUDICATION.json
+```
+
+[`POLICY_FAILURE_ADJUDICATION_PROTOCOL.json`](POLICY_FAILURE_ADJUDICATION_PROTOCOL.json)
+freezes this rule after the first development batch exposed the failure class
+and before the second batch. A later batch opens only when every earlier attempt
+has either a complete scored trajectory or a content-addressed accepted policy
+failure, request accounting is complete, and no invalid attempt remains.
 
 ## Score development traces with a local judge
 

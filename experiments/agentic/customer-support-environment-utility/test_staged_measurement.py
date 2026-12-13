@@ -32,6 +32,16 @@ CONTEXT_SPEC.loader.exec_module(CONTEXT)
 
 
 class StagedMeasurementTest(unittest.TestCase):
+    def test_installed_gateway_runner_bootstraps_checkout_imports(self):
+        source = (ROOT / "execution/state_bench_extension/anarres_gateway_run_batch.py").read_text(
+            encoding="utf-8"
+        )
+        bootstrap = source.index("sys.path.insert(0, str(CHECKOUT_ROOT))")
+        local_import = source.index(
+            "from clients.anarres_gateway_client import AnarresChatCompletionsClient"
+        )
+        self.assertLess(bootstrap, local_import)
+
     def test_zero_cost_accounting_requires_an_exact_locked_model(self):
         self.assertEqual(
             CONTEXT.resolve_response_cost(
@@ -151,6 +161,35 @@ class StagedMeasurementTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "batch 2 must complete"):
                 MODULE.validate_prior_batches(root, 3, "a" * 64)
 
+    def test_prior_batch_gate_accepts_bound_policy_failure_adjudication(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            batch = root / "batches/batch-01"
+            batch.mkdir(parents=True)
+            ledger = batch / "BATCH_LEDGER.json"
+            ledger.write_text(
+                json.dumps(
+                    {
+                        "status": "STARTING_AGENT_MEASUREMENT_BATCH_INCOMPLETE",
+                        "measurement_plan_sha256": "a" * 64,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            (batch / "BATCH_ADJUDICATION.json").write_text(
+                json.dumps(
+                    {
+                        "status": "STARTING_AGENT_MEASUREMENT_BATCH_ADJUDICATED_COMPLETE",
+                        "measurement_plan_sha256": "a" * 64,
+                        "batch_ledger_sha256": MODULE.RUNNER.sha256(ledger),
+                        "invalid_attempts": 0,
+                        "completion_accounting_complete": True,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            MODULE.validate_prior_batches(root, 2, "a" * 64)
+
     def test_judge_consistency_gate_rejects_contradictory_trajectory(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -192,6 +231,10 @@ class StagedMeasurementTest(unittest.TestCase):
             summary = MODULE.usage_summary(ledger)
             self.assertEqual(summary["status"], "incomplete")
             self.assertIsNone(summary["response_cost_usd"])
+
+    def test_executed_ledger_uses_request_count_for_model_calls(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('"model_calls_made": accounting["requests"]', source)
 
 
 if __name__ == "__main__":
