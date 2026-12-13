@@ -62,7 +62,9 @@ class PreferencePanelTest(unittest.TestCase):
         self.assertEqual(manifest["summary"]["tasks"], 2)
         self.assertEqual(manifest["summary"]["matched_completion_pairs"], 2)
         self.assertEqual(manifest["summary"]["completion_contrast_pairs"], 1)
-        self.assertEqual(len(panel["pairs"]), 3)
+        self.assertEqual(manifest["summary"]["source_pairs"], 3)
+        self.assertEqual(manifest["summary"]["order_reversal_pairs"], 1)
+        self.assertEqual(len(panel["pairs"]), 4)
         self.assertNotIn("task_completion_pass", json.dumps(panel))
         self.assertNotIn("model", json.dumps(panel))
         self.assertTrue(all("observed_state_changes" in pair["left"] for pair in panel["pairs"]))
@@ -71,6 +73,12 @@ class PreferencePanelTest(unittest.TestCase):
             MODULE.digest_bytes(MODULE.canonical_json(panel).encode()),
         )
         self.assertEqual(manifest["measurement_plan"]["source_revision"], "a" * 40)
+        repeat = next(pair for pair in manifest["pairs"] if pair["repeat_of_pair_id"])
+        source = next(
+            pair for pair in manifest["pairs"] if pair["pair_id"] == repeat["repeat_of_pair_id"]
+        )
+        self.assertEqual(repeat["left"], source["right"])
+        self.assertEqual(repeat["right"], source["left"])
 
     def test_selection_is_deterministic_under_file_reordering(self):
         with (
@@ -105,7 +113,17 @@ class PreferencePanelTest(unittest.TestCase):
             panel, manifest = MODULE.build([root])
 
         self.assertEqual(manifest["summary"]["trajectories"], 2)
+        self.assertEqual(len(panel["pairs"]), 2)
+
+    def test_order_reversals_can_be_disabled(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "one.json").write_text(json.dumps(trajectory("task-a", 1, "one")))
+            (root / "two.json").write_text(json.dumps(trajectory("task-a", 1, "two")))
+            panel, manifest = MODULE.build([root], order_reversal_fraction=0)
+
         self.assertEqual(len(panel["pairs"]), 1)
+        self.assertEqual(manifest["summary"]["order_reversal_pairs"], 0)
 
     def test_frozen_plan_binds_task_and_agent_identity(self):
         with tempfile.TemporaryDirectory() as directory:

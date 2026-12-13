@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from collections import defaultdict
 from pathlib import Path
 
@@ -190,10 +191,45 @@ def render_pair(record: dict) -> dict:
     }
 
 
+def add_order_reversals(pairs: list[dict], fraction: float) -> list[dict]:
+    if not 0 <= fraction <= 1:
+        raise ValueError("order-reversal fraction must lie in [0, 1]")
+    if not pairs or fraction == 0:
+        return [dict(pair, repeat_of_pair_id=None) for pair in pairs]
+    repeat_count = min(len(pairs), max(1, math.ceil(len(pairs) * fraction)))
+    ranked = sorted(
+        pairs,
+        key=lambda pair: hashlib.sha256(
+            f"{SEED}|order-reversal|{pair['pair_id']}".encode()
+        ).hexdigest(),
+    )
+    presentations = [dict(pair, repeat_of_pair_id=None) for pair in pairs]
+    for pair in ranked[:repeat_count]:
+        presentation_id = hashlib.sha256(
+            f"{SEED}|reversed-presentation|{pair['pair_id']}".encode()
+        ).hexdigest()
+        presentations.append(
+            {
+                **pair,
+                "pair_id": presentation_id,
+                "left": pair["right"],
+                "right": pair["left"],
+                "repeat_of_pair_id": pair["pair_id"],
+            }
+        )
+    return sorted(
+        presentations,
+        key=lambda pair: hashlib.sha256(
+            f"{SEED}|presentation-order|{pair['pair_id']}".encode()
+        ).hexdigest(),
+    )
+
+
 def build(
     roots: list[Path],
     max_pairs_per_task_and_stratum: int = 1,
     measurement_plan: Path | None = None,
+    order_reversal_fraction: float = 0.1,
 ) -> tuple[dict, dict]:
     records = discover_trajectories(roots)
     plan_identity = (
@@ -201,7 +237,8 @@ def build(
         if measurement_plan is not None
         else None
     )
-    pairs = select_pairs(records, max_pairs_per_task_and_stratum)
+    source_pairs = select_pairs(records, max_pairs_per_task_and_stratum)
+    pairs = add_order_reversals(source_pairs, order_reversal_fraction)
     panel = {
         "schema_version": 1,
         "study_id": STUDY_ID,
@@ -218,17 +255,23 @@ def build(
             "rule": "sha256 within task and completion stratum",
             "max_pairs_per_task_and_stratum": max_pairs_per_task_and_stratum,
             "benchmark_ux_scores_used": False,
+            "order_reversal_fraction": order_reversal_fraction,
+            "order_reversal_rule": (
+                "sha256 subset with sides swapped and presentations re-interleaved"
+            ),
         },
         "measurement_plan": plan_identity,
         "summary": {
             "trajectories": len(records),
             "tasks": len({record["task_id"] for record in records}),
             "pairs": len(pairs),
+            "source_pairs": len(source_pairs),
+            "order_reversal_pairs": sum(pair["repeat_of_pair_id"] is not None for pair in pairs),
             "matched_completion_pairs": sum(
-                pair["stratum"] == "matched_completion" for pair in pairs
+                pair["stratum"] == "matched_completion" for pair in source_pairs
             ),
             "completion_contrast_pairs": sum(
-                pair["stratum"] == "completion_contrast" for pair in pairs
+                pair["stratum"] == "completion_contrast" for pair in source_pairs
             ),
         },
         "pairs": [
@@ -236,6 +279,7 @@ def build(
                 "pair_id": pair["pair_id"],
                 "task_id": pair["task_id"],
                 "stratum": pair["stratum"],
+                "repeat_of_pair_id": pair["repeat_of_pair_id"],
                 "left": {
                     "trajectory_sha256": pair["left"]["source_sha256"],
                     "task_completion_pass": pair["left"]["task_completion_pass"],
@@ -264,13 +308,17 @@ def main() -> None:
     parser.add_argument("--manifest-output", type=Path, required=True)
     parser.add_argument("--measurement-plan", type=Path, required=True)
     parser.add_argument("--max-pairs-per-task-and-stratum", type=int, default=1)
+    parser.add_argument("--order-reversal-fraction", type=float, default=0.1)
     args = parser.parse_args()
     if args.max_pairs_per_task_and_stratum < 1:
         raise SystemExit("--max-pairs-per-task-and-stratum must be positive")
+    if not 0 <= args.order_reversal_fraction <= 1:
+        raise SystemExit("--order-reversal-fraction must lie in [0, 1]")
     panel, manifest = build(
         args.trajectory_roots,
         args.max_pairs_per_task_and_stratum,
         measurement_plan=args.measurement_plan,
+        order_reversal_fraction=args.order_reversal_fraction,
     )
     if not panel["pairs"]:
         raise SystemExit("no matched within-task trajectory pairs were available")
