@@ -111,6 +111,23 @@
     "analysis code and artifact hashes"
   ],
   "primary_protected_decision": "Whether the reduced panel preserves the broad benchmark's pairwise system conclusion, abstention, required workflow coverage, and designated high-severity failures on new case families.",
+  "data_access_paths": {
+    "public_source_development": {
+      "artifact": "PUBLIC_DATA_PATH.md",
+      "can_support": [
+        "workflow and legal-boundary review",
+        "original case-family construction",
+        "schema, scoring, review, and reduction-method validation"
+      ],
+      "cannot_support": "A protected claim that the reduced benchmark predicts performance on new agency work."
+    },
+    "authorized_historical_records": {
+      "artifact": "HISTORICAL_CASE_DATA_REQUIREMENTS.md",
+      "status": "CONDITIONAL_ON_AUTHORIZATION_AND_DATA_GOVERNANCE_REVIEW",
+      "added_value": "A context-matched test using deidentified records and the information-gathering sequence available in real cases.",
+      "public_repository_rule": "Restricted records, identifiers, access details, and derived protected artifacts do not enter the public repository."
+    }
+  },
   "current_gate": "Practitioner review of current California practice, the selected legal boundaries, the initial case-family outlines, acceptable next actions, and failure severity before case text is finalized.",
   "execution_authorized": false,
   "protected_outcomes_present": false

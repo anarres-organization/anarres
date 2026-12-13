@@ -76,6 +76,15 @@
   },
   "released_decision_corpora": [
     {
+      "source_id": "MA_DUA_BOARD_OF_REVIEW",
+      "jurisdiction": "Massachusetts",
+      "uri": "https://www.mass.gov/key-decisions-voluntary-leaving",
+      "public_access": "Topic-organized Board of Review decisions with full decision pages and linked opinions.",
+      "privacy_and_reuse": "The Board states that identifying information is removed for privacy. The decisions are public, but no dataset license or bulk release was identified.",
+      "intended_role": "Check recurring factual distinctions and the structure of findings, reasoning, and disposition in a privacy-treated public collection.",
+      "not_permitted": "Do not treat Massachusetts outcomes as California law or redistribute a bulk copy."
+    },
+    {
       "source_id": "NJ_UI_APPEALS_RESEARCH_TOOL",
       "jurisdiction": "New Jersey",
       "uri": "https://uistatus.dol.state.nj.us/appeals/",
@@ -146,6 +155,6 @@
       "reason": "Public materials describe sampled claim investigations and aggregate findings but do not provide a reusable claimant-level matter corpus."
     }
   ],
-  "next_use": "Review the four precedent-grounded family archetypes and the newly identified chronology and conflicting-account variants with people who handle these claims before original case writing begins.",
+  "next_use": "Review the four precedent-grounded family archetypes and the newly identified chronology and conflicting-account variants with people who handle these claims before original case writing begins. Use PUBLIC_DATA_PATH.md and HISTORICAL_CASE_DATA_REQUIREMENTS.md to keep public development separate from any authorized historical-record test.",
   "execution_authorized": false
 }

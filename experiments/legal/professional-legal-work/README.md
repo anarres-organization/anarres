@@ -121,6 +121,13 @@ plain language. [`DATA_PLAN.json`](study/DATA_PLAN.json) records each data
 layer, the initial construction targets, the review design, and everything that
 must be frozen before the final test.
 
+The study can begin with public sources while preserving a stronger path for
+authorized historical records. [`PUBLIC_DATA_PATH.md`](study/PUBLIC_DATA_PATH.md)
+states what official public decisions can and cannot establish.
+[`HISTORICAL_CASE_DATA_REQUIREMENTS.md`](study/HISTORICAL_CASE_DATA_REQUIREMENTS.md)
+defines the minimum fields and safeguards needed before historical records can
+support the final test. Restricted records never enter this repository.
+
 ## How the study works
 
 ### 1. Map the work
@@ -178,12 +185,12 @@ comparison without weakening the conclusion.
 We have completed the initial study design, mapped the first workflow, selected
 California for the first source-development pass, and selected leaving for
 other work as the first narrow branch. Six published California precedents now
-anchor the first case-family plan, and the review packet records the evidence
-and expected process for each boundary. The pilot now specifies its source
-materials, original case data, initial construction target, system comparison,
-review data, and protected decision. The next step is to review the workflow
-and case-family outlines with people who handle these claims before drafting
-the original cases.
+anchor the first case-family plan. Official decision collections from five
+other states provide an independent check on recurring case structures. The
+pilot also separates work that can proceed from public sources from the
+stronger test enabled by authorized, deidentified historical records. The next
+step is to review the workflow and case-family outlines with people who handle
+these claims before drafting the original cases.
 
 ## Technical files
 
@@ -193,6 +200,10 @@ the original cases.
   of work
 - [`DATA_PLAN.json`](study/DATA_PLAN.json): source, case, model, review, and
   protected-test data
+- [`PUBLIC_DATA_PATH.md`](study/PUBLIC_DATA_PATH.md): public-source route and
+  its limits
+- [`HISTORICAL_CASE_DATA_REQUIREMENTS.md`](study/HISTORICAL_CASE_DATA_REQUIREMENTS.md):
+  minimum requirements for an authorized historical-record test
 - [`WORKFLOW_MAP.json`](study/WORKFLOW_MAP.json): first workflow map based on
   public process and quality documents
 - [`study/`](study): sources, schemas, validation code, tests, and release hashes

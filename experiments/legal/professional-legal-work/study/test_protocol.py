@@ -122,13 +122,25 @@ class MinimumSufficientLegalBenchmarkTest(unittest.TestCase):
     def test_other_state_decisions_are_discovery_sources_only(self) -> None:
         corpora = self.decision_sources["released_decision_corpora"]
         self.assertEqual({source["jurisdiction"] for source in corpora}, {
-            "New Jersey", "Michigan", "New York", "Maryland"
+            "Massachusetts", "New Jersey", "Michigan", "New York", "Maryland"
         })
         for source in corpora:
             self.assertIn("Do not", source["not_permitted"])
         screening = self.decision_sources["cross_jurisdiction_screening"]
         self.assertEqual(len(screening["examples"]), 3)
         self.assertIn("did not add a new top-level California element", screening["conclusion"])
+
+    def test_public_and_authorized_data_paths_are_explicitly_separated(self) -> None:
+        paths = self.data_plan["data_access_paths"]
+        public = paths["public_source_development"]
+        historical = paths["authorized_historical_records"]
+        self.assertIn("protected claim", public["cannot_support"].lower())
+        self.assertIn("AUTHORIZATION", historical["status"])
+        self.assertIn("do not enter", historical["public_repository_rule"])
+        public_text = (ROOT / public["artifact"]).read_text()
+        historical_text = (ROOT / historical["artifact"]).read_text()
+        self.assertIn("cannot serve as the untouched test", public_text)
+        self.assertIn("No restricted record enters the public repository", historical_text)
 
     def test_review_guide_precedes_case_finalization(self) -> None:
         review = self.protocol["practitioner_review"]

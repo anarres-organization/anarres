@@ -300,6 +300,7 @@
       "source_name": "Cross-jurisdiction public unemployment decision collections",
       "artifact": "DECISION_SOURCE_MAP.json",
       "reviewed_collections": [
+        "Massachusetts Board of Review Key Decisions",
         "New Jersey Appeals Research Tool",
         "Michigan Unemployment Insurance Appeals Commission Decision Search",
         "New York Unemployment Insurance Appeal Board Searchable Decisions",
@@ -316,6 +317,7 @@
         "the sites do not provide a common dataset license or uniform bulk-release terms",
         "privacy and redaction practices differ by source"
       ],
+      "privacy_finding": "Massachusetts and Michigan explicitly describe redaction or removal of identifying information. The remaining collections have different publication practices, so public access does not establish a common privacy or reuse standard.",
       "disposition": "QUALIFIED_FOR_STRUCTURE_DISCOVERY_ONLY__NOT_CALIFORNIA_LABELS__NO_BULK_REDISTRIBUTION",
       "permitted_uses": [
         "identify recurring factual distinctions",

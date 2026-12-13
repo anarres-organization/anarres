@@ -122,7 +122,7 @@ def validate() -> None:
     precedent_ids = {decision["source_id"] for decision in precedents}
     for archetype in family_plan["first_family_archetypes"]:
         assert set(archetype["precedent_refs"]) <= precedent_ids
-    assert len(decision_sources["released_decision_corpora"]) == 4
+    assert len(decision_sources["released_decision_corpora"]) == 5
     assert all(
         "Do not" in source["not_permitted"]
         for source in decision_sources["released_decision_corpora"]
@@ -178,6 +178,9 @@ def validate() -> None:
     assert "PRACTITIONER_CONFIRMATION_REQUIRED" in california["disposition"]
     assert len(california["precedent_packet"]["decision_ids"]) == 6
     assert "STRUCTURE_DISCOVERY_ONLY" in cross_jurisdiction["disposition"]
+    assert "Massachusetts" in cross_jurisdiction["privacy_finding"]
+    assert (ROOT / data_plan["data_access_paths"]["public_source_development"]["artifact"]).is_file()
+    assert (ROOT / data_plan["data_access_paths"]["authorized_historical_records"]["artifact"]).is_file()
 
     assert matter_schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
     assert matter_schema["additionalProperties"] is False
