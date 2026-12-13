@@ -14,6 +14,7 @@ from jsonschema import Draft202012Validator
 from test_fixture_driver import FIXTURE
 
 ROOT = Path(__file__).resolve().parents[3]
+RUNNER = Path(__file__).parent / "fixtures" / "fixture_runner.py"
 PLAN_FILES = ["plan.json", "request.json"]
 HANDSHAKE = ["--anarres-adapter-protocol", "2", "--anarres-adapter-name", "robotics"]
 
@@ -102,11 +103,34 @@ class RoboticsCliTest(unittest.TestCase):
         self.assertEqual(request["limits"], {"max_steps": 400, "wall_clock_seconds": 3600})
 
     def test_execution_flags_are_not_available(self) -> None:
-        for flag in (["--execute"], ["--runner", sys.executable], ["--force"]):
+        for flag in (["--execute"], ["--force"]):
             with self.subTest(flag=flag):
                 code, _ = self.probe(*flag)
                 self.assertEqual(code, 2)
                 self.assertFalse(self.output.exists())
+
+    def test_execute_probe_runs_and_verifies_external_runner(self) -> None:
+        code, _ = self.probe()
+        self.assertEqual(code, 0)
+        runs = self.directory / "runs"
+        code, result = run(
+            [
+                *HANDSHAKE,
+                "execute-probe",
+                "--manifest",
+                str(self.manifest),
+                "--plan",
+                str(self.output),
+                "--runner",
+                str(RUNNER),
+                "--runs",
+                str(runs),
+                "--json",
+            ]
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["attempts"], 6)
 
 
 if __name__ == "__main__":

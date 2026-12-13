@@ -2,7 +2,7 @@
 
 - Status: proposed
 - Date: 2026-11-20
-- Revised: 2026-11-30, planning-only first stage after review
+- Revised: 2026-12-13, external-runner execution stage
 - Issue: #64
 
 ## Context
@@ -135,6 +135,15 @@ verify that output completely before accepting a probe. The second stage must:
 - bound captured runner logs and terminate the complete process tree on timeout
 - include adversarial tests for each of these cases
 
+The portable adapter implements this boundary through `execute-probe`. The
+command receives the source manifest, a frozen plan directory, one external
+runner executable, and a parent directory for content-addressed runs. The
+runner receives only `--request`, `--plan`, and `--output` paths. The adapter
+captures bounded logs, verifies the complete result, and keeps scientific and
+infrastructure failures separate. A deterministic fixture runner exercises the
+contract, while the public `policy-probe` capability remains undeclared until
+an independently qualified native runner completes conformance.
+
 The adapter declares the `policy-probe` capability only after a real native
 source and policy runner pass these conformance tests, as RFC 0006 requires.
 Until then the shared `anarres probe` command reports that probing is
@@ -174,7 +183,7 @@ this RFC after the first implementation stage.
 | init | `anarres init <source> --adapter robotics ...` | core |
 | inspect | `anarres inspect <source>` | core, adapter descriptor |
 | qualify | `anarres qualify <source>` | adapter and source driver |
-| probe | `anarres robotics probe-source ...` (planning only in stage 1) | adapter, then policy runner in stage 2 |
+| probe | `anarres robotics probe-source ...`, then `execute-probe ...` | adapter and external policy runner |
 | measure | `anarres measure <probe-run>` | core, after adapter export |
 | design | `anarres design <record> <record>` | core |
 | freeze | `anarres robotics freeze ...` | adapter |
@@ -198,6 +207,7 @@ The design is accepted for portability only when two source paths complete it:
    `init -> inspect -> qualify -> probe-source` from outside the repository.
 2. Add policy-runner execution with the integrity requirements above, the
    attempt and runner-result schemas, and a deterministic fixture runner.
+   Implemented on 2026-12-13; native-runner conformance remains in stage 5.
 3. Add profile export and comparability checks.
 4. Add the decision and freeze records.
 5. Add the independent source driver after #62.

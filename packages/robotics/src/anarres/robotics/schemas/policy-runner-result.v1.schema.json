@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anarres.science/schemas/robotics/policy-runner-result.v1.schema.json",
+  "title": "Anarres robotics policy-runner result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "plan_sha256", "runner", "attempts", "attempt_count"],
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "text": {"type": "string", "minLength": 1}
+  },
+  "properties": {
+    "schema_version": {"const": "anarres.robotics-policy-runner-result.v1"},
+    "plan_sha256": {"$ref": "#/$defs/digest"},
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": {"id": {"$ref": "#/$defs/text"}, "version": {"$ref": "#/$defs/text"}}
+    },
+    "attempts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/text"},
+        "sha256": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "attempt_count": {"type": "integer", "minimum": 1}
+  }
+}

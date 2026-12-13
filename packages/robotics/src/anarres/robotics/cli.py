@@ -12,12 +12,12 @@ from typing import Any
 
 from anarres.core import EnvironmentSource, consume_adapter_invocation, load_source_manifest
 
-from . import planning
+from . import execution, planning
 from .contract import RoboticsContractError
 from .drivers.base import installed_formats, load_driver
 
 ADAPTER_VERSION = "0.6.0"
-ADAPTER_COMMANDS = ("probe-source", "qualify-source")
+ADAPTER_COMMANDS = ("execute-probe", "probe-source", "qualify-source")
 STUDY_COMMAND_GROUP = "anarres.robotics.study_commands"
 MEASUREMENT_CONTRACT_GROUP = "anarres.robotics.measurement_contracts"
 
@@ -104,6 +104,19 @@ def command_probe_source(args: argparse.Namespace) -> dict[str, Any]:
     return planning.write_plan(request, args.output.resolve())
 
 
+def command_execute_probe(args: argparse.Namespace) -> dict[str, Any]:
+    """Execute a frozen plan through an external policy runner and verify it."""
+
+    source = load_source(args.manifest)
+    description = load_driver(source.native_format).describe(source)
+    return execution.execute(
+        plan_directory=args.plan.resolve(),
+        runs_directory=args.runs.resolve(),
+        runner=args.runner,
+        description=description,
+    )
+
+
 def parser() -> argparse.ArgumentParser:
     studies = ", ".join(sorted(study_commands())) or "none installed"
     root = argparse.ArgumentParser(
@@ -133,6 +146,16 @@ def parser() -> argparse.ArgumentParser:
     )
     probe_source.add_argument("--json", action="store_true")
     probe_source.set_defaults(handler=command_probe_source)
+
+    execute_probe = commands.add_parser(
+        "execute-probe", help="Run and verify a frozen probe through an external runner."
+    )
+    execute_probe.add_argument("--manifest", type=Path, required=True)
+    execute_probe.add_argument("--plan", type=Path, required=True)
+    execute_probe.add_argument("--runner", type=Path, required=True)
+    execute_probe.add_argument("--runs", type=Path, required=True)
+    execute_probe.add_argument("--json", action="store_true")
+    execute_probe.set_defaults(handler=command_execute_probe)
     return root
 
 

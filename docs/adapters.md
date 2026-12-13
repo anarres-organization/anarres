@@ -113,7 +113,10 @@ specifications together rather than stopping at the first task.
 
 Only the molecular adapter currently declares the portable `policy-probe`
 capability. Its probe remains dry-run unless execution is requested explicitly.
-The other adapters stop at source or runtime qualification in the shared path.
+The robotics adapter can plan a native probe and verify an external runner
+through `probe-source` and `execute-probe`, but it does not declare the shared
+capability until an independent native runner passes conformance. The other
+adapters stop at source or runtime qualification in the shared path.
 Study-specific execution commands retain their own completeness and safety
 gates.
 

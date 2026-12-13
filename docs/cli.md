@@ -496,7 +496,27 @@ guide](architecture/domain-adapters.md) defines the runtime boundary, and the
 Python construction interface and promotion requirements.
 
 Detailed finance commands live in the [finance overview](https://github.com/anarres-organization/anarres/tree/main/experiments/finance).
-The robotics planning, execution, and scoring sequence lives in the
+The robotics adapter separates planning from external policy execution:
+
+```bash
+anarres robotics probe-source \
+  --manifest candidate/anarres.toml \
+  --policy <policy-id> \
+  --policy-revision <immutable-revision> \
+  --output .anarres/robotics/plan
+anarres robotics execute-probe \
+  --manifest candidate/anarres.toml \
+  --plan .anarres/robotics/plan \
+  --runner /path/to/policy-runner \
+  --runs .anarres/robotics/runs
+```
+
+The second command creates a content-addressed run directory, bounds runner
+logs, verifies every planned attempt and artifact, and keeps infrastructure
+failures separate from unsuccessful robot behavior. The adapter does not yet
+declare the shared `policy-probe` capability because a real native runner has
+not completed the conformance path. The released Can planning, execution, and
+scoring sequence remains in the
 [Can study guide](https://github.com/anarres-organization/anarres/tree/main/experiments/robotics/environment-selection/prospective-cupid-can-v141).
 
 ## Automation

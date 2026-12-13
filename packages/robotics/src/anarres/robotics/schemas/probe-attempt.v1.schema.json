@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anarres.science/schemas/robotics/probe-attempt.v1.schema.json",
+  "title": "Anarres robotics probe attempt v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_sha256",
+    "task_id",
+    "initial_state_id",
+    "sample_index",
+    "seed",
+    "success",
+    "termination",
+    "truncated",
+    "control_steps",
+    "simulated_seconds",
+    "wall_clock_seconds",
+    "costs",
+    "infrastructure",
+    "artifact"
+  ],
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "text": {"type": "string", "minLength": 1}
+  },
+  "properties": {
+    "schema_version": {"const": "anarres.robotics-probe-attempt.v1"},
+    "plan_sha256": {"$ref": "#/$defs/digest"},
+    "task_id": {"$ref": "#/$defs/text"},
+    "initial_state_id": {"type": ["string", "null"], "minLength": 1},
+    "sample_index": {"type": "integer", "minimum": 0},
+    "seed": {"type": "integer"},
+    "success": {"type": ["boolean", "null"]},
+    "termination": {"type": ["string", "null"], "minLength": 1},
+    "truncated": {"type": ["boolean", "null"]},
+    "control_steps": {"type": ["integer", "null"], "minimum": 0},
+    "simulated_seconds": {"type": ["number", "null"], "minimum": 0},
+    "wall_clock_seconds": {"type": "number", "minimum": 0},
+    "costs": {
+      "type": "object",
+      "additionalProperties": {"type": "number", "minimum": 0}
+    },
+    "infrastructure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "kind", "message"],
+      "properties": {
+        "status": {"enum": ["ok", "failed"]},
+        "kind": {"type": ["string", "null"], "minLength": 1},
+        "message": {"type": ["string", "null"], "minLength": 1}
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/text"},
+        "sha256": {"$ref": "#/$defs/digest"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"infrastructure": {"properties": {"status": {"const": "ok"}}}}},
+      "then": {
+        "properties": {
+          "success": {"type": "boolean"},
+          "termination": {"type": "string"},
+          "truncated": {"type": "boolean"},
+          "control_steps": {"type": "integer"},
+          "simulated_seconds": {"type": "number"},
+          "infrastructure": {"properties": {"kind": {"type": "null"}, "message": {"type": "null"}}}
+        }
+      },
+      "else": {
+        "properties": {
+          "success": {"type": "null"},
+          "termination": {"type": "null"},
+          "truncated": {"type": "null"},
+          "control_steps": {"type": "null"},
+          "simulated_seconds": {"type": "null"},
+          "infrastructure": {"properties": {"kind": {"type": "string"}, "message": {"type": "string"}}}
+        }
+      }
+    }
+  ]
+}
