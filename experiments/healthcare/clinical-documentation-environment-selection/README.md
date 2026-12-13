@@ -184,12 +184,28 @@ discrimination separately, and report absolute omission detection beside the
 clean-note false-alarm rate. The benchmark is evaluator qualification data; it
 must never enter candidate training.
 
-Score one frozen evaluator after its complete output ledger exists:
+Run one frozen evaluator through an OpenAI-compatible local or remote endpoint.
+The prompt should come from the pinned OmissionBench harness and its hash is
+recorded in every output row:
+
+```bash
+python scripts/run_omission_bench_evaluator.py \
+  --dataset /path/to/OmissionBench/pairs/dataset_v2.json \
+  --transcripts /path/to/OmissionBench/transcripts \
+  --prompt /path/to/omission-bench/gepa/judge_prompt.txt \
+  --model /path/or/model-name \
+  --model-revision <immutable-revision> \
+  --output /tmp/clinical-documentation-evaluator-outputs.jsonl
+```
+
+The runner is resumable and records request, response, transcript, prompt,
+dataset, model, and decoding identities without copying the source records into
+Anarres. Score the complete output ledger with:
 
 ```bash
 python scripts/score_omission_bench_judge.py \
   --dataset /path/to/OmissionBench/pairs/dataset_v2.json \
-  --evaluator-outputs /path/to/evaluator-outputs.jsonl \
+  --evaluator-outputs /tmp/clinical-documentation-evaluator-outputs.jsonl \
   --protocol OMISSION_BENCH_SCORING_PROTOCOL.json \
   --output /tmp/clinical-documentation-omission-qualification.json
 ```
