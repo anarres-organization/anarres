@@ -60,6 +60,123 @@ def stratified_select(records: list[dict], quotas: dict[str, int], rank_key) -> 
     return sorted(selected)
 
 
+def validate_source_traces(source_traces: dict, protocol: dict, task_ids: set[str]) -> list[dict]:
+    if source_traces.get("measurement_id") != "state_bench_customer_support_source_traces_v1":
+        raise ValueError("unsupported source-trace measurement")
+    if source_traces.get("source_revision") != protocol["source"]["revision"]:
+        raise ValueError("source-trace revision differs from the protocol")
+    if source_traces.get("domain") != "customer_support" or source_traces.get("split") != "train":
+        raise ValueError("source-trace measurement must cover customer-support training tasks")
+    if source_traces.get("held_out_task_definitions_read") is not False:
+        raise ValueError("source-trace measurement must not read held-out task definitions")
+    if source_traces.get("held_out_outcomes_opened") is not False:
+        raise ValueError("source-trace measurement must not open held-out outcomes")
+    records = source_traces.get("per_task")
+    if not isinstance(records, list) or len(records) != len(task_ids):
+        raise ValueError("source-trace coverage is incomplete")
+    ids = [record.get("task_id") for record in records]
+    if set(ids) != task_ids or len(ids) != len(set(ids)):
+        raise ValueError("source-trace task identities do not match the starting-agent measurement")
+    for record in records:
+        tokens = record.get("behavior_tokens")
+        if not isinstance(tokens, dict) or not tokens:
+            raise ValueError(f"missing behavior tokens for {record.get('task_id')}")
+        if any(not isinstance(value, int) or value < 0 for value in tokens.values()):
+            raise ValueError(f"invalid behavior-token count for {record.get('task_id')}")
+    return records
+
+
+def trace_vectors(records: list[dict]) -> dict[str, dict[str, float]]:
+    document_frequency: Counter[str] = Counter()
+    for record in records:
+        document_frequency.update(record["behavior_tokens"])
+    count = len(records)
+    numeric_names = (
+        "message_count",
+        "assistant_message_count",
+        "user_message_count",
+        "assistant_content_chars",
+        "user_content_chars",
+        "tool_call_count",
+        "unique_tool_count",
+        "tool_transition_count",
+        "unique_tool_transition_count",
+        "confirmed_mutation_count",
+        "preview_call_count",
+        "failed_tool_call_count",
+    )
+    means = {name: sum(float(record[name]) for record in records) / count for name in numeric_names}
+    scales = {
+        name: math.sqrt(sum((float(record[name]) - means[name]) ** 2 for record in records) / count)
+        for name in numeric_names
+    }
+    vectors: dict[str, dict[str, float]] = {}
+    for record in records:
+        vector = {
+            f"behavior:{token}": (1.0 + math.log(value))
+            * (1.0 + math.log((1.0 + count) / (1.0 + document_frequency[token])))
+            for token, value in record["behavior_tokens"].items()
+            if value > 0
+        }
+        for name in numeric_names:
+            if scales[name] > 0:
+                vector[f"numeric:{name}"] = (float(record[name]) - means[name]) / scales[name]
+        vectors[record["task_id"]] = vector
+    return vectors
+
+
+def cosine_distance(left: dict[str, float], right: dict[str, float]) -> float:
+    left_norm = math.sqrt(sum(value * value for value in left.values()))
+    right_norm = math.sqrt(sum(value * value for value in right.values()))
+    if left_norm == 0 or right_norm == 0:
+        return 1.0
+    shared = set(left).intersection(right)
+    similarity = sum(left[key] * right[key] for key in shared) / (left_norm * right_norm)
+    return max(0.0, min(2.0, 1.0 - similarity))
+
+
+def trace_enriched_select(
+    records: list[dict], trace_records: list[dict], quotas: dict[str, int]
+) -> tuple[list[str], dict[str, dict[str, float]]]:
+    """Select a ready seed, then maximize behavior coverage within each task family."""
+    by_type: dict[str, list[dict]] = defaultdict(list)
+    for record in records:
+        by_type[record["task_type"]].append(record)
+    vectors = trace_vectors(trace_records)
+    selected: list[str] = []
+    for task_type, quota in quotas.items():
+        pool = by_type[task_type]
+        if len(pool) < quota:
+            raise ValueError(f"task family {task_type} cannot satisfy its quota")
+        first = max(
+            pool,
+            key=lambda record: (
+                record["completion_signal_density_per_million_output_tokens"],
+                record["completion_advantage_mass"],
+                record["task_id"],
+            ),
+        )
+        family_selected = [first["task_id"]]
+        remaining = {record["task_id"]: record for record in pool if record is not first}
+        while len(family_selected) < quota:
+            next_id = max(
+                remaining,
+                key=lambda task_id: (
+                    min(
+                        cosine_distance(vectors[task_id], vectors[chosen])
+                        for chosen in family_selected
+                    ),
+                    remaining[task_id]["completion_signal_density_per_million_output_tokens"],
+                    remaining[task_id]["completion_advantage_mass"],
+                    task_id,
+                ),
+            )
+            family_selected.append(next_id)
+            del remaining[next_id]
+        selected.extend(family_selected)
+    return sorted(selected), vectors
+
+
 def validate_measurement(measurement: dict, protocol: dict) -> list[dict]:
     if measurement.get("measurement_id") != "state_bench_customer_support_starting_agent_v1":
         raise ValueError("unsupported starting-agent measurement")
@@ -105,13 +222,18 @@ def validate_measurement(measurement: dict, protocol: dict) -> list[dict]:
     return records
 
 
-def candidate_summary(task_ids: list[str], by_id: dict[str, dict]) -> dict:
+def candidate_summary(
+    task_ids: list[str],
+    by_id: dict[str, dict],
+    trace_by_id: dict[str, dict] | None = None,
+    vectors: dict[str, dict[str, float]] | None = None,
+) -> dict:
     records = [by_id[task_id] for task_id in task_ids]
     total_mass = sum(record["completion_advantage_mass"] for record in records)
     total_tokens = sum(record["output_tokens"] for record in records)
     squared_mass = sum(record["completion_advantage_mass"] ** 2 for record in records)
     coverage = total_mass * total_mass / (len(records) * squared_mass) if squared_mass > 0 else 0.0
-    return {
+    result = {
         "count": len(task_ids),
         "task_ids": sorted(task_ids),
         "membership_sha256": membership_hash(task_ids),
@@ -127,9 +249,37 @@ def candidate_summary(task_ids: list[str], by_id: dict[str, dict]) -> dict:
         ),
         "completion_signal_effective_task_coverage": coverage,
     }
+    if trace_by_id is not None and vectors is not None:
+        pairs = [
+            cosine_distance(vectors[left], vectors[right])
+            for position, left in enumerate(task_ids)
+            for right in task_ids[position + 1 :]
+        ]
+        result["source_trace_behavior_coverage"] = {
+            "mean_pairwise_cosine_distance": sum(pairs) / len(pairs) if pairs else 0.0,
+            "unique_tools": sorted(
+                {tool for task_id in task_ids for tool in trace_by_id[task_id].get("tools", {})}
+            ),
+            "confirmed_mutation_count": sum(
+                trace_by_id[task_id]["confirmed_mutation_count"] for task_id in task_ids
+            ),
+            "preview_call_count": sum(
+                trace_by_id[task_id]["preview_call_count"] for task_id in task_ids
+            ),
+            "failed_tool_call_count": sum(
+                trace_by_id[task_id]["failed_tool_call_count"] for task_id in task_ids
+            ),
+        }
+    return result
 
 
-def build_plan(measurement: dict, protocol: dict, candidate_size: int, random_seed: int) -> dict:
+def build_plan(
+    measurement: dict,
+    protocol: dict,
+    candidate_size: int,
+    random_seed: int,
+    source_traces: dict | None = None,
+) -> dict:
     records = validate_measurement(measurement, protocol)
     starting_agent = measurement["summary"]["starting_agent"]
     if candidate_size <= 0 or candidate_size >= len(records):
@@ -168,8 +318,16 @@ def build_plan(measurement: dict, protocol: dict, candidate_size: int, random_se
         "static_difficulty": static_difficulty,
         "policy_relative": policy_relative,
     }
+    trace_by_id = None
+    vectors = None
+    if source_traces is not None:
+        trace_records = validate_source_traces(source_traces, protocol, set(by_id))
+        trace_by_id = {record["task_id"]: record for record in trace_records}
+        trace_enriched, vectors = trace_enriched_select(records, trace_records, quotas)
+        memberships["trace_enriched"] = trace_enriched
     candidates = {
-        name: candidate_summary(task_ids, by_id) for name, task_ids in memberships.items()
+        name: candidate_summary(task_ids, by_id, trace_by_id, vectors)
+        for name, task_ids in memberships.items()
     }
     membership_hashes = [candidate["membership_sha256"] for candidate in candidates.values()]
     if len(membership_hashes) != len(set(membership_hashes)):
@@ -183,9 +341,13 @@ def build_plan(measurement: dict, protocol: dict, candidate_size: int, random_se
         "random_seed": random_seed,
         "task_family_quotas": quotas,
         "starting_agent": starting_agent,
-        "predicted_choice": "policy_relative",
+        "predicted_choice": "trace_enriched" if source_traces is not None else "policy_relative",
         "prediction_basis": (
-            "Within-family ranking by starting-agent completion-signal density, "
+            "Within each task family, begin with the highest starting-agent signal-density "
+            "task, then add the released training traces that contribute the most new "
+            "observable behavior."
+            if source_traces is not None
+            else "Within-family ranking by starting-agent completion-signal density, "
             "with source-proportional family quotas."
         ),
         "candidates": candidates,
@@ -196,6 +358,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--measurement", type=Path, required=True)
     parser.add_argument("--protocol", type=Path, required=True)
+    parser.add_argument("--source-traces", type=Path)
     parser.add_argument("--candidate-size", type=int, required=True)
     parser.add_argument("--random-seed", type=int, default=20261119)
     parser.add_argument("--output", type=Path, required=True)
@@ -204,11 +367,24 @@ def main() -> None:
         raise FileExistsError(arguments.output)
     measurement = json.loads(arguments.measurement.read_text(encoding="utf-8"))
     protocol = json.loads(arguments.protocol.read_text(encoding="utf-8"))
-    result = build_plan(measurement, protocol, arguments.candidate_size, arguments.random_seed)
+    source_traces = (
+        json.loads(arguments.source_traces.read_text(encoding="utf-8"))
+        if arguments.source_traces is not None
+        else None
+    )
+    result = build_plan(
+        measurement,
+        protocol,
+        arguments.candidate_size,
+        arguments.random_seed,
+        source_traces,
+    )
     result["inputs"] = {
         "measurement_sha256": sha256(arguments.measurement),
         "protocol_sha256": sha256(arguments.protocol),
     }
+    if arguments.source_traces is not None:
+        result["inputs"]["source_traces_sha256"] = sha256(arguments.source_traces)
     arguments.output.parent.mkdir(parents=True, exist_ok=True)
     arguments.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(

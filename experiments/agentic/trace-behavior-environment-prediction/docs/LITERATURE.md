@@ -30,8 +30,11 @@ This information contract matters. Precog-RM is not a zero-shot predictor for
 an arbitrary unseen task: it receives labeled support attempts from that task.
 Its cross-domain ablations are also materially weaker than its supported
 within-task results. The Anarres development comparison therefore reports
-new-task prediction and task-supported prediction separately. A faithful
-Precog-RM reproduction remains the next learned-representation baseline.
+new-task prediction and task-supported prediction separately. The released
+Precog-RM aggregation path has now been reproduced from the authors' shipped
+per-task outputs and run logs. A full checkpoint-to-result recompute remains
+separate. Precog-RM enters future comparisons only when its same-task support
+requirement is met.
 
 [Agentic Confidence Calibration](https://arxiv.org/abs/2601.15778) studies
 whole-trajectory confidence across eight benchmarks. It finds that observable
@@ -142,6 +145,22 @@ about expertise, state, action, and environment dynamics. A recovered reward
 must be evaluated through a new intervention before it can guide environment
 selection.
 
+## Data valuation
+
+[LoGra](https://arxiv.org/abs/2405.13954) approximates training-data influence
+with low-rank gradient projections. [For-Value](https://arxiv.org/abs/2508.10180)
+uses forward-pass representation and prediction errors to estimate data value
+without backpropagating through every candidate example. [Targeted Instruction
+Selection](https://arxiv.org/abs/2602.14696) compares several example
+representations and finds that gradient-based similarity most consistently
+tracks downstream benefit in its evaluated setting.
+
+These methods add a model- and target-conditioned view that source metadata
+cannot provide. They are useful optional baselines when Anarres can run a
+qualified forward or gradient pass through the starting model. They are not the
+portable default: proprietary models may not expose internals, and example
+value still must be tested against a held-out matched training intervention.
+
 ## Design conclusions
 
 1. Use native traces as evidence and a small common event view for comparison.
@@ -161,6 +180,9 @@ selection.
     classification metrics are supporting evidence.
 11. Use executable restart values when the claim concerns where a failure became
     irreversible; an outcome predictor alone cannot identify that point.
+12. Compare portable observable evidence with forward- or gradient-based data
+    valuation when model access permits it; do not assume either transfers to a
+    new model or target without a grouped test.
 
 ## Recommended model ladder
 

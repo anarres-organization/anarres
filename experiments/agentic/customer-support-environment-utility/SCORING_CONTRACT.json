@@ -1,17 +1,19 @@
 {
   "schema_version": 1,
   "study_id": "customer_support_environment_utility_v1",
-  "status": "SCORING_CONTRACT_FROZEN__HELD_OUT_OUTCOMES_UNOPENED",
+  "status": "SCORING_CONTRACT_AMENDED_BEFORE_CANDIDATE_FREEZE__HELD_OUT_OUTCOMES_UNOPENED",
   "held_out_outcomes_opened": false,
+  "amendment": "A trace-enriched candidate was added after the public source trajectories were qualified and before the starting agent, candidate membership, learning artifacts, or held-out outcomes were frozen.",
   "baseline_arm": "no_learning",
   "allocation_decision_set": "no_learning baseline and all candidate arms",
   "candidate_arms": [
     "source_proportional",
     "deterministic_random",
     "static_difficulty",
-    "policy_relative"
+    "policy_relative",
+    "trace_enriched"
   ],
-  "predicted_choice": "policy_relative",
+  "predicted_choice": "trace_enriched",
   "runs_per_task": 5,
   "primary_outcome": "task_completion_pass_at_1",
   "secondary_outcomes": [
@@ -44,7 +46,7 @@
     "independent_resampling_unit": "held_out_task"
   },
   "outcome_gate": [
-    "all five arms are present",
+    "all six arms are present",
     "all 50 held-out tasks are present in all five runs per arm",
     "task, state, efficiency, token, and user-experience fields are scored",
     "file identities and content hashes are recorded before aggregation",

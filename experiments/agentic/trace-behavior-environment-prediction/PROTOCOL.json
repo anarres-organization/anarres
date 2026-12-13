@@ -111,10 +111,16 @@
   "environment_advancement_gate": "Trace measurements must improve a decision endpoint on an unseen independently trained intervention after measurement cost is charged.",
   "environment_entry_rule": "A frozen qualified trace feature family may enter an exploratory environment-level comparison even if it fails attempt-outcome transfer. That comparison cannot support a general trace-representation claim; only the unseen-intervention result can establish environment-selection value.",
   "first_environment_bridge": {
-    "panel": "Marin Snowball turn-budget sweep",
-    "result": "not qualified for an incremental trace-feature test",
-    "reason": "The public panel contains one matched training decision, and its only additional public trace field is nonzero for one of 299 step-zero records.",
-    "next_panel": "customer-support utility after candidate-learning outcomes are released, or another matched intervention with candidate-specific prediction-time traces"
+    "panel": "STATE-Bench customer-support environment utility",
+    "result": "source trajectories qualified; starting-model measurement and matched training outcomes pending",
+    "candidate_conditions": [
+      "static_difficulty",
+      "policy_relative",
+      "trace_enriched",
+      "no_learning"
+    ],
+    "source_trace_boundary": "Released training trajectories are measured without reading held-out task definitions or outcomes.",
+    "advancement_rule": "The trace-enriched condition advances only if it improves held-out candidate ordering or allocation regret after measurement cost is charged."
   },
   "causal_boundary": "Trace behavior is observational unless a replay, restart, environment edit, or training intervention changes the behavior and measures the resulting outcome.",
   "prohibitions": [

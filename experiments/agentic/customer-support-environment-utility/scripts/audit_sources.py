@@ -90,8 +90,16 @@ def validate_qualification(qualification: dict, sources: dict, protocol: dict) -
 def validate_scoring(scoring: dict, protocol: dict) -> None:
     if scoring.get("study_id") != protocol["study_id"]:
         raise ValueError("scoring contract belongs to a different study")
-    if scoring.get("status") != "SCORING_CONTRACT_FROZEN__HELD_OUT_OUTCOMES_UNOPENED":
+    valid_statuses = {
+        "SCORING_CONTRACT_FROZEN__HELD_OUT_OUTCOMES_UNOPENED",
+        "SCORING_CONTRACT_AMENDED_BEFORE_CANDIDATE_FREEZE__HELD_OUT_OUTCOMES_UNOPENED",
+    }
+    if scoring.get("status") not in valid_statuses:
         raise ValueError("scoring contract status must preserve the prospective boundary")
+    if scoring.get("status", "").startswith("SCORING_CONTRACT_AMENDED") and not scoring.get(
+        "amendment"
+    ):
+        raise ValueError("an amended scoring contract must explain the amendment")
     if scoring.get("held_out_outcomes_opened") is not False:
         raise ValueError("scoring contract must precede held-out outcomes")
     if scoring.get("baseline_arm") in scoring.get("candidate_arms", []):

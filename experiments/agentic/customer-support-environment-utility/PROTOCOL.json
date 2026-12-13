@@ -21,13 +21,15 @@
     "source_proportional",
     "deterministic_random_size_matched",
     "static_difficulty_size_matched",
-    "policy_relative_selector"
+    "policy_relative_selector",
+    "trace_enriched_selector"
   ],
   "candidate_measurement_families": [
     "source_and_task_validity",
     "starting_agent_task_completion",
     "starting_agent_outcome_variation",
     "valid_execution_and_tool_behavior",
+    "released_training_trace_behavior_coverage",
     "generated_output_and_inference_cost",
     "coverage_across_task_families"
   ],

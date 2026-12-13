@@ -172,6 +172,30 @@
       "revision": "ATIF-v1.8",
       "license": "Apache-2.0 repository",
       "role": "preferred public trace interchange format"
+    },
+    {
+      "id": "logra",
+      "name": "Scalable Influence and Fact Tracing for Large Language Model Pretraining",
+      "url": "https://arxiv.org/abs/2405.13954",
+      "revision": "arXiv:2405.13954",
+      "license": "public paper; code and data require separate qualification",
+      "role": "gradient-based data-valuation baseline"
+    },
+    {
+      "id": "for_value",
+      "name": "For-Value: A Forward-Only Approach to Data Valuation",
+      "url": "https://arxiv.org/abs/2508.10180",
+      "revision": "arXiv:2508.10180",
+      "license": "public paper; code and data require separate qualification",
+      "role": "forward-only data-valuation baseline"
+    },
+    {
+      "id": "targeted_instruction_selection",
+      "name": "Targeted Instruction Selection for Language Model Training",
+      "url": "https://arxiv.org/abs/2602.14696",
+      "revision": "arXiv:2602.14696",
+      "license": "public paper; code and data require separate qualification",
+      "role": "representation comparison for target-conditioned data selection"
     }
   ]
 }
