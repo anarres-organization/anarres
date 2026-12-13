@@ -5,10 +5,10 @@
   "programs_without_released_labels": [
     {
       "artifact": {
-        "bytes": 25596,
+        "bytes": 26332,
         "media_type": "text/markdown",
         "path": "experiments/agentic/customer-support-environment-utility/README.md",
-        "sha256": "ef67f3ab88efbcda9013ba55b144e37104254b1f0aec6b84e20ed41ebb81ea90"
+        "sha256": "595a0b82bacab376d1f67037d719cd36965950165ca8a20d9703377588ceac07"
       },
       "domain": "agentic_systems",
       "program_id": "agentic_customer_support",

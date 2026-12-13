@@ -121,6 +121,23 @@ comparisons repeat. The blinded panel contains the conversation and observed
 state changes, while the separate manifest keeps the hashes, repeat mapping,
 and completion labels needed for analysis.
 
+Score completed reviews with the analysis frozen before annotation:
+
+```bash
+python scripts/score_preference_panel.py \
+  --panel /tmp/customer-support-preference-panel.json \
+  --manifest /tmp/customer-support-preference-manifest.json \
+  --review /path/to/reviewer-one.json \
+  --review /path/to/reviewer-two.json \
+  --review /path/to/reviewer-three.json \
+  --output /tmp/customer-support-preference-results.json
+```
+
+The scorer preserves reviewer-level choices and reports pairwise agreement,
+nominal Fleiss kappa, order-reversal consistency, completion-control alignment,
+length association, and diagnostic-reason frequencies. These checks describe
+the frozen human panel; they do not by themselves authorize an automated judge.
+
 ## External completed-run risk check
 
 The [tau2-bench hidden-run audit](external-checks/tau2-hidden-run-risk/README.md)
