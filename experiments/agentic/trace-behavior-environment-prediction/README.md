@@ -1,9 +1,10 @@
 # Can agent traces predict which training environments will help?
 
 **Status:** development study. Two public trace datasets have passed the source
-checks, the released Precog-RM summaries have been reproduced, and the first
-source-trace candidate path is qualified. No trace-enriched environment has
-yet passed a prospective training test.
+checks, the released Precog-RM summaries have been reproduced, a long-trace
+representation pilot summary is released, and the first source-trace candidate
+path is qualified. No trace-enriched environment has yet passed a prospective
+training test.
 
 An agent trace is the record of what a model did while solving a task: its tool
 calls, actions, observations, errors, and checks. This project tests whether
@@ -98,6 +99,20 @@ These are development results: the trace measurements were chosen after the
 outcomes were public. Complete numerical results and uncertainty intervals are
 in [`evidence/`](evidence/).
 
+### Long traces need a better representation
+
+A separate development pilot tested four ways to shorten long tool
+observations. The most structured condition preserved explicit status values
+in 95% of the tested observations and surfaced more notable events, but it also
+introduced unsupported literals. None of the reduced views clearly improved
+behavior-question accuracy in the 40-attempt comparison.
+
+The next representation test therefore moves beyond observation summaries. It
+builds linked views from native evidence to parsed events, typed steps, and
+behavior segments. Every higher-level feature retains the native step
+identifiers needed to inspect its evidence. The complete result and next test
+are described in [Representing long agent traces](docs/TRACE_REPRESENTATION.md).
+
 ## What comes next
 
 The released Precog-RM aggregation path now reproduces its within-task,
@@ -106,9 +121,11 @@ outputs. This qualifies it as an optional task-supported representation
 baseline. It does not show that the representation transfers without labeled
 support or predicts which environment will improve a model.
 
-The next test compares multiple size-matched training environments that differ
-only in task membership. For each candidate, the starting model attempts
-repeated tasks before training changes the model. The portable comparison uses:
+The next test first determines whether a multi-resolution trace view improves
+behavior discovery at a matched reading budget. It then compares multiple
+size-matched training environments that differ only in task membership. For
+each candidate, the starting model attempts repeated tasks before training
+changes the model. The portable comparison uses:
 
 1. static task information,
 2. starting-model readiness,
@@ -151,6 +168,7 @@ open-ended self-improvement system is reliable or safe.
 | [`docs/METHODOLOGY_AUDIT.md`](docs/METHODOLOGY_AUDIT.md) | Detailed design choices and checks against the source papers |
 | [`docs/LITERATURE.md`](docs/LITERATURE.md) | Prior work that informed the experiment |
 | [`docs/PREDICTOR_SELECTION.md`](docs/PREDICTOR_SELECTION.md) | Which trace and data-valuation methods enter the next environment comparison |
+| [`docs/TRACE_REPRESENTATION.md`](docs/TRACE_REPRESENTATION.md) | How long traces become linked evidence, event, step, and behavior views |
 | [`docs/ENVIRONMENT_BRIDGE_AUDIT.md`](docs/ENVIRONMENT_BRIDGE_AUDIT.md) | Why the current public environment panels cannot support the final test |
 | [`docs/REPRODUCING.md`](docs/REPRODUCING.md) | Commands for rebuilding the released evidence |
 | [`evidence/`](evidence/) | Data checks, numerical results, and audit records |

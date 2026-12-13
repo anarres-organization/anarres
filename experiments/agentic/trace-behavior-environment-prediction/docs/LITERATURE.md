@@ -135,6 +135,36 @@ scaffold, model, task, and content digest. Future source adapters must meet the
 same fidelity checks rather than flattening all sources into one lossy text
 field.
 
+## Long-trace representation
+
+[Drain](https://jiemingzhu.github.io/pub/pjhe_icws2017.pdf) parses recurring
+log structure with a fixed-depth tree. The
+[Loghub-2.0 evaluation](https://arxiv.org/abs/2308.10828) shows that log parsing
+must be tested on large, varied data and that rare events remain difficult.
+These results motivate a deterministic parsed-event baseline, coverage by
+source, and a separate audit of rare errors. Parsing is only the first level:
+an event template does not identify the function of an agent step.
+
+[ReasonFlux](https://arxiv.org/abs/2502.06772) represents mathematical
+reasoning with a library of reusable thought templates and plans over template
+sequences. The trace study uses a related hierarchy in the opposite direction:
+it parses completed evidence upward into events, steps, and behavior segments.
+ReasonFlux is therefore an architectural inspiration, not evidence that the
+resulting trace view predicts agent outcomes.
+
+[AgenticPPL](https://wenhaochai.com/blogs/agentic-ppl.html) reports that a small
+set of command tokens whose likelihood changes after observing terminal output
+can rank Terminal-Bench agents better than whole-trace perplexity. This
+motivates a response-to-observation condition that preserves which output
+preceded each action. Its public result is a model-ranking measurement, not an
+environment-effect result, and it requires qualified forward passes through
+the scoring model.
+
+The development representation pilot found that reader-aware observation
+reduction changes which events are explicit but did not clearly improve
+behavior-question accuracy. The next experiment therefore compares linked
+native, event, step, and segment views rather than optimizing summary wording.
+
 ## Reward inference
 
 [GRACE](https://arxiv.org/abs/2510.02180) uses language models and evolutionary
@@ -183,6 +213,10 @@ value still must be tested against a held-out matched training intervention.
 12. Compare portable observable evidence with forward- or gradient-based data
     valuation when model access permits it; do not assume either transfers to a
     new model or target without a grouped test.
+13. Evaluate long-trace representations at a matched reading budget and retain
+    native step identifiers for every higher-level feature.
+14. Treat parsed events, typed steps, and behavior segments as separate views.
+    advancement at one level does not validate the next.
 
 ## Recommended model ladder
 

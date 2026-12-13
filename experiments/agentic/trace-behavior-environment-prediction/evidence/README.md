@@ -35,6 +35,9 @@ starting point for new readers.
 - [`PREFIX_OUTCOME_PREDICTOR_V2.json`](PREFIX_OUTCOME_PREDICTOR_V2.json)
   summarizes the paper-aligned new-task predictor and the task-supported
   comparison at fixed observed-step landmarks.
+- [`TRACE_REPRESENTATION_PILOT_V1.json`](TRACE_REPRESENTATION_PILOT_V1.json)
+  records the one-task comparison of four long-observation reduction methods
+  and the decision to test linked event, step, and behavior views next.
 
 ## Environment bridge
 

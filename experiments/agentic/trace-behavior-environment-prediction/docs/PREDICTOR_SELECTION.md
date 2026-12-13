@@ -60,6 +60,14 @@ with source-proportional, deterministic-random, static-difficulty, and
 policy-relative candidates at the same size and under the same learning
 operator.
 
+The current portable measurement counts actions, tool transitions, results,
+and confirmations. A multi-resolution condition may replace those counts with
+frozen event, step, and behavior-segment features only after the representation
+passes its fidelity and held-out behavior-discovery gate. Both conditions keep
+the same candidate size, task-family quotas, starting model, and learning
+operator. This isolates whether the richer trace view improves the environment
+decision.
+
 The trace-enriched candidate is a prospective hypothesis. It advances only if
 it improves candidate ordering or allocation regret after measurement cost is
 charged. Reproducing a strong attempt-level paper is not sufficient.

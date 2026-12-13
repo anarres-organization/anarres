@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "study_id": "trace_representation_pilot_v1",
+  "status": "DEVELOPMENT_EVIDENCE__ONE_TASK__NO_ENVIRONMENT_EFFECT_CLAIM",
+  "question": "Does reducing long tool observations help a reader recover trace content or agent behavior?",
+  "scope": {
+    "attempt_count": 140,
+    "task_count": 1,
+    "long_observation_count": 3729,
+    "long_observation_minimum_characters": 5000,
+    "target_fraction_of_observation_text": 0.1,
+    "scored_attempt_count": 40
+  },
+  "question_set": {
+    "content_question_count": 14,
+    "behavior_question_count": 5,
+    "behavior_trigger_count": 627,
+    "second_reviewer_agreement": 0.81
+  },
+  "trace_length_characters": {
+    "median": 67000,
+    "p90": 387000,
+    "maximum": 3750000,
+    "fraction_in_observations_at_least_5000_characters": 0.72
+  },
+  "conditions": [
+    {
+      "id": "deterministic_extraction",
+      "description": "Keep observation boundaries, paths, identifiers, errors, and selected head and tail text without a model."
+    },
+    {
+      "id": "fact_preserving_reduction",
+      "description": "Reduce observations with a general instruction to preserve facts."
+    },
+    {
+      "id": "reader_aware_reduction",
+      "description": "Reduce observations after naming a reader who will study agent behavior."
+    },
+    {
+      "id": "structured_reader_reduction",
+      "description": "Reduce observations for a reader using fixed questions about status, errors, repetition, truncation, size, and notable events."
+    }
+  ],
+  "fidelity_results": {
+    "deterministic_extraction": {
+      "literal_preservation": "by_construction",
+      "status_preserved_verbatim": 1.0,
+      "unsupported_literal_count": 0,
+      "explicit_notable_event_count": 20
+    },
+    "fact_preserving_reduction": {
+      "literal_preservation": 0.54,
+      "status_preserved_verbatim": 0.88,
+      "unsupported_literal_count": 20,
+      "explicit_notable_event_count": 41
+    },
+    "reader_aware_reduction": {
+      "literal_preservation": 0.44,
+      "status_preserved_verbatim": 0.91,
+      "unsupported_literal_count": 20,
+      "explicit_notable_event_count": 43
+    },
+    "structured_reader_reduction": {
+      "literal_preservation": 0.46,
+      "status_preserved_verbatim": 0.95,
+      "unsupported_literal_count": 33,
+      "explicit_notable_event_count": 180
+    }
+  },
+  "question_accuracy": {
+    "native_trace": {"content": 0.8, "behavior": 0.675},
+    "deterministic_extraction": {"content": 0.735, "behavior": 0.715},
+    "fact_preserving_reduction": {"content": 0.748, "behavior": 0.705},
+    "reader_aware_reduction": {"content": 0.754, "behavior": 0.71},
+    "structured_reader_reduction": {"content": 0.752, "behavior": 0.73}
+  },
+  "interpretation": [
+    "Native traces retained the most content information.",
+    "The structured reader condition surfaced more notable events but introduced unsupported literals.",
+    "The behavior differences among reduced views were not distinguishable in this sample.",
+    "Observation reduction alone is not sufficient evidence for a behavior-discovery representation."
+  ],
+  "release_boundary": "This record contains aggregate development results. Native traces, reduced observations, and per-attempt scorer outputs are not released here, so the aggregate comparison is not independently reproducible from this repository alone.",
+  "next_test": {
+    "representation_views": ["native_evidence", "parsed_event", "typed_step", "behavior_segment"],
+    "first_gate": "Improve behavior discovery or calibrated outcome prediction at matched reading cost without weakening fidelity.",
+    "anarres_crossover_gate": "Improve candidate ordering, regression calibration, allocation regret, or abstention on an unseen matched training intervention."
+  }
+}

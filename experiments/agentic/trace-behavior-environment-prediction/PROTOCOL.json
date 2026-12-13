@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "study_id": "agent_trace_behavior_environment_prediction_v1",
-  "status": "CROSS_SOURCE_BEHAVIOR_BASELINE_RELEASED__ENVIRONMENT_BRIDGE_AUDITED",
+  "status": "TRACE_REPRESENTATION_PILOT_SUMMARY_RECORDED__ENVIRONMENT_EFFECT_PENDING",
   "questions": {
     "trace_level": "Do behavior features from an outcome-blind trace prefix improve held-out outcome prediction beyond surface and possible leakage features?",
     "environment_level": "Do aggregates of qualified trace behaviors improve prediction of post-training utility and localized regressions for unseen candidate environments?"
@@ -65,6 +65,33 @@
     "evaluate on complete held-out groups",
     "audit whether behavior scores predict protected source identities"
   ],
+  "trace_representation": {
+    "purpose": "Represent completed traces for behavior discovery while preserving a path to native evidence.",
+    "use_boundary": "This representation is evaluated on completed traces and does not support a live early-stopping claim.",
+    "views": [
+      "native_evidence",
+      "parsed_event",
+      "typed_step",
+      "behavior_segment"
+    ],
+    "traceability_rule": "Every parsed event, typed step, and behavior segment must retain the native step identifiers it summarizes.",
+    "portable_condition": "Deterministic corpus-derived templates and types that require no model service.",
+    "optional_conditions": [
+      "model_reduced_observations",
+      "learned_trace_representation",
+      "task_supported_representation",
+      "response_to_observation_salience"
+    ],
+    "fidelity_endpoints": [
+      "content_question_accuracy",
+      "behavior_question_accuracy",
+      "status_and_identifier_preservation",
+      "unsupported_fact_count",
+      "raw_evidence_retrieval",
+      "reading_cost"
+    ],
+    "advancement_gate": "At matched reading cost, improve behavior discovery or calibrated outcome prediction on complete held-out groups without weakening fidelity."
+  },
   "trace_splits": [
     "complete_task_holdout",
     "complete_scaffold_holdout",
