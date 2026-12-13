@@ -113,6 +113,11 @@
       "title": "Multi-dimensional Evaluation of Empathetic Dialogue Responses",
       "uri": "https://aclanthology.org/2024.findings-emnlp.113/",
       "relevance": "Separation of expressed empathy from empathy perceived by the listener."
+    },
+    {
+      "title": "Solving the Task but Not the Problem",
+      "uri": "https://aclanthology.org/2026.retroeval-main.7/",
+      "relevance": "Customer-support benchmark performance can fail to improve deployed operational outcomes."
     }
   ]
 }

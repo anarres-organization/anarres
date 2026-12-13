@@ -92,6 +92,32 @@ interaction quality. Completion and experience will be reported as distinct
 outcomes so an apparent gain cannot hide a regression in user control, effort,
 repair, or trust.
 
+[`PREFERENCE_EVALUATION_PROTOCOL.json`](PREFERENCE_EVALUATION_PROTOCOL.json)
+specifies that human endpoint. Reviewers compare two complete interactions for
+the same task and starting state without seeing the model, environment, or
+benchmark outcome labels. They first record overall customer preference, then
+identify whether understanding, resolution, control, effort, repair,
+communication, or trust affected the choice. Ties and unresolved comparisons
+remain valid outcomes. Automated judges remain locked until they are calibrated
+against this panel in both presentation orders.
+
+The development panel can be rendered from repeated training-side trajectories
+without opening held-out tasks:
+
+```bash
+python scripts/build_preference_panel.py \
+  /path/to/training-side-trajectories \
+  --measurement-plan /path/to/MEASUREMENT_PLAN.json \
+  --panel-output /tmp/customer-support-preference-panel.json \
+  --manifest-output /tmp/customer-support-preference-manifest.json
+```
+
+The builder selects within-task pairs by content hash, separately for pairs
+with the same completion outcome and pairs with different completion outcomes.
+Benchmark UX scores do not select the comparisons. The blinded panel contains
+the conversation and observed state changes, while the separate manifest keeps
+the hashes and completion labels needed for analysis.
+
 ## External completed-run risk check
 
 The [tau2-bench hidden-run audit](external-checks/tau2-hidden-run-risk/README.md)
