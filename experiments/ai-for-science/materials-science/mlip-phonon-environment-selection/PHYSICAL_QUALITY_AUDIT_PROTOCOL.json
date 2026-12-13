@@ -1,0 +1,85 @@
+{
+  "artifact": "anarres_mlip_physical_quality_audit_protocol_v1",
+  "status": "execution_ready_retrospective_mechanism_audit",
+  "frozen_on": "2026-12-13",
+  "question": "When candidate-local energy-force-stress validation improves during fine-tuning, does physical phonon utility improve under the frozen target contract?",
+  "evidence_timing": {
+    "prospective_phonon_outcomes_already_scored": true,
+    "proxy_and_certificate_matrix_scored": false,
+    "interpretation": "This audit was specified after the phonon outcomes were opened. It is a retrospective mechanism analysis and cannot modify the frozen forecast or prospective score."
+  },
+  "bound_artifacts": {
+    "final_training_contract": {
+      "path": "FINAL_TRAINING_CONTRACT.json",
+      "sha256": "dc03758366f0a817143cb57071e6f48da1ea8492698f06f505b1f58268983c0a"
+    },
+    "development_outcomes": {
+      "path": "DEVELOPMENT_OUTCOMES.json",
+      "sha256": "796593d3b56354ae62dc513c7075f16658c0835c46d8888c94489d3eebd29d60"
+    },
+    "prospective_outcomes": {
+      "path": "PROSPECTIVE_OUTCOMES.json",
+      "sha256": "0f6aa71b3e7c48ecdf4df5c5450710fb6814272e4196b2df35f1ea90a8908b1f"
+    },
+    "independent_mechanism_audit": {
+      "path": "../retrospective-bridge/data/haenseroth_dressler_2026_certification_audit.json",
+      "sha256": "39f185ca86d16246a3e080320abd311072f96b7015d8512d21c0b1832445fa7f"
+    }
+  },
+  "checkpoint_matrix": {
+    "candidate_environments": 16,
+    "training_seeds": 2,
+    "fine_tuned_checkpoints_per_seed": 4,
+    "starting_checkpoint": "Nequix-MP-1",
+    "expected_fine_tuned_rows": 128,
+    "expected_starting_rows": 32
+  },
+  "proxy_evaluation": {
+    "dataset": "the deterministic five-percent holdout from each frozen candidate environment",
+    "split_seed": 42,
+    "primary_metric": "weighted held-out energy-force-stress loss under the frozen training contract",
+    "secondary_metrics": [
+      "energy MAE per atom",
+      "force MAE",
+      "stress MAE per atom"
+    ],
+    "comparison": "relative change from the common starting checkpoint on the same candidate holdout",
+    "collection": "evaluate_candidate_efs.py writes each checkpoint result; collect_physical_quality_metrics.py verifies the recorded hashes and builds the complete proxy matrix"
+  },
+  "reference_free_evaluation": {
+    "software": "pescert 0.1.0",
+    "source": "https://doi.org/10.5281/zenodo.22731106",
+    "software_archive_md5": "7f1b75410be0662c149de4afd2aef509",
+    "seed": 0,
+    "budget_per_probe": 2000,
+    "primary_metric": "geometric aggregate over fourteen reference-free physical probes",
+    "guardrail": "report every failed exact-identity gate separately from aggregate score"
+  },
+  "physical_outcome": {
+    "primary_metric": "change in mean phonon-frequency MAE relative to the starting checkpoint",
+    "guardrails": [
+      "dynamical-stability classification",
+      "workflow validity"
+    ]
+  },
+  "analysis": {
+    "primary_unit": "environment-by-training-seed-by-checkpoint",
+    "primary_externality": "proxy loss improves while phonon utility is negative",
+    "metrics": [
+      "Spearman correlation between relative proxy improvement and phonon utility",
+      "fraction of proxy-improving checkpoints with negative phonon utility",
+      "candidate selection agreement at each pass",
+      "allocation regret from selecting by proxy improvement",
+      "association between certificate change and phonon utility"
+    ],
+    "uncertainty": "report complete seed-level rows and cluster summaries by environment",
+    "selection_boundary": "results may motivate a future prespecified guardrail but cannot be retrofitted into the completed prospective decision"
+  },
+  "release_gate": {
+    "require_complete_matrix": true,
+    "require_model_hash_match": true,
+    "require_starting_checkpoint_for_every_candidate": true,
+    "infrastructure_failures_are_missing": true,
+    "partial_rows_support_no_scientific_score": true
+  }
+}
