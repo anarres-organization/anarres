@@ -151,6 +151,35 @@ class StagedMeasurementTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "batch 2 must complete"):
                 MODULE.validate_prior_batches(root, 3, "a" * 64)
 
+    def test_prior_batch_gate_accepts_bound_policy_failure_adjudication(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            batch = root / "batches/batch-01"
+            batch.mkdir(parents=True)
+            ledger = batch / "BATCH_LEDGER.json"
+            ledger.write_text(
+                json.dumps(
+                    {
+                        "status": "STARTING_AGENT_MEASUREMENT_BATCH_INCOMPLETE",
+                        "measurement_plan_sha256": "a" * 64,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            (batch / "BATCH_ADJUDICATION.json").write_text(
+                json.dumps(
+                    {
+                        "status": "STARTING_AGENT_MEASUREMENT_BATCH_ADJUDICATED_COMPLETE",
+                        "measurement_plan_sha256": "a" * 64,
+                        "batch_ledger_sha256": MODULE.RUNNER.sha256(ledger),
+                        "invalid_attempts": 0,
+                        "completion_accounting_complete": True,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            MODULE.validate_prior_batches(root, 2, "a" * 64)
+
     def test_judge_consistency_gate_rejects_contradictory_trajectory(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

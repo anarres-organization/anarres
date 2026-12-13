@@ -315,6 +315,26 @@ internally contradictory task-requirements judgment. The command never repairs
 a judge output and never opens a held-out task. Increase `--batch-index` only
 after reviewing the preceding ledger.
 
+A fixed-contract policy that reaches its execution-round limit is a terminal
+task failure rather than an infrastructure failure. It contributes a zero to
+completion but receives no invented state, UX, or judge score. Provider,
+environment, and scoring failures remain invalid attempts. The original batch
+ledger stays unchanged; a separate sidecar records the reviewed classification:
+
+```bash
+python scripts/adjudicate_policy_failures.py \
+  --measurement-plan /path/to/MEASUREMENT_PLAN.json \
+  --batch-ledger /path/to/batch-01/BATCH_LEDGER.json \
+  --trajectories /path/to/trajectories \
+  --output /path/to/batch-01/BATCH_ADJUDICATION.json
+```
+
+[`POLICY_FAILURE_ADJUDICATION_PROTOCOL.json`](POLICY_FAILURE_ADJUDICATION_PROTOCOL.json)
+freezes this rule after the first development batch exposed the failure class
+and before the second batch. A later batch opens only when every earlier attempt
+has either a complete scored trajectory or a content-addressed accepted policy
+failure, request accounting is complete, and no invalid attempt remains.
+
 ## Score development traces with a local judge
 
 STATE-Bench requires its locked GPT-5.4 simulator and judge for an official
