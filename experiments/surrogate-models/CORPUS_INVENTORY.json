@@ -17,10 +17,10 @@
     },
     {
       "artifact": {
-        "bytes": 6412,
+        "bytes": 6577,
         "media_type": "text/markdown",
         "path": "experiments/cyber/formal-verification/README.md",
-        "sha256": "97e5cb36fb61669a996478f42852d4be447e1b41ff0bfbbd8f097ebcf26500a0"
+        "sha256": "abc8a899f9e0acdc19e88a2c8d284d04c3a3429d0fac34c138d0a4425e393b84"
       },
       "domain": "cyber",
       "program_id": "cyber_formal_verification",
