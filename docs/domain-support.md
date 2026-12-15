@@ -76,8 +76,8 @@ the authoritative adapter-level check.
 
 - **Interface:** Installable CyberGym adapter
 - **Native sources:** Sanitized level 0--2 panel qualification
-- **Validation:** Policy-relative scaffold measurement. No environment
-  comparison has been released.
+- **Validation:** None released. Earlier exploit outcomes were
+  [withdrawn](https://github.com/anarres-organization/anarres/blob/main/experiments/cyber/qualification/EXPLOIT_OUTCOME_ERRATUM.md).
 
 ### Agentic finance
 
