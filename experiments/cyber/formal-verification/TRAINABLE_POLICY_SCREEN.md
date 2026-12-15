@@ -35,8 +35,13 @@ that hardware has been named and tested.
 
 No released evidence reports a Vero or repository-scale Lean result for either
 eligible candidate. They are chosen because they are the strongest open models
-the study can train. The public record for open models on repository-scale Lean
-is weak, so an abstention is a plausible outcome.
+the study can train. The only open model with a published Vero result,
+DeepSeek-V4-Flash, fully solves none of the 43 tasks with its official coding
+agent and 6 of 43 under the CoCo-Prover orchestration
+([arXiv:2610.09681](https://arxiv.org/abs/2610.09681)). A full solve requires
+every specification in a task, which is stricter than the specification-level
+outcomes this qualification measures. An abstention is still a plausible
+outcome.
 
 ## Harness
 
