@@ -90,14 +90,19 @@ harness's existing `responder` hook. It makes these changes:
 Tests drive the harness's own agent loop through the wrapper against a
 stand-in server, and check the gate's functions directly.
 
-Two items remain before a freeze:
-- The checker's trusted-axiom import closure must include task modules that the
-  submission imports beyond the file's own imports, such as
-  `Impl.BitFieldsAxioms`, so that a curator-declared axiom is not refused. A
-  candidate `AnarresAxiomCheckV2.lean` compiles under the task's Lean 4.29.1
-  but has not yet been run against a regraded submission. The released checker
-  is pinned by three containment receipts and stays unchanged.
-- The task-only containment negative controls must be rerun on the new route.
+The trusted axiom checker stays at its released version. It has one known
+false negative: when a proof imports a task module that the proof file's own
+imports never reach, a curator-declared axiom in that module is refused,
+because the reference build never compiles the module. In the GPT-5.6 Sol
+measurement this refused 5 of 2,776 specification trials and changed no gate.
+A fix would change how the grader builds the reference, which is frozen. A
+regrade of the affected Sol attempt with a candidate checker revision confirmed
+this, so the screen keeps the released checker. Those refusals count as
+failures, as they did for GPT-5.6 Sol, and are reported under their own
+`axiom_recheck_failed` status.
+
+One item remains before a freeze: the task-only containment negative controls
+must be rerun on the new route.
 
 The interaction budget stays the same as the GPT-5.6 Sol v2 measurement: at
 most 100 agent turns, a 200,000 cumulative output-token stop, 5,400 wall
