@@ -55,26 +55,57 @@ leaves the harness byte-identical. It loads the harness and the sibling files
 the harness executes only at their pinned digests, and it supplies the
 harness's existing `responder` hook. It makes these changes:
 
-1. The model name, loopback endpoint, sampling settings, engine installation,
-   exact server command, context length, and chat template come from a frozen
-   serving record. The served context window must be at least 196,608 tokens.
-   That leaves headroom over the harness's own context estimate, which assumes
-   3.5 characters per token and can undercount Lean's Unicode.
+1. The model name, loopback endpoint, sampling settings, thinking mode, engine
+   installation, exact server command, engine environment variables, digests of
+   the files the command names, context length, and chat template come from a
+   frozen serving record. The record holds machine paths, so it stays with the
+   run outputs and the committed result carries its digest. The served context
+   window must be at least 196,608 tokens. That leaves headroom over the
+   harness's own context estimate, which assumes 3.5 characters per token and
+   can undercount Lean's Unicode.
 2. Attempts run only when a gate receipt passed every check at the frozen
-   thresholds and names the same serving record, harness, and wrapper version.
-   Before each attempt the wrapper checks the pinned files and the GPUs'
-   exclusivity again, and stops the queue if either fails. Each attempt record
-   carries the weight digest and the receipt digest. The harness's own receipt
-   still hashes the model name.
+   thresholds and names the same serving record, harness, and wrapper and gate
+   source digests. Before each attempt the wrapper checks the pinned files and
+   the deployment, and stops the queue if either fails. The deployment check
+   asks whether the GPUs hold only the server's processes, whether the server's
+   process tree owns every socket on the endpoint's port, and whether the
+   endpoint still serves the recorded model at the recorded length. While an
+   attempt runs, a monitor repeats it every minute, and once more when the
+   attempt ends. The monitor also reads the engine's token counters and fails
+   when a request stays running across two straight intervals without a new
+   token, which detects a hang within two to three minutes, because a hung engine still answers the model listing and keeps its
+   GPU processes and socket. If any check fails, the attempt is recorded as an
+   infrastructure failure, with the harness's own stop reason kept beside it,
+   and the queue stops. The same holds for an attempt that ends at the wall
+   limit after any model call ran slower than half the gate's minimum decode
+   rate, that is 15 tokens per second, with two minutes allowed for reading the
+   input. A call that failed counts as a full-length one. Each attempt record carries the weight digest, the
+   receipt digest, and the source digests. The harness's own receipt still
+   hashes the model name.
 3. The harness records any responder error as an infrastructure failure. The
    responder raises on every response that the policy did not cause to end:
    - a tool call left as text in a message, or in reasoning when no call parsed
-   - a response with no output, or with zero output tokens
-   - a response that is not final, or is incomplete for a reason other than an
-     output limit
-   - output cut short by the deployment's context window rather than the
-     per-call cap, a limit GPT-5.6 Sol never met
+   - a response with no output, or without positive input and output token
+     counts
+   - a response that is not final, or is incomplete before reaching the
+     per-call cap
+   - output that stopped at a length limit below the per-call cap, such as the
+     deployment's context window, a limit GPT-5.6 Sol never met
+   - a complete tool call left as text in a response cut off at the cap, which
+     an engine parser can produce when a later call is cut short. With thinking
+     on, this applies only when the engine returned the reasoning separately,
+     because otherwise the text may be unfinished thinking. The record's
+     thinking setting must equal the template setting it sends, and a thinking
+     deployment must launch with a reasoning parser.
    - a function call without a name or call identifier.
+
+   An engine parser returns a call it cannot read as text, and the transcript
+   cannot show whether the policy or the parser caused it. Such a call is
+   therefore an infrastructure failure, even where GPT-5.6 Sol's interface
+   would have returned an argument error to the policy. The record reports how
+   often this happens. A candidate whose attempts keep failing this way stays
+   incomplete under the first selection criterion, rather than being scored on
+   the attempts that survive.
 4. Output cut off at the per-call cap of 16,384 tokens is scored, whatever it
    left unfinished. GPT-5.6 Sol ran under the same scoring rule. Its records
    say `stop`, and these say `incomplete:max_output_tokens`.
@@ -83,12 +114,22 @@ harness's existing `responder` hook. It makes these changes:
 6. Reasoning the policy will not see again is removed before the harness
    stores the response, so it does not count against the harness's context
    budget.
-7. The serving record can append one sentence to the developer prompt, which
-   names `native_decide` as disallowed, as the released measurement recommends
+7. The serving record can append a fixed sentence to the developer prompt
+   naming `native_decide` as disallowed, as the released measurement recommends
    for its successor.
 
 Tests drive the harness's own agent loop through the wrapper against a
-stand-in server, and check the gate's functions directly.
+stand-in server, run the attempt queue with stand-in attempts and deployment
+checks, and check the gate's functions directly.
+
+Slowness shorter than the monitor's interval, or a server that slows without
+failing a check, is caught only through the slow-call rule above. A hang that
+begins in the last three minutes before the wall limit is caught by neither,
+and costs the attempt at most those three minutes. Each attempt record lists its slow
+calls, including those in attempts that ended for other reasons. The monitor
+keeps running through grading, so a deployment fault after the last model call
+also voids the attempt. That discards some valid attempts and never keeps an
+invalid one.
 
 The trusted axiom checker stays at its released version. It has one known
 false negative: when a proof imports a task module that the proof file's own
@@ -117,9 +158,23 @@ writes one receipt, and the deployment qualifies only when every check passes:
 
 - the local model directory matches the record's weight digest
 - the engine's installed distributions match the record's installation digest
-  and engine version, and the server process runs the record's exact command,
-  so a changed flag or chat-template override fails
-- the endpoint serves that directory under the record's name and context length
+  and engine version
+- the server process runs the record's exact argument list from an executable
+  inside that installation, with the record's values for every variable named
+  `VLLM_`, `NCCL_`, `FLASHINFER_`, `TORCH_`, or `PYTORCH_`, for
+  `CUDA_VISIBLE_DEVICES` and `CUDA_DEVICE_ORDER`, and for the Python path and
+  library-loading variables, so a changed flag, a different environment, or an
+  added chat-template override fails
+- every file or directory the command names, other than its interpreter and
+  the directory holding the model, matches its recorded digest. This covers
+  files inside the engine's installation, relative paths resolved from the
+  server's working directory, and paths inside JSON arguments. The
+  installation digest lists distribution versions, not file contents, so an
+  edited installed file that the command does not name would go undetected.
+- the server's process tree owns every socket listening on the endpoint's port,
+  so the checks below measure the recorded server
+- the endpoint serves that directory under the record's name and context length,
+  and exposes the engine's token counters that the monitor reads
 - in each of three snapshots, every process on the declared GPUs belongs to the
   serving engine's process tree, and no more than 2 GiB of GPU memory is held by
   a process the host does not list
@@ -128,7 +183,12 @@ writes one receipt, and the deployment qualifies only when every check passes:
   brackets, and quotes, arrives byte for byte, and the next turn accepts the
   returned items and the tool result
 - a streamed response with at least 100,000 input tokens produces at least 90%
-  of 8,192 requested tokens at 30 tokens per second or more.
+  of 16,384 requested tokens at 30 tokens per second or more, and does not stop
+  at a length limit short of the request. A response the model ends on its own
+  before 90% earns another try, up to three in all. A deployment that capped output on
+  its own would otherwise turn every full-length policy response into an
+  infrastructure failure. The wrapper refuses a receipt whose decode check ran
+  with fewer requested tokens.
 
 The decode gate matters because the harness allows 1,800 seconds per model
 call. A full-length 16,384-token response at 30 tokens per second takes about
