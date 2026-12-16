@@ -92,6 +92,11 @@ CHECKS = (
         "test_verifier_outcome.py",
     ),
     python_check(
+        "formal-verification open-policy serving",
+        "data/formal-verification/vero",
+        "test_open_policy_probe.py",
+    ),
+    python_check(
         "robotics prospective PushT",
         "experiments/robotics/environment-selection/prospective-pusht",
         "test_reproduce.py",

@@ -45,26 +45,59 @@ outcome.
 
 ## Harness
 
-The released harness `run_codex_sol_probe.py` 1.2.1 cannot serve an open
-model at its released digest. It hard-codes the model name, the reasoning
-effort, and OpenAI's endpoint, and it requires an OpenAI key. It sends no
-sampling parameters, and it records the digest of the model name string rather
-than of the weights. The qualification therefore needs a new harness version
-that changes only the following:
+The released harness `run_codex_sol_probe.py` 1.2.1 hard-codes GPT-5.6 Sol,
+its reasoning effort, and OpenAI's endpoint. It also records the digest of the
+model name rather than of the weights. Its validator pins its digest for the
+released measurement, so it must not change.
 
-1. the model name, endpoint, and credentials come from a frozen serving record
-2. sampling parameters are sent explicitly from that record
-3. the model digest is the local artifact digest
-4. a response with unparsed tool-call text, an unsupported role, or an invalid
-   reasoning item ends the attempt as an infrastructure failure, never as a
-   policy stop
-5. the task prompt names `native_decide` as disallowed, as the released
-   measurement recommends for its successor.
+[`run_open_policy_probe.py`](../../../data/formal-verification/vero/run_open_policy_probe.py)
+leaves the harness byte-identical. It loads the harness and the sibling files
+the harness executes only at their pinned digests, and it supplies the
+harness's existing `responder` hook. It makes these changes:
 
-The checker's trusted-axiom import closure must also include the
-`Impl.BitFieldsAxioms` module before the queue runs, so that a curator-declared
-axiom is not refused. Each change makes a new hash-pinned harness or checker,
-so the task-only containment negative controls must be rerun on the new route.
+1. The model name, loopback endpoint, sampling settings, engine installation,
+   exact server command, context length, and chat template come from a frozen
+   serving record. The served context window must be at least 196,608 tokens.
+   That leaves headroom over the harness's own context estimate, which assumes
+   3.5 characters per token and can undercount Lean's Unicode.
+2. Attempts run only when a gate receipt passed every check at the frozen
+   thresholds and names the same serving record, harness, and wrapper version.
+   Before each attempt the wrapper checks the pinned files and the GPUs'
+   exclusivity again, and stops the queue if either fails. Each attempt record
+   carries the weight digest and the receipt digest. The harness's own receipt
+   still hashes the model name.
+3. The harness records any responder error as an infrastructure failure. The
+   responder raises on every response that the policy did not cause to end:
+   - a tool call left as text in a message, or in reasoning when no call parsed
+   - a response with no output, or with zero output tokens
+   - a response that is not final, or is incomplete for a reason other than an
+     output limit
+   - output cut short by the deployment's context window rather than the
+     per-call cap, a limit GPT-5.6 Sol never met
+   - a function call without a name or call identifier.
+4. Output cut off at the per-call cap of 16,384 tokens is scored, whatever it
+   left unfinished. GPT-5.6 Sol ran under the same scoring rule. Its records
+   say `stop`, and these say `incomplete:max_output_tokens`.
+5. A final turn with reasoning but no visible text is scored, as it was for
+   GPT-5.6 Sol, and labelled `stop:no_text` so its frequency is reported.
+6. Reasoning the policy will not see again is removed before the harness
+   stores the response, so it does not count against the harness's context
+   budget.
+7. The serving record can append one sentence to the developer prompt, which
+   names `native_decide` as disallowed, as the released measurement recommends
+   for its successor.
+
+Tests drive the harness's own agent loop through the wrapper against a
+stand-in server, and check the gate's functions directly.
+
+Two items remain before a freeze:
+- The checker's trusted-axiom import closure must include task modules that the
+  submission imports beyond the file's own imports, such as
+  `Impl.BitFieldsAxioms`, so that a curator-declared axiom is not refused. A
+  candidate `AnarresAxiomCheckV2.lean` compiles under the task's Lean 4.29.1
+  but has not yet been run against a regraded submission. The released checker
+  is pinned by three containment receipts and stays unchanged.
+- The task-only containment negative controls must be rerun on the new route.
 
 The interaction budget stays the same as the GPT-5.6 Sol v2 measurement: at
 most 100 agent turns, a 200,000 cumulative output-token stop, 5,400 wall
@@ -73,16 +106,24 @@ added, because GPT-5.6 Sol did not have them.
 
 ## Serving gate
 
-Each candidate is served on one dedicated B200 by a digest-pinned vLLM build,
-using the model's upstream chat template. Before any attempt, the serving
-record must show:
+Each candidate is served on dedicated GPUs by a pinned vLLM installation.
+[`qualify_open_policy_serving.py`](../../../data/formal-verification/vero/qualify_open_policy_serving.py)
+writes one receipt, and the deployment qualifies only when every check passes:
 
-- the launch flags, model revision, and local artifact digest
-- no other process resident on the GPU
-- a fixture exchange that returns a parsed tool call, accepts the developer
-  role, and accepts returned reasoning items
-- a single-stream decode rate of at least 30 tokens per second with 100,000
-  input tokens in context.
+- the local model directory matches the record's weight digest
+- the engine's installed distributions match the record's installation digest
+  and engine version, and the server process runs the record's exact command,
+  so a changed flag or chat-template override fails
+- the endpoint serves that directory under the record's name and context length
+- in each of three snapshots, every process on the declared GPUs belongs to the
+  serving engine's process tree, and no more than 2 GiB of GPU memory is held by
+  a process the host does not list
+- in each of three fixture exchanges, the model returns one parsed
+  `sandbox_execute` call whose multi-line Lean command, with Unicode, angle
+  brackets, and quotes, arrives byte for byte, and the next turn accepts the
+  returned items and the tool result
+- a streamed response with at least 100,000 input tokens produces at least 90%
+  of 8,192 requested tokens at 30 tokens per second or more.
 
 The decode gate matters because the harness allows 1,800 seconds per model
 call. A full-length 16,384-token response at 30 tokens per second takes about
