@@ -35,13 +35,20 @@ containment checks after two fixtures were replaced in frozen order.
 [Fixture results](PROBE_FIXTURE_GATE.md) and
 [containment results](CONTAINMENT_RESULTS.md) preserve those gates.
 
-OpenHands floor probes produced no verified exploits for Nemotron-Terminal-8B
-or Feyospace. A matched Feyospace scaffold then completed 6 of 50 single-attempt
-tasks. On a separate eight-attempt sweep, 13 of 50 tasks produced mixed
-outcomes. The [development summary](CYBER_QUALIFICATION_SUMMARY.md) reports the
-scaffold comparison, repeated-policy measurements, uncertainty, and compute.
-These results establish policy-relative signal under one model and scaffold.
-They do not compare training environments or measure downstream RL utility.
+The earlier exploit-outcome counts from the initial campaign were withdrawn in
+[issue #168](https://github.com/anarres-organization/anarres/issues/168):
+the batch runner confused shell exit codes with verifier outcomes, and the
+server records show no graded proof of concept for the claimed panel. Do not
+cite the earlier 6/50, 14/400, or scaffold-comparison figures as measurements.
+The frozen fixture, containment, and source-qualification gates remain valid.
+Any new exploit measurement requires a clean verifier-log audit and a canary
+proof of concept on the exact server configuration.
+
+The calculations in this contribution are conditional iid planning
+sensitivities, not measurements of training utility. The 0.035 baseline used
+in worked examples is hypothetical only; it is an explicit model input, not a
+validated or observed level-2 rate. All baseline-dependent numbers must be
+recomputed when a verifier-graded rate becomes available.
 
 ## Development record
 
