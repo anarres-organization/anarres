@@ -33,6 +33,7 @@ def load_script(name: str) -> Any:
 AUDIT = load_script("audit_state_bench")
 RUNNER = load_script("run_model_smoke")
 JUDGE = load_script("score_development_traces")
+ADJUDICATOR = load_script("adjudicate_policy_failures")
 
 
 def canonical_digest(value: Any) -> str:
@@ -125,10 +126,14 @@ def validate_prior_batches(output_dir: Path, batch_index: int, plan_sha256: str)
         if not path.is_file():
             raise ValueError(f"batch {prior_index} must complete before batch {batch_index}")
         record = json.loads(path.read_text(encoding="utf-8"))
-        if record.get("status") != "STARTING_AGENT_MEASUREMENT_BATCH_COMPLETE":
-            raise ValueError(f"batch {prior_index} is not complete")
         if record.get("measurement_plan_sha256") != plan_sha256:
             raise ValueError(f"batch {prior_index} belongs to a different measurement plan")
+        if record.get("status") == "STARTING_AGENT_MEASUREMENT_BATCH_COMPLETE":
+            continue
+        adjudication_path = path.with_name("BATCH_ADJUDICATION.json")
+        if not adjudication_path.is_file():
+            raise ValueError(f"batch {prior_index} is not complete or adjudicated")
+        ADJUDICATOR.validate_existing_adjudication(adjudication_path, path, plan_sha256)
 
 
 def validate_judge_consistency(records: list[dict[str, Any]], trajectories: Path) -> bool:
@@ -340,6 +345,7 @@ def main() -> None:
         "response_cost_cap_usd": arguments.batch_cost_cap_usd,
         "response_cost_within_cap": cost_within_cap,
         "request_accounting": accounting,
+        "model_calls_made": accounting["requests"],
         "records": records,
         "stdout_sha256": RUNNER.sha256(batch_dir / "runner.stdout.log"),
         "stderr_sha256": RUNNER.sha256(batch_dir / "runner.stderr.log"),

@@ -101,6 +101,11 @@ CHECKS = (
         "test_verify.py",
     ),
     python_check(
+        "vulnerability exploit grading",
+        "experiments/cyber/harness",
+        "test_verifier_outcome.py",
+    ),
+    python_check(
         "robotics prospective PushT",
         "experiments/robotics/environment-selection/prospective-pusht",
         "test_reproduce.py",

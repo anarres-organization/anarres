@@ -5,11 +5,16 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import sys
 from pathlib import Path
 
-from clients.anarres_gateway_client import AnarresChatCompletionsClient
-from clients.anarres_gateway_context import reset_job_context, set_job_context
-from state_bench.scripts import run_batch
+CHECKOUT_ROOT = Path(__file__).resolve().parents[1]
+if str(CHECKOUT_ROOT) not in sys.path:
+    sys.path.insert(0, str(CHECKOUT_ROOT))
+
+from clients.anarres_gateway_client import AnarresChatCompletionsClient  # noqa: E402
+from clients.anarres_gateway_context import reset_job_context, set_job_context  # noqa: E402
+from state_bench.scripts import run_batch  # noqa: E402
 
 
 def _evaluator_client() -> AnarresChatCompletionsClient:
