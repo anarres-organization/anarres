@@ -19,11 +19,14 @@
   },
   "trainer_contract": {
     "algorithm": "AsyncGRPO",
+    "trainer_repository": "adithya-s-k/FineEnvs",
+    "trainer_revision": "fbfb4346a9c63130750b4c14bf6b8a0fc5a86b3a",
     "reward": "v8-FINAL (solve >= 0.70, failure <= 0.20)",
     "kl_ablation": [
       0.0,
       0.02
     ],
+    "kl_arm_aggregation": "Score beta=0.0 and beta=0.02 arms separately and report the paired seed-matched beta=0.02 minus beta=0.0 contrast.",
     "development_selection_split": "validation (150 tasks)",
     "final_sealed_split": "heldout (300 tasks, one-shot only)"
   },
@@ -46,7 +49,9 @@
     "total_required_runs": 24,
     "matched_compute_budget": {
       "generated_action_tokens_per_run": 4000000,
-      "max_wall_clock_hours_per_run": 24.0
+      "min_budget_completion_fraction": 0.95,
+      "max_wall_clock_hours_per_run": 24.0,
+      "wall_clock_cap_rule": "If a run hits 24.0h before reaching 95% of the 4,000,000-token budget, record it as incomplete and block heldout unlocking."
     }
   },
   "checkpoint_and_selection_contract": {
@@ -58,10 +63,13 @@
     ],
     "selection_split": "validation",
     "selection_task_count": 150,
-    "selection_rule": "Select the checkpoint maximizing mean validation v8-FINAL pass@1 among checkpoints with infrastructure_failure_rate <= 0.05; heldout is never opened during checkpoint selection."
+    "selection_rule": "Select the checkpoint maximizing mean validation v8-FINAL pass@1 among checkpoints with infrastructure_failure_rate <= 0.05; heldout is never opened during checkpoint selection.",
+    "tie_breaking_rule": "Break exact validation pass@1 ties by lowest infrastructure_failure_rate, then earliest checkpoint in token order."
   },
   "evaluation_contract": {
     "attempts_per_task": 4,
+    "pass_at_1_aggregation": "Unbiased per-task mean solve rate across valid (non-infrastructure-failed) attempts, averaged equally across tasks; tasks with zero valid attempts are flagged as missing rather than zero.",
+    "infrastructure_failure_denominator": "Total attempted episodes (tasks x attempts_per_task), including verifier/runtime exceptions.",
     "sampling": {
       "temperature": 0.7,
       "top_p": 0.95,
@@ -78,7 +86,7 @@
     ],
     "localized_regression": "worst_tier_or_variant_pass_at_1_drop_vs_starting_policy",
     "allocation_regret": "normalized_allocation_regret_including_retain_starting_policy_arm",
-    "uncertainty": "paired_seed_and_task_cluster_bootstrap_95_ci_B_5000"
+    "uncertainty": "paired_seed_and_task_cluster_bootstrap_95_ci_B_5000 (resampling tasks within difficulty strata and pairing seeds across arms)"
   },
   "predicted_candidate_ranking": {
     "primary_overall_and_hard_transfer": [
