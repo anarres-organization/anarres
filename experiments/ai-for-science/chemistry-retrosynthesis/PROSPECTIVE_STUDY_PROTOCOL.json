@@ -1,6 +1,6 @@
 {
-  "schema_version": "anarres.chemistry.prospective-protocol.v1",
-  "status": "frozen_before_prospective_gpu_runs",
+  "schema_version": "anarres.chemistry.prospective-protocol.v2",
+  "status": "frozen_pending_execution",
   "heldout_accessed": false,
   "selection_seed": 20261129,
   "pool_size": 2000,
@@ -26,6 +26,84 @@
     ],
     "development_selection_split": "validation (150 tasks)",
     "final_sealed_split": "heldout (300 tasks, one-shot only)"
+  },
+  "run_matrix": {
+    "candidates": [
+      "retroenv-easy-only-2k",
+      "retroenv-difficulty-balanced-2k",
+      "retroenv-reaction-diverse-2k",
+      "retroenv-constraint-enriched-2k"
+    ],
+    "kl_betas": [
+      0.0,
+      0.02
+    ],
+    "paired_seeds": [
+      101,
+      202,
+      303
+    ],
+    "total_required_runs": 24,
+    "matched_compute_budget": {
+      "generated_action_tokens_per_run": 4000000,
+      "max_wall_clock_hours_per_run": 24.0
+    }
+  },
+  "checkpoint_and_selection_contract": {
+    "checkpoint_cadence_fraction_of_token_budget": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "selection_split": "validation",
+    "selection_task_count": 150,
+    "selection_rule": "Select the checkpoint maximizing mean validation v8-FINAL pass@1 among checkpoints with infrastructure_failure_rate <= 0.05; heldout is never opened during checkpoint selection."
+  },
+  "evaluation_contract": {
+    "attempts_per_task": 4,
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "max_new_tokens": 2048,
+      "thinking": true,
+      "effort": "low"
+    },
+    "task_level_scoring": "v8-FINAL deterministic OpenEnv verifier; infrastructure failures are logged separately and never converted into reward zero."
+  },
+  "primary_metrics": {
+    "ordering": [
+      "pairwise_ordering_accuracy",
+      "kendall_tau"
+    ],
+    "localized_regression": "worst_tier_or_variant_pass_at_1_drop_vs_starting_policy",
+    "allocation_regret": "normalized_allocation_regret_including_retain_starting_policy_arm",
+    "uncertainty": "paired_seed_and_task_cluster_bootstrap_95_ci_B_5000"
+  },
+  "predicted_candidate_ranking": {
+    "primary_overall_and_hard_transfer": [
+      "retroenv-difficulty-balanced-2k",
+      "retroenv-reaction-diverse-2k",
+      "retroenv-constraint-enriched-2k",
+      "retroenv-easy-only-2k"
+    ],
+    "constrained_variant_primary_winner": "retroenv-constraint-enriched-2k",
+    "abstain_no_train_rule": {
+      "starting_policy_validation_pass_at_1_window": [
+        0.05,
+        0.85
+      ],
+      "action_if_outside_window": "Abstain and retain the starting policy without launching prospective RL training.",
+      "action_if_all_candidates_below_starting_policy_on_validation": "Select retain_starting_policy (no-train arm) in allocation regret scoring."
+    }
+  },
+  "completeness_gate": {
+    "sealed_split": "heldout",
+    "sealed_task_count": 300,
+    "required_valid_runs": 24,
+    "max_infrastructure_failure_rate": 0.05,
+    "gate_script": "scripts/check_prospective_completeness.py",
+    "rule": "The sealed 300-task heldout split remains closed until all 24 candidate x kl_beta x seed run receipts pass check_prospective_completeness.py."
   },
   "hypotheses": [
     "H1: Balanced and reaction-diverse pools yield higher hard-tier pass@1 transfer than easy-only.",

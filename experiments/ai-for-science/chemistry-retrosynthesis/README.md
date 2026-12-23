@@ -45,11 +45,17 @@ It integrates into the `anarres` monorepo today and can move into a dedicated
   `65.0%` declined on `core30` with `39/42 = 0.9286` solved among answered
   within at most `12` unique tasks, and `112/150 = 0.747` or `74.7%` declined
   on `core150` with `31/38 = 0.8158` solved among answered).
-- **Frozen prospective study (`PROSPECTIVE_STUDY_PROTOCOL.json`):** Constructed
-  4 equal-size (`N=2,000`) candidate training environments from
+- **Frozen prospective protocol (`PROSPECTIVE_STUDY_PROTOCOL.json`, `status:frozen_pending_execution`):**
+  Constructed 4 equal-size (`N=2,000`) candidate training environments from
   `LiteFold/RetroEnv-Curated` `train`, exported Anarres
-  `environment-profile-input.v1` records under `PROSPECTIVE_PROFILES/`, and
-  verified compatibility with `anarres measure` and `anarres design`.
+  `environment-profile-input.v1` records under `PROSPECTIVE_PROFILES/`, verified
+  compatibility with `anarres measure` and `anarres design`, and froze the full
+  24-run (`4` candidates × `{0.0, 0.02}` KL × `3` paired seeds) compute budget,
+  validation-only checkpoint selection rule, `k=4` evaluation settings, primary
+  ordering/regression/regret metrics (including the retain-starting-policy arm),
+  pre-outcome predicted ranking with an abstain/no-train rule, and the
+  `scripts/check_prospective_completeness.py` gate keeping `heldout` sealed
+  until all 24 runs verify.
 
 ## Quick start (offline)
 
