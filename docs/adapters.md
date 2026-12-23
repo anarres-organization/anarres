@@ -107,9 +107,12 @@ anarres qualify /path/to/harvey-labs
 native layout is checked by `qualify`, which reports all invalid LAB task
 specifications together rather than stopping at the first task.
 
-Only the molecular adapter currently supports the shared starting-model probe,
-and it remains a dry run unless execution is requested explicitly. Other
-adapters stop after data or runtime checks in the shared workflow.
+Only the molecular adapter currently supports the shared starting-model probe
+(`policy-probe`), and it remains a dry run unless execution is requested
+explicitly. The `formal-fixture` adapter declares the separate `probe-plan`
+capability required by `anarres probe --dry-run` (`inspect` reports
+`can_plan_probe` and `probe_plan_ready`). Other adapters stop after data or
+runtime checks in the shared workflow.
 
 The bundled `anarres demo` is the zero-setup end-to-end path. The checked-in
 [source example](https://github.com/anarres-organization/anarres/tree/main/examples/environment-source)
