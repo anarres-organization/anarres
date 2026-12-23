@@ -1,0 +1,165 @@
+{
+  "artifacts": [],
+  "attributes": {
+    "candidate_pool": "retroenv-reaction-diverse-2k",
+    "heldout_accessed": false,
+    "membership_sha256": "25a15acca7dd980947fb2e94ca6dff7af3082d245ef92e1b588d2b928c202945",
+    "selection_seed": 20261129,
+    "task_count": 2000,
+    "train_split_name_preserved": true
+  },
+  "coordinates": [
+    {
+      "definition": {
+        "revision": "v1-development",
+        "uri": "https://github.com/anarres-organization/anarres/blob/main/experiments/ai-for-science/chemistry-retrosynthesis/CONVENTIONS.md"
+      },
+      "direction": "contextual",
+      "estimator": "Shannon entropy over easy, medium, and hard task tiers in the candidate pool",
+      "name": "difficulty_tier_entropy",
+      "role": "coverage",
+      "sample_count": 2000,
+      "unit": "nats",
+      "value": 0.944526
+    },
+    {
+      "definition": {
+        "revision": "v1-development",
+        "uri": "https://github.com/anarres-organization/anarres/blob/main/experiments/ai-for-science/chemistry-retrosynthesis/CONVENTIONS.md"
+      },
+      "direction": "contextual",
+      "estimator": "arithmetic mean shortest known route step count across candidate tasks",
+      "name": "mean_shortest_route_depth",
+      "role": "cost",
+      "sample_count": 2000,
+      "unit": "reaction_steps",
+      "value": 2.9505
+    },
+    {
+      "definition": {
+        "revision": "v1-development",
+        "uri": "https://github.com/anarres-organization/anarres/blob/main/experiments/ai-for-science/chemistry-retrosynthesis/CONVENTIONS.md"
+      },
+      "direction": "contextual",
+      "estimator": "fraction of tasks carrying a non-standard constraint variant",
+      "name": "constraint_variant_fraction",
+      "role": "coverage",
+      "sample_count": 2000,
+      "unit": "fraction",
+      "value": 0.093
+    },
+    {
+      "definition": {
+        "revision": "v1-development",
+        "uri": "https://github.com/anarres-organization/anarres/blob/main/experiments/ai-for-science/chemistry-retrosynthesis/CONVENTIONS.md"
+      },
+      "direction": "contextual",
+      "estimator": "distinct primary disconnection reaction classes represented in the pool",
+      "name": "unique_first_reaction_class_count",
+      "role": "coverage",
+      "sample_count": 2000,
+      "unit": "reaction_classes",
+      "value": 37.0
+    },
+    {
+      "definition": {
+        "revision": "v1-development",
+        "uri": "https://github.com/anarres-organization/anarres/blob/main/experiments/ai-for-science/chemistry-retrosynthesis/CONVENTIONS.md"
+      },
+      "direction": "contextual",
+      "estimator": "Shannon entropy over primary disconnection reaction classes in the pool",
+      "name": "first_reaction_class_entropy",
+      "role": "coverage",
+      "sample_count": 2000,
+      "unit": "nats",
+      "value": 3.61064
+    },
+    {
+      "definition": {
+        "revision": "v1-development",
+        "uri": "https://github.com/anarres-organization/anarres/blob/main/experiments/ai-for-science/chemistry-retrosynthesis/CONVENTIONS.md"
+      },
+      "direction": "contextual",
+      "estimator": "distinct target scaffold signatures divided by candidate pool size",
+      "name": "unique_target_scaffold_fraction",
+      "role": "coverage",
+      "sample_count": 2000,
+      "unit": "fraction",
+      "value": 0.7575
+    },
+    {
+      "definition": {
+        "revision": "v1-development",
+        "uri": "https://github.com/anarres-organization/anarres/blob/main/experiments/ai-for-science/chemistry-retrosynthesis/CONVENTIONS.md"
+      },
+      "direction": "contextual",
+      "estimator": "arithmetic mean heavy-atom count across target molecules in the pool",
+      "name": "mean_target_heavy_atoms",
+      "role": "cost",
+      "sample_count": 2000,
+      "unit": "heavy_atoms",
+      "value": 26.702
+    },
+    {
+      "definition": {
+        "revision": "v1-development",
+        "uri": "https://github.com/anarres-organization/anarres/blob/main/experiments/ai-for-science/chemistry-retrosynthesis/CONVENTIONS.md"
+      },
+      "direction": "contextual",
+      "estimator": "arithmetic mean episode max_depth budget across candidate tasks",
+      "name": "mean_depth_budget",
+      "role": "cost",
+      "sample_count": 2000,
+      "unit": "max_depth_steps",
+      "value": 4.915
+    }
+  ],
+  "domain": "chemistry-retrosynthesis",
+  "environment_id": "retroenv-reaction-diverse-2k",
+  "measurement_contract": {
+    "cost_unit": "tool_calls_and_steps",
+    "id": "retroenv-curated-train-pool-v1",
+    "kind": "chemistry-retroenv-pool-profile",
+    "repetitions": 1,
+    "revision": "v1"
+  },
+  "producer": {
+    "id": "chemistry-retrosynthesis.retroenv",
+    "kind": "domain-adapter",
+    "revision": "0.1.0"
+  },
+  "qualification_checks": [
+    {
+      "category": "source",
+      "check_id": "source-qualified",
+      "severity": "error",
+      "status": "pass",
+      "summary": "Pinned RetroEnv-Curated checksums verified on train and validation."
+    },
+    {
+      "category": "source",
+      "check_id": "heldout-sealed",
+      "severity": "error",
+      "status": "pass",
+      "summary": "Sealed 300-task heldout split remained unopened and uninspected."
+    },
+    {
+      "category": "verifier",
+      "check_id": "verifier-live-qualified",
+      "severity": "error",
+      "status": "pass",
+      "summary": "Oracle, no-op, first-step hack cap, stability, and split checks passed."
+    }
+  ],
+  "schema_version": "anarres.environment-profile-input.v1",
+  "source": {
+    "license": "CC-BY-4.0",
+    "revision": "hf:59e54ce336297dca637e0d69b6b71eddd1c6c820",
+    "uri": "https://huggingface.co/datasets/LiteFold/RetroEnv-Curated"
+  },
+  "subject": {
+    "id": "Qwen/Qwen3.8-27B",
+    "kind": "open-weights-llm",
+    "revision": "hf:1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
+  }
+}

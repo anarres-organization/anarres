@@ -1,0 +1,232 @@
+{
+  "schema_version": "anarres.chemistry.prospective-protocol.v2",
+  "status": "frozen_pending_execution",
+  "heldout_accessed": false,
+  "selection_seed": 20261129,
+  "pool_size": 2000,
+  "starting_policy": {
+    "id": "Qwen/Qwen3.8-27B",
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "revision_source": "FineEnvs/retroenv-rollouts checkpoints.json (base_model_revision)",
+    "thinking": true,
+    "effort": "low"
+  },
+  "selection_methods": {
+    "retroenv-easy-only-2k": "Uniform random sample without replacement from easy standard train tasks (seed + 1).",
+    "retroenv-difficulty-balanced-2k": "Tier-stratified uniform sample of 667 easy, 667 medium, and 666 hard tasks from train (seeds +10, +11, +12).",
+    "retroenv-reaction-diverse-2k": "Round-robin selection across shuffled primary disconnection reaction-class buckets from train (seed + 20).",
+    "retroenv-constraint-enriched-2k": "All 1,200 non-standard constraint-variant train tasks plus 800 uniformly sampled standard train tasks (seed + 30)."
+  },
+  "trainer_contract": {
+    "algorithm": "AsyncGRPO",
+    "trainer_repository": "adithya-s-k/FineEnvs",
+    "trainer_revision": "fbfb4346a9c63130750b4c14bf6b8a0fc5a86b3a",
+    "reward": "v8-FINAL (solve >= 0.70, failure <= 0.20)",
+    "kl_ablation": [
+      0.0,
+      0.02
+    ],
+    "kl_arm_aggregation": "Score beta=0.0 and beta=0.02 arms separately and report the paired seed-matched beta=0.02 minus beta=0.0 contrast.",
+    "development_selection_split": "validation (150 tasks)",
+    "final_sealed_split": "heldout (300 tasks, one-shot only)"
+  },
+  "run_matrix": {
+    "candidates": [
+      "retroenv-easy-only-2k",
+      "retroenv-difficulty-balanced-2k",
+      "retroenv-reaction-diverse-2k",
+      "retroenv-constraint-enriched-2k"
+    ],
+    "kl_betas": [
+      0.0,
+      0.02
+    ],
+    "paired_seeds": [
+      101,
+      202,
+      303
+    ],
+    "total_required_runs": 24,
+    "matched_compute_budget": {
+      "generated_action_tokens_per_run": 4000000,
+      "min_budget_completion_fraction": 0.95,
+      "max_wall_clock_hours_per_run": 24.0,
+      "wall_clock_cap_rule": "If a run hits 24.0h before reaching 95% of the 4,000,000-token budget, record it as incomplete and block heldout unlocking."
+    }
+  },
+  "checkpoint_and_selection_contract": {
+    "checkpoint_cadence_fraction_of_token_budget": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "selection_split": "validation",
+    "selection_task_count": 150,
+    "selection_rule": "Select the checkpoint maximizing mean validation v8-FINAL pass@1 among checkpoints with infrastructure_failure_rate <= 0.05; heldout is never opened during checkpoint selection.",
+    "tie_breaking_rule": "Break exact validation pass@1 ties by lowest infrastructure_failure_rate, then earliest checkpoint in token order."
+  },
+  "evaluation_contract": {
+    "attempts_per_task": 4,
+    "pass_at_1_aggregation": "Unbiased per-task mean solve rate across valid (non-infrastructure-failed) attempts, averaged equally across tasks; tasks with zero valid attempts are flagged as missing rather than zero.",
+    "infrastructure_failure_denominator": "Total attempted episodes (tasks x attempts_per_task), including verifier/runtime exceptions.",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "max_new_tokens": 2048,
+      "thinking": true,
+      "effort": "low"
+    },
+    "task_level_scoring": "v8-FINAL deterministic OpenEnv verifier; infrastructure failures are logged separately and never converted into reward zero."
+  },
+  "primary_metrics": {
+    "ordering": [
+      "pairwise_ordering_accuracy",
+      "kendall_tau"
+    ],
+    "localized_regression": "worst_tier_or_variant_pass_at_1_drop_vs_starting_policy",
+    "allocation_regret": "normalized_allocation_regret_including_retain_starting_policy_arm",
+    "uncertainty": "paired_seed_and_task_cluster_bootstrap_95_ci_B_5000 (resampling tasks within difficulty strata and pairing seeds across arms)"
+  },
+  "predicted_candidate_ranking": {
+    "primary_overall_and_hard_transfer": [
+      "retroenv-difficulty-balanced-2k",
+      "retroenv-reaction-diverse-2k",
+      "retroenv-constraint-enriched-2k",
+      "retroenv-easy-only-2k"
+    ],
+    "constrained_variant_primary_winner": "retroenv-constraint-enriched-2k",
+    "abstain_no_train_rule": {
+      "starting_policy_validation_pass_at_1_window": [
+        0.05,
+        0.85
+      ],
+      "action_if_outside_window": "Abstain and retain the starting policy without launching prospective RL training.",
+      "action_if_all_candidates_below_starting_policy_on_validation": "Select retain_starting_policy (no-train arm) in allocation regret scoring."
+    }
+  },
+  "completeness_gate": {
+    "sealed_split": "heldout",
+    "sealed_task_count": 300,
+    "required_valid_runs": 24,
+    "max_infrastructure_failure_rate": 0.05,
+    "gate_script": "scripts/check_prospective_completeness.py",
+    "rule": "The sealed 300-task heldout split remains closed until all 24 candidate x kl_beta x seed run receipts pass check_prospective_completeness.py."
+  },
+  "hypotheses": [
+    "H1: Balanced and reaction-diverse pools yield higher hard-tier pass@1 transfer than easy-only.",
+    "H2: Constraint-enriched pool improves constrained-variant compliance without harming standard tasks.",
+    "H3: Nonzero KL penalty (beta=0.02) prevents late-step collapse seen in beta=0 runs."
+  ],
+  "scientific_boundary": "RetroEnv verifier checks frozen PaRoutes/USPTO reaction-library support and purchasable stock membership; it does not verify experimental yield, regio/stereoselectivity, or wet-lab safety.",
+  "candidates": {
+    "retroenv-easy-only-2k": {
+      "task_count": 2000,
+      "membership_sha256": "4a19192f9f47b428c242fd487fd31c17404c85e34ade34e2d87221ca5cc1df0d",
+      "tiers": {
+        "easy": 2000
+      },
+      "variants": {
+        "standard": 2000
+      },
+      "coordinates": {
+        "difficulty_tier_entropy": 0.0,
+        "mean_shortest_route_depth": 2.486,
+        "constraint_variant_fraction": 0.0,
+        "unique_first_reaction_class_count": 37.0,
+        "first_reaction_class_entropy": 3.191411,
+        "unique_target_scaffold_fraction": 0.7245,
+        "mean_target_heavy_atoms": 27.66,
+        "mean_depth_budget": 4.486
+      },
+      "profile_file": "retroenv-easy-only-2k.profile-input.json"
+    },
+    "retroenv-difficulty-balanced-2k": {
+      "task_count": 2000,
+      "membership_sha256": "abcc8ba6a232d0aa344a7c6ba76b242ef5d083bdb6ecb1396b847bfa6f1ac79b",
+      "tiers": {
+        "easy": 667,
+        "hard": 666,
+        "medium": 667
+      },
+      "variants": {
+        "diversity": 18,
+        "forbidden_class": 22,
+        "max_depth": 49,
+        "restricted_stock": 44,
+        "standard": 1867
+      },
+      "coordinates": {
+        "difficulty_tier_entropy": 1.098612,
+        "mean_shortest_route_depth": 3.3005,
+        "constraint_variant_fraction": 0.0665,
+        "unique_first_reaction_class_count": 37.0,
+        "first_reaction_class_entropy": 3.293984,
+        "unique_target_scaffold_fraction": 0.799,
+        "mean_target_heavy_atoms": 27.5095,
+        "mean_depth_budget": 5.2735
+      },
+      "profile_file": "retroenv-difficulty-balanced-2k.profile-input.json"
+    },
+    "retroenv-reaction-diverse-2k": {
+      "task_count": 2000,
+      "membership_sha256": "25a15acca7dd980947fb2e94ca6dff7af3082d245ef92e1b588d2b928c202945",
+      "tiers": {
+        "easy": 973,
+        "hard": 198,
+        "medium": 829
+      },
+      "variants": {
+        "diversity": 31,
+        "forbidden_class": 32,
+        "max_depth": 59,
+        "restricted_stock": 64,
+        "standard": 1814
+      },
+      "coordinates": {
+        "difficulty_tier_entropy": 0.944526,
+        "mean_shortest_route_depth": 2.9505,
+        "constraint_variant_fraction": 0.093,
+        "unique_first_reaction_class_count": 37.0,
+        "first_reaction_class_entropy": 3.61064,
+        "unique_target_scaffold_fraction": 0.7575,
+        "mean_target_heavy_atoms": 26.702,
+        "mean_depth_budget": 4.915
+      },
+      "profile_file": "retroenv-reaction-diverse-2k.profile-input.json"
+    },
+    "retroenv-constraint-enriched-2k": {
+      "task_count": 2000,
+      "membership_sha256": "67f81c274c24358b2c7eaf7e0691a751e04275842c13565e721d0a009a360d44",
+      "tiers": {
+        "easy": 1223,
+        "hard": 117,
+        "medium": 660
+      },
+      "variants": {
+        "diversity": 183,
+        "forbidden_class": 190,
+        "max_depth": 414,
+        "restricted_stock": 413,
+        "standard": 800
+      },
+      "coordinates": {
+        "difficulty_tier_entropy": 0.832685,
+        "mean_shortest_route_depth": 2.6405,
+        "constraint_variant_fraction": 0.6,
+        "unique_first_reaction_class_count": 37.0,
+        "first_reaction_class_entropy": 3.286448,
+        "unique_target_scaffold_fraction": 0.625,
+        "mean_target_heavy_atoms": 25.702,
+        "mean_depth_budget": 4.372
+      },
+      "profile_file": "retroenv-constraint-enriched-2k.profile-input.json"
+    }
+  },
+  "profile_files": {
+    "retroenv-easy-only-2k": "retroenv-easy-only-2k.profile-input.json",
+    "retroenv-difficulty-balanced-2k": "retroenv-difficulty-balanced-2k.profile-input.json",
+    "retroenv-reaction-diverse-2k": "retroenv-reaction-diverse-2k.profile-input.json",
+    "retroenv-constraint-enriched-2k": "retroenv-constraint-enriched-2k.profile-input.json"
+  }
+}

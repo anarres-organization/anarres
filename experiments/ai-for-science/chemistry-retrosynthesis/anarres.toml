@@ -1,0 +1,11 @@
+schema_version = "anarres.environment-source.v1"
+environment_id = "litefold-retroenv-curated-v1"
+domain = "chemistry-retrosynthesis"
+adapter = "chemistry"
+adapter_version = "0.1.0"
+native_format = "openenv"
+
+[source]
+uri = "https://huggingface.co/datasets/LiteFold/RetroEnv-Curated"
+revision = "hf:59e54ce336297dca637e0d69b6b71eddd1c6c820"
+license = "CC-BY-4.0"
