@@ -1,0 +1,225 @@
+{
+  "artifact": "materials_reference_free_certification_audit_v1",
+  "source_id": "haenseroth_dressler_2026_reference_free_certification",
+  "evidence_tier": "independent_released_mechanism_audit",
+  "source": {
+    "title": "Reference-free certification of machine-learning interatomic potentials",
+    "authors": [
+      "Jonas H\u00e4nseroth",
+      "Christian Dre\u00dfler"
+    ],
+    "arxiv": "https://arxiv.org/abs/2610.00585",
+    "data_doi": "10.5281/zenodo.22731106",
+    "archive": "fine_tuning_study.zip",
+    "archive_md5": "592f77b33f66614a51b30411ed8f1931",
+    "archive_bytes": 280581906,
+    "license": "CC-BY-4.0 data; MIT pescert software"
+  },
+  "study_contract": {
+    "starting_model": "MACE-MP-0 small",
+    "fine_tuning_data": "one shared 572-configuration MoS2 dataset",
+    "adaptation_arms": [
+      "naive",
+      "lora",
+      "multihead replay"
+    ],
+    "independent_training_realizations_per_arm": 1,
+    "interpretation": "The fine-tuning method changes between arms. The evidence supports a proxy-to-physical-quality mechanism audit and remains outside the matched candidate-environment panel."
+  },
+  "records": [
+    {
+      "model_id": "starting",
+      "model_label": "MACE-MP-0 (small), non-ft",
+      "family": "foundation",
+      "in_domain_mos2": {
+        "force_mae_eV_per_A": 0.2523867730557877,
+        "relative_force_error": 0.32051107674046403,
+        "energy_mae_eV_per_atom": 807.5086577954452
+      },
+      "out_of_domain_s8": {
+        "force_mae_eV_per_A": 0.17498996594651217,
+        "relative_force_error": 0.6175382774575848,
+        "energy_mae_eV_per_atom": 273.7793703415177
+      },
+      "reference_free_certificate": {
+        "overall": 0.9118722082015046,
+        "gates_passed": 9,
+        "gates_total": 10,
+        "sub_scores": {
+          "conservativeness": 0.9999922076431818,
+          "equivariance": 0.9999999999564846,
+          "smoothness": 0.99159519040209,
+          "stress_consistency": 0.9922004496000264,
+          "parity": 0.9999999999995406,
+          "representation": 0.999999999991397,
+          "cross_maxwell": 0.9983896044603435,
+          "betti": 0.9999765793006444,
+          "zero_modes": 0.36780050754976257,
+          "trimer": 0.9895253649681061,
+          "reversibility": 0.9999999999963379,
+          "config_temperature": 0.9720243046781973,
+          "equipartition": 0.8595023720591485,
+          "virial": 0.9202205542307543
+        },
+        "model_calls": 3398
+      },
+      "molecular_dynamics": {
+        "status": "not_evaluated"
+      },
+      "mos2_vacancy_neb": {
+        "barrier_eV": 0.18903361817797304,
+        "reaction_energy_eV": -0.3101234761214755,
+        "converged": true
+      }
+    },
+    {
+      "model_id": "naive",
+      "model_label": "MACE-MP-0 naive uniform-cc ft_5",
+      "family": "finetuned",
+      "in_domain_mos2": {
+        "force_mae_eV_per_A": 0.0545095963191934,
+        "relative_force_error": 0.06922284079083228,
+        "energy_mae_eV_per_atom": 0.011237711193621951
+      },
+      "out_of_domain_s8": {
+        "force_mae_eV_per_A": 0.5005132686902339,
+        "relative_force_error": 1.7663075715216057,
+        "energy_mae_eV_per_atom": 0.45494454882359037
+      },
+      "reference_free_certificate": {
+        "overall": 0.03781468197028727,
+        "gates_passed": 8,
+        "gates_total": 10,
+        "sub_scores": {
+          "conservativeness": 0.9999919616258511,
+          "equivariance": 0.999999999983784,
+          "smoothness": 0.6420069265546222,
+          "stress_consistency": 0.9998715397989762,
+          "parity": 0.9999999999994067,
+          "representation": 0.9999999986301465,
+          "cross_maxwell": 2.1756880452394477e-06,
+          "betti": 0.9999623852892199,
+          "zero_modes": 0.018284496195711607,
+          "trimer": 5.1975287066585767e-76,
+          "reversibility": 0.9999999999990783,
+          "config_temperature": 0.9802308492426468,
+          "equipartition": 0.555117729049351,
+          "virial": 0.8798105201488954
+        },
+        "model_calls": 4256
+      },
+      "molecular_dynamics": {
+        "status": "failed_nonfinite",
+        "final_time_ps": 0.2,
+        "finite_final_state": false
+      },
+      "mos2_vacancy_neb": {
+        "barrier_eV": 0.6788290404947475,
+        "reaction_energy_eV": 0.6371372582361801,
+        "converged": true
+      }
+    },
+    {
+      "model_id": "lora",
+      "model_label": "MACE-MP-0 lora uniform-cc ft_5",
+      "family": "finetuned",
+      "in_domain_mos2": {
+        "force_mae_eV_per_A": 0.06022130455936322,
+        "relative_force_error": 0.0764762548105898,
+        "energy_mae_eV_per_atom": 0.00200123167463525
+      },
+      "out_of_domain_s8": {
+        "force_mae_eV_per_A": 0.7906527365620187,
+        "relative_force_error": 2.790207577689779,
+        "energy_mae_eV_per_atom": 1.9171684882857847
+      },
+      "reference_free_certificate": {
+        "overall": 0.880294206430561,
+        "gates_passed": 10,
+        "gates_total": 10,
+        "sub_scores": {
+          "conservativeness": 0.9999881074673349,
+          "equivariance": 0.9999999999734479,
+          "smoothness": 0.2014584914595927,
+          "stress_consistency": 0.9997298617500959,
+          "parity": 0.999999999999526,
+          "representation": 0.9999999986327841,
+          "cross_maxwell": 0.9990887696916602,
+          "betti": 0.9999670972688968,
+          "zero_modes": 0.9994164614452092,
+          "trimer": 0.941863909667957,
+          "reversibility": 0.9999999999991118,
+          "config_temperature": 0.9174686147803337,
+          "equipartition": 0.9669173667067259,
+          "virial": 0.9986693345554939
+        },
+        "model_calls": 3480
+      },
+      "molecular_dynamics": {
+        "status": "completed_10_ps",
+        "final_time_ps": 10.0,
+        "finite_final_state": true
+      },
+      "mos2_vacancy_neb": {
+        "barrier_eV": 0.7600915056682425,
+        "reaction_energy_eV": 0.7179465319495648,
+        "converged": true
+      }
+    },
+    {
+      "model_id": "multihead",
+      "model_label": "MACE-MP-0 multihead uniform-cc ft_5",
+      "family": "finetuned",
+      "in_domain_mos2": {
+        "force_mae_eV_per_A": 0.15055992072659588,
+        "relative_force_error": 0.19119909384226563,
+        "energy_mae_eV_per_atom": 0.002674079348570266
+      },
+      "out_of_domain_s8": {
+        "force_mae_eV_per_A": 0.5784084254544294,
+        "relative_force_error": 2.041198995554188,
+        "energy_mae_eV_per_atom": 5.002655730464215
+      },
+      "reference_free_certificate": {
+        "overall": 0.9876686902145855,
+        "gates_passed": 10,
+        "gates_total": 10,
+        "sub_scores": {
+          "conservativeness": 0.9999800904355687,
+          "equivariance": 0.9999999999671291,
+          "smoothness": 0.9838268857004558,
+          "stress_consistency": 0.999860904038936,
+          "parity": 0.9999999999997087,
+          "representation": 0.9999999986288062,
+          "cross_maxwell": 0.997829832368238,
+          "betti": 0.9999385546406113,
+          "zero_modes": 0.9997206615741813,
+          "trimer": 0.9999370706399384,
+          "reversibility": 0.999999999997549,
+          "config_temperature": 0.9766442721305694,
+          "equipartition": 0.9737144561128218,
+          "virial": 0.900863985366858
+        },
+        "model_calls": 3220
+      },
+      "molecular_dynamics": {
+        "status": "completed_10_ps",
+        "final_time_ps": 10.0,
+        "finite_final_state": true
+      },
+      "mos2_vacancy_neb": {
+        "barrier_eV": 0.7846649340644944,
+        "reaction_energy_eV": 0.6790232379280496,
+        "converged": true
+      }
+    }
+  ],
+  "audit": {
+    "lowest_in_domain_force_error": "naive",
+    "highest_reference_free_certificate": "multihead",
+    "naive_force_error_change_from_starting_fraction": -0.7840235616977258,
+    "naive_certificate_change_from_starting_fraction": -0.9585307221448611,
+    "naive_md_status": "failed_nonfinite",
+    "proxy_physical_ranking_agrees": false
+  }
+}

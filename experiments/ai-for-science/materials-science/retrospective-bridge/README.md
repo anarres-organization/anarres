@@ -51,9 +51,9 @@ unchanged between property prediction, interatomic potentials, and phonons.
 ## Qualified evidence
 
 Sixteen sources enter the predictive bridge. Together they contain 804 matched
-decision panels and 3,002 candidate arms. Nine additional sources audit
-selection uncertainty, model–environment compatibility, and training-regime
-dependence without entering the predictor.
+decision panels and 3,002 candidate arms. Additional sources audit selection
+uncertainty, model–environment compatibility, training-regime dependence, and
+proxy-to-physical quality gaps without entering the predictor.
 
 - **Li et al. (2023)** release learning curves for random sampling, query by
   committee, random-forest uncertainty, and XGBoost uncertainty across multiple
@@ -197,6 +197,13 @@ dependence without entering the predictor.
   is a direct data-environment effect, but the training sets contain different
   numbers of configurations. The four panels therefore remain a
   cost-sensitive audit outside the matched-cost predictor.
+- **Hänseroth and Dreßler (2026)** compare one starting potential with three
+  fine-tuning methods on a shared MoS$_2$ dataset. Naive fine-tuning reduces
+  in-domain force MAE by 78.4% relative to the starting model, yet its
+  reference-free physical certificate falls by 95.9% and its molecular-
+  dynamics trajectory becomes non-finite after 0.2 ps. Because the update
+  method changes between arms, this evidence supports a mechanism audit and
+  does not enter the environment-selection panel.
 - **Schäfer and Kästner (2026)** compare standard molecular dynamics with
   enhanced representation-based sampling in a liquid-water active-learning
   loop. Both arms use the same starting data, model, acquisition rule, sampling
@@ -212,6 +219,23 @@ different objects: acquisition uncertainty, generator mismatch, sampled
 configuration coverage, and policy semantics. A pooled analysis can map them
 to shared concepts only after source-specific grouped holdouts establish what
 each measurement predicts on its native support.
+
+## Proxy-to-physical quality audit
+
+The independent reference-free certification release makes one failure mode
+directly measurable. Among its three fine-tuned models, naive fine-tuning has
+the lowest MoS$_2$ force error, while multi-head replay has the strongest
+physical certificate. The naive model fails the released sulfur molecular-
+dynamics run despite its better in-domain force error.
+
+This result does not identify a better training environment because the update
+method changes across arms and each arm has one trained model. It establishes a
+useful evaluation boundary: static energy and force error cannot be treated as
+the complete quality endpoint for an interatomic potential. The compact audit
+is recorded in
+[`data/haenseroth_dressler_2026_certification_audit.json`](data/haenseroth_dressler_2026_certification_audit.json)
+and can be regenerated from the pinned Zenodo archive with
+[`scripts/ingest_haenseroth_dressler_2026_certification.py`](scripts/ingest_haenseroth_dressler_2026_certification.py).
 
 The ZIF SOAP study is currently pending. Its article reports a random-baseline
 force MAE of 0.077 eV/Å at 1,000 configurations on the unseen `dia` topology,

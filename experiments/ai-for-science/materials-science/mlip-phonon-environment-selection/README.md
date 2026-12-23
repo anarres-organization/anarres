@@ -182,6 +182,17 @@ using whole-curve error, pairwise ordering, interval coverage, best-environment
 decisions, and allocation regret against random, fixed-environment, coverage-
 only, signal-only, and target-affinity-only rules.
 
+The release can be inspected without rerunning training:
+
+```bash
+python inspect_release.py
+```
+
+[`EVIDENCE_LEDGER.json`](EVIDENCE_LEDGER.json) connects each scoped claim to
+its supporting artifacts. The inspector verifies the hashes that bind the
+frozen fits to the prospective outcomes and reports the development result,
+untouched test, and current boundary together.
+
 ## Compute qualification
 
 The complete 9,958-material benchmark is retained as a retrospective reference.
@@ -301,6 +312,40 @@ curves lie below zero, so a no-training option would have been optimal at every
 budget. The next test must freeze support-aware abstention, include no training
 as an allocation option, and expand the development panel to cross source
 regime with signal density before evaluating another candidate family.
+
+[`NEXT_PROSPECTIVE_DESIGN.md`](NEXT_PROSPECTIVE_DESIGN.md) turns these findings
+into the next decision. It crosses source regime with signal density, freezes a
+fresh material panel, charges measurement cost, and treats no training as a
+scored arm. The design remains a draft until its candidate construction and
+target identities pass their outcome-blind gates.
+
+### Physical-quality audit
+
+The phonon workflow already treats energy, force, and stress error as mechanism
+measurements. [`PHYSICAL_QUALITY_AUDIT_PROTOCOL.json`](PHYSICAL_QUALITY_AUDIT_PROTOCOL.json)
+extends that distinction across every released checkpoint. It asks whether a
+checkpoint that improves on its candidate-local energy-force-stress holdout
+also improves the frozen physical phonon target. The primary externality is a
+checkpoint whose local validation improves while phonon utility becomes
+negative.
+
+This audit was specified after the prospective phonon outcomes were scored. It
+is a retrospective mechanism analysis and leaves the forecast, prospective
+score, and allocation claims unchanged. The complete matrix requires 128
+fine-tuned checkpoint evaluations and 32 starting-checkpoint controls. The
+scorer rejects partial matrices and verifies checkpoint hashes before comparing
+proxy improvement, physical utility, and reference-free certificate change.
+[`collect_physical_quality_metrics.py`](collect_physical_quality_metrics.py)
+converts the hash-bound checkpoint evaluations into the scorer's compact input
+schema.
+
+Independent released evidence establishes why this test matters. In the
+Hänseroth and Dreßler fine-tuning study, the arm with the lowest in-domain force
+error loses 95.9% of its reference-free physical certificate and becomes
+non-finite during molecular dynamics. Their arms change the update method, so
+the result identifies a mechanism without resolving the environment-selection
+decision. The audit above tests that mechanism within one fixed training
+contract and the sixteen environments released here.
 
 ## Qualification completed
 

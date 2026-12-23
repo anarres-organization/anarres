@@ -34,11 +34,13 @@ are not installed with the CLI.
 | [Independent PBEsol transfer](phonon-environment-selection/pbesol-transfer/) | Complete | The transferred ordering selected the best candidate at two of three budgets; no candidate improved absolute Top-100 stability over the starting checkpoint. |
 | [Retrospective bridge](retrospective-bridge/) | Validated | Sixteen public studies provide 804 matched decisions and 3,002 candidate arms. The harm audit reaches 0.708 source-macro ROC AUC and identifies 41.8% of adverse choices in the highest-risk 20%. |
 | [MLIP phonon study](mlip-phonon-environment-selection/) | Prospective test scored | The learned signal-density selector missed the best environment at all four budgets. Deterministic baselines selected it, and the post-test audit identifies unsupported extrapolation as the main failure. |
+| [Independent physical-quality audit](retrospective-bridge/#proxy-to-physical-quality-audit) | Validated mechanism evidence | A released fine-tuning arm improves in-domain force error by 78.4% while its reference-free physical certificate falls by 95.9% and molecular dynamics fails. |
 
 These results are useful because they include failures. The released evidence
 does not support a universal materials-data selector. It shows which
 measurements transfer, where they fail, and how the next prospective decision
-must be constrained.
+must be constrained. It also separates fit to an energy-force-stress objective
+from the physical behavior required by a downstream simulation.
 
 ## Current research boundary
 

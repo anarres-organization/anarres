@@ -1,0 +1,63 @@
+{
+  "schema": "materials-mlip-environment-selection-evidence-ledger-v1",
+  "study_id": "mlip-phonon-environment-selection-v1",
+  "title": "Predicting MLIP post-training utility for phonons",
+  "decision_question": "Given a starting interatomic potential and an equal training-atom budget, which measured data environment produces the smallest downstream phonon error?",
+  "flagship_decision": {
+    "evidence_tier": "prospective",
+    "starting_model": "Nequix-MP-1",
+    "candidate_environments": 4,
+    "training_seeds": 2,
+    "budgets": [1, 2, 3, 4],
+    "target": "Change in mean phonon-frequency MAE on 50 untouched materials"
+  },
+  "claims": [
+    {
+      "claim_id": "development-curve-prediction",
+      "status": "supported_retrospectively",
+      "statement": "Signal density predicts held-out development curves across twelve environments with low leave-environment-out error.",
+      "artifacts": ["AGGREGATE_UTILITY_FIT.json", "DEVELOPMENT_OUTCOMES.json"]
+    },
+    {
+      "claim_id": "prospective-aggregate-transfer",
+      "status": "failed_transfer",
+      "statement": "The frozen learned selector does not transfer to the four untouched prospective environments.",
+      "artifacts": ["PROSPECTIVE_TRAINING_AUTHORIZATION.json", "PROSPECTIVE_PREDICTION_SCORE.json"]
+    },
+    {
+      "claim_id": "prospective-simple-baselines",
+      "status": "supported_within_scope",
+      "statement": "The applicable deterministic baselines select the least harmful prospective environment at all four budgets.",
+      "artifacts": ["PROSPECTIVE_PREDICTION_SCORE.json", "PROSPECTIVE_OUTCOMES.json"]
+    },
+    {
+      "claim_id": "target-regression-transfer",
+      "status": "failed_transfer",
+      "statement": "The frozen target-level regression model does not discriminate prospective phonon-error regressions.",
+      "artifacts": ["TARGET_REGRESSION_FIT.json", "PROSPECTIVE_PREDICTION_SCORE.json"]
+    },
+    {
+      "claim_id": "support-aware-abstention",
+      "status": "retrospective_sensitivity",
+      "statement": "A support guard would have abstained because the predicted winner lies below the development range, but the guard was specified after outcomes were scored.",
+      "artifacts": ["POST_PROSPECTIVE_AUDIT.json"]
+    },
+    {
+      "claim_id": "proxy-to-physical-quality",
+      "status": "execution_pending",
+      "statement": "The released checkpoints can test whether improved energy-force-stress validation corresponds to improved physical phonon behavior. This audit has been specified but not scored.",
+      "artifacts": [
+        "PHYSICAL_QUALITY_AUDIT_PROTOCOL.json",
+        "collect_physical_quality_metrics.py",
+        "score_physical_quality_audit.py"
+      ]
+    }
+  ],
+  "scope": [
+    "One starting interatomic potential",
+    "One equal-atom fine-tuning contract",
+    "Sixteen constructed OMat24 environments",
+    "Two training seeds per environment",
+    "One frozen Alexandria phonon workflow"
+  ]
+}
