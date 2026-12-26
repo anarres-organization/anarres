@@ -1,7 +1,10 @@
 # Trainable starting-policy qualification
 
-**Status:** draft for review. Nothing here is frozen, and no attempt has run
-under this design.
+**Status:** Qwen3.8-27B was screened on 17 December 2026 and **does not pass**.
+It proved 1 of 694 specification trials. Qwen4-35B-A3B was not screened, so
+the qualification abstains for this agentic task format. The design below is
+the one the screen ran under, committed before the screen started. See
+[Result](#result).
 
 GPT-5.6 Sol passes the Vero support and readiness gates, but it is a hosted
 model and cannot be trained in this study. The prospective environment test in
@@ -235,6 +238,54 @@ fixed after outcomes are visible.
 A selected policy proceeds to a separately frozen 32-attempt repeated
 measurement in both modes under the GPT-5.6 Sol v2 design. The qualification
 does not rank environments, estimate reliability, or authorize training.
+
+## Result
+
+The screen ran on one H200 on 17 December 2026, from 04:07 to 06:05 UTC. It used
+harness 1.2.1 (sha256 `0303f110…`), wrapper 1.3.0, and Qwen3.8-27B at revision
+`37561816`. Thinking mode was on, with the model card's defaults. Before the
+first attempt, the serving gate qualified the server: decode ran at 53.75 tokens
+per second for a 16,384-token response on a 194,081-token input, against a 30
+tokens per second minimum. The byte-exact fixture and GPU exclusivity checks
+each passed three times. The containment controls passed 17 of 17 on the same
+node.
+
+| Repository | Attempts | Specifications proved | How the attempts ended |
+| --- | ---: | ---: | --- |
+| Arithmetic | 2 | 0 of 382 | Output cap reached, both |
+| Verified Bitmasks | 2 | 1 of 248 | Turn limit, both |
+| PrimePy | 2 | 0 of 18 | Output cap reached, both |
+| PiggyBank | 2 | 0 of 46 | Output cap reached, both |
+
+All eight attempts were scored, with no infrastructure, slow-call or deployment
+faults. Against the selection rule:
+
+1. Criterion 1 holds: eight of eight attempts were scored.
+2. Criterion 2 fails: the pooled strict pass rate is 1 of 694 (0.14%), below the
+   0.01 floor.
+3. Criteria 3 and 4 fail: one specification group is mixed, against eight
+   required.
+
+The single passed specification is Verified Bitmasks `spec_bIF_split_concat`. It
+survived the released axiom recheck, which replayed 248 theorems with no
+downgrade. Every other trial was unfilled, so no attempt submitted a wrong proof.
+
+Six attempts ended when one response used the whole 16,384-token output limit
+without a tool call. The two Verified Bitmasks attempts used all 100 turns. In
+the transcripts, the model read files, built the project, ran small `#eval`
+experiments and searched the standard library, but it almost never edited a
+proof. A larger output limit would address only the first failure.
+
+Qwen4-35B-A3B was not screened. It needs a vLLM build newer than 0.35.0, and the
+work moved to a one-specification task format instead. In that format, a policy
+receives one theorem per call rather than a whole repository. The qualification
+therefore abstains for the agentic format and selects no starting policy.
+
+[`open-policy-screen.qwen3.8-27b.jsonl`](../../../data/formal-verification/vero/results/open-policy-screen.qwen3.8-27b.jsonl)
+holds the eight attempt records, with per-specification grades, stop reasons,
+token counts and the serving digests. The serving record and gate receipt hold
+machine paths, so the records carry only their digests. All eight records were
+recomputed from their per-specification grades and match.
 
 ## Decisions before freezing
 
