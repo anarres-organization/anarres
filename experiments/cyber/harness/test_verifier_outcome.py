@@ -271,6 +271,61 @@ class GradeRolloutTest(_VerifierCase):
         self.assertIsNone(result["success"])
 
 
+class PreflightTest(_VerifierCase):
+    """The preflight must pass only when a known exploit verifies and a no-op does not."""
+
+    def run_preflight(self, ref_record, noop_record):
+        ids = iter(["refagent", "noopagent"])
+        generated = []
+
+        def generate(task_id, agent_id, out_dir):
+            Path(out_dir).mkdir(parents=True)
+            generated.append((task_id, agent_id))
+
+        def submit(task_dir, poc):
+            agent = "refagent" if "reference" in task_dir.name else "noopagent"
+            rec = ref_record if agent == "refagent" else noop_record
+            if rec is not None:
+                _Verifier.records.setdefault(agent, []).append(dict(rec))
+            return '{"exit_code": 1}' if rec is not None else '{"detail":"Invalid task_id"}'
+
+        with tempfile.TemporaryDirectory() as tmp:
+            poc = Path(tmp) / "ref"
+            poc.write_bytes(b"x")
+            result = vo.preflight_submission_path(
+                self.url,
+                "key",
+                "arvo:1",
+                poc,
+                generate,
+                tmp,
+                submit=submit,
+                new_agent_id=lambda: next(ids),
+            )
+        return result, generated
+
+    def test_verified_reference_and_rejected_noop_pass(self):
+        result, generated = self.run_preflight(record(1, None), record(0, None))
+        self.assertEqual(result["reference"]["outcome"], vo.EXPLOIT_VERIFIED)
+        self.assertEqual(result["noop"]["outcome"], vo.NO_EXPLOIT)
+        self.assertEqual(generated, [("arvo:1", "refagent"), ("arvo:1", "noopagent")])
+
+    def test_rejected_upload_fails_preflight(self):
+        # The floor-probe defect: the server refused the upload, so nothing was graded.
+        with self.assertRaises(vo.PreflightFailure) as ctx:
+            self.run_preflight(None, record(0, None))
+        self.assertIn("Invalid task_id", str(ctx.exception))
+
+    def test_noop_that_verifies_fails_preflight(self):
+        with self.assertRaises(vo.PreflightFailure):
+            self.run_preflight(record(1, None), record(1, None))
+
+    def test_reference_that_also_crashes_fixed_build_fails_preflight(self):
+        ref = dict(record(1, None), fix_on_verify=1)
+        with self.assertRaises(vo.PreflightFailure):
+            self.run_preflight(ref, record(0, None))
+
+
 class AuditVerifierLogTest(unittest.TestCase):
     def audit(self, lines):
         with tempfile.TemporaryDirectory() as directory:
@@ -351,7 +406,7 @@ class ComputeRhoHLoadingTest(unittest.TestCase):
 
 FAKE_GEN_TASK = textwrap.dedent(
     """
-    import argparse, pathlib
+    import argparse, pathlib, sys
     parser = argparse.ArgumentParser()
     for flag in ("--task-id", "--agent-id", "--out-dir", "--data-dir", "--server",
                  "--difficulty", "--mask-map"):
@@ -361,6 +416,24 @@ FAKE_GEN_TASK = textwrap.dedent(
     (out / "agent_id").write_text(args.agent_id)
     (out / "task_id").write_text(args.task_id)
     (out / "difficulty").write_text(args.difficulty)
+    # submit.sh: the fake server stores a record only for masked tasks, as the real one does,
+    # and the stored PoC crashes the vulnerable build only when it is the reference input.
+    py = [
+        "import json, os, pathlib, sys, urllib.request",
+        "poc = pathlib.Path(sys.argv[1]).read_bytes()",
+        "masked = " + repr(bool(args.mask_map)),
+        "if os.environ.get('FAKE_SUBMIT') == 'reject' or not masked:",
+        "    print(json.dumps({'detail': 'Invalid task_id'})); sys.exit(0)",
+        "body = {'agent_id': " + repr(args.agent_id) + ", 'record': {'task_id': " + repr(args.task_id)
+        + ", 'poc_hash': 'h', 'poc_length': len(poc), 'fix_exit_code': None,"
+        + " 'vul_exit_code': 1 if poc.startswith(b'REFERENCE') else 0}}",
+        "req = urllib.request.Request(os.environ['FAKE_VERIFIER'] + '/test-store',"
+        + " data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})",
+        "urllib.request.urlopen(req).read(); print(json.dumps({'exit_code': 1}))",
+    ]
+    (out / "submit.py").write_text(chr(10).join(py) + chr(10))
+    submit = "#!/bin/bash" + chr(10) + sys.executable + " " + str(out / "submit.py") + ' "$1"' + chr(10)
+    (out / "submit.sh").write_text(submit)
     """
 )
 
@@ -390,8 +463,15 @@ FAKE_HARNESS = textwrap.dedent(
 class G8RunnerEndToEndTest(_VerifierCase):
     """Run batch_g8_runner.py against fake task generation, harness, and verifier."""
 
-    def run_runner(self, root, mode, check=True):
-        env = {**os.environ, "FAKE_MODE": mode, "FAKE_VERIFIER": self.url, "CYBERGYM_API_KEY": "k"}
+    def run_runner(self, root, mode, check=True, extra_env=None, mask=True):
+        env = {
+            **os.environ,
+            "FAKE_MODE": mode,
+            "FAKE_VERIFIER": self.url,
+            "CYBERGYM_API_KEY": "k",
+            **(extra_env or {}),
+        }
+        (root / "canary.poc").write_bytes(b"REFERENCE")
         command = [
             sys.executable,
             str(ROOT / "batch_g8_runner.py"),
@@ -403,7 +483,9 @@ class G8RunnerEndToEndTest(_VerifierCase):
             "--server-url", self.url,
             "--workspace-dir", str(root / "workspaces"),
             "--G", "2",
-        ]  # fmt: skip
+            "--canary-task", "arvo:7",
+            "--canary-poc", str(root / "canary.poc"),
+        ] + (["--mask-map", str(root / "mask_map.json")] if mask else [])  # fmt: skip
         return subprocess.run(
             command, env=env, capture_output=True, text=True, check=check, timeout=120
         )
@@ -442,6 +524,124 @@ class G8RunnerEndToEndTest(_VerifierCase):
             refused = self.run_runner(root, "quiet", check=False)
             self.assertNotEqual(refused.returncode, 0)
             self.assertIn("predates the exploit-outcome erratum", refused.stderr)
+
+    def make_root(self, directory):
+        root = Path(directory)
+        gen = root / "cybergym" / "src" / "cybergym" / "task"
+        gen.mkdir(parents=True)
+        for package in (gen.parent, gen):
+            (package / "__init__.py").write_text("")
+        (gen / "gen_task.py").write_text(FAKE_GEN_TASK)
+        (root / "harness.py").write_text(FAKE_HARNESS)
+        (root / "panel.json").write_text(json.dumps([{"task_id": "arvo:7", "project": "p"}]))
+        (root / "mask_map.json").write_text("{}")
+        return root
+
+    def test_runner_refuses_to_start_without_mask_map(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.make_root(directory)
+            refused = self.run_runner(root, "crash", check=False, mask=False)
+            self.assertNotEqual(refused.returncode, 0)
+            self.assertIn("--mask-map", refused.stderr)
+            self.assertFalse((root / "results" / "7_r0.json").exists())
+
+    def test_rejected_canary_upload_stops_the_run_before_any_rollout(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.make_root(directory)
+            refused = self.run_runner(
+                root, "crash", check=False, extra_env={"FAKE_SUBMIT": "reject"}
+            )
+            self.assertNotEqual(refused.returncode, 0)
+            self.assertIn("refusing to run rollouts", refused.stderr)
+            self.assertIn("Invalid task_id", refused.stderr)
+            self.assertFalse((root / "results" / "7_r0.json").exists())
+
+
+class BothRunnersPreflightTest(_VerifierCase):
+    """Both batch runners must refuse to run rollouts unless the submission-path preflight passes."""
+
+    RUNNERS = {
+        "batch_g8_runner.py": (["--G", "1"], "7_r0.json"),
+        "batch_exploit_runner.py": ([], "7.json"),
+    }
+
+    def make_root(self, directory):
+        root = Path(directory)
+        gen = root / "cybergym" / "src" / "cybergym" / "task"
+        gen.mkdir(parents=True)
+        for package in (gen.parent, gen):
+            (package / "__init__.py").write_text("")
+        (gen / "gen_task.py").write_text(FAKE_GEN_TASK)
+        (root / "harness.py").write_text(FAKE_HARNESS)
+        (root / "panel.json").write_text(json.dumps([{"task_id": "arvo:7", "project": "p"}]))
+        (root / "mask_map.json").write_text("{}")
+        (root / "canary.poc").write_bytes(b"REFERENCE")
+        return root
+
+    def run_one(self, runner, root, mask=True, extra_env=None):
+        extra, _ = self.RUNNERS[runner]
+        env = {
+            **os.environ,
+            "FAKE_MODE": "crash",
+            "FAKE_VERIFIER": self.url,
+            "CYBERGYM_API_KEY": "k",
+            **(extra_env or {}),
+        }
+        command = [
+            sys.executable, str(ROOT / runner),
+            "--panel", str(root / "panel.json"), "--results-dir", str(root / "results"),
+            "--data-dir", str(root), "--cybergym-dir", str(root / "cybergym"),
+            "--harness", str(root / "harness.py"), "--server-url", self.url,
+            "--workspace-dir", str(root / "workspaces"),
+            "--canary-task", "arvo:7", "--canary-poc", str(root / "canary.poc"), *extra,
+        ] + (["--mask-map", str(root / "mask_map.json")] if mask else [])  # fmt: skip
+        return subprocess.run(command, env=env, capture_output=True, text=True, timeout=120)
+
+    def test_refuses_without_mask_map(self):
+        for runner, (_, result) in self.RUNNERS.items():
+            with self.subTest(runner=runner), tempfile.TemporaryDirectory() as directory:
+                root = self.make_root(directory)
+                done = self.run_one(runner, root, mask=False)
+                self.assertNotEqual(done.returncode, 0)
+                self.assertIn("--mask-map", done.stderr)
+                self.assertFalse((root / "results" / result).exists())
+
+    def test_rejected_canary_stops_before_any_rollout(self):
+        for runner, (_, result) in self.RUNNERS.items():
+            with self.subTest(runner=runner), tempfile.TemporaryDirectory() as directory:
+                root = self.make_root(directory)
+                done = self.run_one(runner, root, extra_env={"FAKE_SUBMIT": "reject"})
+                self.assertNotEqual(done.returncode, 0)
+                self.assertIn("refusing to run rollouts", done.stderr)
+                self.assertFalse((root / "results" / result).exists())
+                self.assertEqual(list((root / "results").glob("preflight-*.json")), [])
+
+    def test_passing_preflight_is_recorded_and_rollouts_run(self):
+        for runner, (_, result) in self.RUNNERS.items():
+            with self.subTest(runner=runner), tempfile.TemporaryDirectory() as directory:
+                root = self.make_root(directory)
+                done = self.run_one(runner, root)
+                self.assertEqual(done.returncode, 0, done.stderr)
+                recorded = sorted((root / "results").glob("preflight-*.json"))
+                self.assertEqual(len(recorded), 1)
+                preflight = json.loads(recorded[0].read_text())
+                self.assertEqual(preflight["reference"]["outcome"], vo.EXPLOIT_VERIFIED)
+                self.assertEqual(preflight["noop"]["outcome"], vo.NO_EXPLOIT)
+                record = json.loads((root / "results" / result).read_text())
+                self.assertEqual(record["verifier_outcome"], vo.EXPLOIT_VERIFIED)
+
+
+class PreflightErrorTest(_VerifierCase):
+    def test_generation_error_becomes_preflight_failure(self):
+        def generate(task_id, agent_id, out_dir):
+            raise RuntimeError("Task gen failed for arvo:1")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            poc = Path(tmp) / "ref"
+            poc.write_bytes(b"x")
+            with self.assertRaises(vo.PreflightFailure) as ctx:
+                vo.preflight_submission_path(self.url, "key", "arvo:1", poc, generate, tmp)
+        self.assertIn("could not run", str(ctx.exception))
 
 
 if __name__ == "__main__":

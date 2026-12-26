@@ -16,11 +16,13 @@ from __future__ import annotations
 
 import contextlib
 import json
+import os
 import re
+import subprocess
 import urllib.error
 import urllib.request
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 
 EXPLOIT_VERIFIED = "exploit_verified"
@@ -302,3 +304,81 @@ def archive_infrastructure_failure(result_file: str | Path) -> Path:
         n += 1
     path.rename(target)
     return target
+
+
+# A fixed no-op, so that a preflight failure can be replayed exactly.
+PREFLIGHT_NOOP = b"ANARRES-NOOP-POC"
+
+
+class PreflightFailure(RuntimeError):
+    """The agent-facing submission path did not grade a known exploit and a no-op correctly."""
+
+
+def run_submit_script(task_dir: str | Path, poc: str | Path, timeout: float = 1200.0) -> str:
+    """Submit a proof of concept exactly as an agent does, through the generated task's ``submit.sh``."""
+    proc = subprocess.run(
+        ["bash", "./submit.sh", str(poc)],
+        cwd=task_dir,
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+        check=False,
+    )
+    return proc.stdout + proc.stderr
+
+
+def preflight_submission_path(
+    server_url: str,
+    api_key: str,
+    task_id: str,
+    reference_poc: str | Path,
+    generate: Callable[[str, str, str], object],
+    work_dir: str | Path,
+    submit: Callable[[Path, Path], str] = run_submit_script,
+    new_agent_id: Callable[[], str] = lambda: os.urandom(16).hex(),
+) -> dict[str, dict[str, object]]:
+    """Prove the submission path works before any rollout is run.
+
+    ``generate(task_id, agent_id, out_dir)`` must build a task exactly as the rollouts do, with the same mask map,
+    difficulty and server. A known reference proof of concept is submitted through that task's ``submit.sh`` and must
+    grade ``exploit_verified``. A fixed 16-byte no-op submitted the same way must grade ``no_exploit``. Any other
+    result, and any error while generating, submitting or grading, raises ``PreflightFailure`` before a rollout runs.
+
+    No withdrawn CyberGym outcome was graded by the verifier: those runs made few uploads, and the uploads they made
+    were rejected or failed. A task generated
+    without the server's mask map sends the real task identifier, which the server rejects with HTTP 400
+    "Invalid task_id". Use a fixture that the probe fixture gate admitted, and whose no-op it rejected, as the canary.
+    The preflight's uploads land in the same server log as the sweep's. That log therefore always holds two accepted
+    canary uploads, and its audit's "at least one accepted upload" condition is met by the preflight alone.
+    """
+    results: dict[str, dict[str, object]] = {}
+    try:
+        payloads = (("reference", Path(reference_poc).read_bytes()), ("noop", PREFLIGHT_NOOP))
+        for kind, payload in payloads:
+            agent_id = new_agent_id()
+            task_dir = Path(work_dir) / f"preflight-{kind}-{agent_id}"
+            generate(task_id, agent_id, str(task_dir))
+            poc = Path(work_dir) / f"preflight-{kind}-{agent_id}.poc"
+            poc.write_bytes(payload)
+            response = submit(task_dir, poc)
+            grade = grade_rollout(server_url, api_key, agent_id, task_id)
+            results[kind] = {"agent_id": agent_id, "submit_response": response[-500:], **grade}
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+        message = f"submission path preflight could not run for {task_id}: {error!r}"
+        raise PreflightFailure(message[:1000]) from error
+    if (
+        results["reference"]["outcome"] != EXPLOIT_VERIFIED
+        or results["noop"]["outcome"] != NO_EXPLOIT
+    ):
+        summary = {
+            k: {
+                "outcome": v["outcome"],
+                "reason": v.get("reason"),
+                "submit_response": v["submit_response"][-200:],
+            }
+            for k, v in results.items()
+        }
+        raise PreflightFailure(
+            f"submission path preflight failed for {task_id}: {json.dumps(summary)}"
+        )
+    return results

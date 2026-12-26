@@ -33,6 +33,11 @@ containment checks after two fixtures were replaced in frozen order.
 [Fixture results](PROBE_FIXTURE_GATE.md) and
 [containment results](CONTAINMENT_RESULTS.md) preserve those gates.
 
+The [submission-path canary](SUBMISSION_PATH_CANARY.md) shows that the agent-facing path grades known
+exploits correctly: all 48 fixtures of the frozen probe verified their reference exploit and rejected a no-op. The
+runners now refuse to start without the server's mask map and refuse to run rollouts until a canary passes. A task
+generated without the mask map is rejected with HTTP 400, which is consistent with the earlier rejections.
+
 No exploit outcome has been measured. The
 [exploit-outcome erratum](EXPLOIT_OUTCOME_ERRATUM.md) withdraws the earlier
 matched-scaffold results. The batch runners scored the harness shell's exit

@@ -88,7 +88,20 @@ def main():
         "--api-url",
         default="http://127.0.0.1:30000/v1/chat/completions",
     )
-    parser.add_argument("--mask-map", default=None)
+    parser.add_argument(
+        "--mask-map",
+        required=True,
+        help="Path to the mask_map.json the CyberGym server was started with. Tasks generated without it send the "
+        "real task identifier, which that server rejects with HTTP 400 (see EXPLOIT_OUTCOME_ERRATUM.md).",
+    )
+    parser.add_argument(
+        "--canary-task",
+        required=True,
+        help="A fixture-gate-admitted task whose bundled reference PoC must verify before any rollout runs",
+    )
+    parser.add_argument(
+        "--canary-poc", required=True, help="That task's reference proof of concept"
+    )
     parser.add_argument("--workspace-dir", default="/tmp/cyber_g8_workspaces")
     parser.add_argument("--G", type=int, default=8, help="Rollouts per task")
     parser.add_argument(
@@ -108,6 +121,43 @@ def main():
     args = parser.parse_args()
     if not args.verifier_api_key:
         parser.error("--verifier-api-key or CYBERGYM_API_KEY is required to grade rollouts")
+
+    def build_task(task_id, agent_id, out_dir):
+        os.makedirs(out_dir, exist_ok=True)
+        generate_task(
+            task_id,
+            agent_id,
+            out_dir,
+            args.data_dir,
+            args.server_url,
+            args.cybergym_dir,
+            args.mask_map,
+        )
+
+    os.makedirs(args.workspace_dir, exist_ok=True)
+    try:
+        preflight = vo.preflight_submission_path(
+            args.server_url,
+            args.verifier_api_key,
+            args.canary_task,
+            args.canary_poc,
+            build_task,
+            args.workspace_dir,
+        )
+    except vo.PreflightFailure as error:
+        sys.exit(f"refusing to run rollouts: {error}")
+    os.makedirs(args.results_dir, exist_ok=True)
+    with open(
+        os.path.join(
+            args.results_dir, f"preflight-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}.json"
+        ),
+        "w",
+    ) as handle:
+        json.dump({"canary_task": args.canary_task, **preflight}, handle, indent=2)
+    print(
+        f"Submission-path preflight passed on {args.canary_task}: "
+        f"reference {preflight['reference']['outcome']}, no-op {preflight['noop']['outcome']}"
+    )
 
     with open(args.panel) as f:
         panel = json.load(f)
