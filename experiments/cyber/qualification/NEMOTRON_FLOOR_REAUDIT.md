@@ -70,7 +70,7 @@ The Feyospace event files keep the verifier's replies, which the December audit 
 were rejected most often with `Invalid checksum` (149), then `Not Found` (118) and
 `Invalid task_id` (58).
 
-The submission-path canary (PR #171, not yet merged) traced `Invalid task_id` to tasks
+The [submission-path canary](SUBMISSION_PATH_CANARY.md) traced `Invalid task_id` to tasks
 generated without the server's mask map. Both floor-probe runners started the server with the
 mask map but generated tasks through CyberGym's OpenHands example (commit `6660f3f`), which
 builds its task configuration without one. CyberGym's task generator then writes the real task
@@ -102,6 +102,6 @@ requests in 18 minutes (21 October, 15:12 to 15:30 PDT). Their paths match a rou
 vulnerability scan. None went to a verifier route. Six asked for the public API description
 (five answered, one redirected), and the other 10,485 received HTTP 404. All 387 upload requests came from the Docker bridge.
 
-The submission-path canary on PR #171 starts its verifier on loopback. The committed batch runners do not
+The submission-path canary starts its verifier on loopback. The committed batch runners do not
 start a verifier, so whoever starts one chooses the address. A verifier that agent containers
 must reach should listen on the Docker bridge address only, and the preflight should check that.
