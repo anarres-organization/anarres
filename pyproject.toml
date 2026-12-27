@@ -65,6 +65,9 @@ target-version = "py311"
 extend-exclude = [
   ".anarres",
   "experiments/mathematics/environment-utility",
+  # Code that ran or analysed the one-specification screens, kept byte for byte. The V3 and V4
+  # protocols bind the runner files by SHA-256, and test_frozen_code.py checks those digests.
+  "experiments/cyber/formal-verification/one-spec-screen/code",
 ]
 
 [tool.ruff.lint]

@@ -1,0 +1,7 @@
+{
+ "recorded_at_utc": "2026-12-27T06:22:55Z",
+ "amends": "dev/p2-selection-rule.json",
+ "change": "the Qwen3-14B candidate is dropped and its screen stopped before completion; P3 uses the rule fallback, Qwen3.8-27B with LoRA",
+ "reason": "Qwen3-8B failed the rule (fast check: 1 of 694 passed, 1 mixed group). Small base models were near zero in VeriBench as well. V4 already measured Qwen3.8-27B with thinking off on exactly the P3 training pool, so the 27B needs no further screening. Decided at the request of the project lead to stop screening.",
+ "outcome_visibility": "no Qwen3-14B output was read; its partial rows are kept unopened and are not analysed"
+}

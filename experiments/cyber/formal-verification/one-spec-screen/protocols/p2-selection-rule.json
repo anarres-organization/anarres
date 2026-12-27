@@ -1,0 +1,14 @@
+{
+ "frozen_at_utc": "2026-12-27T04:04:59Z",
+ "status": "frozen_before_any_small_model_outcome",
+ "purpose": "choose the P3 training policy",
+ "candidates_in_size_order": [
+  "Qwen/Qwen3-8B",
+  "Qwen/Qwen3-14B"
+ ],
+ "measurement": "dev/small_screens.sh: thinking-off development check on tasks.jsonl (4 lifecycle repositories, 347 specifications), 2 samples, the dev/nothink settings, YaRN factor 2; recheck from saved outputs; Vero regrade of every fast pass",
+ "rule": "choose the smallest candidate whose Vero-confirmed pass rate is >= 1% with >= 8 mixed specifications and <= 5% unscored rows; if neither qualifies, P3 uses Qwen3.8-27B with LoRA under a separate frozen config",
+ "note": "the same four repositories are the P3 held-out set; selecting on untrained score there does not inflate the trained-minus-untrained comparison",
+ "screen_script_sha256": "sha256:6c541aef58e66a12718556b2bde81e0db65b2913b3b763fa4b9a57363f103625",
+ "runner_sha256": "sha256:8e2aeb51b2a51fd0d8db1d7badc47fa5dfd2034692e8fffe5b3bdc3a16f9414a"
+}

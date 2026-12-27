@@ -1,0 +1,105 @@
+{
+ "rows": 694,
+ "statuses": {
+  "passed": 105,
+  "compile_error": 425,
+  "format_error": 129,
+  "tainted": 12,
+  "truncated": 23
+ },
+ "infra_rate": 0.0,
+ "truncation_rate": 0.03314121037463977,
+ "decisions": {
+  "prove:pass": 105,
+  "prove:fail": 432,
+  "disprove:fail": 5
+ },
+ "overall": {
+  "specifications": 347,
+  "trials": 694,
+  "passed": 105,
+  "pass_rate": 0.15129682997118155,
+  "pass_rate_wilson95": [
+   0.12656015434680684,
+   0.17987270950080553
+  ],
+  "mixed_groups": 19,
+  "always_pass_groups": 43,
+  "generated_tokens": 2047409,
+  "rho": 18.56004345003856,
+  "H": 0.054755043227665716
+ },
+ "by_benchmark": {
+  "arithmetic-v2": {
+   "specifications": 191,
+   "trials": 382,
+   "passed": 39,
+   "pass_rate": 0.10209424083769633,
+   "pass_rate_wilson95": [
+    0.07558613559131083,
+    0.1365257776912383
+   ],
+   "mixed_groups": 11,
+   "always_pass_groups": 14,
+   "generated_tokens": 866900,
+   "rho": 25.377782904602608,
+   "H": 0.05759162303664923
+  },
+  "piggybank-v2": {
+   "specifications": 23,
+   "trials": 46,
+   "passed": 4,
+   "pass_rate": 0.08695652173913043,
+   "pass_rate_wilson95": [
+    0.03433531187670748,
+    0.20324935635224176
+   ],
+   "mixed_groups": 2,
+   "always_pass_groups": 1,
+   "generated_tokens": 160051,
+   "rho": 24.992033789229684,
+   "H": 0.08695652173913043
+  },
+  "primepy": {
+   "specifications": 9,
+   "trials": 18,
+   "passed": 4,
+   "pass_rate": 0.2222222222222222,
+   "pass_rate_wilson95": [
+    0.09000781913382,
+    0.4521502645230549
+   ],
+   "mixed_groups": 0,
+   "always_pass_groups": 2,
+   "generated_tokens": 144812,
+   "rho": 0.0,
+   "H": 0.0
+  },
+  "verified-bitmasks": {
+   "specifications": 124,
+   "trials": 248,
+   "passed": 58,
+   "pass_rate": 0.23387096774193547,
+   "pass_rate_wilson95": [
+    0.18549362912709397,
+    0.29036738827432024
+   ],
+   "mixed_groups": 6,
+   "always_pass_groups": 26,
+   "generated_tokens": 875646,
+   "rho": 13.70416812273453,
+   "H": 0.04838709677419355
+  }
+ },
+ "band": {
+  "infra_rate_at_most_5pct": true,
+  "pass_rate_in_1_to_80pct": true,
+  "mixed_groups_at_least_8": true
+ },
+ "in_band": true,
+ "samples_counted": 2,
+ "expected_rows": 694,
+ "vero_confirmed_passes": 105,
+ "vero_rejected": 0,
+ "incomplete_groups": 0
+}

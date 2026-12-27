@@ -1,0 +1,7 @@
+rechecked rows 2764 duplicate keys 0
+missing 0 unknown task rows 0
+final {'pass': 242, 'fail': 2522} scored 2764 pass_rate 0.08755 infra_rate 0.0 mixed 46
+vero on sampled fails Counter({'build_error': 100})
+vero on fast passes Counter({'passed': 242})
+run->recheck flips {}
+decision usable_signal
