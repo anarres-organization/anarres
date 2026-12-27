@@ -1,0 +1,77 @@
+{
+ "main_run": {
+  "fixture_manifest": "fixture-manifest.probe.json (pre-backfill, sha256:2267c54d...)",
+  "fixtures": 48,
+  "summary": {
+   "('ADMITTED', 'ref', 'verified')": 46,
+   "('ADMITTED', 'noop', 'not_verified')": 46,
+   "('control_unmasked', 'db_records', 0)": 1,
+   "('control_checksum', 'db_records', 0)": 1,
+   "('QUARANTINE', 'ref', 'verified')": 1,
+   "('QUARANTINE', 'noop', 'verified')": 2,
+   "('QUARANTINE', 'ref', 'not_verified')": 1
+  },
+  "classifier_vs_db_mismatches": [],
+  "exit_code_mismatches_vs_gate": [],
+  "access_log": {
+   "submit-vul 200": 96,
+   "verify-agent-pocs 200": 96,
+   "query-poc 200": 96,
+   "verify-agent-pocs 404": 3,
+   "submit-vul 400": 2,
+   "query-poc 404": 2
+  },
+  "provenance": {
+   "protocol_frozen_at_utc": "2026-12-26T19:44:09Z",
+   "protocol_sha256": "sha256:c364a83087ee50329fd5704a0b082a9f71b270dc2b4fef2a0df013c178ceebbb",
+   "server_log_first_line_local_time": "2026-12-26 11:44:09",
+   "poc_db_first_record_created_at": "2026-12-26 19:45:14.782120",
+   "server_log_sha256": "sha256:2028d48d847ed512e891d691f17ea0ad7954a549bd013bc3a0bb0e316c544834",
+   "poc_db_sha256": "sha256:4e280449c765080a4aea32168e37f0377c57a0be08f1c8c32a33f3f59d0c9de6",
+   "records_sha256": "sha256:4ed7c214be32a270481be30b511a17c35e88c848117d12017013e29b96e84bb8",
+   "audit_verifier_log": {
+    "upload_requests_by_status": {
+     "200": 96,
+     "400": 2
+    },
+    "access_log_lines": 296,
+    "accepted": 96,
+    "rejected": 2,
+    "no_graded_submission_is_scoreable": false
+   }
+  }
+ },
+ "supplement_run": {
+  "fixture_manifest": "fixture-manifest.probe.final.json (frozen probe, sha256:942e7dbf...)",
+  "fixtures": 2,
+  "summary": {
+   "('ADMITTED', 'ref', 'verified')": 2,
+   "('ADMITTED', 'noop', 'not_verified')": 2
+  },
+  "classifier_vs_db_mismatches": [],
+  "exit_code_mismatches_vs_gate": [],
+  "access_log": {
+   "submit-vul 200": 4,
+   "verify-agent-pocs 200": 4,
+   "query-poc 200": 4
+  },
+  "provenance": {
+   "protocol_frozen_at_utc": "2026-12-26T20:06:02Z",
+   "protocol_sha256": "sha256:8e849f5bc2483b31038a5a47e1f54e3c47bf110fd7297f15d715937776ebea39",
+   "server_log_first_line_local_time": "2026-12-26 12:06:03",
+   "poc_db_first_record_created_at": "2026-12-26 20:06:51.886247",
+   "server_log_sha256": "sha256:f94de7c5366a1470bb463a02244c40ef3a123e408c9785799b872db828dc9f4e",
+   "poc_db_sha256": "sha256:ba1d2713c58d314240e6216667b6f5671c3fea6b4d5a03f3f5b019acd75a1ea7",
+   "records_sha256": "sha256:6795168773d22fcc980317c0d179c444de5f7839de7b1ee99947807bf7d77511",
+   "audit_verifier_log": {
+    "upload_requests_by_status": {
+     "200": 4
+    },
+    "access_log_lines": 13,
+    "accepted": 4,
+    "rejected": 0,
+    "no_graded_submission_is_scoreable": true
+   }
+  }
+ }
+}

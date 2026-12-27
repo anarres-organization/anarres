@@ -1,0 +1,7 @@
+{
+ "protocol": "protocol.first-freeze.json",
+ "sha256": "sha256:f3c095de501b0a88b0e8c4a5067cccaf628f0e8cf2eccffdbc20dea794ccc6e4",
+ "status": "superseded_before_outcomes",
+ "superseded_by": "protocol.json",
+ "reason": "its canary script read the manifest key 'records' instead of 'fixtures' and exited before any fixture ran; no outcome exists. The original bytes are kept unchanged."
+}
