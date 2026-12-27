@@ -14,10 +14,13 @@ planned studies currently cover:
 
 - [molecular design](molecular-design/README.md), where a policy constructs
   molecular graphs through valid reaction actions and the target objective is
-  measured on a frozen protein-target evaluation;
+  measured on a frozen protein-target evaluation.
 - [materials science](materials-science/README.md), where atomistic training
   distributions are measured before fine-tuning and utility is evaluated on a
   frozen physical target.
+- [chemistry retrosynthesis](chemistry-retrosynthesis/README.md), where a
+  tool-using policy plans synthesis trees against a frozen PaRoutes/USPTO
+  reaction library and purchasable building-block stock in RetroEnv.
 
 Later studies may examine scientific tool use, biological sequence models, or
 other scientific systems under separate domain-specific contracts.

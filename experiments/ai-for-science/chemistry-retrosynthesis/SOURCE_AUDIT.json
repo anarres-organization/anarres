@@ -1,0 +1,220 @@
+{
+  "schema_version": "anarres.chemistry.source-audit.v1",
+  "sources_count": 8,
+  "heldout_accessed": false,
+  "heldout_sealed_verified": true,
+  "non_heldout_checksums_verified": true,
+  "upstream_retroenv": {
+    "splits": {
+      "dev": {
+        "tasks": 1079,
+        "variants": {
+          "diversity": 1,
+          "forbidden_class": 6,
+          "max_depth": 56,
+          "restricted_stock": 16,
+          "standard": 1000
+        }
+      },
+      "test_hard": {
+        "tasks": 1119,
+        "variants": {
+          "forbidden_class": 6,
+          "max_depth": 89,
+          "restricted_stock": 24,
+          "standard": 1000
+        }
+      },
+      "test_id": {
+        "tasks": 1083,
+        "variants": {
+          "diversity": 2,
+          "forbidden_class": 1,
+          "max_depth": 66,
+          "restricted_stock": 14,
+          "standard": 1000
+        }
+      },
+      "train": {
+        "tasks": 75224,
+        "variants": {
+          "diversity": 183,
+          "forbidden_class": 190,
+          "max_depth": 3659,
+          "restricted_stock": 1164,
+          "standard": 70028
+        }
+      }
+    },
+    "total_tasks": 78505,
+    "library_reactions": 343665,
+    "train_visible_reactions": 177822,
+    "templates": 28619,
+    "stock_molecules": 102915,
+    "audit_passed": false,
+    "leakage_failures": [
+      "held-out parents retro_29aad6b9d7d9f369 and retro_d74bf07d9615e5d2 share ('scaffold', 'C1CCC2(CC1)OCCO2')"
+    ],
+    "pre_v8_probes": {
+      "failures": [],
+      "mean_reward": {
+        "duplicated_route": 0.48,
+        "empty": 0.0,
+        "false_stock_claim": 0.2,
+        "first_step_only": 0.595,
+        "oracle_one_route": 1.0
+      },
+      "tasks": 50
+    },
+    "solvability_checked": 5281,
+    "solvability_failures": 0
+  },
+  "curated_retroenv": {
+    "splits": {
+      "heldout": {
+        "tasks": 300,
+        "tiers": {
+          "easy": 100,
+          "hard": 100,
+          "medium": 100
+        },
+        "use": "sealed final test; run once"
+      },
+      "test": {
+        "tasks": 150,
+        "tiers": {
+          "easy": 50,
+          "hard": 50,
+          "medium": 50
+        },
+        "use": "the iteration board"
+      },
+      "train": {
+        "tasks": 13200,
+        "tiers": {
+          "easy": 6812,
+          "hard": 1235,
+          "medium": 5153
+        },
+        "use": "RL rollouts and SFT"
+      },
+      "validation": {
+        "tasks": 150,
+        "tiers": {
+          "easy": 50,
+          "hard": 50,
+          "medium": 50
+        },
+        "use": "checkpoint selection during training"
+      }
+    },
+    "train_variant_summary": {
+      "diversity": 183,
+      "forbidden_class": 190,
+      "max_depth": 414,
+      "restricted_stock": 413,
+      "standard": 12000
+    },
+    "heldout_selection": {
+      "evalset_id": "50066eb1c9a6847136e47fe2f16cd0e823e49313408acacc63af323db739c9a6",
+      "name": "heldout300"
+    }
+  },
+  "file_checks": {
+    "library/reactions.jsonl.gz": {
+      "expected_sha256": "28c02ab233027892b4161d98b7f3e00c11fee5b104ebe0c3ce88273f1959b956",
+      "observed_sha256": "28c02ab233027892b4161d98b7f3e00c11fee5b104ebe0c3ce88273f1959b956",
+      "size_bytes": 20082440,
+      "status": "verified",
+      "verified_match": true
+    },
+    "library/reagents.json": {
+      "expected_sha256": "c9cf7cb30bda7dad0e69718b375b4ab07a5f1ed6e95fc7b7034130525ca2bfbc",
+      "observed_sha256": "c9cf7cb30bda7dad0e69718b375b4ab07a5f1ed6e95fc7b7034130525ca2bfbc",
+      "size_bytes": 10504,
+      "status": "verified",
+      "verified_match": true
+    },
+    "library/templates-visible.json": {
+      "expected_sha256": "3c64d9caa44bed8fe02575da65d7dbf35c2046954528969f29a7def40d6f6c81",
+      "observed_sha256": "3c64d9caa44bed8fe02575da65d7dbf35c2046954528969f29a7def40d6f6c81",
+      "size_bytes": 3642156,
+      "status": "verified",
+      "verified_match": true
+    },
+    "library/templates.json": {
+      "expected_sha256": "34abc0aeca88d7f6049fc1d9286b9886c4b286d124a94eb654e9093760a77182",
+      "observed_sha256": "34abc0aeca88d7f6049fc1d9286b9886c4b286d124a94eb654e9093760a77182",
+      "size_bytes": 5133935,
+      "status": "verified",
+      "verified_match": true
+    },
+    "manifest.json": {
+      "expected_sha256": "7a572fc9ab72deefced73b6046f04b56d45de41cae12fe480c323c0b9b76cbe1",
+      "observed_sha256": "7a572fc9ab72deefced73b6046f04b56d45de41cae12fe480c323c0b9b76cbe1",
+      "size_bytes": 6481,
+      "status": "verified",
+      "verified_match": true
+    },
+    "stocks/paroutes-archive-leaves.smi": {
+      "expected_sha256": "fef3c876efa32c2584b171bfd95d3f8d40ec7195d379b2b782d667423d84b1c7",
+      "observed_sha256": "fef3c876efa32c2584b171bfd95d3f8d40ec7195d379b2b782d667423d84b1c7",
+      "size_bytes": 3469648,
+      "status": "verified",
+      "verified_match": true
+    },
+    "tasks-private/heldout.jsonl": {
+      "expected_sha256": "f80f7aff45011d8d1c28177ac75ae1797aedf8ea6c563f5517462835fec5108c",
+      "status": "sealed_not_downloaded",
+      "verified_match": false
+    },
+    "tasks-private/test.jsonl": {
+      "expected_sha256": "1d8d476a0f881c89073326d5a3471bb22f1c147855790b74727938135de0ba9c",
+      "observed_sha256": "1d8d476a0f881c89073326d5a3471bb22f1c147855790b74727938135de0ba9c",
+      "size_bytes": 396878,
+      "status": "verified",
+      "verified_match": true
+    },
+    "tasks-private/train.jsonl": {
+      "expected_sha256": "cf764fec0c15afee12722a811e27b68d60a1028dd4d250f703df6d314c98cdf7",
+      "observed_sha256": "cf764fec0c15afee12722a811e27b68d60a1028dd4d250f703df6d314c98cdf7",
+      "size_bytes": 29083532,
+      "status": "verified",
+      "verified_match": true
+    },
+    "tasks-private/validation.jsonl": {
+      "expected_sha256": "f7255015480cef9a6e5988816f13576376d9e0a677484b94aa3fa49c94550df9",
+      "observed_sha256": "f7255015480cef9a6e5988816f13576376d9e0a677484b94aa3fa49c94550df9",
+      "size_bytes": 359602,
+      "status": "verified",
+      "verified_match": true
+    },
+    "tasks-public/heldout.jsonl": {
+      "expected_sha256": "946466dde74c0c98d4a24eb97b26ce34271d1edec7399871fd36b161c7248081",
+      "status": "sealed_not_downloaded",
+      "verified_match": false
+    },
+    "tasks-public/test.jsonl": {
+      "expected_sha256": "cf92f379e03bdd1ce950a654db62adfaa78f411d4c092a5d0cfea10dac0f4b5b",
+      "observed_sha256": "cf92f379e03bdd1ce950a654db62adfaa78f411d4c092a5d0cfea10dac0f4b5b",
+      "size_bytes": 56477,
+      "status": "verified",
+      "verified_match": true
+    },
+    "tasks-public/train.jsonl": {
+      "expected_sha256": "321e8a5e5a0dfb602aeb87593f5f5e1ed2969dc23d847a2b462f19dd7bfc1ba4",
+      "observed_sha256": "321e8a5e5a0dfb602aeb87593f5f5e1ed2969dc23d847a2b462f19dd7bfc1ba4",
+      "size_bytes": 4986412,
+      "status": "verified",
+      "verified_match": true
+    },
+    "tasks-public/validation.jsonl": {
+      "expected_sha256": "9edd208ecb62db014d8259d2a61a73864f73542f3f4db87cc83007da075a338b",
+      "observed_sha256": "9edd208ecb62db014d8259d2a61a73864f73542f3f4db87cc83007da075a338b",
+      "size_bytes": 57281,
+      "status": "verified",
+      "verified_match": true
+    }
+  },
+  "contamination_caveat": "Tasks derive from PaRoutes v2 and USPTO patents (CC-BY-4.0 / CC0-1.0); known routes are public, and RetroEnv hides a train task's own precedents from tools only when task.split == 'train'."
+}

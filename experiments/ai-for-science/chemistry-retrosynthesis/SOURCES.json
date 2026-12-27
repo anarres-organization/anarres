@@ -1,0 +1,72 @@
+{
+  "schema_version": "anarres.chemistry.sources.v1",
+  "collection": "https://huggingface.co/collections/FineEnvs/retroenv",
+  "artifacts": [
+    {
+      "id": "LiteFold/RetroEnv",
+      "kind": "dataset",
+      "uri": "https://huggingface.co/datasets/LiteFold/RetroEnv",
+      "revision": "b1c08590aefb361e80285d99b483069c0264aeec",
+      "license": "CC-BY-4.0",
+      "last_modified": "2026-10-12T12:58:15.000Z",
+      "upstream_source": "PaRoutes v2 (Zenodo 7341155, CC-BY-4.0) and USPTO (CC0-1.0)"
+    },
+    {
+      "id": "LiteFold/RetroEnv-Curated",
+      "kind": "dataset",
+      "uri": "https://huggingface.co/datasets/LiteFold/RetroEnv-Curated",
+      "revision": "59e54ce336297dca637e0d69b6b71eddd1c6c820",
+      "license": "CC-BY-4.0",
+      "last_modified": "2026-10-12T12:57:52.000Z",
+      "sealed_splits": ["heldout"]
+    },
+    {
+      "id": "FineEnvs/retroenv",
+      "kind": "space",
+      "uri": "https://huggingface.co/spaces/FineEnvs/retroenv",
+      "revision": "f56bbf49aa2366fb99bc5355887dd70060741cfd",
+      "license": "Apache-2.0",
+      "last_modified": "2026-10-09T10:50:45.000Z"
+    },
+    {
+      "id": "FineEnvs/retroenv-rollouts",
+      "kind": "space",
+      "uri": "https://huggingface.co/spaces/FineEnvs/retroenv-rollouts",
+      "revision": "74ad0242fb39d60eafca0280eef277aea9fb066a",
+      "license": "Apache-2.0",
+      "last_modified": "2026-11-25T13:29:46.000Z"
+    },
+    {
+      "id": "FineEnvs/retroenv-qwen3.8-27b-grpo",
+      "kind": "model",
+      "uri": "https://huggingface.co/FineEnvs/retroenv-qwen3.8-27b-grpo",
+      "revision": "0038b12928039d1d5794c70516a2465b72dda101",
+      "license": "Apache-2.0",
+      "last_modified": "2026-11-24T12:31:54.000Z"
+    },
+    {
+      "id": "FineEnvs/retroenv-qwen3.8-27b-grpo-nothink",
+      "kind": "model",
+      "uri": "https://huggingface.co/FineEnvs/retroenv-qwen3.8-27b-grpo-nothink",
+      "revision": "5d9466c9fb6d81ecbd9fa9edda28165913a6105a",
+      "license": "Apache-2.0",
+      "last_modified": "2026-11-24T12:33:04.000Z"
+    },
+    {
+      "id": "FineEnvs/retroenv-qwen3.8-27b-grpo-checkpoints",
+      "kind": "model",
+      "uri": "https://huggingface.co/FineEnvs/retroenv-qwen3.8-27b-grpo-checkpoints",
+      "revision": "b55fe2d54aad369541f5de48b3ad377946a4bd6a",
+      "license": "Apache-2.0",
+      "last_modified": "2026-11-24T12:25:08.000Z"
+    },
+    {
+      "id": "adithya-s-k/FineEnvs",
+      "kind": "github",
+      "uri": "https://github.com/adithya-s-k/FineEnvs",
+      "revision": "fbfb43465e9320f399cdc74eb08534eb4624d670",
+      "license": "Apache-2.0",
+      "subdirectory": "09-retroenv"
+    }
+  ]
+}
