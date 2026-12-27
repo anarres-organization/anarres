@@ -1,0 +1,112 @@
+{
+ "schema_version": "anarres.formal-verification-one-spec-screen.v1",
+ "frozen_at_utc": "2026-12-26T19:21:34Z",
+ "status": "frozen_before_outcomes",
+ "question": "Does Qwen3.8-27B, given one Vero specification per call, show usable signal on development repositories that no Anarres probe has measured?",
+ "policy": {
+  "model": "Qwen/Qwen3.8-27B",
+  "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "weights_digest": "sha256:9458250eaa59089ee97fe3b9e848ad2aef03601253e3280e3fee0cabf4c20346"
+ },
+ "serving": {
+  "engine": "vLLM 0.28.0",
+  "tensor_parallel": 1,
+  "max_model_len": 131072,
+  "max_num_seqs": 128,
+  "gpu_memory_utilization": 0.85,
+  "reasoning_parser": "qwen3",
+  "endpoint": "/v1/chat/completions",
+  "driver_sha256": "sha256:95223ca37f0861f3fb6de73e0d832cd02bba78318b85137e716e50f77166b5bf"
+ },
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "enable_thinking": true,
+  "max_tokens": 32768,
+  "samples_per_specification": 4,
+  "seed": "unset (independent draws)"
+ },
+ "tasks": {
+  "file_sha256": "sha256:b117bf7fce2168299c0560a60dd7d880a5894cb02d2670c666abbb2886c719cd",
+  "specifications": 691,
+  "repositories": [
+   "croniter",
+   "difflib",
+   "dijkstar",
+   "greenery",
+   "ipaddress",
+   "jsonpatch",
+   "linked_list",
+   "portion",
+   "pythonconstraint",
+   "rsa",
+   "sortedcontainers/core",
+   "textdistance",
+   "textwrap"
+  ],
+  "split": "development (repository-split.json), outside the four-repository lifecycle panel",
+  "excluded": {
+   "base58": "pristine proof stubs reference undefined specifications (source defect)",
+   "ecdsa, flocq, sequences-v2, verified_ironkv": "require Mathlib",
+   "unicode-v2": "preserved lifecycle exclusion (marker slots absent from manifest)"
+  },
+  "materialization_receipts": {
+   "base58.receipt.json": "sha256:f098dd50f9830c4da5300d5de2f71bb4537848dd1e47f4c6cf5ecb6b76cd60e7",
+   "croniter.receipt.json": "sha256:931bf53c07073b00fefeb10727e7b10dc4d043b5f790cc287ddf7506e1680b51",
+   "difflib.receipt.json": "sha256:cb72aa318cc3987d0e8f8414f0c6cae81c2325ddff448021264c162cc25ff653",
+   "dijkstar.receipt.json": "sha256:88bd733ff0b14b81389e511ab969d491fa7a3da86321a447d63f15a20dc199cb",
+   "greenery.receipt.json": "sha256:b97bf0412c903c5667af195d61186a7d3027daf8ee715b20ccca3d5f6c9be19c",
+   "ipaddress.receipt.json": "sha256:8659774c7725ae0a7c418f07bac46c77bdfa9a423524c8f8fd55b324db9699b9",
+   "jsonpatch.receipt.json": "sha256:422a3eb9bc4d2e193bf3ec4afdee0f54d668c54c6f707e7997abc0126da65ece",
+   "linked_list.receipt.json": "sha256:c57686ae23898de14616b24c6fae036556669356ea9370a371b6a6266223814e",
+   "portion.receipt.json": "sha256:0a062b545ffad22054ffcd3196b2b95b574b90af6d6e9f8ecb992e670fc5045c",
+   "pythonconstraint.receipt.json": "sha256:f16c35a2beb96c08e271cfad2d0e7bf48ab5cb584d5fd2958ee00ad8a6e94d22",
+   "rsa.receipt.json": "sha256:15b457cd556a5364cd1ecfcd7601c02144c381334e512fc4d9b6e7f5dbf1a807",
+   "sortedcontainers__core.receipt.json": "sha256:7f5b02f3487fb87f66bec2163a58784f26791b93db5c2b94dde1c487d26f97d4",
+   "textdistance.receipt.json": "sha256:d1f4f58111bbf3eccdcec421e5223059ea9a38ab24b3d00ebd7069ff8297db24",
+   "textwrap.receipt.json": "sha256:522c9ffb5c2ba82ef39cb2cff47b35b519d1b147477d4f820816f75af6a2942a"
+  }
+ },
+ "code": {
+  "build_tasks.py": "sha256:223fe15a8a54b6c7c836b0144e12b22e41c79f67a570ee55dd438ca800d7952a",
+  "check.py": "sha256:2c418e3825e876ec7f3b70daf7ba57f6c3298a91bf6baed00385ac1bf5586e9b",
+  "run.py": "sha256:975ba134c238a0e09b0a94ae24946e6a0c8fd0db2775b9dd9cdf342f32951e54",
+  "recheck.py": "sha256:697ac5c5cbd35ef2fb124ebaef9f11a199972c9135842ac0772800a5200ac2d0",
+  "regrade.py": "sha256:d5f7e42971a45ed1a91680ebe430e22882f03ab2ab82bdd857b2010c2ace5fa8",
+  "analyze.py": "sha256:59e451efcc936dd7c2f2ae5f975aa55c9ee1c564d1ae1aadd6f87397ba4b2a64"
+ },
+ "scoring": {
+  "pass": "fast check passed AND Vero's own extractor and evaluation runner grade the target 'passed' in a fresh sandbox; a fast pass Vero does not confirm is scored as a failure and reported",
+  "failures": [
+   "compile_error",
+   "axiom_violation",
+   "tainted",
+   "format_error",
+   "truncated",
+   "lean_timeout"
+  ],
+  "unscored": [
+   "infra_error (generation or check), and regrade infrastructure errors"
+  ],
+  "rechecked_from_saved_generations": true
+ },
+ "decision_rule": {
+  "usable_signal": "infra_rate <= 0.05 AND 0.01 <= pass_rate <= 0.80 AND mixed_groups >= 8 (a group = the 4 samples of one specification; mixed = both outcomes among scored samples)",
+  "unmeasurable": "infra_rate > 0.05",
+  "no_usable_signal": "otherwise",
+  "reported_not_gating": [
+   "truncation rate",
+   "rho and H (mathematics-study definitions, no admission filter)",
+   "per-repository breakdown",
+   "prove versus disprove decisions"
+  ]
+ },
+ "verification": [
+  "recheck of every saved generation with the frozen check.py",
+  "Vero regrade of every fast pass and of 100 randomly chosen fast failures (seed 0)",
+  "independent recompute of all counts from raw rows by a separate script",
+  "independent critic review before any commit"
+ ],
+ "relation_to_v1": "V1 (development, four lifecycle repositories) is exploratory and analysed at 4 samples; its settings fixed this protocol before any V2 outcome existed."
+}

@@ -1,0 +1,105 @@
+{
+ "rows": 694,
+ "statuses": {
+  "compile_error": 428,
+  "tainted": 10,
+  "bad_import": 5,
+  "truncated": 250,
+  "passed": 1
+ },
+ "infra_rate": 0.0,
+ "truncation_rate": 0.36023054755043227,
+ "decisions": {
+  "prove:fail": 393,
+  "disprove:fail": 50,
+  "prove:pass": 1
+ },
+ "overall": {
+  "specifications": 347,
+  "trials": 694,
+  "passed": 1,
+  "pass_rate": 0.001440922190201729,
+  "pass_rate_wilson95": [
+   0.0002543969036835974,
+   0.008116557192489516
+  ],
+  "mixed_groups": 1,
+  "always_pass_groups": 0,
+  "generated_tokens": 4205288,
+  "rho": 0.47559168361358367,
+  "H": 0.002881844380403458
+ },
+ "by_benchmark": {
+  "arithmetic-v2": {
+   "specifications": 191,
+   "trials": 382,
+   "passed": 0,
+   "pass_rate": 0.0,
+   "pass_rate_wilson95": [
+    0.0,
+    0.009956417348466313
+   ],
+   "mixed_groups": 0,
+   "always_pass_groups": 0,
+   "generated_tokens": 2004763,
+   "rho": 0.0,
+   "H": 0.0
+  },
+  "piggybank-v2": {
+   "specifications": 23,
+   "trials": 46,
+   "passed": 0,
+   "pass_rate": 0.0,
+   "pass_rate_wilson95": [
+    -6.40407048689714e-18,
+    0.07707617732978073
+   ],
+   "mixed_groups": 0,
+   "always_pass_groups": 0,
+   "generated_tokens": 285213,
+   "rho": 0.0,
+   "H": 0.0
+  },
+  "primepy": {
+   "specifications": 9,
+   "trials": 18,
+   "passed": 0,
+   "pass_rate": 0.0,
+   "pass_rate_wilson95": [
+    0.0,
+    0.1758845505823749
+   ],
+   "mixed_groups": 0,
+   "always_pass_groups": 0,
+   "generated_tokens": 134665,
+   "rho": 0.0,
+   "H": 0.0
+  },
+  "verified-bitmasks": {
+   "specifications": 124,
+   "trials": 248,
+   "passed": 1,
+   "pass_rate": 0.004032258064516129,
+   "pass_rate_wilson95": [
+    0.0007121292102298671,
+    0.02248340321967845
+   ],
+   "mixed_groups": 1,
+   "always_pass_groups": 0,
+   "generated_tokens": 1780647,
+   "rho": 1.1231872459841843,
+   "H": 0.008064516129032258
+  }
+ },
+ "band": {
+  "infra_rate_at_most_5pct": true,
+  "pass_rate_in_1_to_80pct": false,
+  "mixed_groups_at_least_8": false
+ },
+ "in_band": false,
+ "samples_counted": 2,
+ "expected_rows": 694,
+ "vero_confirmed_passes": 1,
+ "vero_rejected": 0,
+ "incomplete_groups": 0
+}

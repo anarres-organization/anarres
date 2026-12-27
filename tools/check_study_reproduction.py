@@ -92,6 +92,15 @@ CHECKS = (
         "test_verifier_outcome.py",
     ),
     python_check(
+        "formal-verification one-specification screen",
+        "experiments/cyber/formal-verification/one-spec-screen",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+    ),
+    python_check(
         "formal-verification open-policy serving",
         "data/formal-verification/vero",
         "test_open_policy_probe.py",

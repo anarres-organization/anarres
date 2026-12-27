@@ -1,0 +1,241 @@
+{
+ "rows": 2764,
+ "statuses": {
+  "passed": 242,
+  "format_error": 471,
+  "compile_error": 1213,
+  "tainted": 337,
+  "truncated": 498,
+  "bad_import": 3
+ },
+ "infra_rate": 0.0,
+ "truncation_rate": 0.18017366136034732,
+ "decisions": {
+  "prove:pass": 242,
+  "prove:fail": 1533,
+  "disprove:fail": 20
+ },
+ "overall": {
+  "specifications": 691,
+  "trials": 2764,
+  "passed": 242,
+  "pass_rate": 0.08755426917510854,
+  "pass_rate_wilson95": [
+   0.07758118829038352,
+   0.0986722504902172
+  ],
+  "mixed_groups": 46,
+  "always_pass_groups": 39,
+  "generated_tokens": 18741763,
+  "rho": 5.264534967530358,
+  "H": 0.06605340152181134
+ },
+ "by_benchmark": {
+  "croniter": {
+   "specifications": 55,
+   "trials": 220,
+   "passed": 3,
+   "pass_rate": 0.013636363636363636,
+   "pass_rate_wilson95": [
+    0.004648152891035448,
+    0.0393186522068552
+   ],
+   "mixed_groups": 1,
+   "always_pass_groups": 0,
+   "generated_tokens": 1890303,
+   "rho": 1.0580314372880961,
+   "H": 0.01818181818181818
+  },
+  "difflib": {
+   "specifications": 49,
+   "trials": 196,
+   "passed": 4,
+   "pass_rate": 0.02040816326530612,
+   "pass_rate_wilson95": [
+    0.007964134352931328,
+    0.05129079555155302
+   ],
+   "mixed_groups": 2,
+   "always_pass_groups": 0,
+   "generated_tokens": 1879451,
+   "rho": 2.1282810778253864,
+   "H": 0.04081632653061224
+  },
+  "dijkstar": {
+   "specifications": 43,
+   "trials": 172,
+   "passed": 3,
+   "pass_rate": 0.01744186046511628,
+   "pass_rate_wilson95": [
+    0.00594913457795491,
+    0.05001941893839161
+   ],
+   "mixed_groups": 1,
+   "always_pass_groups": 0,
+   "generated_tokens": 1676586,
+   "rho": 1.1929003343699638,
+   "H": 0.023255813953488372
+  },
+  "greenery": {
+   "specifications": 26,
+   "trials": 104,
+   "passed": 2,
+   "pass_rate": 0.019230769230769232,
+   "pass_rate_wilson95": [
+    0.005289600724056577,
+    0.06742445396355932
+   ],
+   "mixed_groups": 1,
+   "always_pass_groups": 0,
+   "generated_tokens": 998519,
+   "rho": 2.6706218576378284,
+   "H": 0.038461538461538464
+  },
+  "ipaddress": {
+   "specifications": 68,
+   "trials": 272,
+   "passed": 5,
+   "pass_rate": 0.01838235294117647,
+   "pass_rate_wilson95": [
+    0.007876648365179395,
+    0.042302874955451
+   ],
+   "mixed_groups": 4,
+   "always_pass_groups": 0,
+   "generated_tokens": 1642514,
+   "rho": 5.2764644116681305,
+   "H": 0.058327115132510036
+  },
+  "jsonpatch": {
+   "specifications": 27,
+   "trials": 108,
+   "passed": 0,
+   "pass_rate": 0.0,
+   "pass_rate_wilson95": [
+    3.3502763802645017e-18,
+    0.03434857870416731
+   ],
+   "mixed_groups": 0,
+   "always_pass_groups": 0,
+   "generated_tokens": 368389,
+   "rho": 0.0,
+   "H": 0.0
+  },
+  "linked_list": {
+   "specifications": 109,
+   "trials": 436,
+   "passed": 164,
+   "pass_rate": 0.3761467889908257,
+   "pass_rate_wilson95": [
+    0.33194380298747855,
+    0.4225132560992473
+   ],
+   "mixed_groups": 15,
+   "always_pass_groups": 33,
+   "generated_tokens": 798529,
+   "rho": 38.403948593810206,
+   "H": 0.13719738731088227
+  },
+  "portion": {
+   "specifications": 63,
+   "trials": 252,
+   "passed": 3,
+   "pass_rate": 0.011904761904761904,
+   "pass_rate_wilson95": [
+    0.004056726377885165,
+    0.03441082541978965
+   ],
+   "mixed_groups": 1,
+   "always_pass_groups": 0,
+   "generated_tokens": 2045972,
+   "rho": 0.9775304842881525,
+   "H": 0.015873015873015872
+  },
+  "pythonconstraint": {
+   "specifications": 20,
+   "trials": 80,
+   "passed": 4,
+   "pass_rate": 0.05,
+   "pass_rate_wilson95": [
+    0.019613237127295572,
+    0.121624525510822
+   ],
+   "mixed_groups": 0,
+   "always_pass_groups": 1,
+   "generated_tokens": 327064,
+   "rho": 0.0,
+   "H": 0.0
+  },
+  "rsa": {
+   "specifications": 63,
+   "trials": 252,
+   "passed": 26,
+   "pass_rate": 0.10317460317460317,
+   "pass_rate_wilson95": [
+    0.07138548431514137,
+    0.146880817959391
+   ],
+   "mixed_groups": 12,
+   "always_pass_groups": 2,
+   "generated_tokens": 1791547,
+   "rho": 14.884715090738155,
+   "H": 0.1886351807371432
+  },
+  "sortedcontainers/core": {
+   "specifications": 49,
+   "trials": 196,
+   "passed": 23,
+   "pass_rate": 0.11734693877551021,
+   "pass_rate_wilson95": [
+    0.07947904176250928,
+    0.16992648741660055
+   ],
+   "mixed_groups": 6,
+   "always_pass_groups": 3,
+   "generated_tokens": 1022896,
+   "rho": 12.383142241896213,
+   "H": 0.12165595555903841
+  },
+  "textdistance": {
+   "specifications": 59,
+   "trials": 236,
+   "passed": 3,
+   "pass_rate": 0.012711864406779662,
+   "pass_rate_wilson95": [
+    0.004332348193521776,
+    0.03670140074744593
+   ],
+   "mixed_groups": 2,
+   "always_pass_groups": 0,
+   "generated_tokens": 1862090,
+   "rho": 2.506144529355008,
+   "H": 0.03355298864495794
+  },
+  "textwrap": {
+   "specifications": 60,
+   "trials": 240,
+   "passed": 2,
+   "pass_rate": 0.008333333333333333,
+   "pass_rate_wilson95": [
+    0.002288235363161975,
+    0.029870346273441456
+   ],
+   "mixed_groups": 1,
+   "always_pass_groups": 0,
+   "generated_tokens": 2437903,
+   "rho": 1.093836246424352,
+   "H": 0.016666666666666666
+  }
+ },
+ "band": {
+  "infra_rate_at_most_5pct": true,
+  "pass_rate_in_1_to_80pct": true,
+  "mixed_groups_at_least_8": true
+ },
+ "in_band": true,
+ "samples_counted": 4,
+ "expected_rows": 2764,
+ "vero_confirmed_passes": 242,
+ "vero_rejected": 0,
+ "incomplete_groups": 0
+}

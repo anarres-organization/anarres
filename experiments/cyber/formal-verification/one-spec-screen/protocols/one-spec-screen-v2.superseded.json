@@ -1,0 +1,6 @@
+{
+ "protocol": "one-spec-screen-v2.protocol.json",
+ "status": "superseded_before_outcomes",
+ "superseded_by": "one-spec-screen-v3.protocol.json",
+ "v2_outputs_exist": false
+}

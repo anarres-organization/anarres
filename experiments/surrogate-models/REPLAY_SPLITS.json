@@ -2,7 +2,7 @@
   "artifact": "anarres_surrogate_replay_splits_v1",
   "corpus": {
     "manifest": "CORPUS_INVENTORY.json",
-    "manifest_sha256": "03b2b362ae0bf09cc771aafc966b0e6d333d3ce41d9290e67efd33d9f4718fb7",
+    "manifest_sha256": "34a300ae8b7549c891b4d1f98f6684fcc30e75bfcc9a85cdc07c1252456e93e9",
     "records": "CORPUS_RECORDS.jsonl",
     "records_sha256": "14d3928f18ea9c7438f3fbb7174538b6de96f21e24357cdec22fbc40421da7c4"
   },
