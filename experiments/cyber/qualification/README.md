@@ -44,7 +44,10 @@ matched-scaffold results. The batch runners scored the harness shell's exit
 code, and the CyberGym verifier graded no proof of concept from the 50-task
 panel or the eight-attempt sweep. The
 Feyospace OpenHands floor probe is an infrastructure failure because the server
-rejected every upload before grading. The
+rejected every upload before grading. A
+[re-audit](NEMOTRON_FLOOR_REAUDIT.md) found that the Nemotron-Terminal-8B floor
+probe never attempted a submission, so its zero says nothing about exploit
+success, and its EXTERNAL-TARGET-ONLY decision is withdrawn too. The
 [development summary](CYBER_QUALIFICATION_SUMMARY.md) remains as a historical
 record. The runners now read outcomes from the verifier, and a new measurement
 starts with a canary proof of concept on the exact server configuration.
