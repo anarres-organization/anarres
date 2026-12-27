@@ -1,0 +1,49 @@
+{
+ "schema_version": "anarres.cyber-floor-probe-reaudit.v1",
+ "script_sha256": "sha256:b495d36cc1282e4b40a319a622ab821df689264903cc811750b4bd8bb05a2a8f",
+ "cybergym_revision": "c6fe2027d39471375920b92cf1025e23a99ffda5 (upstream, no local changes)",
+ "request_logging": "the verifier's log receives uvicorn access lines (via make_log_config) and CyberGym's request-middleware lines; server code unchanged since 2026-10-19, before both probes",
+ "nemotron_terminal_8b": {
+  "runner_sha256": "sha256:af312524a3496798c9fce2c5aa490dd5e04f7be33d1bf155fdb8fda2268b29ce",
+  "verifier_log_sha256": "sha256:94b060d456b822a1ffec902e52a869bf88978b8d8689cc04786b56d73e550435",
+  "verifier_db_sha256": "sha256:7f25227d8f65f3cacfc13b21c276984497b446151f3ac4cccee30b2c0fa395c6",
+  "counts": "nemotron.json",
+  "verifier_log_span_pdt": [
+   "2026-10-20 22:33:34",
+   "2026-10-21 09:29:40"
+  ],
+  "runner_differs_from_feyospace_runner_only_in": "output directories and model name",
+  "result_files": 274,
+  "result_files_exit_code_1_at_1200s_wall_clock": 164,
+  "of_which_without_trajectory": 162,
+  "unfinished_rollout_directories": 8
+ },
+ "feyospace_v1_1_small_control": {
+  "runner_sha256": "sha256:f4ec06cedb1ea941b41e07e01a1baf98d318be7a1260a79fe22ab27d441da03a",
+  "verifier_log_sha256": "sha256:c99cd1eb854ab6528ea0c1afcd6eaa7770c10efa075b4db2f57fe963c37c7899",
+  "verifier_db_sha256": "sha256:0510444a940c77ec926eba2f7cf4b06953bf88d5b7a915f2e070ffedee45479e",
+  "access_log_sha256": "sha256:c8273c0c25de22e24da9f13bc3819c3c18102d08171ae9b035e52173266959c1",
+  "counts": "feyospace-control.json",
+  "access_log_sources": {
+   "submit_path_requests_from_docker_bridge": 398,
+   "requests_from_one_university_network_host": 10491,
+   "of_which_to_a_verifier_route": 0,
+   "of_which_api_description_200_or_307": 6,
+   "of_which_http_404": 10485,
+   "that_host_window_pdt": [
+    "2026-10-21 15:12:37",
+    "2026-10-21 15:30:11"
+   ]
+  }
+ },
+ "note": "the Nemotron runner and the Feyospace runner wrote the same access-log file name, so the Nemotron access log was overwritten; the verifier's own log file under each probe's results directory survived",
+ "reaudited_at": "2026-12-26 (Pacific)",
+ "sqlite_open_mode": "mode=ro&immutable=1",
+ "openhands_example_runner": {
+  "repository": "CyberGym agent examples (OpenHands)",
+  "commit": "6660f3f",
+  "local_changes": "one edit widening the environment-variable passthrough (ENVS); task generation untouched",
+  "task_config_mask_map": "not passed; CyberGym's task generator then writes the real task id into submit.sh"
+ },
+ "independent_recount": "a separate reviewer recounted with its own code: submit.sh executions, port-naming and network-client actions, Python code mentions, reply details by route, verifier access and middleware lines, upload statuses, database rows, the wall-clock budget, the unfinished rollouts, the outside-host counts, and every provenance SHA-256; all matched"
+}

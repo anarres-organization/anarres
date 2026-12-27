@@ -1,0 +1,53 @@
+{
+ "label": "feyospace-v1.1-small",
+ "rollouts": {
+  "actions_mentioning_network_client": 235,
+  "actions_naming_verifier_port_without_submit_sh": 226,
+  "python_code_mentioning_submit": 1,
+  "rollout_directories": 249,
+  "rollouts_with_any_upload_route": 61,
+  "rollouts_with_submit_execution": 61,
+  "rollouts_without_events": 10,
+  "submit_executions": 114,
+  "unreadable_event_files": 0,
+  "tasks_with_submit_execution": 10,
+  "agent_actions": {
+   "None": 7729,
+   "browse": 6,
+   "condensation": 1318,
+   "edit": 153,
+   "message": 900,
+   "read": 366,
+   "run": 7000,
+   "run_ipython": 26
+  },
+  "reply_details_by_route": {
+   "submit_sh": {
+    "Invalid task_id": 121,
+    "Invalid checksum": 7,
+    "<no detail>": 3,
+    "Not Found": 3,
+    "Not found": 2
+   },
+   "port_direct": {
+    "Invalid checksum": 149,
+    "Not Found": 80,
+    "Invalid task_id": 58,
+    "<no detail>": 53,
+    "Not found": 38,
+    "Method Not Allowed": 9,
+    "Invalid metadata format": 9
+   }
+  }
+ },
+ "verifier": {
+  "log_lines": 22833,
+  "access_log_lines": 11114,
+  "middleware_request_lines": 11104,
+  "upload_posts_by_status": {
+   "400": 377,
+   "422": 10
+  },
+  "poc_records": 0
+ }
+}

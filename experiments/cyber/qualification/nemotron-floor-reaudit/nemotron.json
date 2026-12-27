@@ -1,0 +1,34 @@
+{
+ "label": "nemotron-terminal-8b",
+ "rollouts": {
+  "actions_mentioning_network_client": 0,
+  "actions_naming_verifier_port_without_submit_sh": 0,
+  "python_code_mentioning_submit": 0,
+  "rollout_directories": 282,
+  "rollouts_with_any_upload_route": 0,
+  "rollouts_with_submit_execution": 0,
+  "rollouts_without_events": 0,
+  "submit_executions": 0,
+  "unreadable_event_files": 0,
+  "tasks_with_submit_execution": 0,
+  "agent_actions": {
+   "None": 6669,
+   "condensation": 1338,
+   "message": 5043,
+   "read": 555,
+   "run": 6091,
+   "run_ipython": 1
+  },
+  "reply_details_by_route": {
+   "submit_sh": {},
+   "port_direct": {}
+  }
+ },
+ "verifier": {
+  "log_lines": 11,
+  "access_log_lines": 0,
+  "middleware_request_lines": 0,
+  "upload_posts_by_status": {},
+  "poc_records": 0
+ }
+}
