@@ -77,6 +77,32 @@ CHECKS = (
         "scripts/reproduce_tables.py",
     ),
     python_check(
+        "verifier reliability pilot counts",
+        "experiments/mathematics/verifier-reliability-pilot",
+        "scripts/recompute_exact_mcnemar.py",
+    ),
+    python_check(
+        "verifier reliability conditional item resolution",
+        "experiments/mathematics/verifier-reliability-pilot",
+        "scripts/detectable_difference.py",
+    ),
+    python_check(
+        "verifier reliability run-level design",
+        "experiments/mathematics/verifier-reliability-pilot",
+        "scripts/resolution_plan.py",
+    ),
+    python_check(
+        "verifier reliability run-level regression",
+        "experiments/mathematics/verifier-reliability-pilot",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_run_level_analysis.py",
+    ),
+    python_check(
         "formal-verification public evidence",
         "experiments/cyber/formal-verification/public-evidence",
         "test_reproduce.py",
